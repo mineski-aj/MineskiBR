@@ -254,6 +254,7 @@
   .lc-photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; }
   /* same SIGNATURE-eye-point alignment as Team Intro (see .li-sig) */
   .lc-photo img.lc-sig { transform-origin: 48.9% 46.5%; transform: translate(2%, -14.2%) scale(1.22); }   /* the Team Intro translate (8.8, -62.5 of 440px) as % so it scales with the box */
+  #lc-photo-1 { z-index: 1; } #lc-photo-2 { z-index: 2; } #lc-photo-3 { z-index: 3; } #lc-photo-4 { z-index: 2; } #lc-photo-5 { z-index: 1; }   /* layering by slot: middle front-most, 5th (and 1st) back-most */
   #lc-photo-1 { left: 50px; }  #lc-photo-2 { left: 370px; }  #lc-photo-3 { left: 690px; }  #lc-photo-4 { left: 1010px; }  #lc-photo-5 { left: 1330px; }
   #lc-panel-l { left: 372px; background: linear-gradient(135deg, #262626, #0b0b0b); }
   #lc-panel-r { left: 1067px; background: linear-gradient(135deg, #fff15a, #ffe800 60%, #f5d800); }
@@ -829,12 +830,24 @@ function liApply(t) {
         else if (liTry === 2) liImg.src = '/photos/placeholder.png';
         else { liImg.onerror = null; liImg.style.display = 'none'; }
       };
+      /* A photo wider than tall (extra left pad so a clipped elbow shows in full) keeps the same scale and
+         eye point: widen the <img> leftwards by the pad instead of letting object-fit shrink it. */
+      liImg.removeAttribute('style'); liImg.style.display = '';
+      const liPrev = i > 0 ? $('li-photo-' + i) : null;
+      if (liPrev) liPrev.style.translate = '';
+      liImg.onload = () => {
+        const pad = liImg.naturalWidth - liImg.naturalHeight, k = 0.44;
+        if (pad > 2 && liPrev) liPrev.style.translate = '-28px 0';   /* nudge the neighbour left, clear of the extra elbow */
+        if (pad > 2 && liImg.classList.contains('li-sig')) {
+          liImg.style.cssText = 'position:absolute;bottom:0;max-width:none;height:440px;object-fit:fill;width:' + (liImg.naturalWidth * k) + 'px;left:' + (-pad * k) + 'px;transform-origin:' + (0.489 * 440 + pad * k) + 'px 204.6px';
+        }
+      };
       liImg.src = '/photos/SIGNATURE/' + liPh;
     }
   }
 }
 
-const LI_PHOTO_V = '20261106f';
+const LI_PHOTO_V = '20261108b';
 
 /* Marquee: one text unit repeated enough times to cover the strip twice over, so the loop is seamless. */
 const LI_MQ_TEXT = 'FIRST TO LAND - LAST TO STAND - ';
@@ -1002,12 +1015,17 @@ function lcIdle(token) {
   lcIdleTimer = setTimeout(step, 1900);   /* after the roulette-in has landed */
 }
 
+const LC_SWAP12 = new Set(['POISON IVY GIZY']);
 function lcApply(t) {
   const $ = id => document.getElementById(id);
   ['l', 'r'].forEach(k => {
     liImgSet($('lc-logo-' + k).querySelector('img'), '/logos/' + encodeURIComponent(t.name) + '.png');
     $('lc-name-' + k).querySelector('span').innerHTML = teamNameHtml(t.name);
   });
+  /* per-squad order override (sheet order stays untouched): players 1 and 2 swapped; layering belongs to the SLOT (see #lc-photo-N z-index). */
+  const lcSwap = LC_SWAP12.has(t.name) && t.players.length > 1;
+  const lcPlayers = t.players.slice(); if (lcSwap) [lcPlayers[0], lcPlayers[1]] = [lcPlayers[1], lcPlayers[0]];
+  t = Object.assign({}, t, { players: lcPlayers });
   const n = t.players.length, shift = (5 - n) * 160;   /* photos are 320px apart: centre a 4-player squad */
   for (let i = 0; i < 5; i++) {
     const e = $('lc-photo-' + (i + 1)), has = i < n;
@@ -1023,8 +1041,20 @@ function lcApply(t) {
       else if (tries === 2) img.src = '/photos/placeholder.png';
       else { img.onerror = null; img.style.display = 'none'; }
     };
+    /* wide photo (extra left pad so a clipped elbow shows in full): same scale/eye point, see liApply */
+    img.removeAttribute('style'); img.style.display = '';
+    const prev = i > 0 ? $('lc-photo-' + i) : null;
+    if (prev) prev.style.translate = '';
+    img.onload = () => {
+      const pad = img.naturalWidth - img.naturalHeight, k = 0.54;
+      if (pad > 2 && prev) prev.style.translate = '-34px 0';
+      if (pad > 2 && img.classList.contains('lc-sig')) {
+        img.style.cssText = 'position:absolute;bottom:0;max-width:none;height:540px;object-fit:fill;width:' + (img.naturalWidth * k) + 'px;left:' + (-pad * k) + 'px;transform-origin:' + (0.489 * 540 + pad * k) + 'px ' + (0.465 * 540) + 'px';
+      }
+    };
     img.src = '/photos/SIGNATURE/' + ph;
   }
+  $('lc-photo-1').style.translate = lcSwap ? '60px 0' : '';   /* the raised elbow now sits at the canvas edge: keep it fully on the wall */
 }
 function lcFitAll() {
   liBuildMarquee(lcPage);
