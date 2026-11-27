@@ -1,0 +1,21 @@
+{
+  "categories": [
+    {
+      "id": "cat_mucavrt312",
+      "name": "OFFICIAL SPONSOR",
+      "duration": 5,
+      "logos": [
+        "Shopee.png"
+      ]
+    },
+    {
+      "id": "cat_mucaw3rr472",
+      "name": "OFFICIAL GAMING CHAIR",
+      "duration": 3,
+      "logos": [
+        "TTRACING.png"
+      ]
+    }
+  ],
+  "hiddenInIngame": []
+}

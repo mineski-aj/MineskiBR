@@ -257,6 +257,15 @@
           <option value="Showmatch">Showmatch</option>
         </select>
       </div>
+      <!-- MODE — Community Gladiators project only (hidden otherwise;
+           see initModeField). Saved as match state's `mode`. -->
+      <div class="meta-field" id="mode-field" style="display:none;">
+        <div class="meta-label">Mode</div>
+        <select id="mode">
+          <option value="5v5" selected>5v5</option>
+          <option value="BR">BR</option>
+        </select>
+      </div>
       <div class="meta-field">
         <div class="meta-label">Map</div>
         <select id="match-picker"></select>
@@ -425,6 +434,7 @@
     home:    { teamId: '', name: 'Home Team', short: 'HME', score: 0, lineup: [] },
     away:    { teamId: '', name: 'Away Team', short: 'AWY', score: 0, lineup: [] },
     stage:   'Qualifiers',
+    mode:    '5v5',
     swapped: false,
     official: false,
     week:    1,
@@ -578,6 +588,7 @@
   function renderAll() {
     var s = localState;
     document.getElementById('stage').value  = s.stage  || 'Qualifiers';
+    document.getElementById('mode').value   = s.mode   || '5v5';
     var cb = document.getElementById('official-cb');
     cb.checked = !!s.official;
     document.getElementById('official-wrap').classList.toggle('on', !!s.official);
@@ -697,6 +708,17 @@
     document.getElementById('official-wrap').classList.toggle('on', this.checked);
     push({ official: this.checked });
   });
+
+  /* ── MODE (5v5 / BR) ── Only shown for the Community Gladiators project. */
+  document.getElementById('mode').addEventListener('change', function () {
+    localState.mode = this.value;
+    push({ mode: this.value });
+  });
+  (function initModeField() {
+    fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.active === 'community-gladiators') document.getElementById('mode-field').style.display = '';
+    }).catch(function () {});
+  })();
 
   /* ── STAGE ── */
   document.getElementById('stage').addEventListener('change', function () {

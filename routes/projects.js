@@ -43,19 +43,12 @@ router.get('/api/projects/:id/enabled-overlays', function (req, res) {
   res.set({ 'Cache-Control': 'no-store' }).json({ enabled: projects.getEnabledOverlays(req.params.id) });
 });
 
-router.post('/api/projects', function (req, res) {
-  var name = (req.body || {}).name;
-  try {
-    var meta = projects.createProject(name);
-    res.json({ id: meta.id, name: meta.name });
-  } catch (e) {
-    res.status(400).json({ error: e.message });
-  }
-});
+// Projects are no longer creatable from the dashboard — new projects are
+// added by hand as a projects/<id>/ folder (copy an existing one).
 
 router.post('/api/projects/active', function (req, res) {
   var id = (req.body || {}).id;
-  if (id === undefined) id = null;
+  if (!id) return res.status(400).json({ error: 'A project must be selected' });
   try {
     projects.setActiveProject(id);
     res.json({ ok: true, active: id });

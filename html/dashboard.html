@@ -65,16 +65,6 @@
       padding: 5px 8px;
       max-width: 160px;
     }
-    #new-project-btn {
-      background: #1c1c28;
-      color: #d0d0d8;
-      border: 1px solid #2a2a3a;
-      border-radius: 6px;
-      font-size: 12px;
-      padding: 5px 10px;
-      cursor: pointer;
-    }
-    #new-project-btn:hover { background: #24242f; }
     #server-status {
       display: flex;
       align-items: center;
@@ -895,8 +885,7 @@
   <div id="header-left">
     <h1>MINESKI<span class="brand-br">BR</span></h1>
     <div id="project-picker">
-      <select id="project-select"><option value="">No Project</option></select>
-      <button id="new-project-btn" type="button">+ New Project</button>
+      <select id="project-select"></select>
     </div>
   </div>
   <div id="server-status">
@@ -955,7 +944,7 @@
 
 <!-- Page: In The Zone — Grand Finals "In The Zone" team flags + score threshold (fetch-only, no SSE) -->
 <div id="page-inthezone" class="page">
-  <iframe src="/html/in-the-zone-dashboard.html" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+  <iframe id="inthezone-iframe" src="/html/in-the-zone-dashboard.html" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
 </div>
 
 <!-- Page: Elim Tracker — tick eliminated squads; darkens them on ingame.html's scoreboard + the LED overlay.
@@ -1290,10 +1279,30 @@
      while that tab is showing (about:blank otherwise — never ''). */
   var playoffsTabBtn = document.querySelector('.tab-btn[data-page="playoffs"]');
   var ttIframe = document.getElementById('tableteams-iframe');
+  /* Community Gladiators project: no In The Zone tab, no Table Teams tab
+     (the Playoffs tab button is hidden whenever it would be Table Teams). */
+  var hideTableTeams = false;
+  fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || d.active !== 'community-gladiators') return;
+    hideTableTeams = true;
+    var itzBtn = document.querySelector('.tab-btn[data-page="inthezone"]');
+    if (itzBtn) {
+      if (itzBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
+      itzBtn.style.display = 'none';
+    }
+    var itzIf = document.getElementById('inthezone-iframe');
+    if (itzIf) itzIf.src = 'about:blank';
+    applyTableTeamsVisibility();
+  }).catch(function () {});
+  function applyTableTeamsVisibility() {
+    var hide = hideTableTeams && playoffsTabBtn.dataset.page === 'tableteams';
+    if (hide && playoffsTabBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
+    playoffsTabBtn.style.display = hide ? 'none' : '';
+  }
   function applyPlayoffsTabStage(stage) {
     var gf = /grand\s*finals|show\s*match/i.test(String(stage || ''));
     var want = gf ? 'tableteams' : 'playoffs';
-    if (playoffsTabBtn.dataset.page === want) return;
+    if (playoffsTabBtn.dataset.page === want) { applyTableTeamsVisibility(); return; }
     var wasActive = playoffsTabBtn.classList.contains('active');
     var oldPage = document.getElementById('page-' + playoffsTabBtn.dataset.page);
     playoffsTabBtn.dataset.page = want;
@@ -1304,6 +1313,7 @@
     }
     if (gf && wasActive) ttIframe.src = '/html/table-teams-dashboard.html';
     if (!gf) ttIframe.src = 'about:blank';
+    applyTableTeamsVisibility();
   }
   function pollStageForTab() {
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); })
@@ -3897,7 +3907,6 @@
      piece of UI, same pattern this dashboard already uses after flipping
      the API mode (Settings tab). */
   var projectSelect  = document.getElementById('project-select');
-  var newProjectBtn  = document.getElementById('new-project-btn');
   var editListBtn    = document.getElementById('edit-list-btn');
 
   function initProjectPicker() {
@@ -3911,7 +3920,7 @@
         projectSelect.appendChild(opt);
       });
       editListBtn.disabled = !activeProjectId;
-      editListBtn.title = activeProjectId ? '' : 'Select or create a Project first';
+      editListBtn.title = activeProjectId ? '' : 'Select a Project first';
       if (!activeProjectId) return;
       return fetch('/api/projects/' + encodeURIComponent(activeProjectId) + '/enabled-overlays')
         .then(function (r) { return r.json(); })
@@ -3930,19 +3939,6 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: id }),
     }).then(function () { location.reload(); }).catch(function () {});
-  });
-
-  newProjectBtn.addEventListener('click', function () {
-    var name = window.prompt('New project name:');
-    if (!name || !name.trim()) return;
-    fetch('/api/projects', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name.trim() }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.error) { window.alert(d.error); return; }
-      location.reload();
-    }).catch(function () {});
   });
 
   editListBtn.addEventListener('click', function () {

@@ -1,0 +1,23 @@
+{
+  "ingame_events": {
+    "#sb-zonetip": {
+      "left": "0px",
+      "top": "725px",
+      "width": "328px",
+      "height": "49px",
+      "fontSize": "40px"
+    },
+    "#sb-zonerect": {
+      "left": "0px",
+      "top": "755px",
+      "width": "329px",
+      "height": "165px",
+      "fontSize": "6px"
+    },
+    "#sb-zonename": {
+      "top": "886px",
+      "height": "29px",
+      "fontSize": "24px"
+    }
+  }
+}
