@@ -161,6 +161,66 @@
     .spinner-val { min-width: 36px; text-align: center; font-size: 14px; font-weight: 600; color: #aabbff; background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px; padding: 6px 10px; }
     .btn-spin { background: #1a1a2a; border-color: #2a2a3a; color: #8899cc; font-size: 16px; padding: 2px 9px; line-height: 1.4; }
 
+    /* ── 5v5 MODE (Community Gladiators, Mode = 5v5) ──
+       body.v5 is toggled by applyModeUi(). .br-only = Battle Royale UI,
+       .v5-only = classic 5v5 UI; each is hidden while the other is active. */
+    body:not(.v5) .v5-only { display: none !important; }
+    body.v5 .br-only { display: none !important; }
+
+    .v5-preview { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+    .v5-pv-team { display: flex; align-items: center; gap: 12px; min-width: 0; background: #0a0a14; border-radius: 8px; padding: 14px; }
+    .v5-pv-team.right { flex-direction: row-reverse; text-align: right; }
+    .v5-pv-logo { width: 54px; height: 54px; object-fit: contain; flex: none; }
+    .v5-pv-info { flex: 1; min-width: 0; }
+    .v5-pv-side { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .v5-pv-side.blue { color: #4d8dff; } .v5-pv-side.red { color: #ff5566; }
+    .v5-pv-short { font-size: 22px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v5-pv-name { font-size: 11px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v5-pv-score { font-size: 40px; font-weight: 900; color: #aabbff; min-width: 40px; text-align: center; }
+    .v5-pv-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .v5-pv-vs { font-size: 12px; color: #444; font-weight: 700; letter-spacing: .1em; }
+    .btn-swap { background: #1a1a2a; border-color: #2a2a3a; color: #8899cc; font-size: 12px; padding: 4px 10px; }
+
+    .v5-teams-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .v5-team-col { background: #0f0f18; border: 1px solid #1e1e2e; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .v5-team-col.blue { border-top: 3px solid #3366dd; }
+    .v5-team-col.red  { border-top: 3px solid #dd3344; }
+    .v5-team-hdr { display: flex; align-items: center; gap: 10px; }
+    .v5-team-logo { width: 44px; height: 44px; object-fit: contain; flex: none; background: #0a0a14; border-radius: 6px; }
+    .v5-team-hdr .v5-pv-side { flex: 1; }
+    .v5-short-row { display: flex; gap: 8px; align-items: flex-end; }
+    .v5-short-row .meta-field:first-child { flex: 1; }
+    .v5-short-input { width: 90px !important; text-transform: uppercase; font-weight: 700; text-align: center; }
+    .v5-score-ctrl { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .v5-score-val { font-size: 26px; font-weight: 800; color: #aabbff; min-width: 44px; text-align: center; }
+    .v5-players-hdr { display: flex; justify-content: space-between; font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: .08em; }
+    .v5-players-hdr .count.full { color: #33dd88; }
+    .v5-players-hdr .count.over, .v5-players-hdr .count.under { color: #e0b84a; }
+    .v5-player { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #13131c; border: 1px solid #1e1e2e; cursor: pointer; user-select: none; font-size: 13px; }
+    .v5-player input { width: 15px; height: 15px; accent-color: #5566cc; cursor: pointer; flex: none; }
+    .v5-player .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ddd; }
+    .v5-player .tag { font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 2px 6px; border-radius: 4px; }
+    .v5-player.starter { border-color: #2f3a66; }
+    .v5-player.starter .tag { background: #1e2a4a; color: #7aabff; }
+    .v5-player:not(.starter) .tag { background: #1a1a22; color: #555; }
+    .v5-player:not(.starter) .nm { color: #777; }
+    .v5-player.locked { opacity: .45; cursor: not-allowed; }
+    .v5-empty { font-size: 12px; color: #444; text-align: center; padding: 12px 0; }
+
+    .v5-games { display: flex; flex-direction: column; gap: 6px; }
+    .v5-game { display: grid; grid-template-columns: 64px 1fr 1fr 190px; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 6px; background: #0f0f18; border: 1px solid #1e1e2e; }
+    .v5-game.current { border-color: #5566cc; background: #12142a; }
+    .v5-game.unneeded { opacity: .4; }
+    .v5-game-no { font-size: 12px; font-weight: 700; color: #8899cc; cursor: pointer; }
+    .v5-game.current .v5-game-no { color: #fff; }
+    .v5-game select { padding: 5px 8px; font-size: 12px; }
+    .v5-win { display: flex; gap: 4px; }
+    .v5-win button { flex: 1; min-width: 0; padding: 5px 4px; font-size: 11px; font-weight: 700; border-radius: 5px; border: 1px solid #2a2a3a; background: #13131c; color: #666; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v5-win button.on.home { background: #16285a; border-color: #3366dd; color: #cfe0ff; }
+    .v5-win button.on.away { background: #4a1620; border-color: #dd3344; color: #ffd0d6; }
+    .v5-series-status { font-size: 11px; color: #666; text-align: center; margin-top: 10px; }
+    .v5-series-status.done { color: #33dd88; font-weight: 700; }
+
     /* ── Saved toast ── */
     #saved-toast {
       position: fixed;
@@ -217,7 +277,35 @@
   <!-- Preview -->
   <div class="panel" id="panel-preview">
     <div class="panel-title">Live Preview</div>
-    <div class="preview-status-row">
+    <!-- 5v5 preview (Community Gladiators, Mode = 5v5) -->
+    <div class="v5-only">
+      <div class="v5-preview">
+        <div class="v5-pv-team">
+          <img class="v5-pv-logo" id="v5-pv-home-logo" alt="" onerror="this.style.visibility='hidden'">
+          <div class="v5-pv-info">
+            <div class="v5-pv-side blue">Blue</div>
+            <div class="v5-pv-short" id="v5-pv-home-short">—</div>
+            <div class="v5-pv-name" id="v5-pv-home-name">Pick a team</div>
+          </div>
+          <div class="v5-pv-score" id="v5-pv-home-score">0</div>
+        </div>
+        <div class="v5-pv-mid">
+          <div class="v5-pv-vs">VS</div>
+          <button class="btn btn-swap" id="v5-swap-btn" title="Swap sides (Blue ⇄ Red)">⇄ Swap</button>
+        </div>
+        <div class="v5-pv-team right">
+          <img class="v5-pv-logo" id="v5-pv-away-logo" alt="" onerror="this.style.visibility='hidden'">
+          <div class="v5-pv-info">
+            <div class="v5-pv-side red">Red</div>
+            <div class="v5-pv-short" id="v5-pv-away-short">—</div>
+            <div class="v5-pv-name" id="v5-pv-away-name">Pick a team</div>
+          </div>
+          <div class="v5-pv-score" id="v5-pv-away-score">0</div>
+        </div>
+      </div>
+      <div class="preview-meta" id="v5-pv-meta">BO5 · Game 1</div>
+    </div>
+    <div class="preview-status-row br-only">
       <div class="preview-status-item">
         <div class="preview-status-label">Live Tally Sheet</div>
         <div class="preview-status-val" id="pv-tally-sheet">—</div>
@@ -231,7 +319,7 @@
         <div class="preview-status-val" id="pv-map-name">Isolated</div>
       </div>
     </div>
-    <div class="preview-meta" id="pv-meta">Qualifiers · W1 D1</div>
+    <div class="preview-meta br-only" id="pv-meta">Qualifiers · W1 D1</div>
   </div>
 
   <!-- Match Info -->
@@ -240,8 +328,8 @@
 
     <div class="panel-tab-bar">
       <button class="panel-tab active" id="panel-tab-details">Details</button>
-      <button class="panel-tab"        id="panel-tab-today">Today's Matches</button>
-      <button class="panel-tab"        id="panel-tab-tomorrow">Tomorrow's Matches</button>
+      <button class="panel-tab br-only" id="panel-tab-today">Today's Matches</button>
+      <button class="panel-tab br-only" id="panel-tab-tomorrow">Tomorrow's Matches</button>
     </div>
 
     <!-- Details tab -->
@@ -266,11 +354,28 @@
           <option value="BR">BR</option>
         </select>
       </div>
-      <div class="meta-field">
+      <div class="meta-field v5-only">
+        <div class="meta-label">Format</div>
+        <select id="v5-series">
+          <option value="BO1">BO1</option>
+          <option value="BO3">BO3</option>
+          <option value="BO5" selected>BO5</option>
+          <option value="BO7">BO7</option>
+        </select>
+      </div>
+      <div class="meta-field v5-only">
+        <div class="meta-label">Game</div>
+        <div class="spinner-row">
+          <button class="btn btn-spin" id="v5-game-minus">−</button>
+          <div class="spinner-val" id="v5-game-val">1</div>
+          <button class="btn btn-spin" id="v5-game-plus">+</button>
+        </div>
+      </div>
+      <div class="meta-field br-only">
         <div class="meta-label">Map</div>
         <select id="match-picker"></select>
       </div>
-      <div class="meta-field">
+      <div class="meta-field br-only">
         <div class="meta-label">Map Name</div>
         <div id="match-picker-mapname" class="game-display">Isolated</div>
       </div>
@@ -416,7 +521,22 @@
   <!-- RIGHT COLUMN -->
   <div class="app-col">
   <!-- Teams -->
-  <div class="panel" id="panel-teams">
+  <!-- 5v5: Teams & lineups -->
+  <div class="panel v5-only" id="panel-v5-teams">
+    <div class="panel-title">Teams &amp; Lineups</div>
+    <div class="v5-teams-grid">
+      <div class="v5-team-col blue" id="v5-col-home"></div>
+      <div class="v5-team-col red"  id="v5-col-away"></div>
+    </div>
+  </div>
+  <!-- 5v5: Series games -->
+  <div class="panel v5-only" id="panel-v5-series">
+    <div class="panel-title">Series · Game Mode / Map / Winner</div>
+    <div class="v5-games" id="v5-games"></div>
+    <div class="v5-series-status" id="v5-series-status"></div>
+  </div>
+
+  <div class="panel br-only" id="panel-teams">
     <div class="panel-title">Teams &amp; Series Score</div>
     <div class="teams-meta" id="teams-meta">No live tally sheet selected</div>
     <div class="teams-list" id="teams-list"></div>
@@ -589,6 +709,7 @@
     var s = localState;
     document.getElementById('stage').value  = s.stage  || 'Qualifiers';
     document.getElementById('mode').value   = s.mode   || '5v5';
+    applyModeUi();
     var cb = document.getElementById('official-cb');
     cb.checked = !!s.official;
     document.getElementById('official-wrap').classList.toggle('on', !!s.official);
@@ -713,10 +834,16 @@
   document.getElementById('mode').addEventListener('change', function () {
     localState.mode = this.value;
     push({ mode: this.value });
+    applyModeUi();
   });
   (function initModeField() {
     fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.active === 'community-gladiators') document.getElementById('mode-field').style.display = '';
+      if (d && d.active === 'community-gladiators') {
+        isCGProject = true;
+        document.getElementById('mode-field').style.display = '';
+        loadV5Teams();
+        applyModeUi();
+      }
     }).catch(function () {});
   })();
 
@@ -797,6 +924,12 @@
 
   /* ── RESET ── */
   function resetScores() {
+    if (isV5()) {
+      if (!window.confirm('Reset the series? This clears every game winner and goes back to Game 1.')) return;
+      var cleared = v5Games().map(function (g) { return Object.assign({}, g, { winner: '' }); });
+      v5PushGames(cleared, { game: 1 });
+      return;
+    }
     localState.home.score = 0;
     localState.away.score = 0;
     updatePreview();
@@ -1307,6 +1440,279 @@
       localState.enCasters = enCasters;
       push({ enCasters: enCasters });
     });
+  });
+
+  /* ══════════════════════════════════════════════════════════════
+     5v5 MODE — Community Gladiators project, Mode = 5v5 (classic CODM
+     multiplayer). Reuses match state's existing home/away objects
+     (home = BLUE/left, away = RED/right — same as every overlay that
+     already reads state.home/state.away), plus:
+       series: 'BO1'|'BO3'|'BO5'|'BO7'
+       game:   current game number (1-based)
+       games:  [{ mode, map, winner: ''|'home'|'away' }] — one per game
+     Series score is derived from the game winners, never typed twice.
+     Teams + players come from the tally sheet (/api/tally-roster).
+     ══════════════════════════════════════════════════════════════ */
+  var isCGProject = false;
+  var v5Teams = [];
+  var V5_GAME_MODES = ['Hardpoint', 'Search & Destroy', 'Control'];
+  var V5_MAPS = ['Firing Range', 'Standoff', 'Summit', 'Raid', 'Takeoff', 'Crossfire',
+                 'Terminal', 'Tunisia', 'Coastal', 'Hackney Yard', 'Crash', 'Nuketown',
+                 'Slums', 'Meltdown', 'Hijacked'];
+  var V5_STARTERS = 5;
+
+  function isV5() { return isCGProject && (localState.mode || '5v5') === '5v5'; }
+
+  function applyModeUi() {
+    var on = isV5();
+    document.body.classList.toggle('v5', on);
+    if (!on) return;
+    /* Today's / Tomorrow's Matches are BR map lists — bounce back to Details. */
+    ['today', 'tomorrow'].forEach(function (t) {
+      if (document.getElementById('tab-content-' + t).style.display !== 'none') {
+        document.getElementById('panel-tab-details').click();
+      }
+    });
+    renderV5();
+  }
+
+  function loadV5Teams() {
+    return fetch('/api/tally-roster', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        v5Teams = ((d && d.teams) || []).map(function (t) {
+          return { name: t.name, region: t.region || '', players: (t.players || []).map(function (p) { return p.name; }).filter(Boolean) };
+        }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+        if (isV5()) renderV5();
+      })
+      .catch(function () {});
+  }
+
+  function v5SeriesLen() { return parseInt(String(localState.series || 'BO5').replace(/\D/g, ''), 10) || 5; }
+  function v5WinsNeeded() { return Math.floor(v5SeriesLen() / 2) + 1; }
+  function v5Games() {
+    var n = v5SeriesLen();
+    var g = (localState.games || []).slice(0, n).map(function (x) { return Object.assign({ mode: '', map: '', winner: '' }, x); });
+    for (var i = g.length; i < n; i++) g.push({ mode: V5_GAME_MODES[i % V5_GAME_MODES.length], map: '', winner: '' });
+    return g;
+  }
+  function v5Scores(games) {
+    var h = 0, a = 0;
+    games.forEach(function (g) { if (g.winner === 'home') h++; else if (g.winner === 'away') a++; });
+    return { home: h, away: a };
+  }
+  function v5Team(name) {
+    for (var i = 0; i < v5Teams.length; i++) if (v5Teams[i].name === name) return v5Teams[i];
+    return null;
+  }
+  function v5DefaultShort(name) {
+    var words = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return '';
+    if (words[0].length <= 5) return words[0].toUpperCase();
+    return words.map(function (w) { return w[0]; }).join('').slice(0, 4).toUpperCase();
+  }
+  function v5LogoUrl(name) { return name ? '/logos/' + encodeURIComponent(name) + '.png' : ''; }
+  function v5Side(side) { return localState[side] || {}; }
+
+  function renderV5() {
+    if (!isV5()) return;
+    var games  = v5Games();
+    var scores = v5Scores(games);
+    var game   = Math.min(Math.max(parseInt(localState.game, 10) || 1, 1), games.length);
+
+    document.getElementById('v5-series').value = localState.series || 'BO5';
+    document.getElementById('v5-game-val').textContent = game;
+
+    /* Preview */
+    ['home', 'away'].forEach(function (side) {
+      var t = v5Side(side);
+      var logo = document.getElementById('v5-pv-' + side + '-logo');
+      var url = t.teamId ? v5LogoUrl(t.name) : '';
+      if (logo.getAttribute('src') !== url) { logo.style.visibility = url ? '' : 'hidden'; logo.setAttribute('src', url); }
+      document.getElementById('v5-pv-' + side + '-short').textContent = t.teamId ? (t.short || '—') : '—';
+      document.getElementById('v5-pv-' + side + '-name').textContent  = t.teamId ? t.name : 'Pick a team';
+      document.getElementById('v5-pv-' + side + '-score').textContent = scores[side];
+    });
+    var cur = games[game - 1] || {};
+    document.getElementById('v5-pv-meta').textContent =
+      (localState.series || 'BO5') + ' · Game ' + game +
+      (cur.mode ? ' · ' + cur.mode : '') + (cur.map ? ' · ' + cur.map : '') +
+      ' · ' + (localState.stage || '');
+
+    renderV5TeamCol('home');
+    renderV5TeamCol('away');
+    renderV5Games(games, scores, game);
+  }
+
+  function renderV5TeamCol(side) {
+    var col   = document.getElementById('v5-col-' + side);
+    var t     = v5Side(side);
+    var other = v5Side(side === 'home' ? 'away' : 'home');
+    var team  = t.teamId ? v5Team(t.name) : null;
+    var starters = (t.lineup || []).map(function (p) { return p.ign; });
+    var players  = team ? team.players.slice() : starters.slice();
+    /* keep any saved starter that is no longer on the sheet visible */
+    starters.forEach(function (n) { if (players.indexOf(n) === -1) players.push(n); });
+
+    var opts = '<option value="">— pick team —</option>' + v5Teams.map(function (x) {
+      var dis = other.teamId && other.name === x.name;
+      return '<option value="' + escapeHtml(x.name) + '"' + (t.teamId && t.name === x.name ? ' selected' : '') + (dis ? ' disabled' : '') + '>' +
+        escapeHtml(x.name) + (x.region ? ' (' + escapeHtml(x.region) + ')' : '') + '</option>';
+    }).join('');
+    if (t.teamId && !team) opts += '<option value="' + escapeHtml(t.name) + '" selected>' + escapeHtml(t.name) + ' (not on sheet)</option>';
+
+    var cnt = starters.length;
+    var cntCls = cnt === V5_STARTERS ? 'full' : (cnt > V5_STARTERS ? 'over' : 'under');
+    var playersHtml = !t.teamId ? '<div class="v5-empty">Pick a team to choose its starting 5.</div>'
+      : (!players.length ? '<div class="v5-empty">No players listed for this team on the sheet.</div>'
+      : players.map(function (n) {
+          var st = starters.indexOf(n) !== -1;
+          var locked = !st && cnt >= V5_STARTERS;
+          return '<label class="v5-player' + (st ? ' starter' : '') + (locked ? ' locked' : '') + '">' +
+            '<input type="checkbox" data-side="' + side + '" data-ign="' + escapeHtml(n) + '"' + (st ? ' checked' : '') + (locked ? ' disabled' : '') + '>' +
+            '<span class="nm">' + escapeHtml(n) + '</span>' +
+            '<span class="tag">' + (st ? 'START' : 'SUB') + '</span></label>';
+        }).join(''));
+
+    col.innerHTML =
+      '<div class="v5-team-hdr">' +
+        '<img class="v5-team-logo" alt="" ' + (t.teamId ? 'src="' + v5LogoUrl(t.name) + '"' : 'style="visibility:hidden"') + ' onerror="this.style.visibility=\'hidden\'">' +
+        '<span class="v5-pv-side ' + (side === 'home' ? 'blue">● Blue side' : 'red">● Red side') + '</span>' +
+      '</div>' +
+      '<div class="v5-short-row">' +
+        '<div class="meta-field"><div class="meta-label">Team</div><select class="v5-team-sel" data-side="' + side + '">' + opts + '</select></div>' +
+        '<div class="meta-field"><div class="meta-label">Tag</div><input type="text" class="v5-short-input" data-side="' + side + '" maxlength="6" value="' + escapeHtml(t.teamId ? (t.short || '') : '') + '"' + (t.teamId ? '' : ' disabled') + '></div>' +
+      '</div>' +
+      '<div class="v5-players-hdr"><span>Players</span><span class="count ' + cntCls + '">' + (t.teamId ? cnt + ' / ' + V5_STARTERS + ' starters' : '') + '</span></div>' +
+      '<div style="display:flex;flex-direction:column;gap:4px;">' + playersHtml + '</div>';
+  }
+
+  function renderV5Games(games, scores, game) {
+    var need = v5WinsNeeded();
+    var decided = scores.home >= need || scores.away >= need;
+    var h = v5Side('home'), a = v5Side('away');
+    var hLbl = h.teamId ? (h.short || h.name) : 'Blue';
+    var aLbl = a.teamId ? (a.short || a.name) : 'Red';
+    var played = 0;
+    document.getElementById('v5-games').innerHTML = games.map(function (g, i) {
+      if (g.winner) played = i + 1;
+      var unneeded = decided && !g.winner && i >= played;
+      var modeOpts = V5_GAME_MODES.map(function (m) { return '<option' + (g.mode === m ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+      var mapList = V5_MAPS.slice(); if (g.map && mapList.indexOf(g.map) === -1) mapList.unshift(g.map);
+      var mapOpts = '<option value="">— map —</option>' + mapList.map(function (m) { return '<option' + (g.map === m ? ' selected' : '') + '>' + escapeHtml(m) + '</option>'; }).join('');
+      return '<div class="v5-game' + (i + 1 === game ? ' current' : '') + (unneeded ? ' unneeded' : '') + '">' +
+        '<div class="v5-game-no" data-game="' + (i + 1) + '" title="Set as current game">Game ' + (i + 1) + '</div>' +
+        '<select class="v5-game-mode" data-i="' + i + '">' + modeOpts + '</select>' +
+        '<select class="v5-game-map" data-i="' + i + '">' + mapOpts + '</select>' +
+        '<div class="v5-win">' +
+          '<button class="home' + (g.winner === 'home' ? ' on' : '') + '" data-i="' + i + '" data-w="home" title="Blue side won">' + escapeHtml(hLbl) + '</button>' +
+          '<button class="away' + (g.winner === 'away' ? ' on' : '') + '" data-i="' + i + '" data-w="away" title="Red side won">' + escapeHtml(aLbl) + '</button>' +
+        '</div></div>';
+    }).join('');
+    var st = document.getElementById('v5-series-status');
+    if (decided) {
+      var w = scores.home >= need ? h : a;
+      st.textContent = (w.teamId ? w.name : (scores.home >= need ? 'Blue' : 'Red')) + ' wins the series ' + Math.max(scores.home, scores.away) + '–' + Math.min(scores.home, scores.away);
+      st.className = 'v5-series-status done';
+    } else {
+      st.textContent = 'First to ' + need + ' · click a team under Winner to record a game (click again to clear)';
+      st.className = 'v5-series-status';
+    }
+  }
+
+  function v5PushGames(games, extra) {
+    var sc = v5Scores(games);
+    localState.games = games;
+    localState.home = Object.assign({}, localState.home, { score: sc.home });
+    localState.away = Object.assign({}, localState.away, { score: sc.away });
+    var patch = Object.assign({ games: games, home: { score: sc.home }, away: { score: sc.away } }, extra || {});
+    if (extra && extra.game) localState.game = extra.game;
+    renderV5();
+    push(patch);
+  }
+
+  /* Team pick / tag / starters / games — delegated, since the columns re-render */
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.classList.contains('v5-team-sel')) {
+      var side = el.dataset.side, name = el.value, team = v5Team(name);
+      var obj = Object.assign({}, v5Side(side), name ? {
+        teamId: name, name: name, short: v5DefaultShort(name), region: team ? team.region : '',
+        lineup: (team ? team.players.slice(0, V5_STARTERS) : []).map(function (n) { return { ign: n }; }),
+      } : { teamId: '', name: side === 'home' ? 'Home Team' : 'Away Team', short: side === 'home' ? 'HME' : 'AWY', region: '', lineup: [] });
+      localState[side] = obj;
+      var patch = {}; patch[side] = obj;
+      renderV5(); push(patch);
+    } else if (el.classList.contains('v5-short-input')) {
+      var s2 = el.dataset.side, v = el.value.trim().toUpperCase();
+      localState[s2] = Object.assign({}, v5Side(s2), { short: v });
+      var p2 = {}; p2[s2] = { short: v };
+      renderV5(); push(p2);
+    } else if (el.matches('.v5-player input[type="checkbox"]')) {
+      var s3 = el.dataset.side, ign = el.dataset.ign;
+      var lineup = (v5Side(s3).lineup || []).filter(function (p) { return p.ign !== ign; });
+      if (el.checked && lineup.length < V5_STARTERS) {
+        /* keep starters in the sheet's player order */
+        var team3 = v5Team(v5Side(s3).name);
+        lineup.push({ ign: ign });
+        if (team3) lineup.sort(function (x, y) { return team3.players.indexOf(x.ign) - team3.players.indexOf(y.ign); });
+      }
+      localState[s3] = Object.assign({}, v5Side(s3), { lineup: lineup });
+      var p3 = {}; p3[s3] = { lineup: lineup };
+      renderV5(); push(p3);
+    } else if (el.classList.contains('v5-game-mode') || el.classList.contains('v5-game-map')) {
+      var games = v5Games(), i = parseInt(el.dataset.i, 10);
+      games[i][el.classList.contains('v5-game-mode') ? 'mode' : 'map'] = el.value;
+      v5PushGames(games);
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.v5-win button');
+    if (btn) {
+      var games = v5Games(), i = parseInt(btn.dataset.i, 10), w = btn.dataset.w;
+      games[i].winner = games[i].winner === w ? '' : w;
+      /* Auto-advance to the first game without a winner (unless the series is over). */
+      var sc = v5Scores(games), need = v5WinsNeeded(), next = parseInt(localState.game, 10) || 1;
+      if (games[i].winner && sc.home < need && sc.away < need) {
+        for (var k = 0; k < games.length; k++) { if (!games[k].winner) { next = k + 1; break; } }
+      }
+      v5PushGames(games, { game: next });
+      return;
+    }
+    var no = e.target.closest('.v5-game-no');
+    if (no) {
+      localState.game = parseInt(no.dataset.game, 10);
+      renderV5(); push({ game: localState.game });
+    }
+  });
+
+  document.getElementById('v5-series').addEventListener('change', function () {
+    localState.series = this.value;
+    var games = v5Games();
+    var game = Math.min(parseInt(localState.game, 10) || 1, games.length);
+    v5PushGames(games, { series: this.value, game: game });
+  });
+  function v5StepGame(d) {
+    var n = v5SeriesLen();
+    localState.game = Math.min(Math.max((parseInt(localState.game, 10) || 1) + d, 1), n);
+    renderV5(); push({ game: localState.game });
+  }
+  document.getElementById('v5-game-minus').addEventListener('click', function () { v5StepGame(-1); });
+  document.getElementById('v5-game-plus').addEventListener('click', function () { v5StepGame(1); });
+
+  /* Swap sides: Blue ⇄ Red. Exchanges the two team objects and flips
+     every recorded winner so the series history stays correct. */
+  document.getElementById('v5-swap-btn').addEventListener('click', function () {
+    var h = Object.assign({}, v5Side('away')), a = Object.assign({}, v5Side('home'));
+    var games = v5Games().map(function (g) {
+      return Object.assign({}, g, { winner: g.winner === 'home' ? 'away' : (g.winner === 'away' ? 'home' : '') });
+    });
+    var sc = v5Scores(games);
+    h.score = sc.home; a.score = sc.away;
+    localState.home = h; localState.away = a; localState.games = games;
+    renderV5();
+    push({ home: h, away: a, games: games });
   });
 
 })();
