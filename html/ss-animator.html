@@ -369,13 +369,13 @@
 
   /* ── THUMBNAIL ── */
   .bank-thumb {
-    width: 96px;
-    height: 54px;
+    width: 160px;
+    height: 90px;
     border-radius: 3px;
     border: 1px solid var(--border);
     flex-shrink: 0;
     display: block;
-    image-rendering: pixelated;
+    background: #000;
   }
 
   /* ── ART ROW ── */
@@ -1278,71 +1278,97 @@ function renderBanks(ssIndex) {
 // ── Box colors for thumbnail ─────────────────────────────────────────────────
 const BOX_COLORS = ['#3a8fff', '#ff3d57', '#ffdd00', '#00e676']; // blue red yellow green
 
+/* Preview of what the ATEM SuperSource will actually output, using the
+   ATEM's own units (atem-connection, as stored in every bank by GET):
+     x / y  — hundredths of a unit, 0,0 = centre, +y = up. The frame is
+              32 x 18 units, so the screen edges sit at x = ±1600, y = ±900.
+     size   — thousandths of full screen (1000 = full frame). Values <= 1
+              are legacy fractions (old default banks) and are scaled up.
+     crop   — thousandths of a unit of the FULL-size box (18 units tall,
+              32 wide): top/bottom 0..18000, left/right 0..32000. Only
+              applied while the box's CROP toggle is on.
+   Box 1 is the top layer on the ATEM, so boxes are drawn 4 → 1. */
+const SS_FRAME_W = 3200, SS_FRAME_H = 1800;
+const SS_CROP_H = 18000, SS_CROP_W = 32000;
+function ssSizeFrac(v) { v = Number(v) || 0; return v <= 1 ? v : v / 1000; }
+function ssSourceLabel(id) {
+  const s = (typeof SOURCES !== 'undefined') && SOURCES.find(x => x.id == id);
+  return s ? s.label : `Source ${id}`;
+}
+
 function drawThumb(canvas, bank) {
-  const W = canvas.width  = 192;
-  const H = canvas.height = 108;
+  if (!canvas) return;
+  const W = canvas.width  = 384;
+  const H = canvas.height = 216;
   const ctx = canvas.getContext('2d');
+  const k = W / SS_FRAME_W;                 // ATEM units → canvas px (same for x and y)
+  const art = bank.artFill ?? 0;
+  const artIsBlack = art == 0;
+  const artColor = artIsBlack ? '#000000' : '#5a2a66';
+  const artFG = bank.artOption === 1;
 
-  // Art color: magenta unless artFill is 0 (black)
-  const artColor = (bank.artFill === 0) ? '#000000' : '#ff00ff';
-
-  // Background — fill entire canvas with artColor if artOption==0 (BG), else dark
-  if (bank.artOption === 0) {
-    ctx.fillStyle = artColor;
-  } else {
-    ctx.fillStyle = '#1a1a2e';
-  }
+  // Background layer: the art source when ART = BG, otherwise black.
+  ctx.fillStyle = (!artFG) ? artColor : '#000000';
   ctx.fillRect(0, 0, W, H);
-
-  // Draw each enabled box
-  // ATEM coords: x/y in range roughly -4800..4800, size 0..1
-  // Map to canvas pixels
-  bank.boxes.forEach((box, i) => {
-    if (!box.enabled) return;
-
-    // box.size is fraction of screen height (ATEM uses height as reference)
-    const bh = box.size * H;
-    const bw = bh * (16 / 9);  // boxes are always 16:9
-
-    // ATEM x/y: 0,0 = center. x positive = right, y positive = up
-    // Scale: full width is ±1600 units in ATEM coords (empirical)
-    const scale = W / 3200;
-    const cx = W / 2 + box.x * scale;
-    const cy = H / 2 - box.y * scale;  // y flipped
-
-    const bx = cx - bw / 2;
-    const by = cy - bh / 2;
-
-    ctx.fillStyle = BOX_COLORS[i] || '#fff';
-    ctx.globalAlpha = 0.85;
-    ctx.fillRect(Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh));
-
-    // Box number label
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.font = `bold ${Math.max(8, Math.round(bh * 0.35))}px monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(i + 1, Math.round(cx), Math.round(cy));
-  });
-
-  // If artOption==1 (foreground), draw art on top as a semi-transparent overlay
-  if (bank.artOption === 1) {
-    ctx.globalAlpha = 0.5;
-    ctx.fillStyle = artColor;
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalAlpha = 1;
+  if (!artFG && !artIsBlack) {
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.font = 'bold 14px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ssSourceLabel(art), W / 2, H / 2);
   }
 
-  // Art label bottom-left
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = 'rgba(0,0,0,0.55)';
-  ctx.fillRect(2, H - 14, 58, 12);
-  ctx.fillStyle = artColor === '#000000' ? '#555' : '#ff00ff';
-  ctx.font = '8px monospace';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`ART:${bank.artOption===0?'BG':'FG'}`, 5, H - 8);
+  for (let i = bank.boxes.length - 1; i >= 0; i--) {
+    const box = bank.boxes[i];
+    if (!box || !box.enabled) continue;
+    const frac = ssSizeFrac(box.size);
+    const bw = W * frac, bh = H * frac;     // full (uncropped) box, always 16:9
+    const cx = W / 2 + (Number(box.x) || 0) * k;
+    const cy = H / 2 - (Number(box.y) || 0) * k;
+    let l = cx - bw / 2, t = cy - bh / 2, r = cx + bw / 2, b = cy + bh / 2;
+    if (box.cropped) {
+      t += bh * (Number(box.cropTop)    || 0) / SS_CROP_H;
+      b -= bh * (Number(box.cropBottom) || 0) / SS_CROP_H;
+      l += bw * (Number(box.cropLeft)   || 0) / SS_CROP_W;
+      r -= bw * (Number(box.cropRight)  || 0) / SS_CROP_W;
+    }
+    if (r - l <= 0.5 || b - t <= 0.5) continue;
+
+    const col = BOX_COLORS[i] || '#ffffff';
+    ctx.save();
+    ctx.beginPath(); ctx.rect(l, t, r - l, b - t); ctx.clip();
+    ctx.globalAlpha = 0.8; ctx.fillStyle = col; ctx.fillRect(l, t, r - l, b - t);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 2; ctx.strokeRect(l + 1, t + 1, r - l - 2, b - t - 2);
+
+    // Label: box number (+ source when there's room), centred on the visible part
+    const vw = r - l, vh = b - t;
+    const fs = Math.max(9, Math.min(28, Math.round(Math.min(vh * 0.32, vw * 0.4))));
+    ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `bold ${fs}px monospace`;
+    const mx = (l + r) / 2, my = (t + b) / 2;
+    const src = ssSourceLabel(box.source);
+    if (vh > fs * 2.4 && vw > 60) {
+      ctx.fillText(String(i + 1), mx, my - fs * 0.45);
+      ctx.font = `bold ${Math.max(9, Math.round(fs * 0.45))}px monospace`;
+      ctx.fillText(src, mx, my + fs * 0.6, vw - 6);
+    } else {
+      ctx.fillText(String(i + 1), mx, my);
+    }
+    ctx.restore();
+  }
+
+  // ART = FG: the art source is keyed over the boxes. Without the real key
+  // we show a translucent wash (nothing for black art, which keys out).
+  if (artFG && !artIsBlack) {
+    ctx.globalAlpha = 0.45; ctx.fillStyle = artColor; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  }
+
+  // Footer: art source + BG/FG
+  const footer = `ART ${artFG ? 'FG' : 'BG'} · ${ssSourceLabel(art)}`;
+  ctx.font = '11px monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const fw = ctx.measureText(footer).width + 10;
+  ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(3, H - 19, fw, 16);
+  ctx.fillStyle = artIsBlack ? '#888' : '#ff7cff';
+  ctx.fillText(footer, 8, H - 11);
 }
 
 function refreshThumb(bankId) {
@@ -1391,27 +1417,31 @@ function buildBankCard(bank) {
       </div>
       <div class="box-enabled" style="margin-top:6px;">
         <button class="toggle ${box.cropped ? 'on' : ''}" id="crop-${bank.id}-${i}"
-          onclick="toggleCrop(${bank.id}, ${i}, this)"></button>
+          onclick="toggleCrop(${bank.id}, ${i}, this); refreshThumb(${bank.id})"></button>
         <span class="toggle-label">CROP ${box.cropped ? 'ON' : 'OFF'}</span>
       </div>
       <div class="coord-row">
         <div class="coord-field">
           <span class="coord-label">TOP</span>
-          <input class="coord-input" id="cropt-${bank.id}-${i}" type="number" value="${box.cropTop ?? 0}" step="100" min="0">
+          <input class="coord-input" id="cropt-${bank.id}-${i}" type="number" value="${box.cropTop ?? 0}" step="100" min="0"
+            oninput="refreshThumb(${bank.id})">
         </div>
         <div class="coord-field">
           <span class="coord-label">BOTTOM</span>
-          <input class="coord-input" id="cropb-${bank.id}-${i}" type="number" value="${box.cropBottom ?? 0}" step="100" min="0">
+          <input class="coord-input" id="cropb-${bank.id}-${i}" type="number" value="${box.cropBottom ?? 0}" step="100" min="0"
+            oninput="refreshThumb(${bank.id})">
         </div>
       </div>
       <div class="coord-row">
         <div class="coord-field">
           <span class="coord-label">LEFT</span>
-          <input class="coord-input" id="cropl-${bank.id}-${i}" type="number" value="${box.cropLeft ?? 0}" step="100" min="0">
+          <input class="coord-input" id="cropl-${bank.id}-${i}" type="number" value="${box.cropLeft ?? 0}" step="100" min="0"
+            oninput="refreshThumb(${bank.id})">
         </div>
         <div class="coord-field">
           <span class="coord-label">RIGHT</span>
-          <input class="coord-input" id="cropr-${bank.id}-${i}" type="number" value="${box.cropRight ?? 0}" step="100" min="0">
+          <input class="coord-input" id="cropr-${bank.id}-${i}" type="number" value="${box.cropRight ?? 0}" step="100" min="0"
+            oninput="refreshThumb(${bank.id})">
         </div>
       </div>
     </div>

@@ -51,19 +51,48 @@
       align-items: center;
       gap: 16px;
     }
+    /* Active-project chip. --proj is the project's accent colour, set
+       from PROJECT_COLORS in initProjectPicker(); it also tints the header
+       rule so the active project is obvious from anywhere on the page.
+       The real <select> sits invisibly on top of the chip, so clicking
+       anywhere on it opens the native dropdown (keyboard works too). */
+    :root { --proj: #5bc8ff; }
+    header { border-bottom: 2px solid color-mix(in srgb, var(--proj) 65%, transparent); }
     #project-picker {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
+      padding: 6px 14px 6px 12px;
+      min-width: 240px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--proj) 45%, transparent);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--proj) 22%, #12121a) 0%, #12121a 85%);
+      box-shadow: inset 3px 0 0 var(--proj);
+      cursor: pointer;
+      transition: border-color .15s, filter .15s;
     }
+    #project-picker:hover { filter: brightness(1.15); border-color: var(--proj); }
+    #project-picker:focus-within { border-color: var(--proj); box-shadow: inset 3px 0 0 var(--proj), 0 0 0 3px color-mix(in srgb, var(--proj) 30%, transparent); }
+    .pp-dot {
+      width: 9px; height: 9px; border-radius: 50%; flex: none;
+      background: var(--proj);
+      box-shadow: 0 0 8px var(--proj);
+    }
+    .pp-text { display: flex; flex-direction: column; line-height: 1.1; flex: 1; min-width: 0; }
+    .pp-label {
+      font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: color-mix(in srgb, var(--proj) 70%, #888);
+    }
+    .pp-name {
+      font-family: 'Anton', sans-serif; font-size: 19px; letter-spacing: .03em;
+      text-transform: uppercase; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pp-chev { color: color-mix(in srgb, var(--proj) 60%, #999); font-size: 12px; flex: none; }
     #project-select {
-      background: #16161f;
-      color: #d0d0d8;
-      border: 1px solid #2a2a3a;
-      border-radius: 6px;
-      font-size: 12px;
-      padding: 5px 8px;
-      max-width: 160px;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer; font-size: 14px;
     }
     #server-status {
       display: flex;
@@ -884,8 +913,14 @@
 <header>
   <div id="header-left">
     <h1>MINESKI<span class="brand-br">BR</span></h1>
-    <div id="project-picker">
-      <select id="project-select"></select>
+    <div id="project-picker" title="Active project — switching it changes the project for every dashboard and overlay on this server">
+      <span class="pp-dot"></span>
+      <div class="pp-text">
+        <span class="pp-label">Active Project</span>
+        <span class="pp-name" id="project-name">Loading…</span>
+      </div>
+      <span class="pp-chev">▼</span>
+      <select id="project-select" aria-label="Active project"></select>
     </div>
   </div>
   <div id="server-status">
@@ -3909,9 +3944,26 @@
   var projectSelect  = document.getElementById('project-select');
   var editListBtn    = document.getElementById('edit-list-btn');
 
+  /* Accent colour per project (chip, header rule). Unlisted projects get a
+     stable colour picked from their id. */
+  var PROJECT_COLORS = { 'gbrc-2026': '#f5c542', 'community-gladiators': '#ff5a36' };
+  var PROJECT_FALLBACK_COLORS = ['#5bc8ff', '#9b7bff', '#3ddc97', '#ff7ac8', '#ffa23d'];
+  function projectColor(id) {
+    if (PROJECT_COLORS[id]) return PROJECT_COLORS[id];
+    var h = 0; String(id || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
+    return PROJECT_FALLBACK_COLORS[h % PROJECT_FALLBACK_COLORS.length];
+  }
+  function showActiveProject(id, name) {
+    document.getElementById('project-name').textContent = name || 'No project';
+    document.documentElement.style.setProperty('--proj', projectColor(id));
+    document.title = (name ? name + ' · ' : '') + 'MineskiBR Dashboard';
+  }
+
   function initProjectPicker() {
     fetch('/api/projects').then(function (r) { return r.json(); }).then(function (data) {
       activeProjectId = data.active || null;
+      var activeMeta = (data.projects || []).filter(function (p) { return p.id === activeProjectId; })[0];
+      showActiveProject(activeProjectId, activeMeta && activeMeta.name);
       (data.projects || []).forEach(function (p) {
         var opt = document.createElement('option');
         opt.value = p.id;
@@ -3934,6 +3986,12 @@
 
   projectSelect.addEventListener('change', function () {
     var id = projectSelect.value || null;
+    var name = projectSelect.options[projectSelect.selectedIndex].textContent;
+    /* Server-wide switch (every dashboard + overlay follows it) — confirm first. */
+    if (!window.confirm('Switch the active project to "' + name + '"?\n\nThis changes layouts, overlays and sponsors for EVERY dashboard and overlay on this server, including what is live on air.')) {
+      projectSelect.value = activeProjectId || '';
+      return;
+    }
     fetch('/api/projects/active', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

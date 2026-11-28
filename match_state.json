@@ -1,71 +1,53 @@
 {
   "home": {
-    "teamId": "20003",
+    "teamId": "4KINGS",
     "lineup": [
       {
-        "role": "EXP LANER",
-        "ign": "siwa123",
-        "id": "990000017"
+        "ign": "4K NRZA MPZ"
       },
       {
-        "role": "JUNGLER",
-        "ign": "cold",
-        "id": "990000014"
+        "ign": "4K Ge мƤz"
       },
       {
-        "role": "MID LANER",
-        "ign": "heyhaye",
-        "id": "990000015"
+        "ign": "4K TOMPIPZ ZH"
       },
       {
-        "role": "ROAMER",
-        "ign": "natz",
-        "id": "990000016"
+        "ign": "4K JEFF мƤz"
       },
       {
-        "role": "GOLD LANER",
-        "ign": "YU NO",
-        "id": "990000013"
+        "ign": "4K Vermouth"
       }
     ],
-    "name": "LOVE - READING BOOKS",
-    "short": "LRB",
+    "name": "4KINGS",
+    "short": "4K",
     "score": 0,
-    "coach": ""
+    "coach": "",
+    "region": "PH"
   },
   "away": {
-    "teamId": "20004",
+    "teamId": "LEAP UNBOUND",
     "lineup": [
       {
-        "role": "EXP LANER",
-        "ign": "Toshiro",
-        "id": "990000022"
+        "ign": "LƎAP MJ ARC"
       },
       {
-        "role": "JUNGLER",
-        "ign": "Hysterax",
-        "id": "990000020"
+        "ign": "LƎAP StllrARC"
       },
       {
-        "role": "MID LANER",
-        "ign": "Nyxsie",
-        "id": "990000019"
+        "ign": "LƎAP HasbuARC"
       },
       {
-        "role": "ROAMER",
-        "ign": "DEKS",
-        "id": "990000018"
+        "ign": "LƎAP SlashARC"
       },
       {
-        "role": "GOLD LANER",
-        "ign": "KIRR",
-        "id": "990000021"
+        "ign": "LƎAP NeroARC"
       }
     ],
-    "name": "MDM",
-    "short": "MDM",
+    "name": "LEAP UNBOUND",
+    "short": "LEAP",
     "score": 0,
-    "coach": ""
+    "coach": "",
+    "region": "PH"
   },
   "series": "BO3",
   "game": 1,
@@ -296,5 +278,22 @@
       "winner": ""
     }
   ],
-  "mode": "5v5"
+  "mode": "5v5",
+  "games": [
+    {
+      "mode": "Hardpoint",
+      "map": "",
+      "winner": ""
+    },
+    {
+      "mode": "Search & Destroy",
+      "map": "",
+      "winner": ""
+    },
+    {
+      "mode": "Control",
+      "map": "",
+      "winner": ""
+    }
+  ]
 }
