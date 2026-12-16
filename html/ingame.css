@@ -677,3 +677,89 @@
 @keyframes ke2-slide-in  { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
 @keyframes ke2-pop-in    { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 @keyframes ke2-text-out  { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(24px); } }
+
+/* ═══════════════════════════════════════════════════════════════
+   COMMUNITY GLADIATORS in-game skin (body.proj-cg, set by overlay-scoreboard.js's cgIngame from /api/projects;
+   body.cg-br / body.cg-mp from the Match Board mode). No flags, no team logos — team name only.
+   BR = the right-hand standings plate + lower-left bug + map box; 5v5 (MP) = top score plate + player-cam frame.
+   ═══════════════════════════════════════════════════════════════ */
+@font-face { font-family: 'Refrigerator Deluxe'; font-weight: 500; src: url('/fonts/RefrigeratorDeluxe-Bold.otf') format('opentype'); }
+@font-face { font-family: 'Refrigerator Deluxe'; font-weight: 700; src: url('/fonts/RefrigeratorDeluxe-Extrabold.otf') format('opentype'); }
+@font-face { font-family: 'Refrigerator Deluxe'; font-weight: 900; src: url('/fonts/RefrigeratorDeluxe-Heavy.otf') format('opentype'); }
+@font-face { font-family: 'Penumbra Serif'; font-weight: 600; src: url('/fonts/PenumbraSerifStd-Semibold.otf') format('opentype'); }
+
+#sb-cg-mp, #cg-br-mapbox { display: none; }
+body.proj-cg #sb-sponsorbar { display: none !important; }
+
+/* ── BR: standings plate ── */
+body.proj-cg.cg-br #sb-scoreboard-back {
+  background-image: url('/projects/community-gladiators/assets/Ingame/br_header.png');
+  background-size: 406px 50px; left: 1514px; width: 406px;
+}
+body.proj-cg.cg-br .sb-score-row {
+  background-image: url('/projects/community-gladiators/assets/Ingame/br_row.png');
+  background-size: 100% 100%;
+}
+body.proj-cg.cg-br .ssr-flag, body.proj-cg.cg-br .ssr-divider, body.proj-cg.cg-br .ssr-team-logo { display: none !important; }
+body.proj-cg.cg-br .ssr-rank, body.proj-cg.cg-br .ssr-pts, body.proj-cg.cg-br .ssr-elim, body.proj-cg.cg-br .ssr-elim-solo,
+body.proj-cg.cg-br .ssr-team-name {
+  font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; font-size: 29.4px; color: #071838;
+}
+body.proj-cg.cg-br .ssr-rank { left: 24px; width: 40px; color: #071838; }
+body.proj-cg.cg-br .ssr-team { left: 90px; width: 180px; }
+body.proj-cg.cg-br .ssr-pts  { left: 261px; width: 40px; }
+body.proj-cg.cg-br .ssr-elim { left: 343px; width: 40px; font-weight: 900; }
+body.proj-cg.cg-br .ssr-elim-solo { left: 300px; width: 80px; }
+body.proj-cg.cg-br #sb-score-header > div {
+  font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 700; font-size: 29.4px; color: #fff; height: 40px;
+}
+body.proj-cg.cg-br .ssh-rank { left: 22px; width: 40px; }
+body.proj-cg.cg-br .ssh-team { left: 88px; width: 180px; }
+body.proj-cg.cg-br .ssh-pts  { left: 259px; width: 40px; }
+body.proj-cg.cg-br .ssh-elim { left: 341px; width: 40px; }
+body.proj-cg.cg-br .ssh-elim-solo { left: 300px; width: 80px; }
+
+/* ── BR: lower-left bug (frost plate + Winter Cup lockup) + map box ── */
+body.proj-cg:not(.sponsorboxes-off) #sb-mainheader1, body.proj-cg #sb-mainheader1 {
+  top: 927px; width: 556px; height: 153px;
+  background-image: url('/projects/community-gladiators/assets/Ingame/br_plate.png?v=2');
+  background-size: 556px 153px;
+}
+body.proj-cg #sb-mh1-logo, body.proj-cg .sb-mh1-name, body.proj-cg .sb-mh1-tally { display: none !important; }
+body.proj-cg.cg-mp #sb-mainheader1, body.proj-cg.cg-mp #sb-scoreboard-back { display: none !important; }
+body.proj-cg.cg-br #cg-br-mapbox {
+  display: block; position: absolute; left: 11px; top: 561px; width: 325px; height: 366px; z-index: 28;
+  background: #071838; box-sizing: border-box; overflow: hidden;
+  transform: translateX(-120%); transition: transform .6s cubic-bezier(0,0,.2,1);
+}
+body.proj-cg.cg-br #cg-br-mapbox.sb-slide-in { transform: translateX(0); }
+body.proj-cg.cg-br #cg-br-mapbox.nopic { height: 46px; }
+#cg-br-mapname, #cg-br-maptag {
+  position: absolute; top: 0; height: 46px; display: flex; align-items: center; white-space: nowrap; overflow: hidden;
+  color: #fff; line-height: 1; font-family: 'Refrigerator Deluxe', sans-serif; text-transform: uppercase;
+}
+#cg-br-mapname { left: 21px; width: 126px; font-weight: 900; font-size: 29.4px; }
+#cg-br-maptag  { left: 148px; width: 170px; font-weight: 500; font-size: 25px; justify-content: flex-end; }
+#cg-br-mapname span, #cg-br-maptag span { display: block; transform: translateY(.06em); }
+#cg-br-mappic { position: absolute; left: 3px; top: 46px; width: 319px; height: 317px; object-fit: cover; }
+
+/* ── 5v5: top score plate + player cam frame ── */
+body.proj-cg.cg-mp #sb-cg-mp {
+  display: block; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 400; pointer-events: none;
+  transform: translateY(-140px); transition: transform .6s cubic-bezier(0,0,.2,1);
+}
+body.proj-cg.cg-mp #sb-cg-mp.sb-slide-in { transform: translateY(0); }
+#sb-cg-mp > div { position: absolute; box-sizing: border-box; }
+#cg-mp-bar    { left: 725px;  top: 5px; width: 472px; height: 41px;  background: #071838; }
+#cg-mp-t1-plate { left: 538px; top: 5px; width: 187px; height: 119px; background: #071838; }
+#cg-mp-t2-plate { left: 1197px; top: 5px; width: 185px; height: 119px; background: #071838; }
+.cg-mp-t {
+  display: flex; align-items: center; color: #fff; line-height: 1; white-space: nowrap; overflow: hidden;
+  font-family: 'Refrigerator Deluxe', sans-serif; text-transform: uppercase;
+}
+.cg-mp-t span { display: block; transform: translateY(.06em); }
+#cg-mp-t1-name  { left: 733px;  top: 5px; width: 178px; height: 41px; justify-content: flex-end; font-weight: 900; font-size: 29.5px; }
+#cg-mp-t2-name  { left: 1011px; top: 5px; width: 178px; height: 41px; justify-content: flex-start; font-weight: 900; font-size: 29.5px; }
+#cg-mp-stage    { left: 915px;  top: 5px; width: 90px;  height: 41px; justify-content: center; font-weight: 500; font-size: 20px; }
+#cg-mp-t1-score { left: 538px;  top: 14px; width: 187px; height: 100px; justify-content: center; font-weight: 900; font-size: 95.8px; }
+#cg-mp-t2-score { left: 1197px; top: 14px; width: 185px; height: 100px; justify-content: center; font-weight: 900; font-size: 95.8px; }

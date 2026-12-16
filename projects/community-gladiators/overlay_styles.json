@@ -22,26 +22,27 @@
   },
   "fullscreen": {
     "#bg-video": {
-      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
     },
     "#rnk-bg-video": {
-      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
     },
     "#wtvc-bg-video": {
-      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
     },
     "#wt-bg-video": {
-      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_kvloop.webm"
     },
     "#mhl-bg-video": {
-      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
     },
     "#wt-season": {
-      "display": "block",
+      "display": "none",
       "asset": "/projects/community-gladiators/assets/Waiting%20Timer/season.png"
     },
     "#wt-bg-art": {
-      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/chars.png"
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/chars.png",
+      "display": "none"
     },
     "#wt-plate": {
       "display": "block",
@@ -52,26 +53,61 @@
       "left": "0px",
       "top": "0px",
       "width": "1920px",
-      "height": "1080px"
+      "height": "1080px",
+      "mix-blend-mode": "hard-light"
     },
     "#wt-label": {
       "display": "block",
-      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/label.png"
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/label.png",
+      "mix-blend-mode": "hard-light"
     },
     "#wt-footer": {
       "display": "block",
-      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/footer.png"
+      "left": "1573px",
+      "top": "984px",
+      "width": "347px",
+      "height": "96px",
+      "asset": "/projects/community-gladiators/assets/Scenes/footer_white.png"
     },
     "#wt-timer-value": {
       "left": "1390px",
       "top": "744px",
       "width": "318px",
-      "height": "76px",
-      "--wt-glyph-dir": "/projects/community-gladiators/assets/Waiting%20Timer/glyphs/"
+      "height": "76px"
     },
     "#wt-sponsorbox": {
       "left": "0px",
       "top": "898px"
+    },
+    "#wtvc-cg-frame": {
+      "asset": "/projects/community-gladiators/assets/Waiting%20TVC/frame.png"
+    },
+    "#wtvc-cg-title": {
+      "asset": "/projects/community-gladiators/assets/Waiting%20TVC/title.png"
+    },
+    "#wtvc-cg-footer": {
+      "asset": "/projects/community-gladiators/assets/Scenes/footer_white.png"
+    },
+    "#wtvc-cg-card-tpl": {
+      "asset": "/projects/community-gladiators/assets/Waiting%20TVC/card.png"
+    },
+    "#tsc-art": {
+      "asset": "/projects/community-gladiators/assets/Scenes/tournament_schedule.png"
+    },
+    "#ppl-cg-art-mp": {
+      "asset": "/projects/community-gladiators/assets/Scenes/prize_pool_mp.png"
+    },
+    "#ppl-cg-art-br": {
+      "asset": "/projects/community-gladiators/assets/Scenes/prize_pool_br.png"
+    },
+    "#tf-base": {
+      "asset": "/projects/community-gladiators/assets/Scenes/tournament_format_base.png"
+    },
+    "#mrr-cg-art": {
+      "asset": "/projects/community-gladiators/assets/Scenes/br_rotation_base.png"
+    },
+    "#tdm-base": {
+      "asset": "/projects/community-gladiators/assets/Scenes/mp_todaysmap_base.png"
     }
   },
   "ledoverlay": {

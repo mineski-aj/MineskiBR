@@ -18,6 +18,9 @@
   .lt-text { display: flex; align-items: center; justify-content: center; text-align: center;
              white-space: nowrap; overflow: hidden; text-transform: uppercase; }
 
+  @font-face { font-family: 'Refrigerator Deluxe'; font-weight: 500; src: url('/fonts/RefrigeratorDeluxe-Bold.otf') format('opentype'); }
+  @font-face { font-family: 'Refrigerator Deluxe'; font-weight: 900; src: url('/fonts/RefrigeratorDeluxe-Heavy.otf') format('opentype'); }
+  body.sponsorboxes-off [data-sponsorbox] { display: none !important; }
   /* Every tag: hidden by default, .lt-on = display:block, .lt-visible = animated in */
   .lt-tag { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none;
             pointer-events: none; }
@@ -64,6 +67,24 @@
   #rn-bar, #rn-label, #rn-clip { opacity: 0; transition: opacity 400ms ease, transform 400ms cubic-bezier(.2,.8,.2,1); transform: translateY(80px); }
   #rn-tag.lt-visible #rn-bar, #rn-tag.lt-visible #rn-label, #rn-tag.lt-visible #rn-clip { opacity: 1; transform: translateY(0); }
 
+
+
+  /* ───────── EOD HIGHLIGHTS (Community Gladiators) — "END OF DAY HIGHLIGHTS" frost bar + logos, transparent canvas ───────── */
+  #eod-logo   { position: absolute; left: 0; top: 0; width: 352px; height: 100px; }
+  #eod-cglogo { position: absolute; left: 1740px; top: 30px; width: 154px; height: 146px; }
+  #eod-bar    { position: absolute; left: 0; top: 850px; width: 1920px; height: 230px; }
+  #eod-title  { position: absolute; left: 60px; top: 906px; width: 1500px; height: 124px; color: #071838;
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 175px; justify-content: flex-start; }
+  #eod-spon-label { position: absolute; left: 1641px; top: 886px; width: 245px; height: 28px; color: #071838;
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 500; font-size: 33.3px; }
+  #eod-spon-logo { position: absolute; left: 1632px; top: 886px; width: 255px; height: 133px; }
+  #eod-spon-label { display: none; }  /* sponsor slot is now a plain white CODM logo rectangle */
+  #eod-title span, #eod-spon-label span { display: block; transform: translateY(.06em); }
+  #eod-logo, #eod-cglogo { opacity: 0; transition: opacity 500ms ease, transform 500ms cubic-bezier(.2,.8,.2,1); transform: translateY(-40px); }
+  #eod-bar, #eod-title, #eod-spon-label, #eod-spon-logo { opacity: 0; transition: opacity 500ms ease, transform 500ms cubic-bezier(.2,.8,.2,1); transform: translateY(130px); }
+  #eod-tag.lt-visible #eod-logo, #eod-tag.lt-visible #eod-cglogo, #eod-tag.lt-visible #eod-bar, #eod-tag.lt-visible #eod-title,
+  #eod-tag.lt-visible #eod-spon-label, #eod-tag.lt-visible #eod-spon-logo { opacity: 1; transform: translateY(0); }
+  #eod-tag.lt-visible #eod-title, #eod-tag.lt-visible #eod-spon-label, #eod-tag.lt-visible #eod-spon-logo { transition-delay: 100ms; }
 
   /* ───────── COMMENT (viewer comment: name + platform + text) ─────────
      Dark slanted bar, white slanted emblem panel on the left (same look as the
@@ -288,6 +309,13 @@
   </div>
 
   <!-- Comment -->
+  <div id="eod-tag" class="lt-tag">
+    <img id="eod-logo" src="/projects/community-gladiators/assets/LowerThirds/eod_logo.png?v=2" alt="">
+    <img id="eod-bar" src="/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2" alt="">
+    <div id="eod-title" class="lt-text"><span id="eod-title-text">END OF DAY HIGHLIGHTS</span></div>
+    <div id="eod-spon-label" class="lt-text" data-sponsorbox><span id="eod-spon-label-text">OFFICIAL SPONSOR</span></div>
+  </div>
+
   <div id="cm-tag" class="lt-tag">
     <div id="cm-bar"></div>
     <div id="cm-panel"></div>
@@ -359,6 +387,7 @@
     <button onclick="showLowerThird('comment')">▶ Comment (live pick)</button><button onclick="hideLowerThird('comment')">■</button>
     <button onclick="showLowerThird('playerh2h')">▶ Player H2H</button><button onclick="hideLowerThird('playerh2h')">■</button>
     <button onclick="showLowerThird('teamh2h')">▶ Team H2H</button><button onclick="hideLowerThird('teamh2h')">■</button>
+    <button onclick="showLowerThird('eod')">▶ EOD Highlights</button><button onclick="hideLowerThird('eod')">■</button>
     <button onclick="showLowerThird('timerbug')">▶ Timer Bug</button><button onclick="hideLowerThird('timerbug')">■</button>
   </div>
 </div>
@@ -376,6 +405,7 @@ const LT = {
   comment: { page: 'cm-tag', fields: [['cm-name-text', 'name'], ['cm-platform-text', 'platform'], ['cm-text-span', 'comment']],
              fit: [['cm-name', 'cm-name-text', 84, 40], ['cm-platform', 'cm-platform-text', 34, 18]], fitMulti: [['cm-text', 50, 26]] },
   teamtag: { page: 'tt-tag', fields: [['tt-name-text', 'name'], ['tt-code-text', 'country']], fit: [['tt-name', 'tt-name-text', 58, 28], ['tt-stats', 'tt-stats-text', 54, 30]] },
+  eod: { page: 'eod-tag', fields: [], fit: [['eod-title', 'eod-title-text', 175, 70], ['eod-spon-label', 'eod-spon-label-text', 33.3, 18]] },
   playerh2h: { page: 'pl-tag', fields: [], fit: [] },
   teamh2h: { page: 'tm-tag', fields: [], fit: [] },
   timerbug: { page: 'tb-tag', fields: [['tb-mapnum-text', 'mapLabel'], ['tb-next-name-text', 'nextName']],
@@ -762,6 +792,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '`') document.getElementById('lt-debug').classList.toggle('open');
 });
 window.showTeamTagDemo = () => showLowerThird('teamtag', { name: 'ADMT MAIN' });
+window.showEodDemo = () => showLowerThird('eod', {});   // Edit-tab showFn
 window.showTimerBugDemo = () => showLowerThird('timerbug', {});   // Edit-tab showFn
 window.showPlayerH2HL3 = showPlayerH2HL3; window.showTeamH2HL3 = showTeamH2HL3; // Edit-tab showFn
 

@@ -91,6 +91,7 @@ function sbHandleToggle(shown) {
     if (mh1)    mh1.classList.remove('sb-slide-in');
     if (h1)     h1.classList.remove('sb-slide-in');
     if (sbBack) sbBack.classList.remove('sb-slide-in');
+    if (window.sbCgSlide) window.sbCgSlide(false);
   }
 }
 
@@ -124,6 +125,7 @@ function sbAnimateHeaders() {
   if (sbar)   sbar.classList.add('sb-slide-in');
   if (sbBack) sbBack.classList.add('sb-slide-in');
   setTimeout(function() { if (h1) h1.classList.add('sb-slide-in'); }, 120);
+  if (window.sbCgSlide) window.sbCgSlide(true);
   sbAnimateRowsIn();
 }
 
@@ -258,6 +260,7 @@ function sbPollMatchState() {
          sbIsQualifiers() (which reads _sbStage) to decide whether to
          drop the "Map N" part of the tally line. */
       _sbStage = s.stage || '';
+      window._sbMs = s;
       _sbTodayMaps = s.todayMaps || [];
       sbUpdateMh1Tally();
       sbRenderScoreboard();
@@ -853,4 +856,80 @@ try {
   /* restore-on-load: a tab that (re)loads while a tooltip is up comes up showing it */
   fetch('/overlay/zoned-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (st) { if (st && st.team) window.sbZoneTip(st.team); }).catch(function () {});
+})();
+
+
+/* ═══ Community Gladiators in-game extras (see ingame.css "COMMUNITY GLADIATORS" block). Everything here is inert
+   unless /api/projects says the active project is community-gladiators. ═══ */
+(function cgIngame() {
+  var scene = document.getElementById('scene');
+  var on = false, shown = false;
+
+  var mp = document.createElement('div');
+  mp.id = 'sb-cg-mp';
+  mp.innerHTML =
+    '<div id="cg-mp-bar"></div><div id="cg-mp-t1-plate"></div><div id="cg-mp-t2-plate"></div>' +
+    '<div id="cg-mp-t1-name" class="cg-mp-t"><span></span></div>' +
+    '<div id="cg-mp-stage" class="cg-mp-t"><span></span></div>' +
+    '<div id="cg-mp-t2-name" class="cg-mp-t"><span></span></div>' +
+    '<div id="cg-mp-t1-score" class="cg-mp-t"><span></span></div>' +
+    '<div id="cg-mp-t2-score" class="cg-mp-t"><span></span></div>';
+  scene.appendChild(mp);
+
+  var box = document.createElement('div');
+  box.id = 'cg-br-mapbox'; box.className = 'nopic';
+  box.innerHTML = '<div id="cg-br-mapname"><span></span></div><div id="cg-br-maptag"><span></span></div><img id="cg-br-mappic" alt="">';
+  scene.appendChild(box);
+  var pic = box.querySelector('#cg-br-mappic');
+  pic.onload = function() { box.classList.remove('nopic'); };
+  pic.onerror = function() { box.classList.add('nopic'); pic.style.display = 'none'; };
+
+  window.sbCgSlide = function(v) {
+    shown = !!v;
+    if (!on) return;
+    mp.classList.toggle('sb-slide-in', shown);
+    box.classList.toggle('sb-slide-in', shown);
+  };
+
+  function slug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
+  function setT(id, text, w, max) {
+    var sp = document.querySelector('#' + id + ' span');
+    if (sp.textContent !== text) sp.textContent = text;
+    sp.style.fontSize = ''; /* back to the CSS size, then shrink to fit */
+    if (text) sbFitText(sp, w, max);
+  }
+  function update() {
+    var ms = window._sbMs;
+    if (!on || !ms) return;
+    var br = String(ms.mode || '5v5').toUpperCase() === 'BR';
+    document.body.classList.toggle('cg-br', br);
+    document.body.classList.toggle('cg-mp', !br);
+    if (br) {
+      var row = (ms.todayMaps || [])[(ms.match || 1) - 1] || {};
+      var mapName = String(row.mapName || '').trim();
+      var gm = String(row.groupMatch || '').trim().replace(/\s*\+\s*/g, '+');
+      var label = (/playoffs/i.test(ms.stage || '') && row.label) ? row.label : (ms.match || 1);
+      setT('cg-br-mapname', mapName, 126, 29.4);
+      setT('cg-br-maptag', 'Map ' + label + (gm ? ' | Group ' + gm : ''), 170, 25);
+      var src = mapName ? '/projects/community-gladiators/assets/Ingame/map_' + slug(mapName) + '.png' : '';
+      if (pic.dataset.src !== src) {
+        pic.dataset.src = src; pic.style.display = '';
+        if (src) pic.src = src; else { pic.removeAttribute('src'); box.classList.add('nopic'); }
+      }
+    } else {
+      var h = ms.home || {}, a = ms.away || {};
+      setT('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), 176, 29.5);
+      setT('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), 176, 29.5);
+      setT('cg-mp-stage', String(ms.stage || '').toUpperCase(), 88, 20);
+      setT('cg-mp-t1-score', String(h.score || 0), 180, 95.8);
+      setT('cg-mp-t2-score', String(a.score || 0), 180, 95.8);
+    }
+  }
+  fetch('/api/projects', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d && d.active === 'community-gladiators') {
+      on = true; document.body.classList.add('proj-cg');
+      if (shown) window.sbCgSlide(true);
+      update(); setInterval(update, 1000);
+    }
+  }).catch(function() {});
 })();

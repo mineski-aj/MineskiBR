@@ -44,6 +44,10 @@
     @font-face { font-family: 'Penumbra Serif'; font-weight: 400; font-display: block; src: url('/fonts/PenumbraSerifStd-Regular.otf') format('opentype'); }
     @font-face { font-family: 'Penumbra Serif'; font-weight: 600; font-display: block; src: url('/fonts/PenumbraSerifStd-Semibold.otf') format('opentype'); }
     @font-face { font-family: 'Penumbra Serif'; font-weight: 700; font-display: block; src: url('/fonts/PenumbraSerifStd-Bold.otf') format('opentype'); }
+    /* Refrigerator Deluxe — Community Gladiators Winter Cup Waiting TVC face (700 = Extrabold, 900 = Heavy). */
+    @font-face { font-family: 'Refrigerator Deluxe'; font-weight: 500; font-display: block; src: url('/fonts/RefrigeratorDeluxe-Bold.otf') format('opentype'); }
+    @font-face { font-family: 'Refrigerator Deluxe'; font-weight: 700; font-display: block; src: url('/fonts/RefrigeratorDeluxe-Extrabold.otf') format('opentype'); }
+    @font-face { font-family: 'Refrigerator Deluxe'; font-weight: 900; font-display: block; src: url('/fonts/RefrigeratorDeluxe-Heavy.otf') format('opentype'); }
     @font-face { font-family: 'Teko'; font-weight: 700; font-display: block; src: url('/fonts/Teko-Bold.ttf') format('truetype'); }
     @font-face { font-family: 'Teko'; font-weight: 500; font-display: block; src: url('/fonts/Teko-Medium.ttf') format('truetype'); }
     @font-face { font-family: 'Teko'; font-weight: 400; font-display: block; src: url('/fonts/Teko-Regular.ttf') format('truetype'); }
@@ -531,6 +535,118 @@
        per-dot inline. */
     .wtvc-dot { position: absolute; top: 966px; width: 18px; height: 17px; }
 
+    /* ════════════════════════════════════════════════════════════════
+       WAITING TVC — COMMUNITY GLADIATORS WINTER CUP LAYOUT (opt-in)
+       Everything below only applies once JS adds .wtvc-cg to
+       #waiting-screen-page (active project = community-gladiators), so
+       GBRC26 / other projects keep the layout above untouched. Geometry
+       is the design export's (CODM_CGS3_WAITING SCREEN.psb, 1920x1080):
+       logo + mode ribbon + (5v5 match cards | BR standings table) on the
+       left, stage title + countdown across the top, a TVC window frame in
+       the middle, footer badge bottom-right. .wtvc-cg-5v5 / .wtvc-cg-br
+       pick the left column. Art comes from the project's assets via the
+       normal `asset` override on the #wtvc-cg-* <img>s (overlay_styles).
+       Navy = #071838. All of this still yields to Edit-tab saves (they
+       are !important inline-stylesheet rules).
+    ════════════════════════════════════════════════════════════════ */
+    #wtvc-cg-frame, #wtvc-cg-title, #wtvc-cg-footer, #wtvc-cg-mode, #wtvc-cg-starting { display: none; position: absolute; pointer-events: none; }
+    #wtvc-cg-card-tpl { display: none !important; }
+    #waiting-screen-page.wtvc-cg #wtvc-cg-frame  { display: block; left: 575px;  top: 157px; width: 1307px; height: 766px; }
+    #waiting-screen-page.wtvc-cg #wtvc-cg-title  { display: block; left: 102px;  top: 42px;  width: 407px;  height: 325px; }
+    #waiting-screen-page.wtvc-cg #wtvc-cg-footer { display: block; left: 1573px; top: 984px; width: 347px;  height: 96px; }
+    #waiting-screen-page.wtvc-cg #wtvc-cg-mode {
+      display: flex; align-items: center; justify-content: center;
+      left: 181px; top: 343px; width: 250px; height: 25px;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 700;
+      font-size: 20.4px; letter-spacing: 0.1em; line-height: 1; color: #fff; white-space: nowrap;
+    }
+    #waiting-screen-page.wtvc-cg #wtvc-cg-starting {
+      display: flex; align-items: center; justify-content: flex-end;
+      left: 1556px; top: 38px; width: 300px; height: 28px;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
+      font-size: 28.9px; line-height: 1; color: #071838; white-space: nowrap;
+    }
+    /* the TVC window: punch a real hole in the bg loop so whatever sits underneath (vMix input) shows through the frame */
+    #waiting-screen-page.wtvc-cg #wtvc-bg-video,
+    body:has(#waiting-screen-page.wtvc-cg.ws-on) #bg-video { clip-path: path(evenodd, 'M0 0H1920V1080H0Z M611 191V889H1848V191Z'); }
+    /* GBRC-only pieces are hidden in this layout */
+    #waiting-screen-page.wtvc-cg #wtvc-bg-art,
+    #waiting-screen-page.wtvc-cg #wtvc-logo,
+    #waiting-screen-page.wtvc-cg #wtvc-daymap,
+    #waiting-screen-page.wtvc-cg #wtvc-maps,
+    #waiting-screen-page.wtvc-cg #wtvc-spon-tag,
+    #waiting-screen-page.wtvc-cg #wtvc-spon-tag-text,
+    #waiting-screen-page.wtvc-cg #wtvc-spon-logo { display: none !important; }
+    #waiting-screen-page.wtvc-cg #wtvc-stage {
+      left: 600px; top: 44px; width: 760px; height: 125px;
+      justify-content: flex-start;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
+      font-size: 144px; color: #071838;
+    }
+    #waiting-screen-page.wtvc-cg #wtvc-timer-value {
+      left: 1536px; top: 66px; width: 320px; height: 100px; z-index: auto;
+      justify-content: flex-end;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
+      font-size: 106px; color: #071838;
+    }
+    #waiting-screen-page.wtvc-cg #wtvc-timer-value .wtvc-timer-digit { width: 0.5em; }
+    #waiting-screen-page.wtvc-cg #wtvc-timer-value .wtvc-timer-colon { width: 0.22em; }
+    /* left column — BR standings table */
+    #waiting-screen-page.wtvc-cg #wtvc-header {
+      left: 73px; top: 389px; width: 466px; height: 40px;
+      background: #071838;
+    }
+    #waiting-screen-page.wtvc-cg-5v5 #wtvc-header { display: none !important; }
+    #waiting-screen-page.wtvc-cg .wtvc-header-label {
+      top: 0; height: 40px; width: 100px;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
+      font-size: 26px; color: #fff;
+    }
+    #waiting-screen-page.wtvc-cg #wtvc-label-rank   { left: 0;     width: 98px; }
+    #waiting-screen-page.wtvc-cg #wtvc-label-team   { left: 112px; width: 254px; justify-content: flex-start; }
+    #waiting-screen-page.wtvc-cg #wtvc-label-points { left: 371px; color: #fff; }
+    #waiting-screen-page.wtvc-cg #wtvc-rows { left: 73px; top: 429px; width: 466px; height: 430px; overflow: visible; }
+    #waiting-screen-page.wtvc-cg-5v5 #wtvc-rows { top: 389px; height: 480px; }
+    #waiting-screen-page.wtvc-cg .wtvc-page { width: 466px; }
+    #waiting-screen-page.wtvc-cg .wtvc-row {
+      width: 466px; height: 41.9px;
+      background-image: var(--cg-card, none) !important;
+      background-size: 522px 162px; background-position: -28px -28px;
+    }
+    #waiting-screen-page.wtvc-cg .wtvc-row:nth-child(even) { background-position: -28px -88px; filter: brightness(0.93); }
+    #waiting-screen-page.wtvc-cg .wtvc-row > * {
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; color: #071838;
+    }
+    #waiting-screen-page.wtvc-cg .wtvc-row-rank   { left: 0; top: 0; width: 98px; height: 42px; font-size: 30px; }
+    /* BR table shows only rank / team name / points — no country code, no crest */
+    #waiting-screen-page.wtvc-cg .wtvc-row-flag,
+    #waiting-screen-page.wtvc-cg .wtvc-row-logo   { display: none !important; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-name   { top: 0; height: 42px; font-size: 30px; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-name.wtvc-name-haslogo,
+    #waiting-screen-page.wtvc-cg .wtvc-row-name.wtvc-name-nologo { left: 112px; width: 254px; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-points { left: 372px; top: 0; width: 98px; height: 42px; font-size: 30px; }
+    /* left column — 5v5 match cards (built by wtvcCgBuildMatch) */
+    #waiting-screen-page.wtvc-cg-5v5 .wtvc-page { display: block; height: 480px; }
+    .wtvc-cg-match { position: absolute; left: 0; width: 466px; height: 106px; }
+    .wtvc-cg-match > * { position: absolute; }
+    .wtvc-cg-card-bg { left: -28px; top: -28px; width: 522px; height: 162px; }
+    .wtvc-cg-match div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; color: #071838;
+      display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; line-height: 1; }
+    .wtvc-cg-mlabel { left: 0; top: 4px; width: 466px; height: 24px; font-size: 20.4px; }
+    .wtvc-cg-mvs { left: 213px; top: 38px; width: 40px; height: 30px; font-size: 20.4px; letter-spacing: 0.1em; }
+    .wtvc-cg-mname { top: 33px; height: 50px; width: 118px; overflow: hidden; font-size: 50px; }
+    .wtvc-cg-mname.l { left: 103px; }
+    .wtvc-cg-mname.r { left: 247px; }
+    .wtvc-cg-mlogo { top: 7px; width: 95px; height: 92px; object-fit: contain; }
+    .wtvc-cg-mlogo.l { left: 7px; }
+    .wtvc-cg-mlogo.r { left: 364px; }
+    /* pagination dots — right-aligned to the left column's edge (x 541) */
+    #waiting-screen-page.wtvc-cg .wtvc-dot {
+      top: 872px; width: 24px; height: 25px; border-radius: 50%; box-sizing: border-box;
+      border: 2px solid #071838; background: #fff;
+    }
+    #waiting-screen-page.wtvc-cg .wtvc-dot.on { background: #071838; }
+
     /* ── PAGE 3/4 — today's maps (up to 5 per page, 6-8 maps spill to a
        2nd map page) — same per-item cascade animation as the scoreboard
        (.wtvc-anim-item, wtvc-row-in/out), just a different item shape. */
@@ -720,6 +836,10 @@
     #wt-timer-value .wt-glyph { height: 92px; width: auto; margin: 0 -1.5px; display: block; }
     #wt-timer-value .wt-timer-digit { width: 0.51em; }
     #wt-timer-value .wt-timer-colon { width: 0.26em; }
+    /* Community Gladiators: the design's timer is heavy Refrigerator Deluxe in navy (no pre-rendered glyph images any more) */
+    body.proj-cg #wt-timer-value { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; color: #0a1a45; }
+    body.proj-cg #wt-timer-value .wt-timer-digit { width: 0.5em; }
+    body.proj-cg #wt-timer-value .wt-timer-colon { width: 0.3em; }
     /* Global sponsor box/loop kill switch (Settings page's "Sponsor
        Boxes" toggle, /api/sponsor-boxes-enabled) — every sponsor box
        element across every overlay, present and future, is tagged
@@ -3046,6 +3166,146 @@
     #tournament-schedule-page.tsc-visible { opacity: 1; }
     #tsc-art { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
 
+
+    /* ── COMMUNITY GLADIATORS variants of Tournament Schedule / Prize Pool (static art from the project's PSDs,
+       no shared rank header) + the Tournament Format scene. Only active when body.proj-cg is set (see wtvcCgInit). ── */
+    .ppl-cg-art { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    body.proj-cg #prize-pool-page > div { display: none !important; }
+    body.proj-cg #prize-pool-page.ppl-cgmp #ppl-cg-art-mp { display: block; }
+    body.proj-cg #prize-pool-page.ppl-cgbr #ppl-cg-art-br { display: block; }
+
+
+    /* ── END SLATE (Community Gladiators "THANKS FOR WATCHING!") — own KV loop video (plays only while shown) + the
+       Waiting Timer's logo/title and footer art + live-editable text. Same hard-light blend those flat-grey PNGs need. ── */
+    #end-slate-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: #0b1a3a;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #071838;
+    }
+    #end-slate-page.es-on { display: block; }
+    #end-slate-page.es-visible { opacity: 1; }
+    #end-slate-page > * { position: absolute; box-sizing: border-box; }
+    #es-bg-video { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #es-logo { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; mix-blend-mode: hard-light; }
+    #es-footer { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; } /* white plate + black CODM logo (footer_white.png) */
+    #end-slate-page .es-t {
+      display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1;
+      white-space: nowrap; overflow: hidden;
+    }
+    #end-slate-page .es-t span { display: block; transform: translateY(.06em); }
+    #es-t1 { left: 1255px; top: 688px; width: 600px; height: 84px; font-weight: 700; font-size: 100px; }
+    #es-t2 { left: 1255px; top: 770px; width: 600px; height: 120px; font-weight: 900; font-size: 150px; }
+
+    #tournament-format-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #071838;
+    }
+    #tournament-format-page.tf-on { display: block; }
+    #tournament-format-page.tf-visible { opacity: 1; }
+    #tournament-format-page > * { position: absolute; box-sizing: border-box; }
+    #tf-base { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #tournament-format-page .tf-t {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      line-height: 1; white-space: nowrap; overflow: hidden; font-weight: 900;
+    }
+    #tf-title { left: 360px; top: 45px; width: 1200px; height: 140px; font-size: 135.6px; }
+    #tournament-format-page .tf-head { top: 232px; width: 430px; height: 82px; font-size: 89.4px; font-weight: 700; }
+    #tournament-format-page .tf-num  { top: 440px; width: 260px; height: 190px; font-size: 221.7px; }
+    #tournament-format-page .tf-unit { top: 628px; width: 240px; height: 56px; font-size: 56.3px; font-weight: 700; }
+    #tournament-format-page .tf-l    { width: 340px; height: 28px; font-size: 28px; font-weight: 700; }
+    #tournament-format-page .tf-l1   { top: 698px; font-weight: 700; }
+    #tournament-format-page .tf-l2   { top: 733px; font-weight: 500; }
+    #tournament-format-page .tf-l3   { top: 762px; font-weight: 500; }
+    #tournament-format-page .tf-l4   { top: 791px; font-weight: 500; }
+    #tournament-format-page .tf-c1 { --cx: 415px; }
+    #tournament-format-page .tf-c2 { --cx: 962px; }
+    #tournament-format-page .tf-c3 { --cx: 1507px; }
+    #tournament-format-page .tf-head { left: calc(var(--cx) - 215px); }
+    #tournament-format-page .tf-num  { left: calc(var(--cx) - 130px); }
+    #tournament-format-page .tf-unit { left: calc(var(--cx) - 120px); }
+    #tournament-format-page .tf-l    { left: calc(var(--cx) - 170px); }
+
+
+    /* ── COMMUNITY GLADIATORS: Map Rotation (BR) re-skin + Today's Map (5v5). Opt-in via body.proj-cg. ── */
+    body:not(.proj-cg) #mrr-cg-art, body:not(.proj-cg) .mrr-cg-tag { display: none; }
+    body.proj-cg #mrr-cg-art { display: block; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    body.proj-cg .mrr-cg-tag {
+      display: flex; position: absolute; top: 252px; width: 366px; height: 54px; background: #071838; color: #fff;
+      align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden;
+      font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 700; font-size: 34.2px; line-height: 1; letter-spacing: .04em;
+    }
+    body.proj-cg #mrr-cg-tag-l { left: 71px; }
+    body.proj-cg #mrr-cg-tag-r { left: 1481px; }
+    body.proj-cg .mrr-cg-tag span { display: block; transform: translateY(.06em); }
+    body.proj-cg .mrr-card { top: 321px; width: 287px; height: 677px; --mrr-top: 321px; }
+    body.proj-cg .mrr-card-bg {
+      left: 0; top: 80px; width: 287px; height: 596px; object-fit: cover; box-sizing: border-box; border: 3px solid #071838;
+    }
+    body.proj-cg .mrr-card.mrr-nogm .mrr-card-bg { top: 0; height: 676px; }
+    body.proj-cg .mrr-card-label { left: 0; top: 594px; width: 287px; height: 83px; object-fit: fill; }
+    body.proj-cg .mrr-card-number {
+      left: 0; top: 608px; width: 287px; height: 28px; font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 700;
+      font-size: 28px; color: #071838;
+    }
+    /* Refrigerator Deluxe has no Teko-style low ink offset — the shared .15em nudge pushed these out of the frosted band */
+    body.proj-cg .mrr-card-number span, body.proj-cg .mrr-card-name span { transform: translateY(.03em); }
+    body.proj-cg .mrr-card-name {
+      left: 8px; top: 636px; width: 271px; height: 36px; justify-content: center; text-align: center;
+      font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; font-size: 36px; color: #071838;
+    }
+    body.proj-cg .mrr-card-group {
+      left: 0; top: 0; width: 287px; height: 80px; background: #071838; gap: 2px;
+      font-family: 'Refrigerator Deluxe', sans-serif;
+    }
+    body.proj-cg .mrr-card-group .mrr-gm-word { font-weight: 500; font-size: 21.4px; letter-spacing: .12em; }
+    body.proj-cg .mrr-card-group .mrr-gm-name { font-weight: 900; font-size: 43.8px; }
+    body.proj-cg .mrr-card.has-winner .mrr-card-bg { filter: grayscale(.6) brightness(.55); }
+    body.proj-cg .mrr-card-winner { top: 46%; width: 150px; height: 150px; }
+    .mrr-cg-wname {
+      position: absolute; left: 0; width: 287px; top: 46%; margin-top: 92px; height: 44px; display: flex; align-items: center;
+      justify-content: center; text-align: center; color: #fff; font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900;
+      font-size: 36px; line-height: 1; white-space: nowrap; overflow: hidden;
+    }
+
+    #todaysmap-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #071838;
+    }
+    #todaysmap-page.tdm-on { display: block; }
+    #todaysmap-page.tdm-visible { opacity: 1; }
+    #todaysmap-page > * { position: absolute; box-sizing: border-box; }
+    #tdm-base { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #tdm-cards { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #todaysmap-page .tdm-t {
+      display: flex; align-items: center; text-align: center; line-height: 1; white-space: nowrap; overflow: hidden;
+      font-weight: 900; font-size: 60.6px; color: #071838;
+    }
+    #todaysmap-page .tdm-t span { display: block; transform: translateY(.06em); }
+    #todaysmap-page .tdm-l { justify-content: flex-start; text-align: left; }
+    #todaysmap-page .tdm-r { justify-content: flex-end; text-align: right; }
+    #todaysmap-page .tdm-c { justify-content: center; }
+    #tdm-t1-logo { left: 102px; top: 300px; width: 95px; height: 91px; object-fit: contain; }
+    #tdm-t2-logo { left: 1716px; top: 300px; width: 95px; height: 91px; object-fit: contain; }
+    #tdm-t1-name { left: 221px; top: 321px; width: 420px; height: 46px; }
+    #tdm-t2-name { left: 1271px; top: 321px; width: 420px; height: 46px; }
+    #tdm-t1-score { left: 660px; top: 313px; width: 73px; height: 62px; font-size: 87.5px; }
+    #tdm-t2-score { left: 1180px; top: 313px; width: 73px; height: 62px; font-size: 87.5px; }
+    #tdm-series { left: 800px; top: 321px; width: 320px; height: 46px; }
+    .tdm-card { position: absolute; top: 424px; width: 341px; height: 395px; background: #071838; overflow: hidden; }
+    .tdm-card-photo { position: absolute; left: 0; top: 0; width: 341px; height: 309px; object-fit: cover; box-sizing: border-box; border: 4px solid #071838; border-bottom: 0; background: #1b2f58; }
+    .tdm-card.has-winner .tdm-card-photo { filter: grayscale(.6) brightness(.55); }
+    .tdm-card-name, .tdm-card-mode { position: absolute; left: 6px; width: 329px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; line-height: 1; white-space: nowrap; overflow: hidden; }
+    .tdm-card-name { top: 318px; height: 44px; font-family: 'Penumbra Serif', serif; font-weight: 600; font-size: 43.2px; text-transform: uppercase; }
+    .tdm-card-mode { top: 362px; height: 26px; font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 500; font-size: 26.7px; text-transform: uppercase; }
+    .tdm-card-name span, .tdm-card-mode span { display: block; transform: translateY(.06em); }
+    .tdm-card-win { position: absolute; left: 95px; top: 76px; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; }
+    .tdm-card-win img { width: 100%; height: 100%; object-fit: contain; }
+
     /* ── PRIZE POOL PAGE — a single full-bleed PNG, nothing else. Header
        is the shared #rnk-header (part of the RANK_FEATURES family), not
        owned by this page. ── */
@@ -4219,6 +4479,104 @@
     }
     #mwn-name .mwn-name-text { display: block; max-width: 100%; }
 
+    /* ════ COMMUNITY GLADIATORS rank family (body.proj-cg): shared header re-skin + Map Winner + Overall/Map/Group Ranking (BR) ════ */
+    body.proj-cg #rnk-header-bg, body.proj-cg #rnk-sponsorbox, body.proj-cg #rnk-header-title, body.proj-cg #rnk-header-logo img { display: none !important; }
+    body.proj-cg #rnk-header { height: 260px; }
+    #rnk-cg-logo { display: none; }
+    body.proj-cg #rnk-cg-logo { display: block; width: 100%; height: 100%; }
+    body.proj-cg #rnk-header-logo { left: 1705px; top: 22px; width: 190px; height: 175px; }
+    body.proj-cg #rnk-header.cg-notitle #rnk-header-logo { left: 1756px; top: 30px; width: 138px; height: 127px; }
+    body.proj-cg #rnk-header.cg-notitle #rnk-header-ranking, body.proj-cg #rnk-header.cg-notitle #rnk-header-mapname,
+    body.proj-cg #rnk-header.cg-notitle #rnk-header-stageday { display: none; }
+    body.proj-cg #rnk-header-ranking {
+      left: 210px; top: 30px; width: 1500px; height: 175px; justify-content: center; gap: .22em;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 185px; color: #0a1a45;
+    }
+    body.proj-cg #rnk-header-ranking .cg-a { color: #0a1a45; }
+    body.proj-cg #rnk-header-ranking .cg-b { color: transparent;
+      background: linear-gradient(180deg, #f4f8fc 0%, #bccfe2 45%, #8aa5c2 100%); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: 2px rgba(255,255,255,.7); filter: drop-shadow(0 3px 5px rgba(30,60,100,.5)); }
+    body.proj-cg #rnk-header-stageday, body.proj-cg #rnk-header-mapname {
+      top: 205px; height: 48px; width: auto; color: #0a1a45; font-family: 'Teko', sans-serif; font-size: 45.79px; white-space: nowrap;
+    }
+    body.proj-cg #rnk-header-mapname { font-weight: 700; }
+    body.proj-cg #rnk-header-mapname::before { content: '- '; white-space: pre; margin-right: .1em; }
+    body.proj-cg #rnk-header-stageday .rnk-stage::after { content: ' |'; }
+
+    /* Map Winner */
+    body.proj-cg #mwn-photos-back { display: none !important; }
+    body.proj-cg #mwn-logo-box, body.proj-cg #mwn-flag { display: none !important; }
+    body.proj-cg #mwn-team-back { left: 118px; top: 750px; width: 1072px; height: 172px; transform: none;
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(196,214,232,.45) 55%, rgba(255,255,255,.55)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 22px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.22); }
+    body.proj-cg #mwn-name { left: 20px; top: 0; width: 1032px; height: 172px; color: #0a1a45;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; text-transform: uppercase; }
+    body.proj-cg #mwn-stats-back { left: 1270px; top: 178px; width: 562px; height: 744px;
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(196,214,232,.45) 55%, rgba(255,255,255,.55)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 30px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.22); }
+    body.proj-cg #mwn-stats-back > div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; color: #0a1a45; text-transform: uppercase; }
+    body.proj-cg #mwn-stats-title    { left: 0;   top: 36px;  width: 562px; height: 84px;  font-size: 76px; }
+    body.proj-cg #mwn-stats-total    { left: 0;   top: 130px; width: 562px; height: 240px; font-size: 290px; }
+    body.proj-cg #mwn-stats-rp-label { left: 54px;  top: 450px; width: 220px; height: 44px; font-size: 38px; font-weight: 700; }
+    body.proj-cg #mwn-stats-kp-label { left: 297px; top: 450px; width: 220px; height: 44px; font-size: 38px; font-weight: 700; }
+    body.proj-cg #mwn-stats-rp       { left: 54px;  top: 510px; width: 220px; height: 160px; font-size: 200px; }
+    body.proj-cg #mwn-stats-kp       { left: 297px; top: 510px; width: 220px; height: 160px; font-size: 200px; }
+
+    /* ovr table */
+    body.proj-cg .ovr-col { top: 283px; transform: scale(.9375, .915); transform-origin: 0 0; }
+    body.proj-cg #ovr-col-left  { left: 62px; }
+    body.proj-cg #ovr-col-right { left: 1012px; }
+    body.proj-cg .ovr-col.rnk-col-solo { left: 536px !important; }
+    body.proj-cg .ovr-col-header { height: 57px; background: #0a1a45; }
+    body.proj-cg .ovr-col-header-bg { display: none; }
+    body.proj-cg .ovr-col-header-cell { height: 57px; font-size: 41px; font-weight: 700; color: #fff; }
+    body.proj-cg .ovr-col-header-cell.ovr-hc-black { color: #fff; }
+    body.proj-cg .ovr-hc-team { left: 150px; width: 240px !important; justify-content: flex-start; padding-left: 4px; }
+    body.proj-cg .ovr-col-rows { position: absolute; left: 0; top: 15px; width: 905px; height: 630px; }
+    body.proj-cg .ovr-row-bg, body.proj-cg .ovr-row-divider, body.proj-cg .ovr-rc-flag, body.proj-cg .ovr-row .rnk-logo-cell { display: none !important; }
+    body.proj-cg .ovr-row { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(226,237,248,.72)); box-shadow: inset 0 -2px 0 rgba(255,255,255,.8); }
+    body.proj-cg .ovr-col-rows > .ovr-row:nth-child(even) { background: linear-gradient(90deg, rgba(176,197,220,.78), rgba(200,216,234,.68)); }
+    body.proj-cg .ovr-row-cell { font-size: 41px; color: #0a1a45; }
+    body.proj-cg .ovr-rc-name { left: 150px; width: 240px; }
+
+    /* mrk table */
+    body.proj-cg .mrk-col { top: 283px; transform: scale(.9375, .915); transform-origin: 0 0; }
+    body.proj-cg #mrk-col-left  { left: 62px; }
+    body.proj-cg #mrk-col-right { left: 1012px; }
+    body.proj-cg .mrk-col.rnk-col-solo { left: 536px !important; }
+    body.proj-cg .mrk-col-header { height: 57px; background: #0a1a45; }
+    body.proj-cg .mrk-col-header-bg { display: none; }
+    body.proj-cg .mrk-col-header-cell { height: 57px; font-size: 41px; font-weight: 700; color: #fff; }
+    body.proj-cg .mrk-col-header-cell.mrk-hc-black { color: #fff; }
+    body.proj-cg .mrk-hc-team { left: 150px; width: 240px !important; justify-content: flex-start; padding-left: 4px; }
+    body.proj-cg .mrk-col-rows { position: absolute; left: 0; top: 15px; width: 905px; height: 630px; }
+    body.proj-cg .mrk-row-bg, body.proj-cg .mrk-row-divider, body.proj-cg .mrk-rc-flag, body.proj-cg .mrk-row .rnk-logo-cell { display: none !important; }
+    body.proj-cg .mrk-row { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(226,237,248,.72)); box-shadow: inset 0 -2px 0 rgba(255,255,255,.8); }
+    body.proj-cg .mrk-col-rows > .mrk-row:nth-child(even) { background: linear-gradient(90deg, rgba(176,197,220,.78), rgba(200,216,234,.68)); }
+    body.proj-cg .mrk-row-cell { font-size: 41px; color: #0a1a45; }
+    body.proj-cg .mrk-rc-name { left: 150px; width: 240px; }
+
+    /* Overall Ranking (CG): no In-The-Zone / Zowned treatment — no badges, no legend, and a "won" row keeps the normal navy text */
+    body.proj-cg .ovr-zone-badge, body.proj-cg #ovr-zone-chip, body.proj-cg #ovr-zone-text, body.proj-cg #ovr-won-chip, body.proj-cg #ovr-won-text { display: none !important; }
+    body.proj-cg .ovr-row.ovr-won .ovr-row-cell { color: #0a1a45; }
+    body.proj-cg .ovr-row .ovr-rc-chg.up   { color: #0f9a47; }
+    body.proj-cg .ovr-row .ovr-rc-chg.down { color: #d81f26; }
+    body.proj-cg .ovr-row .ovr-rc-chg.same { color: #5b6b85; }
+    /* grk table */
+    body.proj-cg .grk-col { top: 283px; transform: scale(.9375, .915); transform-origin: 0 0; }
+    body.proj-cg #grk-col-left  { left: 62px; }
+    body.proj-cg #grk-col-right { left: 1012px; }
+    body.proj-cg .grk-col.rnk-col-solo { left: 536px !important; }
+    body.proj-cg .grk-col-header { height: 57px; background: #0a1a45; }
+    body.proj-cg .grk-col-header-bg { display: none; }
+    body.proj-cg .grk-col-header-cell { height: 57px; font-size: 41px; font-weight: 700; color: #fff; }
+    body.proj-cg .grk-col-header-cell.grk-hc-black { color: #fff; }
+    body.proj-cg .grk-hc-team { left: 150px; width: 240px !important; justify-content: flex-start; padding-left: 4px; }
+    body.proj-cg .grk-col-rows { position: absolute; left: 0; top: 15px; width: 905px; height: 630px; }
+    body.proj-cg .grk-row-bg, body.proj-cg .grk-row-divider, body.proj-cg .grk-rc-flag, body.proj-cg .grk-row .rnk-logo-cell { display: none !important; }
+    body.proj-cg .grk-row { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(226,237,248,.72)); box-shadow: inset 0 -2px 0 rgba(255,255,255,.8); }
+    body.proj-cg .grk-col-rows > .grk-row:nth-child(even) { background: linear-gradient(90deg, rgba(176,197,220,.78), rgba(200,216,234,.68)); }
+    body.proj-cg .grk-row-cell { font-size: 41px; color: #0a1a45; }
+    body.proj-cg .grk-rc-name { left: 150px; width: 240px; }
+
     /* Player photo container (above the team container) — the winning
        team's players from /photos/FRONT/<team name>/<name>.png. Photos overlap, are
        clipped top/bottom only by the container, and stack with the
@@ -4350,6 +4708,30 @@
     #mmvp-elims-value  { left: 660px; top: 560px; width: 320px; height: 190px; font-size: 150px; color: #000000; background: #ffe800; }
     #mmvp-kp-label     { left: 80px;  top: 790px; width: 560px; height: 190px; font-size: 120px; color: #ffffff; background: #000000; }
     #mmvp-kp-value     { left: 660px; top: 790px; width: 320px; height: 190px; font-size: 150px; color: #000000; background: #ffe800; }
+
+    /* ── COMMUNITY GLADIATORS Map MVP (body.proj-cg): layout FLIPPED vs the design (text block right, photo side left),
+       no photo / logo / flag — just the player name tag + ELIMINATION / KP rows. KV loop background, no shared header. ── */
+    #mmvp-cg-title-a, #mmvp-cg-title-b { display: none; }
+    body.proj-cg #rnk-header.cg-nohead { display: none !important; }
+    body.proj-cg #mmvp-photo, body.proj-cg #mmvp-logo-box, body.proj-cg #mmvp-namebar, body.proj-cg #mmvp-flag { display: none !important; }
+    body.proj-cg #mmvp-cg-title-a, body.proj-cg #mmvp-cg-title-b {
+      position: absolute; display: flex; align-items: center; justify-content: flex-start; white-space: nowrap; line-height: 1;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase;
+    }
+    body.proj-cg #mmvp-cg-title-a { left: 1150px; top: 175px; width: 620px; height: 190px; font-size: 208px; color: #0a1a45; }
+    body.proj-cg #mmvp-cg-title-b { left: 1150px; top: 370px; width: 620px; height: 300px; font-size: 370px; color: transparent;
+      background: linear-gradient(180deg, #f4f8fc 0%, #bccfe2 45%, #8aa5c2 100%); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: 3px rgba(255,255,255,.7); filter: drop-shadow(0 4px 7px rgba(30,60,100,.5)); }
+    body.proj-cg #mmvp-name, body.proj-cg #mmvp-elims-label, body.proj-cg #mmvp-elims-value,
+    body.proj-cg #mmvp-kp-label, body.proj-cg #mmvp-kp-value { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; padding: 0 16px; }
+    body.proj-cg #map-mvp-page .mmvp-fit { transform: translateY(0.03em); }
+    body.proj-cg #mmvp-name { left: 131px; top: 485px; width: 900px; height: 110px; font-size: 92px; padding: 0 28px; color: #0a1a45;
+      background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(190,208,228,.55) 55%, rgba(255,255,255,.65)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 14px rgba(255,255,255,.6), 0 4px 12px rgba(20,40,80,.2); }
+    body.proj-cg #mmvp-elims-label, body.proj-cg #mmvp-kp-label { left: 1150px; width: 411px; height: 71px; font-size: 46px; color: #fff; background: #0a1a45; }
+    body.proj-cg #mmvp-elims-value, body.proj-cg #mmvp-kp-value { left: 1579px; width: 110px; height: 62px; font-size: 56px; color: #0a1a45; padding: 0 6px;
+      background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(190,208,228,.55) 55%, rgba(255,255,255,.65)); border: 2px solid rgba(255,255,255,.75); }
+    body.proj-cg #mmvp-elims-label { top: 707px; } body.proj-cg #mmvp-elims-value { top: 712px; }
+    body.proj-cg #mmvp-kp-label { top: 793px; } body.proj-cg #mmvp-kp-value { top: 798px; }
 
     /* ── FINAL TEAM PAGE ── */
     #final-team-page {
@@ -5180,6 +5562,67 @@
       line-height: 1; color: #ffffff; overflow: hidden;
     }
     #mhl-winner-name .mhl-name-text { display: block; max-width: 100%; }
+    /* ── COMMUNITY GLADIATORS Post Map Highlights (body.proj-cg): the BR art/card/sponsor are hidden; the winner is just the
+       TEAM NAME centred in a frosted-glass box (no logo, no flag, no name bar). All elements independently editable. ── */
+    .mhl-cg { display: none; position: absolute; z-index: 3; }
+    body.proj-cg .mhl-cg { display: flex; }
+    body.proj-cg #mhl-overlay-bg, body.proj-cg #mhl-winner-back, body.proj-cg #mhl-sponsor { display: none !important; }
+    #mhl-cg-title-a, #mhl-cg-title-b {
+      top: 70px; height: 150px; align-items: center; white-space: nowrap; line-height: 1;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 150px; text-transform: uppercase;
+    }
+    #mhl-cg-title-a { left: 598px; width: 600px; color: #0a1a45; }
+    #mhl-cg-title-b { left: 1180px; width: 650px; color: transparent;
+      background: linear-gradient(180deg, #ffffff 0%, #cfdcea 45%, #9fb6cf 100%); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: 2px rgba(255,255,255,.55); filter: drop-shadow(0 3px 6px rgba(40,70,110,.35)); }
+    #mhl-cg-frame { left: 603px; top: 228px; width: 1252px; height: 710px; border: 6px solid rgba(255,255,255,.88);
+      box-shadow: 0 0 0 3px rgba(200,220,240,.35), 0 8px 24px rgba(20,40,80,.3); pointer-events: none; }
+    #mhl-cg-bar { left: 51px; top: 460px; width: 509px; height: 57px; background: #0a1a45; color: #fff;
+      align-items: center; justify-content: center; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
+      font-size: 52px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    #mhl-cg-bar span { display: block; transform: translateY(.04em); }
+    #mhl-cg-glass { left: 51px; top: 526px; width: 509px; height: 342px;
+      background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(190,210,230,.38) 55%, rgba(255,255,255,.5));
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 28px rgba(255,255,255,.65), 0 6px 18px rgba(20,40,80,.25); }
+    #mhl-cg-name { left: 71px; top: 546px; width: 469px; height: 302px; align-items: center; justify-content: center; text-align: center;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; line-height: 1;
+      color: #0a1a45; text-transform: uppercase; overflow: hidden; }
+    #mhl-cg-name .mhl-name-text { display: block; max-width: 100%; }
+    /* ── POST MAP SCENE (Community Gladiators) — same build as Map Highlights: KV loop bg, "POST MAP RESULTS" title,
+       frosted winner box with the team name only, empty video frame for the live match-details feed. ── */
+    #post-map-scene-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+    }
+    #post-map-scene-page.pms-on { display: block; }
+    #post-map-scene-page.pms-visible { opacity: 1; }
+    #pms-bg-video { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 1; }
+    .pms-el { display: flex; position: absolute; z-index: 3; }
+    #pms-title-a, #pms-title-b {
+      top: 52px; height: 170px; align-items: center; white-space: nowrap; line-height: 1;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 165px; text-transform: uppercase;
+    }
+    #pms-logo, #mhl-cg-logo { left: 118px; top: 92px; width: 380px; height: 357px; }
+    #pms-title-a { left: 598px; width: 600px; color: #0a1a45; }
+    #pms-title-b { left: 1222px; width: 560px; color: transparent;
+      background: linear-gradient(180deg, #ffffff 0%, #cfdcea 45%, #9fb6cf 100%); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-stroke: 2px rgba(255,255,255,.55); filter: drop-shadow(0 3px 6px rgba(40,70,110,.35)); }
+    #pms-frame { left: 603px; top: 228px; width: 1252px; height: 710px; border: 6px solid rgba(255,255,255,.88);
+      box-shadow: 0 0 0 3px rgba(200,220,240,.35), 0 8px 24px rgba(20,40,80,.3); pointer-events: none; }
+    #pms-bar { left: 51px; top: 460px; width: 509px; height: 57px; background: #0a1a45; color: #fff;
+      align-items: center; justify-content: center; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
+      font-size: 52px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    #pms-bar span { display: block; transform: translateY(.04em); }
+    #pms-glass { left: 51px; top: 526px; width: 509px; height: 342px;
+      background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(190,210,230,.38) 55%, rgba(255,255,255,.5));
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 28px rgba(255,255,255,.65), 0 6px 18px rgba(20,40,80,.25); }
+    #pms-name { left: 71px; top: 546px; width: 469px; height: 302px; align-items: center; justify-content: center; text-align: center;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; line-height: 1;
+      color: #0a1a45; text-transform: uppercase; overflow: hidden; }
+    #pms-name .mhl-name-text { display: block; max-width: 100%; }
     /* Exact copy of #rnk-sponsorbox (see that rule's own comment) —
        same position/size/asset/font, just this scene's own ids. */
     #mhl-sponsor {
@@ -5782,6 +6225,30 @@
     </div>
 
     <div class="feature-card">
+      <div class="feature-card-label">Today's Map</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showTodaysMapScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideTodaysMapScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-todaysmap" onclick="toggleLocalPreview('todaysmap', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-label">End Slate</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showEndSlateScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideEndSlateScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-endslate" onclick="toggleLocalPreview('endslate', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-label">Tournament Format</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showTournamentFormatScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideTournamentFormatScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-tournamentformat" onclick="toggleLocalPreview('tournamentformat', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
       <div class="feature-card-label">Zone Bounty</div>
       <div class="feature-card-btns">
         <button class="dbg-btn show" onclick="showZoneBountyScene()">▶ SHOW</button>
@@ -5853,6 +6320,16 @@
         <button class="dbg-btn show" onclick="showPostQualifiedScene()">▶ SHOW</button>
         <button class="dbg-btn hide" onclick="hidePostQualifiedScene()">■ HIDE</button>
         <button class="dbg-btn preview" id="preview-postqualified" onclick="toggleLocalPreview('postqualified', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+
+    <!-- POST MAP SCENE -->
+    <div class="feature-card">
+      <div class="feature-card-label">Post Map Scene</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showPostMapScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hidePostMapScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-postmapscene" onclick="toggleLocalPreview('postmapscene', this)">◈ PREVIEW</button>
       </div>
     </div>
 
@@ -5989,6 +6466,10 @@
     <div id="waiting-screen-page">
       <video id="wtvc-bg-video" src="/assets/gbrc_loopbg_waiting.webm" loop muted playsinline></video>
       <img id="wtvc-bg-art" src="/assets/Waiting Screen TVC/waitingtvc_bg.png" alt="">
+      <img id="wtvc-cg-frame" alt="">
+      <img id="wtvc-cg-title" alt="">
+      <div id="wtvc-cg-mode"></div>
+      <div id="wtvc-cg-starting">STARTING IN</div>
       <img id="wtvc-logo" src="/assets/Waiting Screen TVC/waitingtvc_logo.png" alt="">
       <div id="wtvc-timer-value"></div>
       <div id="wtvc-stage"></div>
@@ -6004,6 +6485,8 @@
       <div id="wtvc-spon-tag" data-sponsorbox></div>
       <div id="wtvc-spon-tag-text" data-sponsorbox></div>
       <div id="wtvc-spon-logo" data-sponsorbox></div>
+      <img id="wtvc-cg-footer" alt="">
+      <img id="wtvc-cg-card-tpl" alt="">
     </div>
     <div id="waiting-timer-page">
       <video id="wt-bg-video" src="/assets/gbrc_loopbg_waiting.webm" loop muted playsinline></video>
@@ -6100,7 +6583,7 @@
     <video id="rnk-bg-video" src="/assets/gbrc_loopbg_header.webm" loop muted playsinline></video>
     <div id="rnk-header">
       <img id="rnk-header-bg" src="/assets/Overall%20Ranking/fsheader.png" alt="">
-      <div id="rnk-header-logo"><img src="/codmlogo_yellow.png" alt=""></div>
+      <div id="rnk-header-logo"><img src="/codmlogo_yellow.png" alt=""><canvas id="rnk-cg-logo"></canvas></div>
       <div id="rnk-header-title">COD:M GBRC 2026</div>
       <div id="rnk-header-ranking">Overall Ranking</div>
       <div id="rnk-header-mapname">Map 1/5</div>
@@ -6242,7 +6725,21 @@
     </div>
 
     <div id="map-rotation-page">
+      <img id="mrr-cg-art" alt="">
+      <div id="mrr-cg-tag-l" class="mrr-cg-tag"><span></span></div>
+      <div id="mrr-cg-tag-r" class="mrr-cg-tag"><span></span></div>
       <div id="mrr-cards"></div>
+    </div>
+    <div id="todaysmap-page">
+      <img id="tdm-base" alt="">
+      <img id="tdm-t1-logo" alt="">
+      <div id="tdm-t1-name" class="tdm-t tdm-l"><span></span></div>
+      <div id="tdm-t1-score" class="tdm-t tdm-r"><span></span></div>
+      <div id="tdm-series" class="tdm-t tdm-c"><span></span></div>
+      <div id="tdm-t2-score" class="tdm-t tdm-l"><span></span></div>
+      <div id="tdm-t2-name" class="tdm-t tdm-r"><span></span></div>
+      <img id="tdm-t2-logo" alt="">
+      <div id="tdm-cards"></div>
     </div>
     <div id="elims-page">
       <div id="ek-mapbox">
@@ -7226,7 +7723,41 @@
     <div id="tournament-schedule-page">
       <img id="tsc-art" src="/assets/fullscreeners/tournament%20schedule.png" alt="">
     </div>
+    <div id="end-slate-page">
+      <video id="es-bg-video" src="/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_kvloop.webm" loop muted playsinline></video>
+      <img id="es-logo" src="/projects/community-gladiators/assets/Waiting%20Timer/title.png" alt="">
+      <div id="es-t1" class="es-t"><span>THANKS FOR</span></div>
+      <div id="es-t2" class="es-t"><span>WATCHING!</span></div>
+      <img id="es-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+    </div>
+    <div id="tournament-format-page">
+      <img id="tf-base" alt="">
+      <div id="tf-title" class="tf-t"></div>
+      <div id="tf-c1-head" class="tf-t tf-head tf-c1"></div>
+      <div id="tf-c1-num" class="tf-t tf-num tf-c1"></div>
+      <div id="tf-c1-unit" class="tf-t tf-unit tf-c1"></div>
+      <div id="tf-c1-l1" class="tf-t tf-l tf-l1 tf-c1"></div>
+      <div id="tf-c1-l2" class="tf-t tf-l tf-l2 tf-c1"></div>
+      <div id="tf-c1-l3" class="tf-t tf-l tf-l3 tf-c1"></div>
+      <div id="tf-c1-l4" class="tf-t tf-l tf-l4 tf-c1"></div>
+      <div id="tf-c2-head" class="tf-t tf-head tf-c2"></div>
+      <div id="tf-c2-num" class="tf-t tf-num tf-c2"></div>
+      <div id="tf-c2-unit" class="tf-t tf-unit tf-c2"></div>
+      <div id="tf-c2-l1" class="tf-t tf-l tf-l1 tf-c2"></div>
+      <div id="tf-c2-l2" class="tf-t tf-l tf-l2 tf-c2"></div>
+      <div id="tf-c2-l3" class="tf-t tf-l tf-l3 tf-c2"></div>
+      <div id="tf-c2-l4" class="tf-t tf-l tf-l4 tf-c2"></div>
+      <div id="tf-c3-head" class="tf-t tf-head tf-c3"></div>
+      <div id="tf-c3-num" class="tf-t tf-num tf-c3"></div>
+      <div id="tf-c3-unit" class="tf-t tf-unit tf-c3"></div>
+      <div id="tf-c3-l1" class="tf-t tf-l tf-l1 tf-c3"></div>
+      <div id="tf-c3-l2" class="tf-t tf-l tf-l2 tf-c3"></div>
+      <div id="tf-c3-l3" class="tf-t tf-l tf-l3 tf-c3"></div>
+      <div id="tf-c3-l4" class="tf-t tf-l tf-l4 tf-c3"></div>
+    </div>
     <div id="prize-pool-page">
+      <img id="ppl-cg-art-mp" class="ppl-cg-art" alt="">
+      <img id="ppl-cg-art-br" class="ppl-cg-art" alt="">
       <div id="ppl-total-label" class="ppl-t ppl-a-up ppl-fit" data-max="70" data-min="40"><span>TOTAL PRIZE POOL</span></div>
       <div id="ppl-total" class="ppl-t ppl-a-pop ppl-fit" data-max="242" data-min="120" data-count="40000"><span>$40,000</span></div>
       <div id="ppl-champ-bg" class="ppl-a-scalex"></div>
@@ -7567,6 +8098,8 @@
       </div>
     </div>
     <div id="map-mvp-page" class="mmvp-empty">
+      <div class="mmvp-el" id="mmvp-cg-title-a"><span>MAP</span></div>
+      <div class="mmvp-el" id="mmvp-cg-title-b"><span>MVP</span></div>
       <img class="mmvp-el" id="mmvp-photo" alt="">
       <div class="mmvp-el" id="mmvp-logo-box"><img id="mmvp-logo-img" alt=""></div>
       <div class="mmvp-el" id="mmvp-namebar"></div>
@@ -7818,12 +8351,29 @@
       <video id="mhl-bg-video" src="/assets/gbrc_loopbg_hud.webm" loop muted playsinline></video>
       <img id="mhl-overlay-bg" src="/assets/highlights/highlights_bg2.png" alt="">
       <div id="mhl-sponsor" data-sponsorbox></div>
+      <canvas class="mhl-cg" id="mhl-cg-logo"></canvas>
+      <div class="mhl-cg" id="mhl-cg-title-a"><span>POST MAP</span></div>
+      <div class="mhl-cg" id="mhl-cg-title-b"><span>HIGHLIGHTS</span></div>
+      <div class="mhl-cg" id="mhl-cg-frame"></div>
+      <div class="mhl-cg" id="mhl-cg-bar"><span>MAP WINNER</span></div>
+      <div class="mhl-cg" id="mhl-cg-glass"></div>
+      <div class="mhl-cg" id="mhl-cg-name"><span class="mhl-name-text"></span></div>
       <div id="mhl-winner-back">
         <div id="mhl-winner-title"><span class="mhl-fit">MAP WINNER</span></div>
         <div id="mhl-winner-logo"><img id="mhl-winner-logo-img" alt=""><div id="mhl-winner-logo-flag"><span></span></div></div>
         <div id="mhl-winner-flag"><span></span></div>
         <div id="mhl-winner-name"><span class="mhl-name-text"></span></div>
       </div>
+    </div>
+    <div id="post-map-scene-page">
+      <video id="pms-bg-video" src="/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm" loop muted playsinline></video>
+      <canvas class="pms-el" id="pms-logo"></canvas>
+      <div class="pms-el" id="pms-title-a"><span>POST MAP</span></div>
+      <div class="pms-el" id="pms-title-b"><span>RESULTS</span></div>
+      <div class="pms-el" id="pms-frame"></div>
+      <div class="pms-el" id="pms-bar"><span>MAP WINNER</span></div>
+      <div class="pms-el" id="pms-glass"></div>
+      <div class="pms-el" id="pms-name"><span class="mhl-name-text"></span></div>
     </div>
     <div id="match-board">
       <div id="mb-banner">
@@ -8226,6 +8776,30 @@
         } else if (msg.action === 'hide') hideActiveFeature();
       });
 
+      sseSource.addEventListener('todays_map', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showTodaysMapScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('end_slate', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showEndSlateScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('tournament_format', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showTournamentFormatScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
       sseSource.addEventListener('zone_bounty', (e) => {
         const msg = JSON.parse(e.data);
         if (msg.action === 'show') {
@@ -8351,6 +8925,14 @@
         if (msg.action === 'show') {
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showPostQualifiedScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('post_map_scene', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showPostMapScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
       });
 
@@ -8717,6 +9299,10 @@
     };
     const wtvcBgVideo = document.getElementById('wtvc-bg-video');
     let wtvcStageName = ''; /* Match Board stage — Grand Finals/Showmatch never use the top-team yellow backer */
+    /* Community Gladiators layout (see the .wtvc-cg CSS block): set once the active project is known. */
+    let wtvcCg = false;
+    let wtvcCgMode = '5v5';   /* '5v5' | 'BR' (Match Board mode) → 'br' | '5v5' */
+    let wtvcMs = null;        /* latest /match/state, for the 5v5 match cards */
     let wtvcStandings = null; /* raw /api/waiting-tvc-standings payload — either { mode:'qualifiers', pages:[{sheet,teams}x5] } or { mode:'live', teams } */
     let wtvcTeamsKey = null;
     let wtvcMapsKey = null;
@@ -8918,7 +9504,9 @@
        wtvcFlipToPage for where this gets called relative to each page's
        visibility. */
     function wtvcFitName(el) {
-      const MAX_SIZE = 34.67, MIN_SIZE = 17;
+      const isMatchName = el.classList.contains('wtvc-cg-mname');
+      const MAX_SIZE = wtvcCg ? (isMatchName ? 50 : 30) : 34.67;
+      const MIN_SIZE = wtvcCg ? (isMatchName ? 22 : 10) : 17;
       let size = MAX_SIZE;
       el.style.fontSize = size + 'px';
       while (el.scrollWidth > el.clientWidth && size > MIN_SIZE) {
@@ -8927,7 +9515,7 @@
       }
     }
     function wtvcFitPageNames(page) {
-      page.querySelectorAll('.wtvc-row-name').forEach(wtvcFitName);
+      page.querySelectorAll('.wtvc-row-name, .wtvc-cg-mname').forEach(wtvcFitName);
     }
 
     function wtvcSetHeaderVisible(visible) {
@@ -8941,16 +9529,20 @@
       const root = document.getElementById('wtvc-dots');
       root.innerHTML = '';
       const DOT_W = 18, GAP = 2, BASE_LEFT = 1387;
+      const CG_DOT_W = 24, CG_PITCH = 25.5, CG_RIGHT = 541;
       wtvcSlides.forEach((_, i) => {
         const dot = document.createElement('div');
         dot.className = 'wtvc-dot';
-        dot.style.left = (BASE_LEFT + i * (DOT_W + GAP)) + 'px';
+        dot.style.left = (wtvcCg
+          ? (CG_RIGHT - CG_DOT_W - (wtvcSlides.length - 1 - i) * CG_PITCH)
+          : (BASE_LEFT + i * (DOT_W + GAP))) + 'px';
         root.appendChild(dot);
       });
       wtvcUpdateDots();
     }
     function wtvcUpdateDots() {
       [...document.getElementById('wtvc-dots').children].forEach((dot, i) => {
+        if (wtvcCg) { dot.classList.toggle('on', i === wtvcCurrentPage); dot.style.background = ''; return; }
         dot.style.background = i === wtvcCurrentPage ? '#000' : '#bdbdbd';
       });
     }
@@ -8965,6 +9557,18 @@
     function wtvcRenderScorePages() {
       const root = document.getElementById('wtvc-rows');
       root.innerHTML = '';
+      if (wtvcCg && wtvcCgMode === '5v5') {
+        const ms = (wtvcMs && wtvcMs.todayMatches) || [];
+        const PER = 4;
+        for (let i = 0; i < ms.length || (i === 0 && !ms.length); i += PER) {
+          const page = document.createElement('div');
+          page.className = 'wtvc-page';
+          ms.slice(i, i + PER).forEach((m, j) => page.appendChild(wtvcCgBuildMatch(m, i + j + 1, j)));
+          root.appendChild(page);
+          if (!ms.length) break;
+        }
+        return;
+      }
       if (wtvcStandings && wtvcStandings.mode === 'qualifiers') {
         const pages = wtvcStandings.pages && wtvcStandings.pages.length ? wtvcStandings.pages : [{ teams: [] }];
         pages.forEach(p => root.appendChild(wtvcBuildPage(p.teams || [], 1, (p.sheet || '').toUpperCase())));
@@ -8996,9 +9600,41 @@
       for (let left = n; left > 0; left -= WTVC_MAPS_PER_PAGE) sizes.push(Math.min(WTVC_MAPS_PER_PAGE, left));
       return sizes;
     }
+    /* 5v5 match card (Community Gladiators layout) — MATCH n | time, tricodes, logos. */
+    function wtvcCgBuildMatch(m, num, slot) {
+      const card = document.createElement('div');
+      card.className = 'wtvc-cg-match wtvc-anim-item';
+      card.style.top = (slot * 124) + 'px';
+      const bg = document.createElement('img');
+      bg.className = 'wtvc-cg-card-bg'; bg.alt = '';
+      bg.src = document.getElementById('wtvc-cg-card-tpl').getAttribute('src') || '';
+      card.appendChild(bg);
+      const label = document.createElement('div');
+      label.className = 'wtvc-cg-mlabel';
+      const time = String((m && m.time) || '').replace(/\s+/g, '');
+      label.textContent = 'MATCH ' + num + (time ? ' | ' + time : '');
+      card.appendChild(label);
+      const vs = document.createElement('div');
+      vs.className = 'wtvc-cg-mvs'; vs.textContent = 'VS';
+      card.appendChild(vs);
+      [['l', m && (m.team1Short || m.team1Name)], ['r', m && (m.team2Short || m.team2Name)]].forEach(([side, name]) => {
+        const nm = String(name || '').toUpperCase();
+        const logo = document.createElement('img');
+        logo.className = 'wtvc-cg-mlogo ' + side; logo.alt = '';
+        logo.onerror = () => { logo.style.display = 'none'; };
+        if (nm) logo.src = '/logos/' + encodeURIComponent(name) + '.png';
+        card.appendChild(logo);
+        const t = document.createElement('div');
+        t.className = 'wtvc-cg-mname ' + side; t.textContent = nm;
+        card.appendChild(t);
+      });
+      return card;
+    }
+
     function wtvcRenderMapPages(ms) {
       const root = document.getElementById('wtvc-maps');
       root.innerHTML = '';
+      if (wtvcCg) return; /* Gladiators layout has no map pages */
       const maps = brMapRows(ms);
       let start = 0;
       wtvcMapPageSizes(maps.length).forEach(size => {
@@ -9073,6 +9709,8 @@
 
     function wtvcApplyMatchState(ms) {
       document.getElementById('wtvc-stage').textContent = wtvcStageLabel(ms && ms.stage);
+      document.getElementById('wtvc-cg-mode').textContent = wtvcCgMode === 'BR' ? 'BATTLE ROYALE' : 'MULTIPLAYER';
+      wtvcCgFitStage();
       const daymapEl = document.getElementById('wtvc-daymap');
       /* Playoffs: the Match Board row's sheet label ("2.1") instead of the plain match number. */
       const wtvcPoRow = (ms && /playoffs/i.test(ms.stage || '') && ms.todayMaps) ? ms.todayMaps[(ms.match || 1) - 1] : null;
@@ -9101,6 +9739,14 @@
       }
       ovrFitText(daymapEl, 29.17, 15);
       wtvcTimerState = (ms && ms.timer) || WS_TIMER_DEFAULT;
+    }
+
+    /* Gladiators layout: the stage title is huge (144px) — shrink long stage names to the box.
+       No-op while the page is still display:none (clientWidth 0); showWaitingScreen re-runs it once visible. */
+    function wtvcCgFitStage() {
+      if (!wtvcCg) return;
+      const el = document.getElementById('wtvc-stage');
+      if (el.clientWidth) ovrFitText(el, 144, 60);
     }
 
     /* Top-left countdown — same clock/rendering as Waiting Timer's own
@@ -9165,10 +9811,18 @@
       // like a structure change, resetting to slide 0 and restarting the
       // cycle before the real 5s page interval ever got to fire — page
       // cycling looked completely dead, stuck on page 1.
+      const ms = data.ms;
+      wtvcMs = ms;
+      wtvcCgMode = (ms && String(ms.mode).toUpperCase() === 'BR') ? 'BR' : '5v5';
+      wsPage.classList.toggle('wtvc-cg', wtvcCg);
+      if (wtvcCg) wtvcCgSetCard();
+      wsPage.classList.toggle('wtvc-cg-5v5', wtvcCg && wtvcCgMode === '5v5');
+      wsPage.classList.toggle('wtvc-cg-br', wtvcCg && wtvcCgMode === 'BR');
       const teamsKey = JSON.stringify(
         standings && standings.mode === 'qualifiers' ? standings.pages : (standings && standings.teams)
-      ) + '|' + ((data.ms && data.ms.stage) || '');
-      const ms = data.ms;
+      ) + '|' + ((data.ms && data.ms.stage) || '')
+        + (wtvcCg ? '|cg|' + wtvcCgMode + '|' + (wtvcCgMode === '5v5'
+            ? JSON.stringify(((ms && ms.todayMatches) || []).map(m => [m.team1Short, m.team1Name, m.team2Short, m.team2Name, m.time])) : '') : '');
       wtvcStageName = (ms && ms.stage) || '';
       const maps = brMapRows(ms);
       const mapsKey = JSON.stringify(maps);
@@ -9282,6 +9936,32 @@
       };
     })();
 
+    function wtvcCgSetCard() {
+      const src = document.getElementById('wtvc-cg-card-tpl').getAttribute('src');
+      if (src) wsPage.style.setProperty('--cg-card', "url('" + src + "')");
+    }
+    /* Community Gladiators layout switch + its card art (resolved once; the active project doesn't change mid-broadcast). */
+    (function wtvcCgInit() {
+      fetch(buildUrl('/api/projects'), { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (!d || d.active !== 'community-gladiators') return;
+          wtvcCg = true;
+          document.body.classList.add('proj-cg');
+          wsPage.classList.add('wtvc-cg');
+          /* rank family (Overall/Map/Group Ranking, Map Winner...): KV loop background, navy emblem, KP/RP labels */
+          rnkBgVideoEl.src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
+          cgBuildNavyLogo(document.getElementById('rnk-cg-logo'), 1320, 105, 460, 425);
+          cgBuildNavyLogo(document.getElementById('pms-logo'), 1260, 105, 580, 545);
+          cgBuildNavyLogo(document.getElementById('mhl-cg-logo'), 1260, 105, 580, 545);
+          document.querySelectorAll('.ovr-hc-kp, .grk-hc-kp').forEach(e => { e.textContent = 'KP'; });
+          document.querySelectorAll('.ovr-hc-rp, .grk-hc-rp').forEach(e => { e.textContent = 'RP'; });
+          /* the project's `asset` override fills #wtvc-cg-card-tpl's src (see overlay_styles); rows use it as a CSS background */
+          wtvcCgSetCard(); setTimeout(wtvcCgSetCard, 1500);
+        })
+        .catch(() => {});
+    })();
+
     async function showWaitingScreen() {
       const dataPromise = wtvcFetchData();
       await transitionTo('waiting');
@@ -9295,7 +9975,12 @@
       wsPage.classList.add('ws-on');
       void wsPage.offsetWidth; /* force reflow so the opacity transition runs */
       wsPage.classList.add('ws-visible');
-      wtvcSponLoop.start();
+      if (wtvcCg) {
+        wtvcCgFitStage();
+        if (wtvcSlides[0]) wtvcFitPageNames(wtvcSlides[0]); /* first page was built while hidden */
+      } else {
+        wtvcSponLoop.start();
+      }
     }
 
     function hideWaitingScreen() {
@@ -9886,6 +10571,38 @@
       return /^show\s*match$/i.test(String(_rnkStage).trim());
     }
 
+    /* ── Community Gladiators helpers (rank header) ── */
+    const CG_ON = () => document.body.classList.contains('proj-cg');
+    /* Centre "STAGE | DAY n" + "- MAP x/y - GROUP z" as one line under the title. */
+    function cgCenterSub() {
+      const sd = document.getElementById('rnk-header-stageday'), mp = document.getElementById('rnk-header-mapname');
+      if (!sd || !mp) return;
+      const w1 = sd.scrollWidth, w2 = mp.scrollWidth, gap = 14, left = 960 - (w1 + gap + w2) / 2;
+      sd.style.left = left + 'px'; sd.style.width = (w1 + 2) + 'px';
+      mp.style.left = (left + w1 + gap) + 'px'; mp.style.width = (w2 + 2) + 'px';
+    }
+    /* The only logo art available is a white, flat-grey-background export (Waiting Timer/title.png) — key the white
+       out to a navy-filled canvas so it reads like the design's navy emblem on the light KV background. */
+    function cgBuildNavyLogo(canvas, sx, sy, sw, sh) {
+      const im = new Image();
+      im.onload = () => {
+        canvas.width = sw; canvas.height = sh;
+        const c = canvas.getContext('2d');
+        c.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+        const d = c.getImageData(0, 0, sw, sh), px = d.data;
+        for (let i = 0; i < px.length; i += 4) {
+          const a = Math.max(0, Math.min(255, (px[i] - 185) * 255 / 55));
+          px[i] = 10; px[i + 1] = 26; px[i + 2] = 69; px[i + 3] = a;
+        }
+        c.putImageData(d, 0, 0);
+      };
+      im.src = '/projects/community-gladiators/assets/Waiting%20Timer/title.png';
+    }
+    /* Gladiators Map Winner / Map MVP play the KV loop; the rest of the rank family uses the blurred bg loop. */
+    const CG_KV_BG = '/assets/CG%20WINTER%20CUP%20S3%20-%20KV%20LOOP%20%5Bno%20logo%5D.webm';
+    const CG_RANK_BG = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
+    function cgUseKvBg() { if (CG_ON() && !rnkBgVideoEl.src.endsWith(CG_KV_BG)) { rnkBgVideoEl.src = CG_KV_BG; rnkBgVideoEl.play().catch(() => {}); } }
+    function cgRestoreRankBg() { if (CG_ON() && !duringRankTransition) rnkBgVideoEl.src = CG_RANK_BG; }
     function rnkApplyMapStage() {
       const mapEl = document.getElementById('rnk-header-mapname');
       const stageEl = document.querySelector('#rnk-header-stageday .rnk-stage');
@@ -9924,8 +10641,18 @@
           }
         }
       }
-      if (mapEl)   ovrFitText(mapEl, 28.79, 14);
-      if (stageEl) ovrFitText(document.getElementById('rnk-header-stageday'), 45.79, 22);
+      if (CG_ON() && mapEl) { /* "Map 2/6 | Group A+C" → "Map 2/6 - Group A+C" */
+        const tw = document.createTreeWalker(mapEl, NodeFilter.SHOW_TEXT);
+        for (let n; (n = tw.nextNode());) n.nodeValue = n.nodeValue.replace(' | ', ' - ');
+      }
+      if (CG_ON()) { /* fixed size, no shrink-fit: centred as one line instead */
+        const sdEl = document.getElementById('rnk-header-stageday');
+        sdEl.style.fontSize = ''; sdEl.style.width = ''; if (mapEl) { mapEl.style.fontSize = ''; mapEl.style.width = ''; }
+        cgCenterSub();
+      } else {
+        if (mapEl)   ovrFitText(mapEl, 28.79, 14);
+        if (stageEl) ovrFitText(document.getElementById('rnk-header-stageday'), 45.79, 22);
+      }
     }
 
     function rnkPollMatchState() {
@@ -9975,10 +10702,17 @@
         rnkSponsorLoop.start();
       }
 
+      rnkHeaderEl.classList.toggle('cg-notitle', label === 'Map Winner');
+      rnkHeaderEl.classList.toggle('cg-nohead', label === 'Map MVP');
       function applyLabel() {
-        rankingEl.textContent = label;
+        if (CG_ON()) { /* Gladiators: first word(s) navy, last word frosted */
+          const w = String(label).split(' '), last = w.pop();
+          rankingEl.textContent = '';
+          if (w.length) { const a = document.createElement('span'); a.className = 'cg-a'; a.textContent = w.join(' '); rankingEl.appendChild(a); rankingEl.appendChild(document.createTextNode(' ')); }
+          const b = document.createElement('span'); b.className = 'cg-b'; b.textContent = last; rankingEl.appendChild(b);
+        } else rankingEl.textContent = label;
         ovrFitText(document.getElementById('rnk-header-title'), 52.6, 26);
-        ovrFitText(rankingEl, 122.58, 40);
+        ovrFitText(rankingEl, CG_ON() ? 185 : 122.58, 40);
         rnkApplyMapStage();
       }
 
@@ -10206,7 +10940,7 @@
         const row = ovrBuildRow(q);
         row.style.top = (42 + i * 63) + 'px';
         container.appendChild(row);
-        ovrFitText(row.querySelector('.ovr-rc-name'), 34.79, 17);
+        ovrFitText(row.querySelector('.ovr-rc-name'), CG_ON() ? 41 : 34.79, 17);
       });
       rnkAnimateRows(container);
     }
@@ -10362,7 +11096,7 @@
         cell.className = 'mrk-col-header-cell' + (c.black ? ' mrk-hc-black' : '');
         cell.style.left = c.left + 'px';
         cell.style.width = c.width + 'px';
-        cell.textContent = c.label;
+        cell.textContent = CG_ON() ? ({ EP: 'KP', PP: 'RP' }[c.label] || c.label) : c.label;
         headerEl.appendChild(cell);
       });
     }
@@ -10410,7 +11144,7 @@
         const row = mrkBuildRow(q, compact);
         row.style.top = (42 + i * 63) + 'px';
         container.appendChild(row);
-        ovrFitText(row.querySelector('.mrk-rc-name'), 34.79, 17);
+        ovrFitText(row.querySelector('.mrk-rc-name'), CG_ON() ? 41 : 34.79, 17);
       });
       rnkAnimateRows(container);
     }
@@ -10492,7 +11226,7 @@
         cell.className = 'slt-col-header-cell' + (c.black ? ' slt-hc-black' : '');
         cell.style.left = c.left + 'px';
         cell.style.width = c.width + 'px';
-        cell.textContent = c.label;
+        cell.textContent = CG_ON() ? ({ EP: 'KP', PP: 'RP' }[c.label] || c.label) : c.label;
         headerEl.appendChild(cell);
       });
     }
@@ -10642,7 +11376,7 @@
         const row = grkBuildRow(q);
         row.style.top = (42 + i * 63) + 'px';
         container.appendChild(row);
-        ovrFitText(row.querySelector('.grk-rc-name'), 34.79, 17);
+        ovrFitText(row.querySelector('.grk-rc-name'), CG_ON() ? 41 : 34.79, 17);
       });
       rnkAnimateRows(container);
     }
@@ -11108,15 +11842,23 @@
     const MRR_CARD_HEIGHT = 707;
     const MRR_CARD_TOP = 274;
     const MRR_MAX_GROUP_WIDTH = 1800;
+    /* Community Gladiators: 287x677 cards at a 298.4px pitch, top 321 (the design's 6-card row). */
+    function mrrGeo() {
+      return wtvcCg
+        ? { w: 287, h: 677, top: 321, pitch: 298.4, max: 1780 }
+        : { w: MRR_CARD_WIDTH, h: MRR_CARD_HEIGHT, top: MRR_CARD_TOP, pitch: MRR_PITCH, max: MRR_MAX_GROUP_WIDTH };
+    }
     function mrrScale(count) {
-      const full = (count - 1) * MRR_PITCH + MRR_CARD_WIDTH;
-      return Math.min(1, MRR_MAX_GROUP_WIDTH / full);
+      const g = mrrGeo();
+      const full = (count - 1) * g.pitch + g.w;
+      return Math.min(1, g.max / full);
     }
     function mrrCardLeft(i, count) {
+      const g = mrrGeo();
       const sc = mrrScale(count);
-      const groupWidth = ((count - 1) * MRR_PITCH + MRR_CARD_WIDTH) * sc;
+      const groupWidth = ((count - 1) * g.pitch + g.w) * sc;
       const groupLeft = 960 - groupWidth / 2;
-      return groupLeft + i * MRR_PITCH * sc;
+      return groupLeft + i * g.pitch * sc;
     }
 
     function mrrRenderCards(maps) {
@@ -11130,7 +11872,8 @@
         const sc = mrrScale(maps.length);
         card.style.setProperty('--mrr-scale', sc);
         // keep the scaled row vertically centered on the same midline
-        card.style.top = (MRR_CARD_TOP + MRR_CARD_HEIGHT * (1 - sc) / 2) + 'px';
+        const geo = mrrGeo();
+        card.style.top = (geo.top + geo.h * (1 - sc) / 2) + 'px';
         // Cards fan in from below, tilted away from center (left cards
         // lean left, right cards lean right) — same "dealt from a stack"
         // idiom used elsewhere for staggered card reveals, just converging
@@ -11140,10 +11883,11 @@
         card.style.setProperty('--deal-rot', ((i - mid) * 6) + 'deg');
         card.innerHTML =
           '<img class="mrr-card-bg" src="/maps/Map%20Rotation/' + asset + '_rotation.png" alt="">' +
-          '<img class="mrr-card-label" src="/maps/Map%20Rotation/maplabel_rotation.png" alt="">' +
+          '<img class="mrr-card-label" src="' + (wtvcCg ? CG_ASSET + 'Scenes/br_label_plate.png' : '/maps/Map%20Rotation/maplabel_rotation.png') + '" alt="">' +
           '<div class="mrr-card-number"><span>MAP ' + (m.label || (i + 1)) + '</span></div>' +
           '<div class="mrr-card-name"><span>' + (m.mapName || '') + '</span></div>';
         const gm = String(m.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
+        if (wtvcCg && !gm) card.classList.add('mrr-nogm');
         if (gm) {
           const tag = document.createElement('div');
           tag.className = 'mrr-card-group';
@@ -11152,9 +11896,17 @@
           card.appendChild(tag);
         }
         const winLogo = mapWinnerLogoEl(m, 'mrr-card-winner', true);
-        if (winLogo) { card.classList.add('has-winner'); card.appendChild(winLogo); }
+        if (winLogo) {
+          card.classList.add('has-winner'); card.appendChild(winLogo);
+          if (wtvcCg) {
+            const wn = document.createElement('div');
+            wn.className = 'mrr-cg-wname'; wn.textContent = String(m.winner || '').toUpperCase();
+            card.appendChild(wn);
+          }
+        }
         root.appendChild(card);
-        ovrFitText(card.querySelector('.mrr-card-name'), 58.79, 29);
+        ovrFitText(card.querySelector('.mrr-card-name'), wtvcCg ? 36 : 58.79, wtvcCg ? 20 : 29);
+        if (wtvcCg) { const wn = card.querySelector('.mrr-cg-wname'); if (wn) ovrFitText(wn, 36, 16); }
       });
     }
 
@@ -11168,6 +11920,22 @@
       }
     }
 
+    let mrrLastMs = null;
+    const CG_ASSET = '/projects/community-gladiators/assets/';
+    /* CG: the two tag plates above the cards ("MAP 1/6 | GROUP A + C", stage). */
+    function mrrCgTags(maps) {
+      const ms = mrrLastMs || {};
+      const cur = maps.find(m => String(m.label) === String(ms.match)) || maps[Math.min(Math.max(parseInt(ms.match, 10) || 1, 1), maps.length) - 1] || {};
+      const num = cur.label || Math.min(Math.max(parseInt(ms.match, 10) || 1, 1), maps.length || 1);
+      const gm = String(cur.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
+      const l = document.querySelector('#mrr-cg-tag-l span'), r = document.querySelector('#mrr-cg-tag-r span');
+      const total = Math.max(maps.length, ...maps.map(m => parseInt(m.label, 10) || 0));
+      l.textContent = ('MAP ' + num + '/' + total + (gm ? ' | GROUP ' + gm : '')).toUpperCase();
+      r.textContent = String(ms.stage || '').toUpperCase();
+      document.getElementById('mrr-cg-tag-r').style.visibility = ms.stage ? 'visible' : 'hidden';
+      ovrFitText(document.getElementById('mrr-cg-tag-l'), 34.2, 16);
+      ovrFitText(document.getElementById('mrr-cg-tag-r'), 34.2, 16);
+    }
     async function mrrFetchMaps() {
       try {
         const [res, dres] = await Promise.all([
@@ -11176,6 +11944,7 @@
         ]);
         const ms = res.ok ? await res.json() : null;
         const dd = dres && dres.ok ? await dres.json().catch(() => null) : null;
+        mrrLastMs = ms;
         return brMapRotationRows(ms, dd && dd.day);
       } catch (e) { return []; }
     }
@@ -11192,6 +11961,7 @@
       const maps = await dataP;
       if (seq !== mrrDaySeq || activeFeature !== 'maprotation') return;
       mrrRenderCards(maps);
+      if (wtvcCg) mrrCgTags(maps);
       mrrPlayAnimation(maps.length);
     }
 
@@ -11199,7 +11969,7 @@
       const dataPromise = mrrFetchMaps();
       await transitionTo('maprotation');
       if (activeFeature !== 'maprotation') return; /* superseded mid-await */
-      rnkShowHeader('Map Rotation');
+      if (wtvcCg) cgHideRankHeader(); else rnkShowHeader('Map Rotation');
       rnkShowBgVideo();
       mrrPage.classList.add('mrr-on');
       void mrrPage.offsetWidth; /* force reflow so the opacity transition runs */
@@ -11207,13 +11977,14 @@
       const maps = await dataPromise;
       if (activeFeature !== 'maprotation') return; /* superseded while awaiting data */
       mrrRenderCards(maps);
+      if (wtvcCg) mrrCgTags(maps);
       mrrPlayAnimation(maps.length);
     }
 
     function hideMapRotationScene() {
       activeFeature = null;
       mrrPage.classList.remove('mrr-visible');
-      const headerP = duringRankTransition ? Promise.resolve() : rnkHideHeader();
+      const headerP = (duringRankTransition || wtvcCg) ? Promise.resolve() : rnkHideHeader();
       return Promise.all([
         headerP,
         new Promise(resolve => {
@@ -13026,10 +13797,24 @@
     ════════════════════════════════════════════════ */
     const tscPage = document.getElementById('tournament-schedule-page');
 
+    /* Community Gladiators: these scenes are full-bleed art with their own title, so the shared rank header
+       must NOT show (it may still be up if we arrive from another ranking scene). */
+    function cgHideRankHeader() {
+      if (rnkHeaderEl.classList.contains('rnk-on')) rnkHideHeader();
+    }
+    /* Match Board mode → 'BR' | '5v5' (default 5v5, same as the server default). */
+    async function cgFetchMode() {
+      try {
+        const r = await fetch(buildUrl('/match/state'), { cache: 'no-store' });
+        const ms = r.ok ? await r.json() : null;
+        return (ms && String(ms.mode).toUpperCase() === 'BR') ? 'BR' : '5v5';
+      } catch (e) { return '5v5'; }
+    }
+
     async function showTournamentScheduleScene() {
       await transitionTo('tournamentschedule');
       if (activeFeature !== 'tournamentschedule') return; /* superseded mid-await */
-      rnkShowHeader('Tournament Schedule');
+      if (wtvcCg) cgHideRankHeader(); else rnkShowHeader('Tournament Schedule');
       rnkShowBgVideo();
       tscPage.classList.add('tsc-on');
       void tscPage.offsetWidth; /* force reflow so the opacity transition runs */
@@ -13039,7 +13824,7 @@
     function hideTournamentScheduleScene() {
       activeFeature = null;
       tscPage.classList.remove('tsc-visible');
-      const headerP = duringRankTransition ? Promise.resolve() : rnkHideHeader();
+      const headerP = (duringRankTransition || wtvcCg) ? Promise.resolve() : rnkHideHeader();
       return Promise.all([
         headerP,
         new Promise(resolve => {
@@ -13087,7 +13872,15 @@
     async function showPrizePoolScene() {
       await transitionTo('prizepool');
       if (activeFeature !== 'prizepool') return; /* superseded mid-await */
-      rnkShowHeader('Prize Pool');
+      if (wtvcCg) {
+        cgHideRankHeader();
+        const cgMode = await cgFetchMode();
+        if (activeFeature !== 'prizepool') return;
+        pplPage.classList.toggle('ppl-cgmp', cgMode !== 'BR');
+        pplPage.classList.toggle('ppl-cgbr', cgMode === 'BR');
+      } else {
+        rnkShowHeader('Prize Pool');
+      }
       rnkShowBgVideo();
       pplPage.classList.remove('ppl-play', 'ppl-visible');
       pplPage.classList.add('ppl-on'); /* display:block so fit can measure; still opacity 0 */
@@ -13097,7 +13890,7 @@
       void pplPage.offsetWidth; /* force reflow so the opacity transition runs */
       pplPage.classList.add('ppl-visible', 'ppl-play');
       pplCountTimers.forEach(cancelAnimationFrame); pplCountTimers = [];
-      pplPage.querySelectorAll('[data-count]').forEach(el => {
+      if (!wtvcCg) pplPage.querySelectorAll('[data-count]').forEach(el => {
         const isChamp = el.id === 'ppl-champ';
         pplCountUp(el, parseInt(el.dataset.count, 10), isChamp ? 1000 : 250, isChamp ? 900 : 1200);
       });
@@ -13106,7 +13899,7 @@
     function hidePrizePoolScene() {
       activeFeature = null;
       pplPage.classList.remove('ppl-visible');
-      const headerP = duringRankTransition ? Promise.resolve() : rnkHideHeader();
+      const headerP = (duringRankTransition || wtvcCg) ? Promise.resolve() : rnkHideHeader();
       return Promise.all([
         headerP,
         new Promise(resolve => {
@@ -13119,6 +13912,232 @@
           }, 420);
         }),
       ]);
+    }
+
+    /* ════════════════════════════════════════════════
+       TODAY'S MAP (Community Gladiators 5v5) — standalone scene, no shared
+       header, shared #bg-video. Header bar = both teams (logo/name/score) +
+       series; below it one card per series game from /match/state `games`
+       ([{mode,map,winner:''|'home'|'away'}]). Map photos live in
+       projects/<id>/assets/Maps/<slug>.png — a missing photo just shows the
+       navy plate with the map name. (BR uses Map Rotation instead.)
+    ════════════════════════════════════════════════ */
+    const tdmPage = document.getElementById('todaysmap-page');
+    const TDM_CARD_W = 341, TDM_PITCH = 353.7;
+
+    function tdmSlug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
+    async function tdmFetch() {
+      try {
+        const r = await fetch(buildUrl('/match/state'), { cache: 'no-store' });
+        return r.ok ? await r.json() : null;
+      } catch (e) { return null; }
+    }
+    function tdmSetText(id, text, max, min) {
+      const el = document.getElementById(id);
+      el.querySelector('span').textContent = text;
+      el.dataset.max = max; el.dataset.min = min;
+    }
+    function tdmSetLogo(id, team) {
+      const im = document.getElementById(id);
+      const key = team && (team.teamId || team.name);
+      im.style.display = '';
+      im.onerror = () => { im.style.display = 'none'; };
+      if (key) im.src = '/logos/' + encodeURIComponent(key) + '.png'; else im.style.display = 'none';
+    }
+    function tdmApply(ms) {
+      ms = ms || {};
+      const home = ms.home || {}, away = ms.away || {};
+      tdmSetLogo('tdm-t1-logo', home); tdmSetLogo('tdm-t2-logo', away);
+      tdmSetText('tdm-t1-name', String(home.name || home.teamId || '').toUpperCase(), 60.6, 24);
+      tdmSetText('tdm-t2-name', String(away.name || away.teamId || '').toUpperCase(), 60.6, 24);
+      const games = Array.isArray(ms.games) ? ms.games : [];
+      let hs = 0, as = 0;
+      games.forEach(g => { if (g.winner === 'home') hs++; else if (g.winner === 'away') as++; });
+      tdmSetText('tdm-t1-score', String(games.length ? hs : (home.score || 0)), 87.5, 40);
+      tdmSetText('tdm-t2-score', String(games.length ? as : (away.score || 0)), 87.5, 40);
+      tdmSetText('tdm-series', ms.series ? ('SERIES ' + String(ms.series).replace(/^BO/i, '')) : '', 60.6, 28);
+      /* the PSD's centre plate says "SERIES 4" = which game of the series we're on */
+      if (games.length) tdmSetText('tdm-series', 'GAME ' + Math.min(Math.max(parseInt(ms.game, 10) || 1, 1), games.length), 60.6, 28);
+      const root = document.getElementById('tdm-cards');
+      root.innerHTML = '';
+      const n = games.length;
+      const left0 = 960 - ((n - 1) * TDM_PITCH + TDM_CARD_W) / 2;
+      games.forEach((g, i) => {
+        const card = document.createElement('div');
+        card.className = 'tdm-card';
+        card.style.left = (left0 + i * TDM_PITCH) + 'px';
+        const ph = document.createElement('img');
+        ph.className = 'tdm-card-photo'; ph.alt = '';
+        ph.onerror = () => { ph.style.visibility = 'hidden'; };
+        if (g.map) ph.src = CG_ASSET + 'Maps/' + tdmSlug(g.map) + '.png'; else ph.style.visibility = 'hidden';
+        card.appendChild(ph);
+        const nm = document.createElement('div'); nm.className = 'tdm-card-name'; nm.innerHTML = '<span></span>';
+        nm.firstChild.textContent = g.map || ''; nm.dataset.max = 43.2; nm.dataset.min = 20;
+        const md = document.createElement('div'); md.className = 'tdm-card-mode'; md.innerHTML = '<span></span>';
+        md.firstChild.textContent = g.mode || ''; md.dataset.max = 26.7; md.dataset.min = 14;
+        card.appendChild(nm); card.appendChild(md);
+        const wt = g.winner === 'home' ? home : g.winner === 'away' ? away : null;
+        if (wt) {
+          card.classList.add('has-winner');
+          const w = document.createElement('div'); w.className = 'tdm-card-win';
+          const wi = document.createElement('img'); wi.alt = '';
+          wi.onerror = () => { w.style.display = 'none'; };
+          wi.src = '/logos/' + encodeURIComponent(wt.teamId || wt.name) + '.png';
+          w.appendChild(wi); card.appendChild(w);
+        }
+        root.appendChild(card);
+      });
+    }
+    /* must run once the page is display:block */
+    function tdmFitAll() {
+      tdmPage.querySelectorAll('.tdm-t, .tdm-card-name, .tdm-card-mode').forEach(el => {
+        let s = parseFloat(el.dataset.max); const min = parseFloat(el.dataset.min);
+        if (!s) return;
+        el.style.fontSize = s + 'px';
+        while (el.scrollWidth > el.clientWidth + 1 && s > min) { s -= 1; el.style.fontSize = s + 'px'; }
+      });
+    }
+
+    async function showTodaysMapScene() {
+      const dataPromise = tdmFetch();
+      await transitionTo('todaysmap');
+      if (activeFeature !== 'todaysmap') return; /* superseded mid-await */
+      if (wtvcCg) cgHideRankHeader();
+      tdmApply(await dataPromise);
+      showBgVideo();
+      tdmPage.classList.add('tdm-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await Promise.all(['900', '700', '500'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"')).concat([document.fonts.load('600 40px "Penumbra Serif"')])); } catch (e) {}
+      if (activeFeature !== 'todaysmap') { tdmPage.classList.remove('tdm-on'); return; }
+      tdmFitAll();
+      await preloadMedia(tdmPage.querySelectorAll('img'), 1500);
+      if (activeFeature !== 'todaysmap') { tdmPage.classList.remove('tdm-on'); return; }
+      void tdmPage.offsetWidth;
+      tdmPage.classList.add('tdm-visible');
+    }
+
+    function hideTodaysMapScene() {
+      activeFeature = null;
+      tdmPage.classList.remove('tdm-visible');
+      return new Promise(resolve => {
+        setTimeout(() => {
+          tdmPage.classList.remove('tdm-on');
+          hideBgVideo();
+          resolve();
+        }, 420);
+      });
+    }
+
+    /* ════════════════════════════════════════════════
+       END SLATE — "THANKS FOR WATCHING!" closing screen (Community Gladiators). Standalone scene: not in
+       RANK_FEATURES/POST_FEATURES, owns its KV-loop video (played only while shown, paused on hide).
+    ════════════════════════════════════════════════ */
+    const esPage = document.getElementById('end-slate-page');
+    const esVideo = document.getElementById('es-bg-video');
+
+    function esFitAll() {
+      esPage.querySelectorAll('.es-t').forEach(el => {
+        const sp = el.firstElementChild; el.style.fontSize = '';
+        let s = parseFloat(getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth + 1 && s > 30) { s -= 2; el.style.fontSize = s + 'px'; }
+      });
+    }
+    async function showEndSlateScene() {
+      await transitionTo('endslate');
+      if (activeFeature !== 'endslate') return; /* superseded mid-await */
+      esPage.classList.add('es-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await Promise.all(['700', '900'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"'))); } catch (e) {}
+      if (activeFeature !== 'endslate') { esPage.classList.remove('es-on'); return; }
+      esFitAll();
+      try { esVideo.currentTime = 0; esVideo.play().catch(() => {}); } catch (e) {}
+      await preloadMedia(esPage.querySelectorAll('img'), 1500);
+      if (activeFeature !== 'endslate') { esPage.classList.remove('es-on'); esVideo.pause(); return; }
+      void esPage.offsetWidth;
+      esPage.classList.add('es-visible');
+    }
+    function hideEndSlateScene() {
+      activeFeature = null;
+      esPage.classList.remove('es-visible');
+      return new Promise(resolve => {
+        setTimeout(() => {
+          esPage.classList.remove('es-on');
+          esVideo.pause();
+          resolve();
+        }, 420);
+      });
+    }
+
+    /* ════════════════════════════════════════════════
+       TOURNAMENT FORMAT — standalone scene (no shared header, not in
+       RANK_FEATURES/POST_FEATURES; shared #bg-video underneath). Three
+       frosted cards (art = the project's #tf-base asset) with live text.
+       Text comes from projects/<id>/tournament_format.json
+       ({ "mp": {title, cards:[{head,num,unit,lines:[]}x3]}, "br": {...} }),
+       fetched fresh each show — edit that file, no restart needed.
+       Mode (Match Board 5v5 | BR) picks "mp" or "br".
+    ════════════════════════════════════════════════ */
+    const tfPage = document.getElementById('tournament-format-page');
+
+    async function tfLoadConfig() {
+      const mode = await cgFetchMode();
+      try {
+        const pr = await fetch(buildUrl('/api/projects'), { cache: 'no-store' }).then(r => r.json());
+        const r = await fetch('/projects/' + encodeURIComponent(pr.active) + '/tournament_format.json', { cache: 'no-store' });
+        const cfg = r.ok ? await r.json() : null;
+        return cfg ? (cfg[mode === 'BR' ? 'br' : 'mp'] || cfg.mp || null) : null;
+      } catch (e) { return null; }
+    }
+    function tfSet(id, text, max, min) {
+      const el = document.getElementById(id);
+      el.textContent = text || '';
+      el.dataset.max = max; el.dataset.min = min;
+    }
+    function tfApply(cfg) {
+      cfg = cfg || {};
+      tfSet('tf-title', cfg.title || '', 135.6, 50);
+      for (let i = 1; i <= 3; i++) {
+        const c = (cfg.cards && cfg.cards[i - 1]) || {};
+        tfSet('tf-c' + i + '-head', c.head || '', 89.4, 40);
+        tfSet('tf-c' + i + '-num', c.num != null ? String(c.num) : '', 221.7, 100);
+        tfSet('tf-c' + i + '-unit', c.unit || '', 56.3, 28);
+        for (let j = 1; j <= 4; j++) tfSet('tf-c' + i + '-l' + j, (c.lines && c.lines[j - 1]) || '', 28, 14);
+      }
+    }
+    /* width-only shrink-to-fit; must run once the page is display:block */
+    function tfFitAll() {
+      tfPage.querySelectorAll('.tf-t').forEach(el => {
+        let s = parseFloat(el.dataset.max); const min = parseFloat(el.dataset.min);
+        if (!s) return;
+        el.style.fontSize = s + 'px';
+        while (el.scrollWidth > el.clientWidth + 1 && s > min) { s -= 1; el.style.fontSize = s + 'px'; }
+      });
+    }
+
+    async function showTournamentFormatScene() {
+      const cfgPromise = tfLoadConfig();
+      await transitionTo('tournamentformat');
+      if (activeFeature !== 'tournamentformat') return; /* superseded mid-await */
+      tfApply(await cfgPromise);
+      showBgVideo();
+      tfPage.classList.add('tf-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await Promise.all(['900', '700', '500'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"'))); } catch (e) {}
+      if (activeFeature !== 'tournamentformat') { tfPage.classList.remove('tf-on'); return; }
+      tfFitAll();
+      await preloadMedia(tfPage.querySelectorAll('img'), 1500);
+      if (activeFeature !== 'tournamentformat') { tfPage.classList.remove('tf-on'); return; }
+      void tfPage.offsetWidth; /* force reflow so the opacity transition runs */
+      tfPage.classList.add('tf-visible');
+    }
+
+    function hideTournamentFormatScene() {
+      activeFeature = null;
+      tfPage.classList.remove('tf-visible');
+      return new Promise(resolve => {
+        setTimeout(() => {
+          tfPage.classList.remove('tf-on');
+          hideBgVideo();
+          resolve();
+        }, 420);
+      });
     }
 
     /* ════════════════════════════════════════════════
@@ -13607,7 +14626,7 @@
       const txt = el.querySelector('.mwn-name-text');
       el.style.fontSize = '';
       let size = parseFloat(getComputedStyle(el).fontSize) || 116.67;
-      const apply = s => { el.style.fontSize = s + 'px'; el.style.lineHeight = (mwnCapRatio * s + 5) + 'px'; };
+      const apply = s => { el.style.fontSize = s + 'px'; el.style.lineHeight = CG_ON() ? (s * 1.0) + 'px' : (mwnCapRatio * s + 5) + 'px'; };
       apply(size);
       while ((txt.offsetHeight > el.clientHeight || txt.scrollWidth > el.clientWidth) && size > 30) apply(size -= 2);
     }
@@ -13702,9 +14721,17 @@
       const d = data && data.winner;
       const sm = !!(data && data.showmatch);
       /* Showmatch has no player photos: hide the photo panel, centre the plate */
-      mwnRenderPhotos(d && !sm ? d.players : null, d ? d.name : '', animate);
-      mwnCard.classList.toggle('mwn-showmatch', sm);
+      const cg = document.body.classList.contains('proj-cg'); /* Gladiators: no photos, plate stays put */
+      mwnRenderPhotos(d && !sm && !cg ? d.players : null, d ? d.name : '', animate);
+      mwnCard.classList.toggle('mwn-showmatch', sm && !cg);
       if (!d) { mwnCard.style.display = 'none'; return; }
+      if (cg) { /* name only */
+        const nameEl = document.getElementById('mwn-name');
+        nameEl.querySelector('.mwn-name-text').textContent = d.name;
+        mwnCard.style.display = '';
+        await mwnFitName(nameEl);
+        return;
+      }
       const flagCode = String(d.region || '').toUpperCase();
       const hasFlag = !!flagCode;
       const smLetter = sm ? showmatchLetter(d.name) : '';
@@ -13741,6 +14768,7 @@
       await transitionTo('mapwinner');
       if (activeFeature !== 'mapwinner') return; /* superseded mid-await */
       rnkShowHeader('Map Winner');
+      cgUseKvBg();
       rnkShowBgVideo();
       mwnPrepare();
       mwnPage.classList.add('mwn-on');
@@ -13766,6 +14794,7 @@
           setTimeout(() => {
             mwnPage.classList.remove('mwn-on');
             rnkHideBgVideo();
+            cgRestoreRankBg();
             resolve();
           }, 420);
         }),
@@ -13783,7 +14812,7 @@
     ════════════════════════════════════════════════ */
     const mmvpPage = document.getElementById('map-mvp-page');
     const MMVP_ROWS = [ /* [ids, entrance delay ms] */
-      [['mmvp-logo-box', 'mmvp-namebar', 'mmvp-flag', 'mmvp-name'], 0],
+      [['mmvp-logo-box', 'mmvp-namebar', 'mmvp-flag', 'mmvp-name', 'mmvp-cg-title-a', 'mmvp-cg-title-b'], 0],
       [['mmvp-elims-label', 'mmvp-elims-value'], 120],
       [['mmvp-kp-label', 'mmvp-kp-value'], 240],
       [['mmvp-photo'], 0],
@@ -13885,7 +14914,7 @@
       const flagCode = String(p.region || '').toUpperCase();
       const hasFlag = !!flagCode;
       const logoUrl = '/logos/' + encodeURIComponent(p.team) + '.png';
-      const [hasLogo] = await Promise.all([
+      const [hasLogo] = CG_ON() ? [false] /* Gladiators: no photo / logo */ : await Promise.all([
         mwnProbe(logoUrl),
         mmvpLoadPhoto(p.team, p.name),
       ]);
@@ -13919,6 +14948,7 @@
       await transitionTo('mapmvp');
       if (activeFeature !== 'mapmvp') return; /* superseded mid-await */
       rnkShowHeader('Map MVP');
+      cgUseKvBg();
       rnkShowBgVideo();
       mmvpPrepare();
       mmvpPage.classList.add('mmvp-on');
@@ -13944,6 +14974,7 @@
           setTimeout(() => {
             mmvpPage.classList.remove('mmvp-on');
             rnkHideBgVideo();
+            cgRestoreRankBg();
             resolve();
           }, 420);
         }),
@@ -15569,6 +16600,9 @@
       if (prev === 'qualteamelims') return hideQualTeamElimsScene();
       if (prev === 'tournamentschedule') return hideTournamentScheduleScene();
       if (prev === 'prizepool') return hidePrizePoolScene();
+      if (prev === 'todaysmap') return hideTodaysMapScene();
+      if (prev === 'endslate') return hideEndSlateScene();
+      if (prev === 'tournamentformat') return hideTournamentFormatScene();
       if (prev === 'zonebounty') return hideZoneBountyScene();
       if (prev === 'zownedpoints') return hideZownedPointsScene();
       if (prev === 'pointssystem') return hidePointsSystemScene();
@@ -15589,6 +16623,7 @@
       if (prev === 'items')    return hidePostgameItems();
       if (prev === 'postqualified') return hidePostQualifiedScene();
       if (prev === 'maphighlights') return hideMapHighlightsScene();
+      if (prev === 'postmapscene') return hidePostMapScene();
       return Promise.resolve();
     }
 
@@ -15921,7 +16956,7 @@
       const txt = el.querySelector('.mhl-name-text');
       el.style.fontSize = '';
       let size = parseFloat(getComputedStyle(el).fontSize) || 50;
-      const apply = s => { el.style.fontSize = s + 'px'; el.style.lineHeight = (mhlCapRatio * s + 6) + 'px'; };
+      const apply = s => { el.style.fontSize = s + 'px'; el.style.lineHeight = CG_ON() ? (s * 1.0) + 'px' /* Refrigerator Deluxe: Teko's cap-height spacing runs the lines together */ : (mhlCapRatio * s + 6) + 'px'; };
       apply(size);
       const tooBig = () => txt.offsetHeight > el.clientHeight || txt.scrollWidth > el.clientWidth
         || Math.round(txt.offsetHeight / parseFloat(el.style.lineHeight)) > 3;
@@ -15938,6 +16973,15 @@
     }
 
     async function mhlRenderWinner(w) {
+      if (document.body.classList.contains('proj-cg')) { /* Gladiators: name only, centred in the glass box */
+        const cgName = document.getElementById('mhl-cg-name');
+        const show = !!w;
+        ['mhl-cg-bar', 'mhl-cg-glass', 'mhl-cg-name'].forEach(id => { document.getElementById(id).style.visibility = show ? '' : 'hidden'; });
+        if (!w) return;
+        cgName.querySelector('.mhl-name-text').textContent = w.name;
+        await mhlFitName(cgName);
+        return;
+      }
       const card = document.getElementById('mhl-winner-back');
       if (!w) { card.style.display = 'none'; return; }
       const flagCode = String(w.region || '').toUpperCase();
@@ -15973,6 +17017,8 @@
       const dataPromise = mhlFetchWinner();
       await transitionTo('maphighlights');
       if (activeFeature !== 'maphighlights') return; /* superseded while awaiting transition */
+      const cgSrc = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
+      if (document.body.classList.contains('proj-cg') && !mhlBgVideo.src.endsWith(cgSrc)) mhlBgVideo.src = cgSrc;
       mhlBgVideo.currentTime = 0;
       mhlBgVideo.play().catch(() => {});
       mhlSponsorLoop.start();
@@ -15993,6 +17039,48 @@
       return new Promise(resolve => setTimeout(() => {
         mhlPage.classList.remove('mhl-on');
         mhlBgVideo.pause();
+        resolve();
+      }, 420));
+    }
+
+
+    /* ════════════════════════════════════════════════
+       POST MAP SCENE (Community Gladiators) — built like Map Highlights.
+    ════════════════════════════════════════════════ */
+    const pmsPage = document.getElementById('post-map-scene-page');
+    const pmsBgVideo = document.getElementById('pms-bg-video');
+    async function pmsRenderWinner(w) {
+      if (activeFeature !== 'postmapscene') return;
+      const el = document.getElementById('pms-name');
+      ['pms-bar', 'pms-glass', 'pms-name'].forEach(id => { document.getElementById(id).style.visibility = w ? '' : 'hidden'; });
+      if (!w) return;
+      el.querySelector('.mhl-name-text').textContent = w.name;
+      await mhlFitName(el);
+    }
+    const pmsLivePoll = rnkMakeLivePoll(mhlFetchWinner, pmsRenderWinner, 'postmapscene');
+
+    async function showPostMapScene() {
+      const dataPromise = mhlFetchWinner();
+      await transitionTo('postmapscene');
+      if (activeFeature !== 'postmapscene') return;
+      pmsBgVideo.currentTime = 0;
+      pmsBgVideo.play().catch(() => {});
+      pmsPage.classList.add('pms-on');
+      void pmsPage.offsetWidth;
+      pmsPage.classList.add('pms-visible');
+      const winner = await dataPromise;
+      if (activeFeature !== 'postmapscene') return;
+      await pmsRenderWinner(winner);
+      pmsLivePoll.start(winner);
+    }
+
+    function hidePostMapScene() {
+      activeFeature = null;
+      pmsLivePoll.stop();
+      pmsPage.classList.remove('pms-visible');
+      return new Promise(resolve => setTimeout(() => {
+        pmsPage.classList.remove('pms-on');
+        pmsBgVideo.pause();
         resolve();
       }, 420));
     }
@@ -16405,6 +17493,7 @@
           if      (scene.activeFeature === 'items')    showPostgameItems();
           else if (scene.activeFeature === 'postqualified') showPostQualifiedScene();
           else if (scene.activeFeature === 'maphighlights') showMapHighlightsScene();
+          else if (scene.activeFeature === 'postmapscene') showPostMapScene();
           else if (scene.activeFeature === 'waiting')  showWaitingScreen();
           else if (scene.activeFeature === 'timer')    showWaitingTimer();
           else if (scene.activeFeature === 'hexagon')  showTeamHexagon();
@@ -16436,6 +17525,9 @@
           else if (scene.activeFeature === 'qualteamelims') showQualTeamElimsScene();
           else if (scene.activeFeature === 'tournamentschedule') showTournamentScheduleScene();
           else if (scene.activeFeature === 'prizepool') showPrizePoolScene();
+          else if (scene.activeFeature === 'todaysmap') showTodaysMapScene();
+          else if (scene.activeFeature === 'endslate') showEndSlateScene();
+          else if (scene.activeFeature === 'tournamentformat') showTournamentFormatScene();
           else if (scene.activeFeature === 'zonebounty') showZoneBountyScene();
           else if (scene.activeFeature === 'zownedpoints') showZownedPointsScene();
           else if (scene.activeFeature === 'pointssystem') showPointsSystemScene();
@@ -16505,6 +17597,9 @@
         if (feature === 'qualteamelims') showQualTeamElimsScene();
         if (feature === 'tournamentschedule') showTournamentScheduleScene();
         if (feature === 'prizepool') showPrizePoolScene();
+        if (feature === 'todaysmap') showTodaysMapScene();
+        if (feature === 'endslate') showEndSlateScene();
+        if (feature === 'tournamentformat') showTournamentFormatScene();
         if (feature === 'zonebounty') showZoneBountyScene();
         if (feature === 'zownedpoints') showZownedPointsScene();
         if (feature === 'pointssystem') showPointsSystemScene();
@@ -16524,13 +17619,14 @@
         if (feature === 'tomorrow') showTomorrowSchedule();
         if (feature === 'postqualified') showPostQualifiedScene();
         if (feature === 'maphighlights') showMapHighlightsScene();
+        if (feature === 'postmapscene') showPostMapScene();
       }
     }
 
     window.previewTrigger = function(event, action) {
       document.querySelectorAll('.dbg-btn.preview').forEach(b => b.classList.remove('active'));
       if (action === 'show') {
-        const btnMap = { team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp' };
+        const btnMap = { team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp' };
         const btn = document.getElementById(btnMap[event]);
         if (btn) btn.classList.add('active');
       }
@@ -16566,6 +17662,9 @@
         if (event === 'qual_team_elims') showQualTeamElimsScene();
         if (event === 'tournament_schedule') showTournamentScheduleScene();
         if (event === 'prize_pool') showPrizePoolScene();
+        if (event === 'todays_map') showTodaysMapScene();
+        if (event === 'end_slate') showEndSlateScene();
+        if (event === 'tournament_format') showTournamentFormatScene();
         if (event === 'zone_bounty') showZoneBountyScene();
         if (event === 'zowned_points') showZownedPointsScene();
         if (event === 'points_system') showPointsSystemScene();
@@ -16585,6 +17684,7 @@
         if (event === 'post_items')    showPostgameItems();
         if (event === 'post_qualified') showPostQualifiedScene();
         if (event === 'map_highlights') showMapHighlightsScene();
+        if (event === 'post_map_scene') showPostMapScene();
         if (event === 'credits')       showCreditsScene();
         if (event === 'matchboard')    showMatchBoard();
         if (event === 'middleboard')   showMiddleBoard();

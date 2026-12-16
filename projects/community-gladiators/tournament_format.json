@@ -1,0 +1,75 @@
+{
+  "_readme": "Text for the Tournament Format scene. 'mp' = Multiplayer (Match Board mode 5v5), 'br' = Battle Royale. Each card: head, num (big number), unit, and up to 4 centered lines (first line bold). Edit and re-show the scene - no restart needed.",
+  "mp": {
+    "title": "MULTIPLAYER (TEAM)",
+    "cards": [
+      {
+        "head": "QUALIFIERS",
+        "num": "00",
+        "unit": "TEAMS",
+        "lines": [
+          "00 TEAMS",
+          "WILL PROCEED",
+          "TO THE GROUP STAGE"
+        ]
+      },
+      {
+        "head": "GROUP STAGE",
+        "num": "00",
+        "unit": "TEAMS",
+        "lines": [
+          "00 TEAMS",
+          "WILL PROCEED",
+          "TO THE PLAYOFFS"
+        ]
+      },
+      {
+        "head": "PLAYOFFS",
+        "num": "00",
+        "unit": "TEAMS",
+        "lines": [
+          "DOUBLE ELIMINATION",
+          "ALL THE MATCHES WITHIN THE PLAYOFFS",
+          "EXCEPT GRAND FINALS, WILL BE PLAYED ON",
+          "BEST-OF-THREE SERIES."
+        ]
+      }
+    ]
+  },
+  "br": {
+    "title": "BATTLE ROYALE (SQUAD)",
+    "cards": [
+      {
+        "head": "QUALIFIERS",
+        "num": "00",
+        "unit": "TEAMS",
+        "lines": [
+          "00 TEAMS",
+          "WILL PROCEED",
+          "TO THE GROUP STAGE"
+        ]
+      },
+      {
+        "head": "GROUP STAGE",
+        "num": "00",
+        "unit": "TEAMS",
+        "lines": [
+          "00 TEAMS",
+          "WILL PROCEED",
+          "TO THE PLAYOFFS"
+        ]
+      },
+      {
+        "head": "PLAYOFFS",
+        "num": "00",
+        "unit": "TEAMS",
+        "lines": [
+          "DOUBLE ELIMINATION",
+          "ALL THE MATCHES WITHIN THE PLAYOFFS",
+          "EXCEPT GRAND FINALS, WILL BE PLAYED ON",
+          "BEST-OF-THREE SERIES."
+        ]
+      }
+    ]
+  }
+}

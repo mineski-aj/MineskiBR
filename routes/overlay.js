@@ -687,6 +687,48 @@ router.get('/overlay/zowned_points/hide', (req, res) => {
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
 
+// GET /overlay/end_slate/show — End Slate closing screen (standalone, no shared header)
+router.get('/overlay/end_slate/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'endslate';
+  state.overlayClients.forEach(c => { try { c.write('event: end_slate\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/end_slate/hide
+router.get('/overlay/end_slate/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: end_slate\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
+// GET /overlay/todays_map/show — Today's Map (Community Gladiators 5v5; standalone, no shared header)
+router.get('/overlay/todays_map/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'todaysmap';
+  state.overlayClients.forEach(c => { try { c.write('event: todays_map\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/todays_map/hide
+router.get('/overlay/todays_map/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: todays_map\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
+// GET /overlay/tournament_format/show — standalone Tournament Format scene (no shared header)
+router.get('/overlay/tournament_format/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'tournamentformat';
+  state.overlayClients.forEach(c => { try { c.write('event: tournament_format\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/tournament_format/hide
+router.get('/overlay/tournament_format/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: tournament_format\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
 // GET /overlay/zone_bounty/show — standalone Zone Bounty explainer (no shared header)
 router.get('/overlay/zone_bounty/show', (req, res) => {
   state.fullscreenScene.activeFeature = 'zonebounty';
@@ -804,6 +846,20 @@ router.get('/overlay/map_highlights/show', (req, res) => {
 router.get('/overlay/map_highlights/hide', (req, res) => {
   state.fullscreenScene.activeFeature = null;
   state.overlayClients.forEach(c => { try { c.write('event: map_highlights\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
+// GET /overlay/post_map_scene/show — Community Gladiators "Post Map Scene" (built like map_highlights: plain scene, no board state).
+router.get('/overlay/post_map_scene/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'postmapscene';
+  state.overlayClients.forEach(c => { try { c.write('event: post_map_scene\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/post_map_scene/hide
+router.get('/overlay/post_map_scene/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: post_map_scene\ndata: {"action":"hide"}\n\n'); } catch {} });
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
 
@@ -1105,6 +1161,17 @@ router.get('/overlay/lowerthird/timerbug/hide', (req, res) => {
   lowerThirdBroadcast({ action: 'hide', type: 'timerbug' });
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
+// EOD Highlights (LowerThirds.html) — Community Gladiators "End of Day Highlights" bar
+router.get('/overlay/lowerthird/eod/show', (req, res) => {
+  state.checkOverlays.lowerthird_eod = true;
+  lowerThirdBroadcast({ action: 'show', type: 'eod' });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+router.get('/overlay/lowerthird/eod/hide', (req, res) => {
+  state.checkOverlays.lowerthird_eod = false;
+  lowerThirdBroadcast({ action: 'hide', type: 'eod' });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
 // Team Name Tag (LowerThirds.html) — one show/hide route pair per Grand Finals squad
 // (lib/ledIntro.js list). Same 'lowerthird' SSE event, type 'teamtag' + the squad's name.
 // Showing another squad while one is up makes the page play OUT then IN (swap).
@@ -1138,6 +1205,7 @@ router.get('/overlay/lowerthird/hideall', (req, res) => {
   state.checkOverlays.lowerthird_player_h2h = false;
   state.checkOverlays.lowerthird_team_h2h = false;
   state.checkOverlays.lowerthird_timerbug = false;
+  state.checkOverlays.lowerthird_eod = false;
   teamTagActive = null;
   lowerThirdBroadcast({ action: 'hideall' });
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hideall" });

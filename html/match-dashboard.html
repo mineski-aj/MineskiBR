@@ -840,7 +840,7 @@
     fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.active === 'community-gladiators') {
         isCGProject = true;
-        document.getElementById('mode-field').style.display = '';
+        /* the Mode switch now lives in the main dashboard header (dashboard.html #mode-switch); this field stays hidden but keeps driving push() */
         loadV5Teams();
         applyModeUi();
       }
