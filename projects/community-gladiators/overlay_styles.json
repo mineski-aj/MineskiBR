@@ -19,5 +19,73 @@
       "height": "29px",
       "fontSize": "24px"
     }
+  },
+  "fullscreen": {
+    "#bg-video": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#rnk-bg-video": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#wtvc-bg-video": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#wt-bg-video": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#mhl-bg-video": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#wt-season": {
+      "display": "block",
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/season.png"
+    },
+    "#wt-bg-art": {
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/chars.png"
+    },
+    "#wt-plate": {
+      "display": "block",
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/plate.png"
+    },
+    "#wt-codm-logo": {
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/title.png",
+      "left": "0px",
+      "top": "0px",
+      "width": "1920px",
+      "height": "1080px"
+    },
+    "#wt-label": {
+      "display": "block",
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/label.png"
+    },
+    "#wt-footer": {
+      "display": "block",
+      "asset": "/projects/community-gladiators/assets/Waiting%20Timer/footer.png"
+    },
+    "#wt-timer-value": {
+      "left": "1390px",
+      "top": "744px",
+      "width": "318px",
+      "height": "76px",
+      "--wt-glyph-dir": "/projects/community-gladiators/assets/Waiting%20Timer/glyphs/"
+    },
+    "#wt-sponsorbox": {
+      "left": "0px",
+      "top": "898px"
+    }
+  },
+  "ledoverlay": {
+    "#led-bg": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#li-bg": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#lc-bg": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#fm-bg": {
+      "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    }
   }
 }

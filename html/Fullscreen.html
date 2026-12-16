@@ -39,6 +39,11 @@
        base64-inlined like the faces above) since it's only used in one
        small element, same lightweight url()-based @font-face ingame.css
        already uses for this same family. */
+    /* Penumbra Serif Std — Community Gladiators Winter Cup (CG S3) title face. */
+    @font-face { font-family: 'Penumbra Serif'; font-weight: 300; font-display: block; src: url('/fonts/PenumbraSerifStd-Light.otf') format('opentype'); }
+    @font-face { font-family: 'Penumbra Serif'; font-weight: 400; font-display: block; src: url('/fonts/PenumbraSerifStd-Regular.otf') format('opentype'); }
+    @font-face { font-family: 'Penumbra Serif'; font-weight: 600; font-display: block; src: url('/fonts/PenumbraSerifStd-Semibold.otf') format('opentype'); }
+    @font-face { font-family: 'Penumbra Serif'; font-weight: 700; font-display: block; src: url('/fonts/PenumbraSerifStd-Bold.otf') format('opentype'); }
     @font-face { font-family: 'Teko'; font-weight: 700; font-display: block; src: url('/fonts/Teko-Bold.ttf') format('truetype'); }
     @font-face { font-family: 'Teko'; font-weight: 500; font-display: block; src: url('/fonts/Teko-Medium.ttf') format('truetype'); }
     @font-face { font-family: 'Teko'; font-weight: 400; font-display: block; src: url('/fonts/Teko-Regular.ttf') format('truetype'); }
@@ -670,6 +675,20 @@
       color: #0a0a0a; text-transform: uppercase; word-break: break-word;
     }
     #wt-sponsorbox-loop { position: absolute; left: 56px; top: 59px; width: 319px; height: 112px; overflow: hidden; }
+    /* Per-project extras (Community Gladiators Winter Cup): hidden by default
+       so other projects (GBRC26) are unaffected — a project turns each one on
+       via overlay_styles.json ("display":"block" + "asset"). Stack order:
+       season text < characters (#wt-bg-art) < plate < logo/title < label/timer < footer. */
+    #wt-season, #wt-plate, #wt-label, #wt-footer {
+      display: none;
+      position: absolute;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    #wt-season { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1; }
+    #wt-plate  { left: 1390px; top: 691px; width: 318px; height: 159px; z-index: 1; }
+    #wt-label  { left: 1484px; top: 707px; width: 130px; height: 27px; z-index: 2; }
+    #wt-footer { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2; }
     #wt-timer-value {
       position: absolute;
       left: 23px; top: 17px;
@@ -697,6 +716,8 @@
       display: inline-block;
       text-align: center;
     }
+    #wt-timer-value.wt-glyphs { font-size: 0 !important; }
+    #wt-timer-value .wt-glyph { height: 92px; width: auto; margin: 0 -1.5px; display: block; }
     #wt-timer-value .wt-timer-digit { width: 0.51em; }
     #wt-timer-value .wt-timer-colon { width: 0.26em; }
     /* Global sponsor box/loop kill switch (Settings page's "Sponsor
@@ -5986,9 +6007,13 @@
     </div>
     <div id="waiting-timer-page">
       <video id="wt-bg-video" src="/assets/gbrc_loopbg_waiting.webm" loop muted playsinline></video>
+      <img id="wt-season" alt="">
       <img id="wt-bg-art" src="/assets/Waiting Timer/waiting_background.png" alt="">
+      <img id="wt-plate" alt="">
       <img id="wt-codm-logo" src="/assets/Waiting Timer/codm_yellow.png" alt="">
+      <img id="wt-label" alt="">
       <div id="wt-timer-value"></div>
+      <img id="wt-footer" alt="">
       <div id="wt-sponsorbox" data-sponsorbox>
         <img class="wl-sponsor-bg" src="/assets/sponsorbox/sponsorbox.png" alt="">
         <div id="wt-sponsorbox-label"></div>
@@ -9306,6 +9331,21 @@
         : Math.max(0, (t && t.remaining) || 0);
       const m = Math.floor(remain / 60), s = remain % 60;
       const str = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      /* A project can supply pre-rendered glyph images instead of a font by
+         setting the CSS custom property --wt-glyph-dir (overlay_styles.json) to
+         a folder holding g_0.png..g_9.png + g_colon.png. */
+      const glyphDir = getComputedStyle(el).getPropertyValue('--wt-glyph-dir').trim();
+      const key = glyphDir + '|' + str;
+      if (el.dataset.wtKey === key) return;
+      el.dataset.wtKey = key;
+      if (glyphDir) {
+        el.classList.add('wt-glyphs');
+        el.innerHTML = str.split('').map(ch =>
+          `<img class="wt-glyph" src="${glyphDir}g_${ch === ':' ? 'colon' : ch}.png" alt="">`
+        ).join('');
+        return;
+      }
+      el.classList.remove('wt-glyphs');
       el.innerHTML = str.split('').map(ch =>
         `<span class="${ch === ':' ? 'wt-timer-colon' : 'wt-timer-digit'}">${ch}</span>`
       ).join('');

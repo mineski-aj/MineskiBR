@@ -1332,6 +1332,11 @@ fetch('/api/overlay-styles?file=ledoverlay', { cache: 'no-store' }).then(r => r.
   const css = Object.keys(styles).map(sel => sel + '{' + Object.keys(styles[sel]).filter(p => p !== 'asset')
     .map(p => (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + ' !important').join(';') + '}').join('\n');
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  /* `asset` = per-project uploaded image/video replacement (src can't be set via CSS). */
+  Object.keys(styles).forEach(sel => {
+    if (styles[sel].asset === undefined) return;
+    document.querySelectorAll(sel).forEach(el => { if (el.tagName === 'IMG' || el.tagName === 'VIDEO') el.src = styles[sel].asset; });
+  });
 }).catch(() => {});
 
 /* Live pages reload when the Edit tab saves; the preview/edit frame doesn't. */
