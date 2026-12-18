@@ -203,6 +203,14 @@
       <label class="field-label" for="ph-headline">Headline</label>
       <textarea id="ph-headline" name="ph_headline" rows="2" placeholder="Enter PH headline…"></textarea>
     </div>
+    <div class="field">
+      <label class="field-label" for="ph-chmode">Casters scene ribbon</label>
+      <select id="ph-chmode" name="ch_mode">
+        <option value="AUTO">Auto (follow Match Board mode)</option>
+        <option value="BR">BATTLE ROYALE</option>
+        <option value="MP">MULTIPLAYER</option>
+      </select>
+    </div>
   </div>
 
   <!-- Map MVP Panel — who the Map MVP scene (Fullscreen) features -->
@@ -240,13 +248,14 @@
 </div>
 
 <script>
-  const FIELDS = ['ph_ticker', 'ph_headline'];
+  const FIELDS = ['ph_ticker', 'ph_headline', 'ch_mode'];
   const ID_MAP  = {
     ph_ticker:   'ph-ticker',
     ph_headline: 'ph-headline',
+    ch_mode:     'ph-chmode',
   };
   const PANELS = {
-    ph: { fields: ['ph_ticker', 'ph_headline'], statusId: 'ph-status', btnId: 'ph-save-btn' },
+    ph: { fields: ['ph_ticker', 'ph_headline', 'ch_mode'], statusId: 'ph-status', btnId: 'ph-save-btn' },
   };
 
   // Last-known-saved value per field. A panel's own save only ever overwrites
@@ -265,7 +274,7 @@
       const r = await fetch('/api/dynamic-content', { cache: 'no-store' });
       const d = await r.json();
       FIELDS.forEach(k => {
-        committed[k] = d[k] || '';
+        committed[k] = d[k] || (k === 'ch_mode' ? 'AUTO' : '');
         const el = document.getElementById(ID_MAP[k]);
         if (el) el.value = committed[k];
       });

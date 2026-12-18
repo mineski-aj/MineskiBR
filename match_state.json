@@ -62,8 +62,8 @@
     "None"
   ],
   "casters": [
-    "Rockhart",
-    "Brigida",
+    "PICA",
+    "BLACKENBLUE",
     "Santie"
   ],
   "todayMatches": [
@@ -278,7 +278,7 @@
       "winner": ""
     }
   ],
-  "mode": "BR",
+  "mode": "5v5",
   "games": [
     {
       "mode": "Hardpoint",

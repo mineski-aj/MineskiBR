@@ -1816,6 +1816,7 @@
     prize_pool:        'prizepool',
     end_slate:         'endslate',
     todays_map:        'todaysmap',
+    caster_headliner:  'casterheadliner',
     tournament_format: 'tournamentformat',
     zone_bounty:       'zonebounty',
     zowned_points:     'zownedpoints',
@@ -1845,7 +1846,7 @@
     groupa: 'Group A', groupb: 'Group B', groupc: 'Group C', groupd: 'Group D', dangerzone: 'Danger Zone',
     qualifiedteams1: 'Qualified Teams 1', qualifiedteams2: 'Qualified Teams 2',
     averageplacement: 'Average Placement', mapplacementavg: 'Map Placement AVG', playerh2h: 'Player H2H', teamh2h: 'Team H2H', zownedrate: 'Zowned Rate', maprotation: 'Map Rotation', elimsmap: 'Eliminations/Map', elimleaders: 'Total Elim Leaders', groupelimleaders: 'Group Elim Leaders', teammapelims: 'Team Map Elims', pointcontribution: 'Point Contribution', teampointpct: 'Team Point Percent', qualelimleaders: 'Qualifier Elim Leaders', totalteamelims: 'Total Team Elims', groupteamelims: 'Group Team Elims', qualteamelims: 'Qualifier Team Elims', playoffselimleaders: 'Playoffs Elim Leaders', playoffsteamelims: 'Playoffs Team Elims',
-    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', mapmvp: 'Map MVP',
+    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', casterheadliner: 'Casters + Headliner', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', mapmvp: 'Map MVP',
     postqualified: 'Post Qualified', maphighlights: 'Map Highlights', postmapscene: 'Post Map Scene',
   };
 
@@ -2244,6 +2245,7 @@
         { name: 'Prize Pool', show: '/overlay/prize_pool/show', hide: '/overlay/prize_pool/hide' },
         { name: 'End Slate', show: '/overlay/end_slate/show', hide: '/overlay/end_slate/hide' },
         { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' },
+        { name: 'Casters + Headliner', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide' },
         { name: 'Tournament Format', show: '/overlay/tournament_format/show', hide: '/overlay/tournament_format/hide' },
         { name: 'Zone Bounty', show: '/overlay/zone_bounty/show', hide: '/overlay/zone_bounty/hide' },
         { name: 'Zowned Points', show: '/overlay/zowned_points/show', hide: '/overlay/zowned_points/hide' },
@@ -4194,6 +4196,36 @@
     { group: 'Match Row Text', id: '.tsm-score-l, .tsm-score-r',     name: 'Score Size'       },
   ];
 
+
+  /* ── Casters + Headliner (Fullscreen.html) — Community Gladiators scene; every piece independently editable ── */
+  var CH_DEFAULTS = {
+    '#ch-card-l':   { left: 21,   top: 29,  width: 682,  height: 802 },
+    '#ch-card-r':   { left: 1206, top: 29,  width: 682,  height: 802 },
+    '#ch-name-l':   { left: 64,   top: 698, width: 600,  height: 55, fontSize: 74.9 },
+    '#ch-handle-l': { left: 164,  top: 759, width: 400,  height: 26, fontSize: 26 },
+    '#ch-name-r':   { left: 1249, top: 698, width: 600,  height: 55, fontSize: 74.9 },
+    '#ch-handle-r': { left: 1349, top: 759, width: 400,  height: 26, fontSize: 26 },
+    '#ch-logo':     { left: 728,  top: 208, width: 464,  height: 424 },
+    '#ch-ribbon':   { left: 780,  top: 654, width: 361,  height: 32 },
+    '#ch-mode':     { left: 780,  top: 654, width: 361,  height: 32, fontSize: 34 },
+    '#ch-bar':      { left: 21,   top: 822, width: 1866, height: 255 },
+    '#ch-headline': { left: 64,   top: 886, width: 1740, height: 76, fontSize: 104.8 },
+    '#ch-ticker':   { left: 67,   top: 995, width: 1773, height: 44 },
+  };
+  var CH_ELEMENTS = [
+    { group: 'Left Caster Frame',  id: '#ch-card-l',   name: 'Left Caster · frame (camera window)' },
+    { group: 'Left Caster Name',   id: '#ch-name-l',   name: 'Left Caster · name' },
+    { group: 'Left Caster Handle', id: '#ch-handle-l', name: 'Left Caster · handle' },
+    { group: 'Right Caster Frame', id: '#ch-card-r',   name: 'Right Caster · frame (camera window)' },
+    { group: 'Right Caster Name',  id: '#ch-name-r',   name: 'Right Caster · name' },
+    { group: 'Right Caster Handle',id: '#ch-handle-r', name: 'Right Caster · handle' },
+    { group: 'Center Logo',        id: '#ch-logo',     name: 'Center Logo + Title' },
+    { group: 'Mode Ribbon',        id: '#ch-ribbon',   name: 'Mode Ribbon' },
+    { group: 'Mode Label',         id: '#ch-mode',     name: 'Mode Label' },
+    { group: 'Headliner Bar',      id: '#ch-bar',      name: 'Headline + Ticker Bar' },
+    { group: 'Headline',           id: '#ch-headline', name: 'Headline Text' },
+    { group: 'Ticker',             id: '#ch-ticker',   name: 'Ticker (scrolling text)' },
+  ];
 
   /* ── Tournament Format (Fullscreen.html) — Community Gladiators scene; every piece independently editable ── */
   var TF_DEFAULTS = {
@@ -6954,6 +6986,15 @@
       elements:    TDM_ELEMENTS,
       defaults:    TDM_DEFAULTS,
       showFn:      'showTodaysMapScene',
+    },
+    fullscreen_casterheadliner: {
+      label:       'Casters + Headliner · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_casterheadliner',
+      elements:    CH_ELEMENTS,
+      defaults:    CH_DEFAULTS,
+      showFn:      'showCasterHeadlinerScene',
     },
     fullscreen_tournamentformat: {
       label:       'Tournament Format · Fullscreen',

@@ -715,6 +715,20 @@ router.get('/overlay/todays_map/hide', (req, res) => {
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
 
+// GET /overlay/caster_headliner/show — Casters + Headliner (Community Gladiators; standalone, no shared header)
+router.get('/overlay/caster_headliner/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'casterheadliner';
+  state.overlayClients.forEach(c => { try { c.write('event: caster_headliner\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/caster_headliner/hide
+router.get('/overlay/caster_headliner/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: caster_headliner\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
 // GET /overlay/tournament_format/show — standalone Tournament Format scene (no shared header)
 router.get('/overlay/tournament_format/show', (req, res) => {
   state.fullscreenScene.activeFeature = 'tournamentformat';

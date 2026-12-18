@@ -3197,6 +3197,41 @@
     #es-t1 { left: 1255px; top: 688px; width: 600px; height: 84px; font-weight: 700; font-size: 100px; }
     #es-t2 { left: 1255px; top: 770px; width: 600px; height: 120px; font-weight: 900; font-size: 150px; }
 
+    /* ── CASTERS + HEADLINER (Community Gladiators) — two caster camera frames (transparent windows),
+       logo lockup, and a headline + scrolling ticker bar. Art comes from the project's overlay_styles "asset" overrides. ── */
+    #caster-headliner-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #071838;
+    }
+    #caster-headliner-page.ch-on { display: block; }
+    #caster-headliner-page.ch-visible { opacity: 1; }
+    #caster-headliner-page > * { position: absolute; box-sizing: border-box; }
+    #caster-headliner-page img { pointer-events: none; }
+    #ch-card-l { left: 21px;   top: 29px; width: 682px; height: 802px; }
+    #ch-card-r { left: 1206px; top: 29px; width: 682px; height: 802px; }
+    #ch-logo   { left: 728px; top: 208px; width: 464px; height: 424px; }
+    #ch-ribbon { left: 780px; top: 654px; width: 361px; height: 32px; }
+    #ch-bar    { left: 21px;  top: 822px; width: 1866px; height: 255px; }
+    #caster-headliner-page .ch-t {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      line-height: 1; white-space: nowrap; overflow: hidden;
+    }
+    #caster-headliner-page .ch-t span { display: block; transform: translateY(.06em); }
+    #ch-name-l, #ch-name-r { top: 698px; width: 600px; height: 55px; font-size: 74.9px; font-weight: 900; }
+    #ch-name-l { left: 64px; } #ch-name-r { left: 1249px; }
+    #ch-handle-l, #ch-handle-r { top: 759px; width: 400px; height: 26px; font-size: 26px; font-weight: 500; }
+    #ch-handle-l { left: 164px; } #ch-handle-r { left: 1349px; }
+    #ch-mode { left: 780px; top: 654px; width: 361px; height: 32px; font-size: 34px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+    #ch-headline { left: 64px; top: 886px; width: 1740px; height: 76px; font-size: 104.8px; font-weight: 900; justify-content: flex-start; text-align: left; }
+    #ch-ticker { left: 67px; top: 995px; width: 1773px; height: 44px; overflow: hidden; }
+    #ch-ticker-track {
+      position: absolute; left: 0; top: 0; height: 44px; display: flex; align-items: center;
+      white-space: nowrap; font-size: 42.8px; font-weight: 500; line-height: 1; will-change: transform;
+    }
+    #ch-ticker-track span { display: block; padding-right: 120px; transform: translateY(.06em); }
+
     #tournament-format-page {
       position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
       display: none; overflow: hidden; background: transparent;
@@ -6241,6 +6276,14 @@
       </div>
     </div>
     <div class="feature-card">
+      <div class="feature-card-label">Casters + Headliner</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showCasterHeadlinerScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideCasterHeadlinerScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-casterheadliner" onclick="toggleLocalPreview('casterheadliner', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
       <div class="feature-card-label">Tournament Format</div>
       <div class="feature-card-btns">
         <button class="dbg-btn show" onclick="showTournamentFormatScene()">▶ SHOW</button>
@@ -7730,6 +7773,20 @@
       <div id="es-t2" class="es-t"><span>WATCHING!</span></div>
       <img id="es-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
     </div>
+    <div id="caster-headliner-page">
+      <img id="ch-card-l" alt="">
+      <img id="ch-card-r" alt="">
+      <div id="ch-name-l" class="ch-t"><span></span></div>
+      <div id="ch-handle-l" class="ch-t"><span></span></div>
+      <div id="ch-name-r" class="ch-t"><span></span></div>
+      <div id="ch-handle-r" class="ch-t"><span></span></div>
+      <img id="ch-logo" alt="">
+      <img id="ch-ribbon" alt="">
+      <div id="ch-mode" class="ch-t"><span></span></div>
+      <img id="ch-bar" alt="">
+      <div id="ch-headline" class="ch-t"><span></span></div>
+      <div id="ch-ticker"><div id="ch-ticker-track"></div></div>
+    </div>
     <div id="tournament-format-page">
       <img id="tf-base" alt="">
       <div id="tf-title" class="tf-t"></div>
@@ -8789,6 +8846,14 @@
         if (msg.action === 'show') {
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showEndSlateScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('caster_headliner', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showCasterHeadlinerScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
       });
 
@@ -14128,6 +14193,102 @@
       tfPage.classList.add('tf-visible');
     }
 
+    /* ════════════════════════════════════════════════
+       CASTERS + HEADLINER — standalone scene (not in RANK/POST_FEATURES; shared #bg-video underneath).
+       Caster names = Match Board casters[0]/[1] (None → text hidden, frame stays as a camera window).
+       Handle = "@" + name without spaces. Mode label from Match Board mode (BR | 5v5).
+       Headline + ticker text = Dynamic tab (/api/dynamic-content ph_headline / ph_ticker), fetched fresh each show.
+    ════════════════════════════════════════════════ */
+    const chPage = document.getElementById('caster-headliner-page');
+    let chTickerAnim = null;
+
+    function chFit(el, maxSize, minSize) {
+      el.style.fontSize = maxSize + 'px';
+      let s = maxSize;
+      while (el.scrollWidth > el.clientWidth + 1 && s > minSize) { s -= 2; el.style.fontSize = s + 'px'; }
+    }
+    function chSet(id, text) {
+      const el = document.getElementById(id);
+      el.firstElementChild.textContent = text || '';
+      el.style.visibility = text ? 'visible' : 'hidden';
+    }
+    async function chLoad() {
+      const [ms, dc] = await Promise.all([
+        fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch(buildUrl('/api/dynamic-content'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      ]);
+      return { ms: ms || {}, dc: dc || {} };
+    }
+    function chApply(d) {
+      const casters = Array.isArray(d.ms.casters) ? d.ms.casters : [];
+      ['l', 'r'].forEach((side, i) => {
+        const n = String(casters[i] || '').trim();
+        const ok = n && n.toLowerCase() !== 'none';
+        chSet('ch-name-' + side, ok ? n.toUpperCase() : '');
+        chSet('ch-handle-' + side, ok ? '@' + n.replace(/\s+/g, '').toUpperCase() : '');
+      });
+      const cm = d.dc.ch_mode === 'BR' || d.dc.ch_mode === 'MP' ? d.dc.ch_mode : (String(d.ms.mode).toUpperCase() === 'BR' ? 'BR' : 'MP');
+      chSet('ch-mode', cm === 'BR' ? 'BATTLE ROYALE' : 'MULTIPLAYER');
+      chSet('ch-headline', String(d.dc.ph_headline || '').trim().toUpperCase());
+      chTickerText = String(d.dc.ph_ticker || '').replace(/\s+/g, ' ').trim().toUpperCase();
+    }
+    let chTickerText = '';
+    function chFitAll() {
+      /* both casters share one name size and one handle size (the smaller of the two fits) so they line up */
+      ['name', 'handle'].forEach(k => {
+        const els = ['l', 'r'].map(s => document.getElementById('ch-' + k + '-' + s));
+        const max = k === 'name' ? 74.9 : 26, min = k === 'name' ? 40 : 14;
+        els.forEach(el => chFit(el, max, min));
+        const sz = Math.min(...els.map(el => parseFloat(el.style.fontSize) || max));
+        els.forEach(el => { el.style.fontSize = sz + 'px'; });
+      });
+      chFit(document.getElementById('ch-headline'), 104.8, 50);
+      chFit(document.getElementById('ch-mode'), 34, 18);
+    }
+    function chStartTicker() {
+      const track = document.getElementById('ch-ticker-track');
+      if (chTickerAnim) { chTickerAnim.cancel(); chTickerAnim = null; }
+      track.innerHTML = '';
+      if (!chTickerText) return;
+      const probe = document.createElement('span'); probe.textContent = chTickerText; track.appendChild(probe);
+      const unit = probe.offsetWidth; /* text width + 120px gap (padding-right) */
+      if (!unit) return;
+      const copies = Math.max(2, Math.ceil(1773 / unit) + 1);
+      for (let i = 1; i < copies; i++) { const s = document.createElement('span'); s.textContent = chTickerText; track.appendChild(s); }
+      chTickerAnim = track.animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-unit) + 'px)' }],
+        { duration: unit / 110 * 1000, iterations: Infinity, easing: 'linear' }
+      );
+    }
+    async function showCasterHeadlinerScene() {
+      const dataPromise = chLoad();
+      await transitionTo('casterheadliner');
+      if (activeFeature !== 'casterheadliner') return; /* superseded mid-await */
+      chApply(await dataPromise);
+      showBgVideo();
+      chPage.classList.add('ch-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await Promise.all(['900', '700', '500'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"'))); } catch (e) {}
+      if (activeFeature !== 'casterheadliner') { chPage.classList.remove('ch-on'); return; }
+      chFitAll();
+      chStartTicker();
+      await preloadMedia(chPage.querySelectorAll('img'), 1500);
+      if (activeFeature !== 'casterheadliner') { chPage.classList.remove('ch-on'); return; }
+      void chPage.offsetWidth; /* force reflow so the opacity transition runs */
+      chPage.classList.add('ch-visible');
+    }
+    function hideCasterHeadlinerScene() {
+      activeFeature = null;
+      chPage.classList.remove('ch-visible');
+      return new Promise(resolve => {
+        setTimeout(() => {
+          chPage.classList.remove('ch-on');
+          if (chTickerAnim) { chTickerAnim.cancel(); chTickerAnim = null; }
+          hideBgVideo();
+          resolve();
+        }, 420);
+      });
+    }
+
     function hideTournamentFormatScene() {
       activeFeature = null;
       tfPage.classList.remove('tf-visible');
@@ -16602,6 +16763,7 @@
       if (prev === 'prizepool') return hidePrizePoolScene();
       if (prev === 'todaysmap') return hideTodaysMapScene();
       if (prev === 'endslate') return hideEndSlateScene();
+      if (prev === 'casterheadliner') return hideCasterHeadlinerScene();
       if (prev === 'tournamentformat') return hideTournamentFormatScene();
       if (prev === 'zonebounty') return hideZoneBountyScene();
       if (prev === 'zownedpoints') return hideZownedPointsScene();
@@ -17527,6 +17689,7 @@
           else if (scene.activeFeature === 'prizepool') showPrizePoolScene();
           else if (scene.activeFeature === 'todaysmap') showTodaysMapScene();
           else if (scene.activeFeature === 'endslate') showEndSlateScene();
+          else if (scene.activeFeature === 'casterheadliner') showCasterHeadlinerScene();
           else if (scene.activeFeature === 'tournamentformat') showTournamentFormatScene();
           else if (scene.activeFeature === 'zonebounty') showZoneBountyScene();
           else if (scene.activeFeature === 'zownedpoints') showZownedPointsScene();
@@ -17599,6 +17762,7 @@
         if (feature === 'prizepool') showPrizePoolScene();
         if (feature === 'todaysmap') showTodaysMapScene();
         if (feature === 'endslate') showEndSlateScene();
+        if (feature === 'casterheadliner') showCasterHeadlinerScene();
         if (feature === 'tournamentformat') showTournamentFormatScene();
         if (feature === 'zonebounty') showZoneBountyScene();
         if (feature === 'zownedpoints') showZownedPointsScene();
@@ -17664,6 +17828,7 @@
         if (event === 'prize_pool') showPrizePoolScene();
         if (event === 'todays_map') showTodaysMapScene();
         if (event === 'end_slate') showEndSlateScene();
+        if (event === 'caster_headliner') showCasterHeadlinerScene();
         if (event === 'tournament_format') showTournamentFormatScene();
         if (event === 'zone_bounty') showZoneBountyScene();
         if (event === 'zowned_points') showZownedPointsScene();

@@ -108,6 +108,21 @@
     },
     "#tdm-base": {
       "asset": "/projects/community-gladiators/assets/Scenes/mp_todaysmap_base.png"
+    },
+    "#ch-card-l": {
+      "asset": "/projects/community-gladiators/assets/Casters/card.png"
+    },
+    "#ch-card-r": {
+      "asset": "/projects/community-gladiators/assets/Casters/card.png"
+    },
+    "#ch-logo": {
+      "asset": "/projects/community-gladiators/assets/Casters/logo.png"
+    },
+    "#ch-ribbon": {
+      "asset": "/projects/community-gladiators/assets/Casters/ribbon.png"
+    },
+    "#ch-bar": {
+      "asset": "/projects/community-gladiators/assets/Casters/bar.png"
     }
   },
   "ledoverlay": {

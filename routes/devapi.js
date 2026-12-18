@@ -458,6 +458,7 @@ router.post('/api/dynamic-content', (req, res) => {
   const data = {
     ph_ticker:   String(b.ph_ticker   || ''),
     ph_headline: String(b.ph_headline || ''),
+    ch_mode:     ['BR', 'MP'].includes(b.ch_mode) ? b.ch_mode : 'AUTO',
   };
   fs.writeFileSync(DYNAMIC_FILE, JSON.stringify(data, null, 2));
   res.set('Cache-Control', 'no-store').json({ ok: true, data });
