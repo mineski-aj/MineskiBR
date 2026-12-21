@@ -3209,6 +3209,8 @@
     #caster-headliner-page.ch-visible { opacity: 1; }
     #caster-headliner-page > * { position: absolute; box-sizing: border-box; }
     #caster-headliner-page img { pointer-events: none; }
+    /* camera windows are real holes: the shared background loop is clipped out of them so a camera keyed in underneath shows through */
+    body:has(#caster-headliner-page.ch-on) #bg-video { clip-path: path(evenodd, "M0 0H1920V1080H0Z M60 70H666V804H60Z M1245 70H1851V804H1245Z"); }
     #ch-card-l { left: 21px;   top: 29px; width: 682px; height: 802px; }
     #ch-card-r { left: 1206px; top: 29px; width: 682px; height: 802px; }
     #ch-logo   { left: 728px; top: 208px; width: 464px; height: 424px; }
