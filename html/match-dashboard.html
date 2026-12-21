@@ -1163,7 +1163,7 @@
      the Tally sheet and the squads listed on each, read client-side from
      /tally/external (same snapshot every tally-driven overlay uses), so no
      server route is needed. Winner list = that tab's own squads. */
-  var GROUP_SHEET_RE = /^[A-D]\s*\+\s*[A-D]$/i;
+  var GROUP_SHEET_RE = /^(?:[A-D]\s*\+\s*[A-D]|group\s*[A-D]|solo\s*br\s*grand\s*finals|group\s*br\s*finals)$/i; /* GBRC "A + B" tabs + Community Gladiators tabs */
   var groupSheets = [];   /* [{ name, teams:[squad names] }] in sheet order */
   function sheetTeams(sheet) {
     var squadCol = 0, offset = 0;
