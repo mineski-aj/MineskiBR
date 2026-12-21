@@ -217,7 +217,7 @@
   function showApp()   { document.getElementById('login-wrap').style.display = 'none'; document.getElementById('app').classList.add('visible'); }
   function showLogin() { document.getElementById('login-wrap').style.display = ''; document.getElementById('app').classList.remove('visible'); }
 
-  if (token) tryAuth(token);
+  tryAuth(token || '');   /* empty dashboard_password = no login */
 
   document.getElementById('login-btn').addEventListener('click', function () { tryAuth(document.getElementById('pw-input').value.trim()); });
   document.getElementById('pw-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
@@ -234,7 +234,7 @@
           document.getElementById('login-err').textContent = '';
           loadConfig().then(showApp);
         } else {
-          document.getElementById('login-err').textContent = 'Incorrect password.';
+          document.getElementById('login-err').textContent = pw ? 'Incorrect password.' : '';
         }
       }).catch(function () { document.getElementById('login-err').textContent = 'Cannot reach server.'; });
   }

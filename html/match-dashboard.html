@@ -570,7 +570,7 @@
   function showApp()   { document.getElementById('login-wrap').style.display = 'none'; document.getElementById('app').classList.add('visible'); }
   function showLogin() { document.getElementById('login-wrap').style.display = ''; document.getElementById('app').classList.remove('visible'); }
 
-  if (token) tryAuth(token);
+  tryAuth(token || '');   /* empty dashboard_password = no login: this succeeds straight away */
 
   document.getElementById('login-btn').addEventListener('click', function () { tryAuth(document.getElementById('pw-input').value.trim()); });
   document.getElementById('pw-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
@@ -585,7 +585,7 @@
           document.getElementById('login-err').textContent = '';
           loadRoster().then(function () { showApp(); connectSSE(); startTimerTick(); startLiveStandingsPoll(); });
         } else {
-          document.getElementById('login-err').textContent = 'Incorrect password.';
+          document.getElementById('login-err').textContent = pw ? 'Incorrect password.' : '';
         }
       }).catch(function () { document.getElementById('login-err').textContent = 'Cannot reach server.'; });
   }
@@ -643,6 +643,63 @@
   function applyTallyLiveState(t) {
     var el = document.getElementById('pv-tally-sheet');
     if (el) el.textContent = (t && t.liveTallyTab) ? t.liveTallyTab : '—';
+    cgSyncStageFromTab(t && t.liveTallyTab);
+  }
+
+  /* Community Gladiators: Stage follows the selected Tally sheet.
+     Group A..D -> "Groupstage - A".."Groupstage - D"; the two finals tabs ->
+     "Grand Finals - Solo BR" / "Grand Finals - Group BR". The option is added
+     to the select on demand, and the new stage is pushed once (needs login). */
+  var CG_STAGES = ['Groupstage - A', 'Groupstage - B', 'Groupstage - C', 'Groupstage - D', 'Grand Finals - Solo BR', 'Grand Finals - Group BR'];
+  function cgFillStageOptions() {
+    var sel = document.getElementById('stage'), cur = localState.stage || sel.value;
+    sel.innerHTML = '';
+    CG_STAGES.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+    if (cur && CG_STAGES.indexOf(cur) === -1) { var o = document.createElement('option'); o.value = cur; o.textContent = cur; sel.appendChild(o); }
+    if (cur) sel.value = cur;
+  }
+  function cgStageForTab(tab) {
+    var t = String(tab || '').trim(), m;
+    if ((m = /^group\s+([a-d])$/i.exec(t))) return 'Groupstage - ' + m[1].toUpperCase();
+    if (/^solo\s+br\s+grand\s+finals$/i.test(t)) return 'Grand Finals - Solo BR';
+    if (/^group\s+br\s+finals$/i.test(t)) return 'Grand Finals - Group BR';
+    return null;
+  }
+  /* Auto-complete Today's Maps from the live sheet: each "Map N" header has its map-name cell
+     (sheet.mapNames). Count + names follow the sheet; Time/Group Match/Winner of existing rows are kept. */
+  var cgLiveTab = null;
+  function cgAutoMaps() {
+    if (!isCGProject || !token || !cgLiveTab) return;
+    fetch('/tally/external', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var sh = (d.sheets || []).filter(function (x) { return String(x.name).trim().toLowerCase() === String(cgLiveTab).trim().toLowerCase(); })[0];
+      var names = sh ? (sh.mapNames || []).map(function (m) { return m.name; }) : [];
+      if (!names.length || names.some(function (n) { return !n; })) return;
+      names.forEach(function (n) { if (BR_MAP_NAMES.indexOf(n) === -1) BR_MAP_NAMES.push(n); });
+      var old = localState.todayMaps || [];
+      var maps = names.map(function (n, i) { return Object.assign({ time: '', groupMatch: '', winner: '' }, old[i] || {}, { mapName: n }); });
+      if (JSON.stringify(maps) === JSON.stringify(old) && parseInt(localState.todayMapsCount, 10) === maps.length) return;
+      localState.todayMaps = maps; localState.todayMapsCount = maps.length;
+      var patch = { todayMaps: maps, todayMapsCount: maps.length };
+      if ((localState.match || 1) > maps.length) { localState.match = maps.length; patch.match = maps.length; }
+      push(patch);
+      renderAll();
+    }).catch(function () {});
+  }
+  setInterval(cgAutoMaps, 20000);
+  function cgSyncStageFromTab(tab) {
+    if (!isCGProject) return;
+    cgLiveTab = tab || null; cgAutoMaps();
+    var st = cgStageForTab(tab);
+    if (!st) return;
+    var sel = document.getElementById('stage');
+    if (![].some.call(sel.options, function (o) { return o.value === st; })) {
+      var o = document.createElement('option'); o.value = st; o.textContent = st; sel.appendChild(o);
+    }
+    sel.value = st;
+    if (localState.stage !== st && token) {
+      localState.stage = st;
+      push({ stage: st });
+    }
   }
 
   /* "Teams & Series Score" panel — Team / Region / Total Score for whichever
@@ -707,7 +764,9 @@
 
   function renderAll() {
     var s = localState;
-    document.getElementById('stage').value  = s.stage  || 'Qualifiers';
+    (function () { var sel = document.getElementById('stage'), v = s.stage || 'Qualifiers';
+      if (![].some.call(sel.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); }
+      sel.value = v; })();
     document.getElementById('mode').value   = s.mode   || '5v5';
     applyModeUi();
     var cb = document.getElementById('official-cb');
@@ -840,6 +899,7 @@
     fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.active === 'community-gladiators') {
         isCGProject = true;
+        cgFillStageOptions();
         /* the Mode switch now lives in the main dashboard header (dashboard.html #mode-switch); this field stays hidden but keeps driving push() */
         loadV5Teams();
         applyModeUi();

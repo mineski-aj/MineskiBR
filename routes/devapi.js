@@ -123,7 +123,7 @@ router.get('/api/sponsors-config', (req, res) => {
 router.post('/api/sponsors-config', (req, res) => {
   const body  = req.body || {};
   const token = body.token;
-  if (!token || token !== getDashboardPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getDashboardPassword() && (!token || token !== getDashboardPassword())) return res.status(401).json({ error: 'Unauthorized' });
   const data = body.data;
   if (!data || !Array.isArray(data.categories)) {
     return res.status(400).json({ error: 'Payload must include a categories array' });
@@ -583,7 +583,7 @@ router.get('/api/seat-arrangement', (req, res) => {
 router.post('/api/seat-arrangement', (req, res) => {
   const body = req.body || {};
   const token = body.token || req.headers['x-dashboard-token'];
-  if (!token || token !== getDashboardPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getDashboardPassword() && (!token || token !== getDashboardPassword())) return res.status(401).json({ error: 'Unauthorized' });
   if (!seatArrangement.isValidPerm(body.camp1) || !seatArrangement.isValidPerm(body.camp2)) {
     return res.status(400).json({ error: 'camp1/camp2 must each be a permutation of [1,2,3,4,5]' });
   }

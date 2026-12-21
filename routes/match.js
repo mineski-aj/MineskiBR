@@ -18,7 +18,7 @@ function getPassword() {
 function auth(req, res, next) {
   var body  = req.body || {};
   var token = body.token || req.headers['x-dashboard-token'];
-  if (!token || token !== getPassword()) {
+  if (getPassword() && (!token || token !== getPassword())) {   // empty dashboard_password = no login
     return res.status(401).json({ error: 'Unauthorized' });
   }
   next();
@@ -59,7 +59,7 @@ router.post('/match/state', auth, function (req, res) {
 router.post('/match/auth', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getPassword()) return res.status(401).json({ ok: false });
+  if (getPassword() && (!token || token !== getPassword())) return res.status(401).json({ ok: false });
   res.json({ ok: true });
 });
 

@@ -54,7 +54,7 @@
   "swapped": false,
   "official": true,
   "week": 1,
-  "day": 2,
+  "day": 1,
   "patch": " ",
   "hosts": [
     "Denisse",
@@ -148,9 +148,9 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 8,
+  "match": 1,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
@@ -163,83 +163,29 @@
     "Naisou",
     "Wolf"
   ],
-  "stage": "Grand Finals",
-  "todayMapsCount": 12,
+  "stage": "Groupstage - A",
+  "todayMapsCount": 3,
   "todayMaps": [
     {
       "time": " ",
-      "mapName": "Isolated",
+      "groupMatch": "",
       "winner": "ADMT MAIN",
-      "done": false,
-      "groupMatch": ""
+      "mapName": "Isolated",
+      "done": false
     },
     {
       "time": "                                           ",
-      "mapName": "Krai",
-      "done": false,
       "groupMatch": "",
-      "winner": "LEAP MAIN"
+      "winner": "LEAP MAIN",
+      "mapName": "Blackout",
+      "done": false
     },
     {
       "time": " ",
+      "groupMatch": "",
+      "winner": "CHANGE WORLD",
       "mapName": "Isolated",
-      "done": false,
-      "groupMatch": "",
-      "winner": "CHANGE WORLD"
-    },
-    {
-      "time": "",
-      "mapName": "Rebirth Island",
-      "groupMatch": "",
-      "winner": "ADMT PYRITE"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": "ROYAL GEMINI JA LN"
-    },
-    {
-      "time": "",
-      "mapName": "Krai",
-      "groupMatch": "",
-      "winner": "POISON IVY GIZY"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": "LEAP MAIN"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": ""
+      "done": false
     }
   ],
   "tomorrowMapsCount": 6,
@@ -278,7 +224,7 @@
       "winner": ""
     }
   ],
-  "mode": "5v5",
+  "mode": "BR",
   "games": [
     {
       "mode": "Hardpoint",
