@@ -45,14 +45,14 @@ app.get('/match/events', function (req, res) {
 app.post('/match/auth', function (req, res) {
   console.log('[match] POST /match/auth body:', req.body);
   var token = (req.body || {}).token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ ok: false });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ ok: false });
   res.json({ ok: true });
 });
 
 app.post('/match/state', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   delete body.token;
   matchState.set(body);
   res.json({ ok: true, state: matchState.get() });
@@ -63,7 +63,7 @@ app.post('/match/state', function (req, res) {
 app.post('/match/timer', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   if      (body.action === 'start') matchState.startTimer();
   else if (body.action === 'pause') matchState.pauseTimer();
   else if (body.action === 'set')   matchState.setTimerRemaining(body.seconds);
@@ -82,7 +82,7 @@ app.get('/match/team-lineups', function (req, res) {
 app.post('/match/team-lineups', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   teamLineups.set(body.teamId, body.lineup);
   res.json({ ok: true });
 });

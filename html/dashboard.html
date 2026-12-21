@@ -103,6 +103,8 @@
     #mode-switch button:hover { filter: brightness(1.25); }
     #mode-switch button[data-mode="5v5"].active { background: #19b5a5; color: #04201d; box-shadow: 0 0 18px rgba(25,181,165,.6); }
     #mode-switch button[data-mode="BR"].active   { background: #ff5a36; color: #2a0a02; box-shadow: 0 0 18px rgba(255,90,54,.6); }
+    #mode-switch button[data-mode="MP1V1"].active  { background: #8f6bff; color: #140a33; box-shadow: 0 0 18px rgba(143,107,255,.6); }
+    #mode-switch button[data-mode="BRSOLO"].active { background: #ffc233; color: #2e2000; box-shadow: 0 0 18px rgba(255,194,51,.6); }
     #mode-switch.busy { opacity: .6; pointer-events: none; }
     #mode-toast { position: fixed; top: 74px; left: 50%; transform: translate(-50%, -20px); z-index: 99999; padding: 14px 34px; border-radius: 12px;
       font-family: 'Anton', sans-serif; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; color: #fff; opacity: 0; pointer-events: none;
@@ -939,7 +941,9 @@
     <div id="mode-switch" title="Game mode — switches the whole broadcast between the 5v5 and Battle Royale layouts (same as Match Board's old Mode field)">
       <span class="ms-label">Game<br>Mode</span>
       <button type="button" data-mode="5v5">5v5</button>
+      <button type="button" data-mode="MP1V1">MP 1v1</button>
       <button type="button" data-mode="BR">BR</button>
+      <button type="button" data-mode="BRSOLO">BR Solo</button>
     </div>
   </div>
   <div id="mode-toast"></div>
@@ -4031,14 +4035,16 @@
   var modeToastEl = document.getElementById('mode-toast');
   var currentMode = null, modeToastTimer = null;
   function showModeToast(mode) {
-    modeToastEl.textContent = 'Mode: ' + (mode === 'BR' ? 'Battle Royale' : '5v5 Multiplayer');
-    modeToastEl.style.background = mode === 'BR' ? '#ff5a36' : '#19b5a5';
+    var MODE_UI = { '5v5': ['5v5 Multiplayer', '#19b5a5'], 'MP1V1': ['1v1 Multiplayer', '#8f6bff'], 'BR': ['Battle Royale', '#ff5a36'], 'BRSOLO': ['Battle Royale Solo', '#e0a400'] };
+    modeToastEl.textContent = 'Mode: ' + MODE_UI[mode][0];
+    modeToastEl.style.background = MODE_UI[mode][1];
     modeToastEl.classList.add('show');
     clearTimeout(modeToastTimer);
     modeToastTimer = setTimeout(function () { modeToastEl.classList.remove('show'); }, 2200);
   }
   function renderModeSwitch(mode, announce) {
-    mode = (String(mode || '').toUpperCase() === 'BR') ? 'BR' : '5v5';
+    mode = String(mode || '').toUpperCase();
+    mode = (mode === 'BR' || mode === 'BRSOLO' || mode === 'MP1V1') ? mode : '5v5';
     var changed = currentMode !== null && currentMode !== mode;
     currentMode = mode;
     modeSwitchEl.classList.remove('busy');
@@ -4050,9 +4056,21 @@
     var mode = btn.dataset.mode;
     if (mode === currentMode) return;
     var tk = sessionStorage.getItem('match_token') || '';
-    if (!tk) { window.alert('Log in on the Match Board tab first, then switch the mode.'); return; }
+    /* empty token is fine when dashboard_password is empty; a real 401 below handles the password-protected case */
     modeSwitchEl.classList.add('busy');
-    fetch('/match/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: tk, mode: mode }) })
+    /* Each game mode keeps its OWN Today's Matches: stash the current list under the mode we're leaving and load
+       the list saved for the mode we're entering (a fresh blank one the first time). The Waiting Screen keeps reading
+       `todayMatches`, which always holds the active mode's list. */
+    function blankMatches() {
+      return [1, 2, 3].map(function () { return { team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', score1: 0, score2: 0, vsDisplay: 'VS', time: '6:00 PM', star: false, matchType: 'regular', result: '' }; });
+    }
+    fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+      .then(function (cur) {
+        var by = Object.assign({}, cur.matchesByMode || {});
+        by[cur.mode || '5v5'] = cur.todayMatches || [];
+        var patch = { token: tk, mode: mode, matchesByMode: by, todayMatches: by[mode] || blankMatches() };
+        return fetch('/match/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
+      })
       .then(function (r) {
         if (r.status === 401) { window.alert('Match Board login expired - log in again on the Match Board tab.'); modeSwitchEl.classList.remove('busy'); return; }
         renderModeSwitch(mode);
@@ -4095,11 +4113,13 @@
      listing controls for elements that no longer exist. */
   var SB_DEFAULTS  = {
     /* Community Gladiators 5v5 top score plate + player-cam frame, and the BR map box (ingame.html, body.proj-cg) */
-    '#cg-mp-t1-name':  { left: 733,  top: 5,   width: 178, height: 41,  fontSize: 29.5 },
-    '#cg-mp-stage':    { left: 915,  top: 5,   width: 90,  height: 41,  fontSize: 20 },
-    '#cg-mp-t2-name':  { left: 1011, top: 5,   width: 178, height: 41,  fontSize: 29.5 },
-    '#cg-mp-t1-score': { left: 538,  top: 14,  width: 187, height: 100, fontSize: 95.8 },
-    '#cg-mp-t2-score': { left: 1197, top: 14,  width: 185, height: 100, fontSize: 95.8 },
+    '#cg-mp-t1-name':  { left: 693,  top: 5,   width: 180, height: 41,  fontSize: 29.5 },
+    '#cg-mp-stage':    { left: 893,  top: 5,   width: 136, height: 41,  fontSize: 20 },
+    '#cg-mp-t2-name':  { left: 1049, top: 5,   width: 180, height: 41,  fontSize: 29.5 },
+    '#cg-mp-t1-score': { left: 424,  top: 14,  width: 66,  height: 100, fontSize: 84 },
+    '#cg-mp-t2-score': { left: 1432, top: 14,  width: 66,  height: 100, fontSize: 84 },
+    '#cg-mp-t1-logo':  { left: 538,  top: 15,  width: 100, height: 100 },
+    '#cg-mp-t2-logo':  { left: 1285, top: 15,  width: 100, height: 100 },
     '#cg-br-mapbox':   { left: 11,   top: 561, width: 325, height: 366 },
   };
   var ARROW_MAP = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
@@ -4110,6 +4130,8 @@
     { group: 'CG 5v5 Team 2 Name',  id: '#cg-mp-t2-name',  name: '5v5 · Team 2 name' },
     { group: 'CG 5v5 Team 1 Score', id: '#cg-mp-t1-score', name: '5v5 · Team 1 score' },
     { group: 'CG 5v5 Team 2 Score', id: '#cg-mp-t2-score', name: '5v5 · Team 2 score' },
+    { group: 'CG 5v5 Team 1 Logo',  id: '#cg-mp-t1-logo',  name: '5v5 · Team 1 logo' },
+    { group: 'CG 5v5 Team 2 Logo',  id: '#cg-mp-t2-logo',  name: '5v5 · Team 2 logo' },
     { group: 'CG BR Map Box',       id: '#cg-br-mapbox',   name: 'BR · Map box' },
   ];
 

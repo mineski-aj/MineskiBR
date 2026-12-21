@@ -328,6 +328,7 @@
 
     <div class="panel-tab-bar">
       <button class="panel-tab active" id="panel-tab-details">Details</button>
+      <button class="panel-tab v5-only" id="panel-tab-v5today">Today's Matches</button>
       <button class="panel-tab br-only" id="panel-tab-today">Today's Matches</button>
       <button class="panel-tab br-only" id="panel-tab-tomorrow">Tomorrow's Matches</button>
     </div>
@@ -351,7 +352,9 @@
         <div class="meta-label">Mode</div>
         <select id="mode">
           <option value="5v5" selected>5v5</option>
+          <option value="MP1V1">MP 1v1</option>
           <option value="BR">BR</option>
+          <option value="BRSOLO">BR Solo</option>
         </select>
       </div>
       <div class="meta-field v5-only">
@@ -483,6 +486,18 @@
       </div>
     </div>
     </div><!-- /tab-content-details -->
+
+    <!-- 5v5 Today's Matches tab — the day's fixtures (Waiting Screen shows exactly this many cards) -->
+    <div id="tab-content-v5today" class="v5-only" style="display:none">
+      <div class="meta-row" style="align-items:center;">
+        <div class="meta-field grow"><div class="meta-label">Today's Matches</div></div>
+        <div class="meta-field" style="flex:0 0 110px;">
+          <div class="meta-label"># of Matches</div>
+          <select id="v5-matches-count"></select>
+        </div>
+      </div>
+      <div id="v5-matches-list" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
 
     <!-- Today's Matches tab — Battle Royale maps for the day -->
     <div id="tab-content-today" style="display:none">
@@ -651,9 +666,17 @@
      "Grand Finals - Solo BR" / "Grand Finals - Group BR". The option is added
      to the select on demand, and the new stage is pushed once (needs login). */
   var CG_STAGES = ['Groupstage - A', 'Groupstage - B', 'Groupstage - C', 'Groupstage - D', 'Grand Finals - Solo BR', 'Grand Finals - Group BR'];
+  /* The two Multiplayer modes have NO tally-sheet reference at all: their stage is one fixed value, never a Group/Grand Finals tab. */
+  var MP_STAGE = { '5v5': '5v5 MP Finals', 'MP1V1': '1v1 MP Finals' };
+  function isMpMode() { return !!MP_STAGE[localState.mode || '5v5']; }
   function cgFillStageOptions() {
     var sel = document.getElementById('stage'), cur = localState.stage || sel.value;
     sel.innerHTML = '';
+    if (isMpMode()) {
+      var mp = MP_STAGE[localState.mode || '5v5'], om = document.createElement('option');
+      om.value = om.textContent = mp; sel.appendChild(om); sel.value = mp;
+      return;
+    }
     CG_STAGES.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
     if (cur && CG_STAGES.indexOf(cur) === -1) { var o = document.createElement('option'); o.value = cur; o.textContent = cur; sel.appendChild(o); }
     if (cur) sel.value = cur;
@@ -689,6 +712,7 @@
   function cgSyncStageFromTab(tab) {
     if (!isCGProject) return;
     cgLiveTab = tab || null; refreshGroupSelects();
+    if (isMpMode()) return;   /* Multiplayer: the tally tab never decides the stage */
     var st = cgStageForTab(tab);
     if (!st) return;
     var sel = document.getElementById('stage');
@@ -759,6 +783,7 @@
       };
     }
     localState = s;
+    gotServerState = true;
     syncClockOffset(s);
     renderAll();
   }
@@ -1439,13 +1464,14 @@
 
   /* ── PANEL TABS ── */
   (function () {
-    var tabs = ['details', 'today', 'tomorrow'];
+    var tabs = ['details', 'v5today', 'today', 'tomorrow'];
     tabs.forEach(function (t) {
       document.getElementById('panel-tab-' + t).addEventListener('click', function () {
         tabs.forEach(function (x) {
           document.getElementById('panel-tab-' + x).classList.toggle('active', x === t);
           document.getElementById('tab-content-' + x).style.display = (x === t) ? '' : 'none';
         });
+        if (t === 'v5today') renderV5Matches();
         if (t === 'today' || t === 'tomorrow') loadGroupSheets();
         if (t === 'today') loadPlayoffs(); /* lobbies may have been edited in the PLAYOFFS tab */
         if (t === 'today')    renderMapsSection('today');
@@ -1550,12 +1576,36 @@
                  'Slums', 'Meltdown', 'Hijacked'];
   var V5_STARTERS = 5;
 
-  function isV5() { return isCGProject && (localState.mode || '5v5') === '5v5'; }
+  /* Modes: 5v5 + MP1V1 use the fixtures/series UI (isV5); BR + BRSOLO use the map-list UI. The two SOLO modes
+     (MP1V1, BRSOLO) are the same screens with no team logos and single players instead of squads. */
+  function isV5() { var m = localState.mode || '5v5'; return isCGProject && (m === '5v5' || m === 'MP1V1'); }
+  function isSoloMode() { var m = localState.mode || '5v5'; return m === 'MP1V1' || m === 'BRSOLO'; }
+  function syncStarters() { V5_STARTERS = (localState.mode === 'MP1V1') ? 1 : 5; }
+
+  /* Stage follows the mode: MP modes pin their own "MP Finals" stage; BR modes go back to the live tally tab's stage. */
+  var gotServerState = false;   /* never act on the page's own placeholder mode — only on the server's real one */
+  function cgApplyStageForMode() {
+    if (!isCGProject || !gotServerState) return;
+    var cur = localState.stage || '', want;
+    if (isMpMode()) want = MP_STAGE[localState.mode || '5v5'];
+    else if (/ MP Finals$/i.test(cur)) want = cgStageForTab(cgLiveTab) || CG_STAGES[0];
+    else { if (document.getElementById('stage').options.length < CG_STAGES.length) cgFillStageOptions(); return; }
+    cgFillStageOptions();
+    var sel = document.getElementById('stage');
+    if (![].some.call(sel.options, function (o) { return o.value === want; })) { var o = document.createElement('option'); o.value = o.textContent = want; sel.appendChild(o); }
+    sel.value = want;
+    if (cur !== want) { localState.stage = want; push({ stage: want }); }
+  }
 
   function applyModeUi() {
+    cgApplyStageForMode();
     var on = isV5();
     document.body.classList.toggle('v5', on);
-    if (!on) return;
+    if (!on) {
+      /* the 5v5 fixtures tab doesn't exist in BR — bounce back to Details */
+      if (document.getElementById('tab-content-v5today').style.display !== 'none') document.getElementById('panel-tab-details').click();
+      return;
+    }
     /* Today's / Tomorrow's Matches are BR map lists — bounce back to Details. */
     ['today', 'tomorrow'].forEach(function (t) {
       if (document.getElementById('tab-content-' + t).style.display !== 'none') {
@@ -1565,16 +1615,60 @@
     renderV5();
   }
 
+  /* The dropdown list depends on the Game Mode. The tally sheet's Roster tab holds one table per mode, found by its
+     header cell (the table runs right until a blank header cell): "BR Squad" -> BR, "MP 5v5 Team" -> 5v5,
+     a header containing "solo" -> BR Solo, one containing "1v1" -> MP 1v1. Each team/player has Region + Player N / Substitute columns
+     (a solo table with no Player columns = the name itself is the single player). */
+  var v5TeamsLegacy = [];     /* /api/tally-roster fallback (teams on the Group tabs) */
+  var modeRosters = {};       /* mode -> [{ name, region, players }] */
+  function parseModeRosters(rows) {
+    var out = {}, hdr = (rows && rows[0]) || [];
+    var defs = [['BR', /^br\s*squad/i], ['5v5', /^mp\s*5v5/i], ['BRSOLO', /solo/i], ['MP1V1', /1\s*v\s*1/i]];
+    function tableOf(cell) { for (var k = 0; k < defs.length; k++) if (defs[k][1].test(String(cell || '').trim())) return defs[k][0]; return null; }
+    for (var c = 0; c < hdr.length; c++) {
+      var key = tableOf(hdr[c]);
+      if (!key || out[key]) continue;
+      var region = -1, pcols = [];
+      for (var k = c + 1; k < hdr.length; k++) {
+        var h = String(hdr[k] == null ? '' : hdr[k]).trim();
+        if (!h || tableOf(h) || h === '#') break;
+        if (/^region$/i.test(h)) region = k;
+        else if (/^(player\s*\d*|ign|substitute)$/i.test(h)) pcols.push(k);
+      }
+      var list = [];
+      for (var r = 1; r < rows.length; r++) {
+        var name = String((rows[r] || [])[c] == null ? '' : rows[r][c]).trim();
+        if (!name || /^(none|n\/a)$/i.test(name)) continue;
+        var players = pcols.map(function (pc) { return String((rows[r] || [])[pc] == null ? '' : rows[r][pc]).trim(); }).filter(Boolean);
+        list.push({ name: name, region: region >= 0 ? String((rows[r] || [])[region] || '').trim() : '', players: players.length ? players : [name] });
+      }
+      out[key] = list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    }
+    return out;
+  }
+  function v5SetTeamsForMode() {
+    var list = modeRosters[localState.mode || '5v5'];
+    v5Teams = (list && list.length) ? list : (isSoloMode() ? [] : v5TeamsLegacy);
+  }
   function loadV5Teams() {
-    return fetch('/api/tally-roster', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        v5Teams = ((d && d.teams) || []).map(function (t) {
-          return { name: t.name, region: t.region || '', players: (t.players || []).map(function (p) { return p.name; }).filter(Boolean) };
-        }).sort(function (a, b) { return a.name.localeCompare(b.name); });
-        if (isV5()) renderV5();
-      })
-      .catch(function () {});
+    return Promise.all([
+      fetch('/api/tally-roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch('/tally/external', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+    ]).then(function (res) {
+      var d = res[0];
+      v5TeamsLegacy = ((d && d.teams) || []).map(function (t) {
+        return { name: t.name, region: t.region || '', players: (t.players || []).map(function (p) { return p.name; }).filter(Boolean) };
+      }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+      var before = JSON.stringify([v5TeamsLegacy, modeRosters]);
+      modeRosters = parseModeRosters(res[1] && res[1].rosterRows);
+      v5SetTeamsForMode();
+      var empty = !v5TeamsLegacy.length && !Object.keys(modeRosters).length;
+      /* The server fills its sheet cache a few seconds after (re)start — until then both lists are empty. Keep asking. */
+      clearTimeout(loadV5Teams._t);
+      loadV5Teams._t = setTimeout(loadV5Teams, empty ? 3000 : 30000);
+      /* only redraw when the lists really changed (a redraw closes any open dropdown) */
+      if (isV5() && JSON.stringify([v5TeamsLegacy, modeRosters]) !== before) renderV5();
+    });
   }
 
   function v5SeriesLen() { return parseInt(String(localState.series || 'BO5').replace(/\D/g, ''), 10) || 5; }
@@ -1595,16 +1689,19 @@
     return null;
   }
   function v5DefaultShort(name) {
+    if (isSoloMode()) return String(name || '').trim();   /* solo modes: the player's whole name, never an abbreviation */
     var words = String(name || '').trim().split(/\s+/).filter(Boolean);
     if (!words.length) return '';
     if (words[0].length <= 5) return words[0].toUpperCase();
     return words.map(function (w) { return w[0]; }).join('').slice(0, 4).toUpperCase();
   }
-  function v5LogoUrl(name) { return name ? '/logos/' + encodeURIComponent(name) + '.png' : ''; }
+  function v5LogoUrl(name) { return (name && !isSoloMode()) ? '/logos/' + encodeURIComponent(name) + '.png' : ''; }
   function v5Side(side) { return localState[side] || {}; }
 
   function renderV5() {
     if (!isV5()) return;
+    syncStarters();
+    v5SetTeamsForMode();
     var games  = v5Games();
     var scores = v5Scores(games);
     var game   = Math.min(Math.max(parseInt(localState.game, 10) || 1, 1), games.length);
@@ -1616,7 +1713,7 @@
     ['home', 'away'].forEach(function (side) {
       var t = v5Side(side);
       var logo = document.getElementById('v5-pv-' + side + '-logo');
-      var url = t.teamId ? v5LogoUrl(t.name) : '';
+      var url = t.teamId ? v5LogoUrl(t.name) : '';   /* '' for solo modes — no logos */
       if (logo.getAttribute('src') !== url) { logo.style.visibility = url ? '' : 'hidden'; logo.setAttribute('src', url); }
       document.getElementById('v5-pv-' + side + '-short').textContent = t.teamId ? (t.short || '—') : '—';
       document.getElementById('v5-pv-' + side + '-name').textContent  = t.teamId ? t.name : 'Pick a team';
@@ -1628,10 +1725,76 @@
       (cur.mode ? ' · ' + cur.mode : '') + (cur.map ? ' · ' + cur.map : '') +
       ' · ' + (localState.stage || '');
 
+    /* solo: a "tag" saved earlier as initials (e.g. "P") becomes the full name */
+    if (isSoloMode()) {
+      var fix = {};
+      ['home', 'away'].forEach(function (sd) {
+        var t = v5Side(sd);
+        if (t.teamId && t.name && t.short !== t.name) { localState[sd] = Object.assign({}, t, { short: t.name }); fix[sd] = { short: t.name }; }
+      });
+      if (Object.keys(fix).length) push(fix);
+    }
     renderV5TeamCol('home');
     renderV5TeamCol('away');
     renderV5Games(games, scores, game);
+    renderV5Matches();
   }
+
+  /* ── 5v5 TODAY'S MATCHES — fixtures list (localState.todayMatches). The Waiting Screen TVC
+     draws one card per entry (4 per page), so the count here is exactly what goes on air. ── */
+  var V5_MATCHES_MAX = 12;
+  function v5BlankMatch() {
+    return { team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', score1: 0, score2: 0, vsDisplay: 'VS', time: '6:00 PM', star: false, matchType: 'regular' };
+  }
+  function v5PushMatches(list) {
+    localState.todayMatches = list;
+    renderV5Matches();
+    push({ todayMatches: list });
+  }
+  function renderV5Matches() {
+    var listEl = document.getElementById('v5-matches-list');
+    if (!listEl || !isV5()) return;
+    var cur = Array.isArray(localState.todayMatches) ? localState.todayMatches : [];
+    var cntSel = document.getElementById('v5-matches-count');
+    if (!cntSel.options.length) {
+      for (var n = 1; n <= V5_MATCHES_MAX; n++) cntSel.appendChild(new Option(String(n), String(n)));
+    }
+    cntSel.value = String(Math.min(Math.max(cur.length, 1), V5_MATCHES_MAX));
+    function teamOpts(sel, other) {
+      var o = '<option value="">— pick team —</option>' + v5Teams.map(function (x) {
+        return '<option value="' + escapeHtml(x.name) + '"' + (sel === x.name ? ' selected' : '') + (other && other === x.name ? ' disabled' : '') + '>' + escapeHtml(x.name) + '</option>';
+      }).join('');
+      if (sel && !v5Team(sel)) o += '<option value="' + escapeHtml(sel) + '" selected>' + escapeHtml(sel) + ' (not on sheet)</option>';
+      return o;
+    }
+    listEl.innerHTML = cur.map(function (m, i) {
+      return '<div class="v5-match-row" style="display:grid;grid-template-columns:70px 100px 1fr 64px 1fr;gap:8px;align-items:center;">' +
+        '<div class="meta-label" style="margin:0">Match ' + (i + 1) + '</div>' +
+        '<input type="text" class="v5m-time" data-i="' + i + '" value="' + escapeHtml(m.time || '') + '" placeholder="6:00 PM">' +
+        '<select class="v5m-team" data-i="' + i + '" data-t="1">' + teamOpts(m.team1Name, m.team2Name) + '</select>' +
+        '<input type="text" class="v5m-result" data-i="' + i + '" value="' + escapeHtml(m.result || '') + '" placeholder="VS" maxlength="9" title="Result — e.g. 1-2. Leave empty to show VS" style="text-align:center;padding:8px 4px;">' +
+        '<select class="v5m-team" data-i="' + i + '" data-t="2">' + teamOpts(m.team2Name, m.team1Name) + '</select>' +
+      '</div>';
+    }).join('');
+  }
+  document.getElementById('v5-matches-count').addEventListener('change', function () {
+    var n = parseInt(this.value, 10) || 1;
+    var list = (Array.isArray(localState.todayMatches) ? localState.todayMatches : []).slice(0, n);
+    while (list.length < n) list.push(v5BlankMatch());
+    v5PushMatches(list);
+  });
+  document.getElementById('v5-matches-list').addEventListener('change', function (e) {
+    var el = e.target, i = parseInt(el.dataset.i, 10);
+    var list = (localState.todayMatches || []).map(function (m) { return Object.assign({}, m); });
+    if (!list[i]) return;
+    if (el.classList.contains('v5m-time')) list[i].time = el.value.trim();
+    else if (el.classList.contains('v5m-result')) list[i].result = el.value.trim();   /* '' = show VS */
+    else if (el.classList.contains('v5m-team')) {
+      var k = 'team' + el.dataset.t, name = el.value;
+      list[i][k + 'Id'] = name; list[i][k + 'Name'] = name; list[i][k + 'Short'] = name ? v5DefaultShort(name) : '';
+    } else return;
+    v5PushMatches(list);
+  });
 
   function renderV5TeamCol(side) {
     var col   = document.getElementById('v5-col-' + side);
@@ -1643,7 +1806,7 @@
     /* keep any saved starter that is no longer on the sheet visible */
     starters.forEach(function (n) { if (players.indexOf(n) === -1) players.push(n); });
 
-    var opts = '<option value="">— pick team —</option>' + v5Teams.map(function (x) {
+    var opts = '<option value="">— pick ' + (isSoloMode() ? 'player' : 'team') + ' —</option>' + v5Teams.map(function (x) {
       var dis = other.teamId && other.name === x.name;
       return '<option value="' + escapeHtml(x.name) + '"' + (t.teamId && t.name === x.name ? ' selected' : '') + (dis ? ' disabled' : '') + '>' +
         escapeHtml(x.name) + (x.region ? ' (' + escapeHtml(x.region) + ')' : '') + '</option>';
@@ -1665,12 +1828,12 @@
 
     col.innerHTML =
       '<div class="v5-team-hdr">' +
-        '<img class="v5-team-logo" alt="" ' + (t.teamId ? 'src="' + v5LogoUrl(t.name) + '"' : 'style="visibility:hidden"') + ' onerror="this.style.visibility=\'hidden\'">' +
+        '<img class="v5-team-logo" alt="" ' + (t.teamId && v5LogoUrl(t.name) ? 'src="' + v5LogoUrl(t.name) + '"' : 'style="visibility:hidden"') + ' onerror="this.style.visibility=\'hidden\'">' +
         '<span class="v5-pv-side ' + (side === 'home' ? 'blue">● Blue side' : 'red">● Red side') + '</span>' +
       '</div>' +
       '<div class="v5-short-row">' +
-        '<div class="meta-field"><div class="meta-label">Team</div><select class="v5-team-sel" data-side="' + side + '">' + opts + '</select></div>' +
-        '<div class="meta-field"><div class="meta-label">Tag</div><input type="text" class="v5-short-input" data-side="' + side + '" maxlength="6" value="' + escapeHtml(t.teamId ? (t.short || '') : '') + '"' + (t.teamId ? '' : ' disabled') + '></div>' +
+        '<div class="meta-field"><div class="meta-label">' + (isSoloMode() ? 'Player' : 'Team') + '</div><select class="v5-team-sel" data-side="' + side + '">' + opts + '</select></div>' +
+        '<div class="meta-field"><div class="meta-label">Tag</div><input type="text" class="v5-short-input" data-side="' + side + '" maxlength="' + (isSoloMode() ? 40 : 6) + '" value="' + escapeHtml(t.teamId ? (t.short || '') : '') + '"' + (t.teamId ? '' : ' disabled') + '></div>' +
       '</div>' +
       '<div class="v5-players-hdr"><span>Players</span><span class="count ' + cntCls + '">' + (t.teamId ? cnt + ' / ' + V5_STARTERS + ' starters' : '') + '</span></div>' +
       '<div style="display:flex;flex-direction:column;gap:4px;">' + playersHtml + '</div>';

@@ -602,8 +602,8 @@
       font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900;
       font-size: 26px; color: #fff;
     }
-    #waiting-screen-page.wtvc-cg #wtvc-label-rank   { left: 0;     width: 98px; }
-    #waiting-screen-page.wtvc-cg #wtvc-label-team   { left: 112px; width: 254px; justify-content: flex-start; }
+    #waiting-screen-page.wtvc-cg #wtvc-label-rank   { left: 0;     width: 76px; }
+    #waiting-screen-page.wtvc-cg #wtvc-label-team   { left: 128px; width: 238px; justify-content: flex-start; }
     #waiting-screen-page.wtvc-cg #wtvc-label-points { left: 371px; color: #fff; }
     #waiting-screen-page.wtvc-cg #wtvc-rows { left: 73px; top: 429px; width: 466px; height: 430px; overflow: visible; }
     #waiting-screen-page.wtvc-cg-5v5 #wtvc-rows { top: 389px; height: 480px; }
@@ -617,13 +617,14 @@
     #waiting-screen-page.wtvc-cg .wtvc-row > * {
       font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; color: #071838;
     }
-    #waiting-screen-page.wtvc-cg .wtvc-row-rank   { left: 0; top: 0; width: 98px; height: 42px; font-size: 30px; }
-    /* BR table shows only rank / team name / points — no country code, no crest */
-    #waiting-screen-page.wtvc-cg .wtvc-row-flag,
-    #waiting-screen-page.wtvc-cg .wtvc-row-logo   { display: none !important; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-rank   { left: 0; top: 0; width: 76px; height: 42px; font-size: 30px; }
+    /* BR table: rank / team crest / team name / points — no country code */
+    #waiting-screen-page.wtvc-cg .wtvc-row-flag   { display: none !important; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-logo   { left: 80px; top: 0; width: 42px; height: 42px; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-logo.mrr-logo-backed img { width: 42px; height: 42px; }
     #waiting-screen-page.wtvc-cg .wtvc-row-name   { top: 0; height: 42px; font-size: 30px; }
     #waiting-screen-page.wtvc-cg .wtvc-row-name.wtvc-name-haslogo,
-    #waiting-screen-page.wtvc-cg .wtvc-row-name.wtvc-name-nologo { left: 112px; width: 254px; }
+    #waiting-screen-page.wtvc-cg .wtvc-row-name.wtvc-name-nologo { left: 128px; width: 238px; }
     #waiting-screen-page.wtvc-cg .wtvc-row-points { left: 372px; top: 0; width: 98px; height: 42px; font-size: 30px; }
     /* left column — 5v5 match cards (built by wtvcCgBuildMatch) */
     #waiting-screen-page.wtvc-cg-5v5 .wtvc-page { display: block; height: 480px; }
@@ -634,9 +635,17 @@
       display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; line-height: 1; }
     .wtvc-cg-mlabel { left: 0; top: 4px; width: 466px; height: 24px; font-size: 20.4px; }
     .wtvc-cg-mvs { left: 213px; top: 38px; width: 40px; height: 30px; font-size: 20.4px; letter-spacing: 0.1em; }
+    /* result: same row as the names (top 33 / height 50), centred on the card's midline (x 233) */
+    .wtvc-cg-mvs.wtvc-cg-mres { left: 198px; width: 70px; letter-spacing: 0; font-size: 32px; top: 33px; height: 50px; padding-top: 0.12em; box-sizing: border-box; }
     .wtvc-cg-mname { top: 33px; height: 50px; width: 118px; overflow: hidden; font-size: 50px; }
     .wtvc-cg-mname.l { left: 103px; }
     .wtvc-cg-mname.r { left: 247px; }
+    body.cg-nologo img[src*="/logos/"] { display: none !important; }
+    /* solo modes (MP 1v1): no logos, so the two player names take the card's full width */
+    /* match cards: no logos in any mode — each name gets a 188px box beside the centred VS / result, wrapping to 2 lines when long */
+    .wtvc-cg-match .wtvc-cg-mname { width: 200px; overflow: visible; white-space: pre; line-height: .95; }
+    .wtvc-cg-match .wtvc-cg-mname.l { left: 6px;   justify-content: flex-end;   text-align: right; }   /* hugs the result from the left */
+    .wtvc-cg-match .wtvc-cg-mname.r { left: 260px; justify-content: flex-start; text-align: left; }    /* ...and from the right */
     .wtvc-cg-mlogo { top: 7px; width: 95px; height: 92px; object-fit: contain; }
     .wtvc-cg-mlogo.l { left: 7px; }
     .wtvc-cg-mlogo.r { left: 364px; }
@@ -9383,7 +9392,34 @@
     let wtvcStageName = ''; /* Match Board stage — Grand Finals/Showmatch never use the top-team yellow backer */
     /* Community Gladiators layout (see the .wtvc-cg CSS block): set once the active project is known. */
     let wtvcCg = false;
-    let wtvcCgMode = '5v5';   /* '5v5' | 'BR' (Match Board mode) → 'br' | '5v5' */
+    let wtvcCgMode = '5v5';   /* '5v5' | 'BR' = the layout FAMILY of the Match Board mode (BRSOLO → 'BR', MP1V1 → '5v5') */
+    let wtvcCgSolo = false;   /* BRSOLO / MP1V1: same layouts, but single players — no team logos anywhere */
+    /* Match Board modes: '5v5' | 'MP1V1' | 'BR' | 'BRSOLO'. The two SOLO modes reuse the BR / 5v5 screens with logos off. */
+    function cgModeKey(ms) {
+      const m = String((ms && ms.mode) || '5v5').toUpperCase();
+      return (m === 'BR' || m === 'BRSOLO' || m === 'MP1V1') ? m : '5v5';
+    }
+    function cgModeFamily(ms) { const k = cgModeKey(ms); return (k === 'BR' || k === 'BRSOLO') ? 'BR' : '5v5'; }
+    function cgModeLabel(ms) { return { '5v5': 'MULTIPLAYER', 'MP1V1': 'MULTIPLAYER 1V1', 'BR': 'BATTLE ROYALE', 'BRSOLO': 'BATTLE ROYALE SOLO' }[cgModeKey(ms)]; }
+    function cgApplyModeFlags(ms) {
+      const k = cgModeKey(ms);
+      window.cgNoLogos = (k === 'BRSOLO' || k === 'MP1V1');
+      document.body.classList.toggle('cg-nologo', window.cgNoLogos);
+    }
+    /* In a solo mode every /logos/ (and the "no logo yet" placeholder box) request is turned into an image error,
+       so each scene falls back to its own logo-less layout. CSS (body.cg-nologo) hides any that slip through. */
+    (function () {
+      const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+      if (!d || !d.set) return;
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        get: d.get, configurable: true, enumerable: d.enumerable,
+        set(v) {
+          if (window.cgNoLogos && typeof v === 'string' && (v.indexOf('/logos/') > -1 || v.indexOf('stroke-dasharray') > -1)) v = 'data:,';
+          d.set.call(this, v);
+        },
+      });
+    })();
+    fetch('/match/state', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(cgApplyModeFlags).catch(() => {});
     let wtvcMs = null;        /* latest /match/state, for the 5v5 match cards */
     let wtvcStandings = null; /* raw /api/waiting-tvc-standings payload — either { mode:'qualifiers', pages:[{sheet,teams}x5] } or { mode:'live', teams } */
     let wtvcTeamsKey = null;
@@ -9468,7 +9504,7 @@
         name.className = 'wtvc-row-name wtvc-name-nologo';
         wtvcFitName(name);
       };
-      if (team && team.name) logoImg.src = '/logos/' + encodeURIComponent(team.name) + '.png';
+      if (team && team.name && !window.cgNoLogos) logoImg.src = '/logos/' + encodeURIComponent(team.name) + '.png';
 
       const pts = document.createElement('div');
       pts.className = 'wtvc-row-points';
@@ -9607,7 +9643,8 @@
       }
     }
     function wtvcFitPageNames(page) {
-      page.querySelectorAll('.wtvc-row-name, .wtvc-cg-mname').forEach(wtvcFitName);
+      /* match-card names (.wtvc-cg-mname) size themselves in wtvcCgBuildMatch (cgFitCardName: 1-2 lines) — this routine would reset them to 50px */
+      page.querySelectorAll('.wtvc-row-name').forEach(wtvcFitName);
     }
 
     function wtvcSetHeaderVisible(visible) {
@@ -9693,6 +9730,37 @@
       return sizes;
     }
     /* 5v5 match card (Community Gladiators layout) — MATCH n | time, tricodes, logos. */
+    /* Fits a team/player name into a card side box (boxW px wide, 50px tall). Returns { text, size }: one line at up to 50px;
+       when one line would have to shrink below 30px, two lines (split at the most balanced space) at up to 26px each.
+       Measured with the real card font; if that face isn't loaded yet the canvas silently measures a fallback, so a
+       glyph is never trusted to be narrower than ~0.62em. */
+    let _cgMeasureCtx = null;
+    function cgFitCardName(text, boxW) {
+      if (!_cgMeasureCtx) _cgMeasureCtx = document.createElement('canvas').getContext('2d');
+      _cgMeasureCtx.font = "900 100px 'Refrigerator Deluxe', 'Teko', sans-serif";
+      const loaded = !!(document.fonts && document.fonts.check("900 50px 'Refrigerator Deluxe'"));
+      if (!loaded && document.fonts && !cgFitCardName._wait) {   /* face not in yet: size pessimistically now, redo exactly once it loads */
+        cgFitCardName._wait = document.fonts.load("900 50px 'Refrigerator Deluxe'").catch(() => {}).then(() => { cgFitCardName._wait = null; cgRefitCardNames(); });
+      }
+      const w100 = str => Math.max(_cgMeasureCtx.measureText(str).width, loaded ? 0 : str.length * 62);   /* trust the real measurement once the face is loaded */
+      const fit = (str, cap) => Math.floor(Math.min(cap, boxW * 100 / Math.max(w100(str) * 1.02, 1)));   /* 2% breathing room */
+      const one = fit(text, 50);
+      const words = text.split(/\s+/).filter(Boolean);
+      if (one >= 30 || words.length < 2) return { text, size: Math.max(14, one) };
+      let best = null;
+      for (let i = 1; i < words.length; i++) {
+        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+        const sz = Math.min(fit(a, 26), fit(b, 26));
+        if (!best || sz > best.size) best = { text: a + '\n' + b, size: sz };
+      }
+      return best.size > one ? { text: best.text, size: Math.max(14, best.size) } : { text, size: Math.max(14, one) };
+    }
+    function cgRefitCardNames() {
+      document.querySelectorAll('.wtvc-cg-mname[data-name]').forEach(el => {
+        const f = cgFitCardName(el.dataset.name, 200);
+        el.textContent = f.text; el.style.fontSize = f.size + 'px';
+      });
+    }
     function wtvcCgBuildMatch(m, num, slot) {
       const card = document.createElement('div');
       card.className = 'wtvc-cg-match wtvc-anim-item';
@@ -9707,17 +9775,25 @@
       label.textContent = 'MATCH ' + num + (time ? ' | ' + time : '');
       card.appendChild(label);
       const vs = document.createElement('div');
-      vs.className = 'wtvc-cg-mvs'; vs.textContent = 'VS';
+      vs.className = 'wtvc-cg-mvs';
+      const res = String((m && m.result) || '').trim();
+      vs.textContent = res || 'VS';            /* a typed result (e.g. 1-2) replaces VS */
+      if (res) vs.classList.add('wtvc-cg-mres');
       card.appendChild(vs);
-      [['l', m && (m.team1Short || m.team1Name)], ['r', m && (m.team2Short || m.team2Name)]].forEach(([side, name]) => {
-        const nm = String(name || '').toUpperCase();
+      const solo = true;   /* every mode: full names, no logos (2 lines when long) */
+      [['l', m && (m.team1Short || m.team1Name), m && m.team1Name], ['r', m && (m.team2Short || m.team2Name), m && m.team2Name]].forEach(([side, name, full]) => {
+        /* solo: the player's full name (no tricode/logo) */
+        const nm = String(solo ? (full || name) : name || '').toUpperCase();
         const logo = document.createElement('img');
         logo.className = 'wtvc-cg-mlogo ' + side; logo.alt = '';
-        logo.onerror = () => { logo.style.display = 'none'; };
-        if (nm) logo.src = '/logos/' + encodeURIComponent(name) + '.png';
-        card.appendChild(logo);
+        /* logos are filed by full team name; the tricode (team1Short) is only the fallback */
+        const tries = [full, name].filter((v, i, a) => v && a.indexOf(v) === i);
+        logo.onerror = () => { const nx = tries.shift(); if (nx) logo.src = '/logos/' + encodeURIComponent(nx) + '.png'; else logo.style.display = 'none'; };
+        if (!solo) { logo.onerror(); card.appendChild(logo); }
         const t = document.createElement('div');
-        t.className = 'wtvc-cg-mname ' + side; t.textContent = nm;
+        t.className = 'wtvc-cg-mname ' + side; t.textContent = nm; t.dataset.name = nm;
+        const fit = cgFitCardName(nm, 200);
+        t.textContent = fit.text; t.style.fontSize = fit.size + 'px';   /* one line, or two when it would get too small */
         card.appendChild(t);
       });
       return card;
@@ -9801,7 +9877,7 @@
 
     function wtvcApplyMatchState(ms) {
       document.getElementById('wtvc-stage').textContent = wtvcStageLabel(ms && ms.stage);
-      document.getElementById('wtvc-cg-mode').textContent = wtvcCgMode === 'BR' ? 'BATTLE ROYALE' : 'MULTIPLAYER';
+      document.getElementById('wtvc-cg-mode').textContent = cgModeLabel(ms);
       wtvcCgFitStage();
       const daymapEl = document.getElementById('wtvc-daymap');
       /* Playoffs: the Match Board row's sheet label ("2.1") instead of the plain match number. */
@@ -9906,7 +9982,10 @@
       // cycling looked completely dead, stuck on page 1.
       const ms = data.ms;
       wtvcMs = ms;
-      wtvcCgMode = (ms && String(ms.mode).toUpperCase() === 'BR') ? 'BR' : '5v5';
+      wtvcCgMode = cgModeFamily(ms);
+      cgApplyModeFlags(ms);
+      wtvcCgSolo = !!window.cgNoLogos;
+      wsPage.classList.toggle('wtvc-cg-solo', wtvcCg && wtvcCgSolo);
       wsPage.classList.toggle('wtvc-cg', wtvcCg);
       if (wtvcCg) wtvcCgSetCard();
       wsPage.classList.toggle('wtvc-cg-5v5', wtvcCg && wtvcCgMode === '5v5');
@@ -9914,8 +9993,8 @@
       const teamsKey = JSON.stringify(
         standings && standings.mode === 'qualifiers' ? standings.pages : (standings && standings.teams)
       ) + '|' + ((data.ms && data.ms.stage) || '')
-        + (wtvcCg ? '|cg|' + wtvcCgMode + '|' + (wtvcCgMode === '5v5'
-            ? JSON.stringify(((ms && ms.todayMatches) || []).map(m => [m.team1Short, m.team1Name, m.team2Short, m.team2Name, m.time])) : '') : '');
+        + (wtvcCg ? '|cg|' + wtvcCgMode + (wtvcCgSolo ? 'S' : '') + '|' + (wtvcCgMode === '5v5'
+            ? JSON.stringify(((ms && ms.todayMatches) || []).map(m => [m.team1Short, m.team1Name, m.team2Short, m.team2Name, m.time, m.result])) : '') : '');
       wtvcStageName = (ms && ms.stage) || '';
       const maps = brMapRows(ms);
       const mapsKey = JSON.stringify(maps);
@@ -13904,7 +13983,8 @@
       try {
         const r = await fetch(buildUrl('/match/state'), { cache: 'no-store' });
         const ms = r.ok ? await r.json() : null;
-        return (ms && String(ms.mode).toUpperCase() === 'BR') ? 'BR' : '5v5';
+        cgApplyModeFlags(ms);
+        return cgModeFamily(ms);
       } catch (e) { return '5v5'; }
     }
 
@@ -14259,8 +14339,8 @@
         chSet('ch-name-' + side, ok ? n.toUpperCase() : '');
         chSet('ch-handle-' + side, ok ? '@' + n.replace(/\s+/g, '').toUpperCase() : '');
       });
-      const cm = d.dc.ch_mode === 'BR' || d.dc.ch_mode === 'MP' ? d.dc.ch_mode : (String(d.ms.mode).toUpperCase() === 'BR' ? 'BR' : 'MP');
-      chSet('ch-mode', cm === 'BR' ? 'BATTLE ROYALE' : 'MULTIPLAYER');
+      const cm = d.dc.ch_mode === 'BR' || d.dc.ch_mode === 'MP' ? d.dc.ch_mode : (cgModeFamily(d.ms) === 'BR' ? 'BR' : 'MP');
+      chSet('ch-mode', (d.dc.ch_mode === 'BR' || d.dc.ch_mode === 'MP') ? (cm === 'BR' ? 'BATTLE ROYALE' : 'MULTIPLAYER') : cgModeLabel(d.ms));
       chSet('ch-headline', String(d.dc.ph_headline || '').trim().toUpperCase());
       chTickerText = String(d.dc.ph_ticker || '').replace(/\s+/g, ' ').trim().toUpperCase();
     }
@@ -16631,6 +16711,7 @@
        bound to it that is currently on air, as soon as it is saved. Called
        from the 'match' listener registered inside connectSSE() above. */
     function onMatchEvent(ms) {
+      cgApplyModeFlags(ms);
       /* Match Board overlay (tricodes, logos, series score) */
       if (mbVisible) fetchMatchBoardData();
       /* Waiting Screen TVC stage/day/map (standings rows poll separately
