@@ -4535,6 +4535,7 @@
       -webkit-text-stroke: 2px rgba(255,255,255,.7); filter: drop-shadow(0 3px 5px rgba(30,60,100,.5)); }
     body.proj-cg #rnk-header-stageday, body.proj-cg #rnk-header-mapname {
       top: 205px; height: 48px; width: auto; color: #0a1a45; font-family: 'Teko', sans-serif; font-size: 45.79px; white-space: nowrap;
+      text-shadow: 0 0 3px #fff, 0 0 8px rgba(255,255,255,.95), 0 0 16px rgba(255,255,255,.85), 0 0 28px rgba(255,255,255,.7); /* stays legible over the dark parts of the KV loop */
     }
     body.proj-cg #rnk-header-mapname { font-weight: 700; }
     body.proj-cg #rnk-header-mapname::before { content: '- '; white-space: pre; margin-right: .1em; }
@@ -4543,6 +4544,9 @@
     /* Map Winner */
     body.proj-cg #mwn-photos-back { display: none !important; }
     body.proj-cg #mwn-logo-box, body.proj-cg #mwn-flag { display: none !important; }
+    /* team logo (only when /logos/<team>.png exists; otherwise the name-only plate stays) */
+    body.proj-cg #mwn-team-back.cg-has-logo #mwn-logo-box { display: flex !important; left: 20px; top: 6px; width: 160px; height: 160px; background: transparent; }
+    body.proj-cg #mwn-team-back.cg-has-logo #mwn-name { left: 190px; width: 862px; }
     body.proj-cg #mwn-team-back { left: 118px; top: 750px; width: 1072px; height: 172px; transform: none;
       background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(196,214,232,.45) 55%, rgba(255,255,255,.55)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 22px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.22); }
     body.proj-cg #mwn-name { left: 20px; top: 0; width: 1032px; height: 172px; color: #0a1a45;
@@ -4568,11 +4572,15 @@
     body.proj-cg .ovr-col-header-cell.ovr-hc-black { color: #fff; }
     body.proj-cg .ovr-hc-team { left: 150px; width: 240px !important; justify-content: flex-start; padding-left: 4px; }
     body.proj-cg .ovr-col-rows { position: absolute; left: 0; top: 15px; width: 905px; height: 630px; }
-    body.proj-cg .ovr-row-bg, body.proj-cg .ovr-row-divider, body.proj-cg .ovr-rc-flag, body.proj-cg .ovr-row .rnk-logo-cell { display: none !important; }
+    body.proj-cg .ovr-row-bg, body.proj-cg .ovr-row-divider, body.proj-cg .ovr-rc-flag { display: none !important; }
     body.proj-cg .ovr-row { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(226,237,248,.72)); box-shadow: inset 0 -2px 0 rgba(255,255,255,.8); }
     body.proj-cg .ovr-col-rows > .ovr-row:nth-child(even) { background: linear-gradient(90deg, rgba(176,197,220,.78), rgba(200,216,234,.68)); }
     body.proj-cg .ovr-row-cell { font-size: 41px; color: #0a1a45; }
     body.proj-cg .ovr-rc-name { left: 150px; width: 240px; }
+    /* Team logo (when /logos/<team>.png exists — .rnk-has-logo is set by rnkFlagCellHtml's onload; logo-less rows keep the name-only layout) */
+    body.proj-cg .rnk-logo-cell { left: 95px; width: 52px; height: 63px; }
+    body.proj-cg .rnk-logo-img { width: 50px; height: 50px; }
+    body.proj-cg .rnk-has-logo .ovr-rc-name, body.proj-cg .rnk-has-logo .mrk-rc-name, body.proj-cg .rnk-has-logo .grk-rc-name { left: 152px; width: 238px; }
 
     /* mrk table */
     body.proj-cg .mrk-col { top: 283px; transform: scale(.9375, .915); transform-origin: 0 0; }
@@ -4585,7 +4593,7 @@
     body.proj-cg .mrk-col-header-cell.mrk-hc-black { color: #fff; }
     body.proj-cg .mrk-hc-team { left: 150px; width: 240px !important; justify-content: flex-start; padding-left: 4px; }
     body.proj-cg .mrk-col-rows { position: absolute; left: 0; top: 15px; width: 905px; height: 630px; }
-    body.proj-cg .mrk-row-bg, body.proj-cg .mrk-row-divider, body.proj-cg .mrk-rc-flag, body.proj-cg .mrk-row .rnk-logo-cell { display: none !important; }
+    body.proj-cg .mrk-row-bg, body.proj-cg .mrk-row-divider, body.proj-cg .mrk-rc-flag { display: none !important; }
     body.proj-cg .mrk-row { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(226,237,248,.72)); box-shadow: inset 0 -2px 0 rgba(255,255,255,.8); }
     body.proj-cg .mrk-col-rows > .mrk-row:nth-child(even) { background: linear-gradient(90deg, rgba(176,197,220,.78), rgba(200,216,234,.68)); }
     body.proj-cg .mrk-row-cell { font-size: 41px; color: #0a1a45; }
@@ -4608,7 +4616,7 @@
     body.proj-cg .grk-col-header-cell.grk-hc-black { color: #fff; }
     body.proj-cg .grk-hc-team { left: 150px; width: 240px !important; justify-content: flex-start; padding-left: 4px; }
     body.proj-cg .grk-col-rows { position: absolute; left: 0; top: 15px; width: 905px; height: 630px; }
-    body.proj-cg .grk-row-bg, body.proj-cg .grk-row-divider, body.proj-cg .grk-rc-flag, body.proj-cg .grk-row .rnk-logo-cell { display: none !important; }
+    body.proj-cg .grk-row-bg, body.proj-cg .grk-row-divider, body.proj-cg .grk-rc-flag { display: none !important; }
     body.proj-cg .grk-row { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(226,237,248,.72)); box-shadow: inset 0 -2px 0 rgba(255,255,255,.8); }
     body.proj-cg .grk-col-rows > .grk-row:nth-child(even) { background: linear-gradient(90deg, rgba(176,197,220,.78), rgba(200,216,234,.68)); }
     body.proj-cg .grk-row-cell { font-size: 41px; color: #0a1a45; }
@@ -4751,6 +4759,8 @@
     #mmvp-cg-title-a, #mmvp-cg-title-b { display: none; }
     body.proj-cg #rnk-header.cg-nohead { display: none !important; }
     body.proj-cg #mmvp-photo, body.proj-cg #mmvp-logo-box, body.proj-cg #mmvp-namebar, body.proj-cg #mmvp-flag { display: none !important; }
+    /* team logo above the name (only when /logos/<team>.png exists; otherwise the name sits alone as before) */
+    body.proj-cg #map-mvp-page.cg-has-logo #mmvp-logo-box { display: flex !important; left: 431px; top: 170px; width: 300px; height: 300px; background: transparent; }
     body.proj-cg #mmvp-cg-title-a, body.proj-cg #mmvp-cg-title-b {
       position: absolute; display: flex; align-items: center; justify-content: flex-start; white-space: nowrap; line-height: 1;
       font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase;
@@ -5660,6 +5670,9 @@
       font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; line-height: 1;
       color: #0a1a45; text-transform: uppercase; overflow: hidden; }
     #pms-name .mhl-name-text { display: block; max-width: 100%; }
+    /* team logo inside the glass box, name drops below it (shown only when /logos/<team>.png exists) */
+    #mhl-cg-teamlogo, #pms-teamlogo { display: none; left: 205px; top: 540px; width: 200px; height: 200px; object-fit: contain; }
+    #mhl-cg-name.cg-has-logo, #pms-name.cg-has-logo { top: 745px; height: 115px; }
     /* Exact copy of #rnk-sponsorbox (see that rule's own comment) —
        same position/size/asset/font, just this scene's own ids. */
     #mhl-sponsor {
@@ -8416,6 +8429,7 @@
       <div class="mhl-cg" id="mhl-cg-frame"></div>
       <div class="mhl-cg" id="mhl-cg-bar"><span>MAP WINNER</span></div>
       <div class="mhl-cg" id="mhl-cg-glass"></div>
+      <img class="mhl-cg" id="mhl-cg-teamlogo" alt="">
       <div class="mhl-cg" id="mhl-cg-name"><span class="mhl-name-text"></span></div>
       <div id="mhl-winner-back">
         <div id="mhl-winner-title"><span class="mhl-fit">MAP WINNER</span></div>
@@ -8432,6 +8446,7 @@
       <div class="pms-el" id="pms-frame"></div>
       <div class="pms-el" id="pms-bar"><span>MAP WINNER</span></div>
       <div class="pms-el" id="pms-glass"></div>
+      <img class="pms-el" id="pms-teamlogo" alt="">
       <div class="pms-el" id="pms-name"><span class="mhl-name-text"></span></div>
     </div>
     <div id="match-board">
@@ -9495,6 +9510,16 @@
         return [[d, d], [W - d, d], [d, H - d], [W - d, H - d]].every(p => x.getImageData(p[0], p[1], 1, 1).data[3] < 128);
       } catch (e) { return false; }
     }
+    /* Gladiators: a transparent team logo goes on a black square (#121212, same as Map Rotation); logos that bring their own
+       background, and the placeholder box, are left alone. target = the element that gets the black fill. */
+    async function cgBackLogo(img, target) {
+      let back = '';
+      if (img.src && img.src.indexOf('data:') !== 0) {
+        try { await img.decode(); } catch (e) {}
+        if (logoLacksBacker(img)) back = '#121212';
+      }
+      target.style.background = back || 'transparent';
+    }
     /* `backer` (Map Rotation only): logos with no square background get a square
        container in the LEAP logo's own backer colour (#121212, measured). */
     function mapWinnerLogoEl(map, className, backer) {
@@ -9789,7 +9814,8 @@
       // 'live' mode (see getWaitingTvcStandings()), rather than a second,
       // redundant /tally/state fetch.
       if (/groupstage/i.test((ms && ms.stage) || '') && wtvcStandings && wtvcStandings.sheet) {
-        daymapGroup = 'GROUP ' + wtvcStandings.sheet;
+        daymapGroup = /^group\b/i.test(wtvcStandings.sheet) ? String(wtvcStandings.sheet).toUpperCase() : 'GROUP ' + wtvcStandings.sheet;
+        if (document.body.classList.contains('proj-cg') && /^groupstage\s*-/i.test(ms.stage || '')) daymapGroup = ''; /* Gladiators: the title already reads "Groupstage - A" */
       }
       daymapEl.textContent = daymapText;
       if (daymapGroup) {
@@ -10640,6 +10666,8 @@
 
     /* ── Community Gladiators helpers (rank header) ── */
     const CG_ON = () => document.body.classList.contains('proj-cg');
+    /* Gladiators: stand-in box shown where a team logo goes until that team has a /logos/<team>.png */
+    const CG_LOGO_PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="8" fill="rgba(10,26,69,0.10)" stroke="rgba(10,26,69,0.55)" stroke-width="3" stroke-dasharray="8 6"/></svg>');
     /* Centre "STAGE | DAY n" + "- MAP x/y - GROUP z" as one line under the title. */
     function cgCenterSub() {
       const sd = document.getElementById('rnk-header-stageday'), mp = document.getElementById('rnk-header-mapname');
@@ -10696,7 +10724,7 @@
              scoreboard use). Wrapped in one span — #rnk-header-mapname is a
              flex box, which would otherwise collapse the spaces around
              the separate text/bold pieces. */
-          if (/groupstage/i.test(_rnkStage) && _rnkLiveTallyTab) {
+          if (/groupstage/i.test(_rnkStage) && _rnkLiveTallyTab && !(CG_ON() && /^groupstage\s*-/i.test(_rnkStage))) { /* Gladiators: the stage already reads "Groupstage - A", don't repeat the group */
             const wrap = document.createElement('span');
             wrap.appendChild(document.createTextNode(mapEl.textContent + ' | '));
             const b = document.createElement('b');
@@ -10716,6 +10744,8 @@
         const sdEl = document.getElementById('rnk-header-stageday');
         sdEl.style.fontSize = ''; sdEl.style.width = ''; if (mapEl) { mapEl.style.fontSize = ''; mapEl.style.width = ''; }
         cgCenterSub();
+        /* Teko is lazy-loaded: if the first measure ran on fallback glyphs the pieces sit too far apart — re-centre once it's in */
+        Promise.all([document.fonts.load('700 45px Teko'), document.fonts.load('500 45px Teko')]).then(cgCenterSub).catch(() => {});
       } else {
         if (mapEl)   ovrFitText(mapEl, 28.79, 14);
         if (stageEl) ovrFitText(document.getElementById('rnk-header-stageday'), 45.79, 22);
@@ -10957,8 +10987,8 @@
     function rnkFlagCellHtml(cellClass, region, teamName) {
       const logo = teamName
         ? '<div class="rnk-logo-cell"><img class="rnk-logo-img" src="/logos/' + encodeURIComponent(teamName) + '.png" alt=""' +
-          ' onload="this.parentNode.style.display=\'flex\';this.parentNode.parentNode.classList.add(\'rnk-has-logo\')"' +
-          ' onerror="this.parentNode.style.display=\'none\'"></div>'
+          ' onload="this.parentNode.style.display=\'flex\';this.parentNode.parentNode.classList.add(\'rnk-has-logo\');if(document.body.classList.contains(\'proj-cg\')&&!this.dataset.ph&&logoLacksBacker(this))this.style.background=\'#121212\'"' +
+          ' onerror="if(document.body.classList.contains(\'proj-cg\')&&!this.dataset.ph){this.dataset.ph=1;this.src=CG_LOGO_PH}else{this.parentNode.style.display=\'none\'}"></div>'
         : '';
       const code = (region || '').toUpperCase();
       /* TWHK is too wide for the flag column — stack it, "TW" over "HK". */
@@ -14888,8 +14918,16 @@
       mwnRenderPhotos(d && !sm && !cg ? d.players : null, d ? d.name : '', animate);
       mwnCard.classList.toggle('mwn-showmatch', sm && !cg);
       if (!d) { mwnCard.style.display = 'none'; return; }
-      if (cg) { /* name only */
+      if (cg) { /* name, plus the team logo when one exists */
         const nameEl = document.getElementById('mwn-name');
+        const cgLogo = document.getElementById('mwn-logo-img');
+        const cgUrl = '/logos/' + encodeURIComponent(d.name) + '.png';
+        const cgHas = await mwnProbe(cgUrl);
+        if (activeFeature !== 'mapwinner') return;
+        document.getElementById('mwn-logo-flag').style.display = 'none';
+        cgLogo.src = cgHas ? cgUrl : CG_LOGO_PH; cgLogo.style.display = 'block'; /* placeholder box until the team has a logo */
+        await cgBackLogo(cgLogo, document.getElementById('mwn-logo-box'));
+        mwnCard.classList.add('cg-has-logo');
         nameEl.querySelector('.mwn-name-text').textContent = d.name;
         mwnCard.style.display = '';
         await mwnFitName(nameEl);
@@ -15077,7 +15115,7 @@
       const flagCode = String(p.region || '').toUpperCase();
       const hasFlag = !!flagCode;
       const logoUrl = '/logos/' + encodeURIComponent(p.team) + '.png';
-      const [hasLogo] = CG_ON() ? [false] /* Gladiators: no photo / logo */ : await Promise.all([
+      const [hasLogo] = CG_ON() ? [await mwnProbe(logoUrl)] /* Gladiators: no photo, logo only if the team has one */ : await Promise.all([
         mwnProbe(logoUrl),
         mmvpLoadPhoto(p.team, p.name),
       ]);
@@ -15085,6 +15123,9 @@
       const logo = mmvpEl('mmvp-logo-img'), flag = mmvpEl('mmvp-flag');
       logo.style.display = 'none';
       if (hasLogo) { logo.src = logoUrl; logo.style.display = 'block'; }
+      else if (CG_ON()) { logo.src = CG_LOGO_PH; logo.style.display = 'block'; } /* placeholder box */
+      if (CG_ON()) await cgBackLogo(logo, mmvpEl('mmvp-logo-box'));
+      mmvpPage.classList.toggle('cg-has-logo', CG_ON());
       flag.style.display = 'none';
       if (hasFlag) { flag.querySelector('span').textContent = flagCode; flag.style.display = 'flex'; flagFitSpan(flag); }
       mmvpSpan('mmvp-name').textContent = p.name;
@@ -17136,12 +17177,24 @@
       });
     }
 
+    /* Gladiators: show /logos/<team>.png in the glass box when it exists (name drops below it); otherwise name-only. */
+    async function cgApplyTeamLogo(imgId, nameEl, team) {
+      const img = document.getElementById(imgId);
+      const url = '/logos/' + encodeURIComponent(team || '') + '.png';
+      const ok = team ? await mhlProbe(url) : false;
+      img.src = ok ? url : CG_LOGO_PH; img.style.display = 'block'; /* placeholder box until the team has a logo */
+      nameEl.classList.add('cg-has-logo');
+      await cgBackLogo(img, img);
+      return ok;
+    }
     async function mhlRenderWinner(w) {
-      if (document.body.classList.contains('proj-cg')) { /* Gladiators: name only, centred in the glass box */
+      if (document.body.classList.contains('proj-cg')) { /* Gladiators: name (+ logo if any), centred in the glass box */
         const cgName = document.getElementById('mhl-cg-name');
         const show = !!w;
-        ['mhl-cg-bar', 'mhl-cg-glass', 'mhl-cg-name'].forEach(id => { document.getElementById(id).style.visibility = show ? '' : 'hidden'; });
+        ['mhl-cg-bar', 'mhl-cg-glass', 'mhl-cg-name', 'mhl-cg-teamlogo'].forEach(id => { document.getElementById(id).style.visibility = show ? '' : 'hidden'; });
         if (!w) return;
+        await cgApplyTeamLogo('mhl-cg-teamlogo', cgName, w.name);
+        if (activeFeature !== 'maphighlights') return;
         cgName.querySelector('.mhl-name-text').textContent = w.name;
         await mhlFitName(cgName);
         return;
@@ -17216,8 +17269,10 @@
     async function pmsRenderWinner(w) {
       if (activeFeature !== 'postmapscene') return;
       const el = document.getElementById('pms-name');
-      ['pms-bar', 'pms-glass', 'pms-name'].forEach(id => { document.getElementById(id).style.visibility = w ? '' : 'hidden'; });
+      ['pms-bar', 'pms-glass', 'pms-name', 'pms-teamlogo'].forEach(id => { document.getElementById(id).style.visibility = w ? '' : 'hidden'; });
       if (!w) return;
+      await cgApplyTeamLogo('pms-teamlogo', el, w.name);
+      if (activeFeature !== 'postmapscene') return;
       el.querySelector('.mhl-name-text').textContent = w.name;
       await mhlFitName(el);
     }
