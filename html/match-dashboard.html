@@ -685,10 +685,10 @@
       renderAll();
     }).catch(function () {});
   }
-  setInterval(cgAutoMaps, 20000);
+  /* Today's Maps are NOT auto-filled from the sheet any more (it kept resetting the map count) — pick them by hand. */
   function cgSyncStageFromTab(tab) {
     if (!isCGProject) return;
-    cgLiveTab = tab || null; cgAutoMaps();
+    cgLiveTab = tab || null; refreshGroupSelects();
     var st = cgStageForTab(tab);
     if (!st) return;
     var sel = document.getElementById('stage');
@@ -696,6 +696,7 @@
       var o = document.createElement('option'); o.value = st; o.textContent = st; sel.appendChild(o);
     }
     sel.value = st;
+    cgApplyGroupVis();
     if (localState.stage !== st && token) {
       localState.stage = st;
       push({ stage: st });
@@ -900,6 +901,12 @@
       if (d && d.active === 'community-gladiators') {
         isCGProject = true;
         cgFillStageOptions();
+        BR_MAPS_MAX = 12; /* Gladiators: up to 12 maps a day */
+        ['today', 'tomorrow'].forEach(function (k) {
+          var cs = document.getElementById(MAPS_CONFIG[k].countSelId);
+          for (var i = cs.options.length + 1; i <= BR_MAPS_MAX; i++) { var o = document.createElement('option'); o.value = o.textContent = String(i); cs.appendChild(o); }
+        });
+        loadGroupSheets();
         /* the Mode switch now lives in the main dashboard header (dashboard.html #mode-switch); this field stays hidden but keeps driving push() */
         loadV5Teams();
         applyModeUi();
@@ -1178,10 +1185,22 @@
     });
     return out;
   }
+  /* Gladiators: Winner list = the squads on the live tally sheet; Group Match = A-D, shown only in the group stage. */
+  var allSheetTeams = {};  /* lower-case sheet name -> [squads] */
+  function cgLiveTeams() { return (cgLiveTab && allSheetTeams[String(cgLiveTab).trim().toLowerCase()]) || []; }
+  function cgApplyGroupVis() {
+    if (!isCGProject) return;
+    var gs = /^groupstage/i.test(localState.stage || document.getElementById('stage').value || '');
+    Array.prototype.forEach.call(document.querySelectorAll('.br-map-group'), function (g) {
+      if (g.parentNode) g.parentNode.style.display = gs ? '' : 'none';
+    });
+  }
   function loadGroupSheets() {
     return fetch('/tally/external', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
+        allSheetTeams = {};
+        (d.sheets || []).forEach(function (sh) { allSheetTeams[String(sh.name).trim().toLowerCase()] = sheetTeams(sh); });
         groupSheets = (d.sheets || [])
           .filter(function (sh) { return GROUP_SHEET_RE.test(String(sh.name).trim()); })
           .map(function (sh) { return { name: sh.name, teams: sheetTeams(sh) }; });
@@ -1199,7 +1218,12 @@
     var none = document.createElement('option'); none.value = ''; none.textContent = '—';
     sel.appendChild(none);
     var seen = false;
-    groupSheets.forEach(function (g) {
+    if (isCGProject) {
+      ['A', 'B', 'C', 'D'].forEach(function (L) {
+        var o = document.createElement('option'); o.value = L; o.textContent = L; sel.appendChild(o);
+        if (L === current) seen = true;
+      });
+    } else groupSheets.forEach(function (g) {
       var o = document.createElement('option'); o.value = g.name; o.textContent = g.name;
       sel.appendChild(o);
       if (g.name === current) seen = true;
@@ -1219,6 +1243,8 @@
     var teams;
     if (po && po.on) {
       teams = (po.teams || playoffsTeamsFor(po.lobby)).slice();
+    } else if (isCGProject) {
+      teams = cgLiveTeams().slice();
     } else {
       var g = groupSheets.filter(function (x) { return x.name === group; })[0];
       teams = g ? g.teams.slice() : [];
@@ -1228,7 +1254,7 @@
       var o = document.createElement('option'); o.value = t; o.textContent = t;
       sel.appendChild(o);
     });
-    sel.disabled = !(po && po.on) && !group;
+    sel.disabled = !isCGProject && !(po && po.on) && !group;
     sel.value = current || '';
   }
   /* "po" for a fixed-layout row: winners come from that lobby (Playoffs) or
@@ -1249,6 +1275,7 @@
         if (wEl && document.activeElement !== wEl) fillWinnerSelect(wEl, m.groupMatch || '', m.winner || '', rowPo(key, m));
       });
     });
+    cgApplyGroupVis();
   }
 
   function commitMapField(key, idx, field, value) {
@@ -1328,6 +1355,7 @@
 
     groupSel.addEventListener('change', function () {
       /* A different group has different squads — the old winner no longer applies. */
+      if (isCGProject) { commitMapField(key, idx, { groupMatch: groupSel.value }); return; } /* Gladiators: winners come from the live tally sheet, not the group */
       fillWinnerSelect(winSel, groupSel.value, '');
       commitMapField(key, idx, { groupMatch: groupSel.value, winner: '' });
     });
@@ -1378,6 +1406,7 @@
         if (winEl && document.activeElement !== winEl) fillWinnerSelect(winEl, m.groupMatch || '', m.winner || '', rowPo(key, m));
       });
     }
+    cgApplyGroupVis();
   }
 
   function onMapsCountChange(key, rawValue) {
