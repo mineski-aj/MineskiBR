@@ -54,7 +54,7 @@
   "swapped": false,
   "official": true,
   "week": 1,
-  "day": 2,
+  "day": 1,
   "patch": " ",
   "hosts": [
     "Denisse",
@@ -164,82 +164,28 @@
     "Wolf"
   ],
   "stage": "Groupstage - A",
-  "todayMapsCount": 12,
+  "todayMapsCount": 3,
   "todayMaps": [
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "",
+      "winner": "TIRADORES SIKLAB",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
-      "groupMatch": "A",
+      "groupMatch": "B",
       "winner": "",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
-      "groupMatch": "A",
-      "winner": "CHANGE WORLD",
+      "groupMatch": "C",
+      "winner": "",
       "mapName": "Isolated",
       "done": false
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "B",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "B",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "B",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "C",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "C",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "C",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "D",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "D",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "D",
-      "winner": ""
     }
   ],
   "tomorrowMapsCount": 6,
