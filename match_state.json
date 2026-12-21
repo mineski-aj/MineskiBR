@@ -164,28 +164,82 @@
     "Wolf"
   ],
   "stage": "Groupstage - A",
-  "todayMapsCount": 3,
+  "todayMapsCount": 12,
   "todayMaps": [
     {
       "time": " ",
-      "groupMatch": "",
-      "winner": "ADMT MAIN",
+      "groupMatch": "A",
+      "winner": "",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
-      "groupMatch": "",
-      "winner": "LEAP MAIN",
+      "groupMatch": "A",
+      "winner": "",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
-      "groupMatch": "",
+      "groupMatch": "A",
       "winner": "CHANGE WORLD",
       "mapName": "Isolated",
       "done": false
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "B",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "B",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "B",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "C",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "C",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "C",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "D",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "D",
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "D",
+      "winner": ""
     }
   ],
   "tomorrowMapsCount": 6,
