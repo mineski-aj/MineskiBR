@@ -111,6 +111,17 @@ app.get('/sponsors/:filename', function (req, res, next) {
   res.sendFile(filePath, { maxAge: '1d' }, function (err) { if (err) next(); });
 });
 
+// Windows can't have ':' (or other reserved characters) in a file name, so logo files are stored with those characters
+// removed — e.g. the roster's "NRX 4:13" lives at logos/NRX 413.png. Overlays still ask for /logos/<exact team name>.png.
+app.use('/logos', function (req, res, next) {
+  try {
+    var decoded = decodeURIComponent(req.url.split('?')[0]);
+    var safe = decoded.replace(/[<>:"|?*]/g, '');
+    if (safe !== decoded) req.url = encodeURI(safe) + (req.url.indexOf('?') > -1 ? req.url.slice(req.url.indexOf('?')) : '');
+  } catch (e) {}
+  next();
+});
+
 // Static assets — HTML files served fresh, other assets cached for 1 day
 app.use(express.static(path.join(__dirname), {
   maxAge: '1d',
