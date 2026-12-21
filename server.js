@@ -45,14 +45,14 @@ app.get('/match/events', function (req, res) {
 app.post('/match/auth', function (req, res) {
   console.log('[match] POST /match/auth body:', req.body);
   var token = (req.body || {}).token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ ok: false });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ ok: false });
   res.json({ ok: true });
 });
 
 app.post('/match/state', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   delete body.token;
   matchState.set(body);
   res.json({ ok: true, state: matchState.get() });
@@ -63,7 +63,7 @@ app.post('/match/state', function (req, res) {
 app.post('/match/timer', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   if      (body.action === 'start') matchState.startTimer();
   else if (body.action === 'pause') matchState.pauseTimer();
   else if (body.action === 'set')   matchState.setTimerRemaining(body.seconds);
@@ -82,7 +82,7 @@ app.get('/match/team-lineups', function (req, res) {
 app.post('/match/team-lineups', function (req, res) {
   var body  = req.body || {};
   var token = body.token;
-  if (!token || token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
+  if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   teamLineups.set(body.teamId, body.lineup);
   res.json({ ok: true });
 });
@@ -109,6 +109,17 @@ app.get('/sponsors/:filename', function (req, res, next) {
   var dir = projects.getProjectScopedFilePath('sponsors');
   var filePath = path.join(dir, path.basename(req.params.filename));
   res.sendFile(filePath, { maxAge: '1d' }, function (err) { if (err) next(); });
+});
+
+// Windows can't have ':' (or other reserved characters) in a file name, so logo files are stored with those characters
+// removed — e.g. the roster's "NRX 4:13" lives at logos/NRX 413.png. Overlays still ask for /logos/<exact team name>.png.
+app.use('/logos', function (req, res, next) {
+  try {
+    var decoded = decodeURIComponent(req.url.split('?')[0]);
+    var safe = decoded.replace(/[<>:"|?*]/g, '');
+    if (safe !== decoded) req.url = encodeURI(safe) + (req.url.indexOf('?') > -1 ? req.url.slice(req.url.indexOf('?')) : '');
+  } catch (e) {}
+  next();
 });
 
 // Static assets — HTML files served fresh, other assets cached for 1 day

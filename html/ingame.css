@@ -749,17 +749,29 @@ body.proj-cg.cg-mp #sb-cg-mp {
   transform: translateY(-140px); transition: transform .6s cubic-bezier(0,0,.2,1);
 }
 body.proj-cg.cg-mp #sb-cg-mp.sb-slide-in { transform: translateY(0); }
-#sb-cg-mp > div { position: absolute; box-sizing: border-box; }
-#cg-mp-bar    { left: 725px;  top: 5px; width: 472px; height: 41px;  background: #071838; }
-#cg-mp-t1-plate { left: 538px; top: 5px; width: 187px; height: 119px; background: #071838; }
-#cg-mp-t2-plate { left: 1197px; top: 5px; width: 185px; height: 119px; background: #071838; }
+#sb-cg-mp > div, #sb-cg-mp > img { position: absolute; box-sizing: border-box; }
+/* Layout (centre x = 961):  [score][logo plate][ ---- name | stage | name ---- ][logo plate][score]
+   The wide bar leaves ~20px of air either side of the stage text. Solo modes (MP 1v1 / BR Solo) have no logos, so
+   #sb-cg-mp.solo drops the logo plates and tucks the score plates against the bar. */
+#cg-mp-bar    { left: 681px;  top: 5px; width: 560px; height: 41px;  background: #071838; }
+#cg-mp-t1-plate { left: 494px; top: 5px; width: 187px; height: 119px; background: #071838; }
+#cg-mp-t2-plate { left: 1241px; top: 5px; width: 187px; height: 119px; background: #071838; }
+#cg-mp-t1-splate { left: 424px;  top: 5px; width: 66px; height: 119px; background: #e4edf6; }   /* narrow full-height score box, 4px off the logo plate */
+#cg-mp-t2-splate { left: 1432px; top: 5px; width: 66px; height: 119px; background: #e4edf6; }
+#cg-mp-t1-logo, #cg-mp-t2-logo { width: 100px; height: 100px; top: 15px; object-fit: contain; }
+#cg-mp-t1-logo { left: 538px; }
+#cg-mp-t2-logo { left: 1285px; }
+/* solo (MP 1v1 / BR Solo): the original layout — no logos, the big white score sits on the navy plate beside the bar */
+#sb-cg-mp.solo #cg-mp-t1-logo, #sb-cg-mp.solo #cg-mp-t2-logo, #sb-cg-mp.solo #cg-mp-t1-splate, #sb-cg-mp.solo #cg-mp-t2-splate { display: none; }
+#sb-cg-mp.solo #cg-mp-t1-score { left: 494px;  width: 187px; font-size: 95.8px; color: #fff; }
+#sb-cg-mp.solo #cg-mp-t2-score { left: 1241px; width: 187px; font-size: 95.8px; color: #fff; }
 .cg-mp-t {
   display: flex; align-items: center; color: #fff; line-height: 1; white-space: nowrap; overflow: hidden;
   font-family: 'Refrigerator Deluxe', sans-serif; text-transform: uppercase;
 }
 .cg-mp-t span { display: block; transform: translateY(.06em); }
-#cg-mp-t1-name  { left: 733px;  top: 5px; width: 178px; height: 41px; justify-content: flex-end; font-weight: 900; font-size: 29.5px; }
-#cg-mp-t2-name  { left: 1011px; top: 5px; width: 178px; height: 41px; justify-content: flex-start; font-weight: 900; font-size: 29.5px; }
-#cg-mp-stage    { left: 915px;  top: 5px; width: 90px;  height: 41px; justify-content: center; font-weight: 500; font-size: 20px; }
-#cg-mp-t1-score { left: 538px;  top: 14px; width: 187px; height: 100px; justify-content: center; font-weight: 900; font-size: 95.8px; }
-#cg-mp-t2-score { left: 1197px; top: 14px; width: 185px; height: 100px; justify-content: center; font-weight: 900; font-size: 95.8px; }
+#cg-mp-t1-name  { left: 693px;  top: 5px; width: 180px; height: 41px; justify-content: flex-end; font-weight: 900; font-size: 29.5px; }
+#cg-mp-t2-name  { left: 1049px; top: 5px; width: 180px; height: 41px; justify-content: flex-start; font-weight: 900; font-size: 29.5px; }
+#cg-mp-stage    { left: 893px;  top: 5px; width: 136px; height: 41px; justify-content: center; font-weight: 500; font-size: 20px; }
+#cg-mp-t1-score { left: 424px;  top: 14px; width: 66px; height: 100px; justify-content: center; font-weight: 900; font-size: 84px; color: #071838; }
+#cg-mp-t2-score { left: 1432px; top: 14px; width: 66px; height: 100px; justify-content: center; font-weight: 900; font-size: 84px; color: #071838; }

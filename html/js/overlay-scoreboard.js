@@ -417,7 +417,8 @@ function sbFillScoreRow(row, team, qualifiers) {
       if (teamLogo.dataset.team !== teamName) {
         teamLogo.dataset.team  = teamName;
         teamLogo.style.display = 'none'; /* onload/onerror (set in sbBuildScoreRow) re-show + refit */
-        teamLogo.src = '/logos/' + encodeURIComponent(teamName) + '.png';
+        /* solo modes (BR Solo / MP 1v1): players, not teams — no logos */
+        if (!(window._sbMs && /^(BRSOLO|MP1V1)$/i.test(String(window._sbMs.mode)))) teamLogo.src = '/logos/' + encodeURIComponent(teamName) + '.png';
       }
     } else {
       teamLogo.style.display = 'none';
@@ -868,7 +869,9 @@ try {
   var mp = document.createElement('div');
   mp.id = 'sb-cg-mp';
   mp.innerHTML =
-    '<div id="cg-mp-bar"></div><div id="cg-mp-t1-plate"></div><div id="cg-mp-t2-plate"></div>' +
+    '<div id="cg-mp-bar"></div><div id="cg-mp-t1-splate"></div><div id="cg-mp-t2-splate"></div>' +
+    '<div id="cg-mp-t1-plate"></div><div id="cg-mp-t2-plate"></div>' +
+    '<img id="cg-mp-t1-logo" alt=""><img id="cg-mp-t2-logo" alt="">' +
     '<div id="cg-mp-t1-name" class="cg-mp-t"><span></span></div>' +
     '<div id="cg-mp-stage" class="cg-mp-t"><span></span></div>' +
     '<div id="cg-mp-t2-name" class="cg-mp-t"><span></span></div>' +
@@ -901,7 +904,7 @@ try {
   function update() {
     var ms = window._sbMs;
     if (!on || !ms) return;
-    var br = String(ms.mode || '5v5').toUpperCase() === 'BR';
+    var br = /^(BR|BRSOLO)$/.test(String(ms.mode || '5v5').toUpperCase());
     document.body.classList.toggle('cg-br', br);
     document.body.classList.toggle('cg-mp', !br);
     if (br) {
@@ -918,11 +921,21 @@ try {
       }
     } else {
       var h = ms.home || {}, a = ms.away || {};
+      var solo = /^(BRSOLO|MP1V1)$/i.test(String(ms.mode || ''));   /* players, not teams: no logos */
+      mp.classList.toggle('solo', solo);
       setT('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), 176, 29.5);
       setT('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), 176, 29.5);
-      setT('cg-mp-stage', String(ms.stage || '').toUpperCase(), 88, 20);
-      setT('cg-mp-t1-score', String(h.score || 0), 180, 95.8);
-      setT('cg-mp-t2-score', String(a.score || 0), 180, 95.8);
+      setT('cg-mp-stage', String(ms.stage || '').toUpperCase(), 132, 20);
+      setT('cg-mp-t1-score', String(h.score || 0), solo ? 180 : 60, solo ? 95.8 : 84);
+      setT('cg-mp-t2-score', String(a.score || 0), solo ? 180 : 60, solo ? 95.8 : 84);
+      [['cg-mp-t1-logo', h], ['cg-mp-t2-logo', a]].forEach(function (p) {
+        var im = document.getElementById(p[0]), nm = solo ? '' : String(p[1].name || '').trim();
+        var src = nm ? '/logos/' + encodeURIComponent(nm) + '.png' : '';
+        if (im.dataset.src === src) return;
+        im.dataset.src = src; im.style.visibility = '';
+        im.onerror = function () { im.style.visibility = 'hidden'; };
+        if (src) im.src = src; else im.removeAttribute('src');
+      });
     }
   }
   fetch('/api/projects', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
