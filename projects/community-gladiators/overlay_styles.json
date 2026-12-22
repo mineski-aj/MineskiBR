@@ -123,6 +123,36 @@
     },
     "#ch-bar": {
       "asset": "/projects/community-gladiators/assets/Casters/bar.png"
+    },
+    "#rp-frame-main": {
+      "asset": "/projects/community-gladiators/assets/Replay/frame_main.png"
+    },
+    "#rp-frame-live": {
+      "asset": "/projects/community-gladiators/assets/Replay/frame_live.png"
+    },
+    "#rp-tag-replay": {
+      "asset": "/projects/community-gladiators/assets/Replay/tag_replay.png"
+    },
+    "#rp-tag-live": {
+      "asset": "/projects/community-gladiators/assets/Replay/tag_live.png"
+    },
+    "#rp-logo": {
+      "asset": "/projects/community-gladiators/assets/Replay/logo.png"
+    },
+    "#rp-label-bg": {
+      "asset": "/projects/community-gladiators/assets/Replay/label.png"
+    },
+    "#ms-logo": {
+      "asset": "/projects/community-gladiators/assets/MapSplit/logo.png"
+    },
+    "#ms-frame-l": {
+      "asset": "/projects/community-gladiators/assets/MapSplit/frame_l.png"
+    },
+    "#ms-frame-r": {
+      "asset": "/projects/community-gladiators/assets/MapSplit/frame_r.png"
+    },
+    "#ms-label-bg": {
+      "asset": "/projects/community-gladiators/assets/MapSplit/label.png"
     }
   },
   "ledoverlay": {

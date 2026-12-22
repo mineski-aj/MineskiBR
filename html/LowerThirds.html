@@ -73,8 +73,8 @@
   #eod-logo   { position: absolute; left: 0; top: 0; width: 352px; height: 100px; }
   #eod-cglogo { position: absolute; left: 1740px; top: 30px; width: 154px; height: 146px; }
   #eod-bar    { position: absolute; left: 0; top: 850px; width: 1920px; height: 230px; }
-  #eod-title  { position: absolute; left: 60px; top: 906px; width: 1500px; height: 124px; color: #071838;
-                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 175px; justify-content: flex-start; }
+  #eod-title  { position: absolute; left: 40px; top: 882px; width: 1840px; height: 180px; color: #071838; overflow: visible;
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 240px; justify-content: center; }
   #eod-spon-label { position: absolute; left: 1641px; top: 886px; width: 245px; height: 28px; color: #071838;
                 font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 500; font-size: 33.3px; }
   #eod-spon-logo { position: absolute; left: 1632px; top: 886px; width: 255px; height: 133px; }
@@ -89,32 +89,27 @@
   /* ───────── COMMENT (viewer comment: name + platform + text) ─────────
      Dark slanted bar, white slanted emblem panel on the left (same look as the
      Grand Finals header), big Anton name, comment text under it. */
-  #cm-bar     { position: absolute; left: 120px; top: 770px; width: 1680px; height: 240px; background: #121212;
-                clip-path: polygon(0 0, 100% 0, 97.6% 100%, 0 100%); }
-  #cm-panel   { position: absolute; left: 120px; top: 770px; width: 340px; height: 240px; background: #f2f2f2;
-                clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%); }
-  #cm-emblem  { position: absolute; left: 180px; top: 790px; width: 190px; height: 200px;
-                background: url('/assets/lowerthirds/brc_emblem.png') center / contain no-repeat; }
-  #cm-name    { position: absolute; left: 500px; top: 792px; width: 1080px; height: 76px; color: #fff;
+  #cm-bar     { position: absolute; left: 548px; top: 837px; width: 909px; height: 243px; }
+  #cm-name    { position: absolute; left: 950px; top: 884px; width: 380px; height: 46px; color: #eef5fd; overflow: visible; text-shadow: 0 1px 2px rgba(7,24,56,.75), 0 0 8px rgba(7,24,56,.55);
                 justify-content: flex-start; text-align: left;
-                font-family: 'Teko', sans-serif; font-weight: 700; font-size: 84px; line-height: 1; }
-  #cm-platform { position: absolute; left: 1600px; top: 805px; width: 150px; height: 50px; background: #555; color: #fff;
-                font-family: 'Teko', sans-serif; font-weight: 600; font-size: 34px; border-radius: 4px; }
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; }
+  #cm-platform { position: absolute; left: 1345px; top: 888px; width: 100px; height: 36px; background: #555; color: #fff;
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 800; font-size: 22px; border-radius: 4px; }
+  #cm-name span, #cm-platform span { display: block; transform: translateY(.06em); }
   #cm-platform.facebook  { background: #1f4fa8; }
   #cm-platform.youtube   { background: #c4281c; }
   #cm-platform.tiktok    { background: #000; }
   #cm-platform.instagram { background: #b3317f; }
   #cm-platform.twitch    { background: #6a3fc4; }
   #cm-platform.x, #cm-platform.twitter { background: #1a1a1a; }
-  #cm-text    { position: absolute; left: 500px; top: 876px; width: 1230px; height: 120px; overflow: hidden; color: #fff;
+  #cm-text    { position: absolute; left: 950px; top: 934px; width: 490px; height: 104px; overflow: hidden; color: #071838;
                 display: flex; align-items: center; justify-content: flex-start; text-align: left; white-space: normal;
-                font-family: 'Teko', sans-serif; font-weight: 600; font-size: 50px; line-height: 1.05; }
-  #cm-bar, #cm-panel, #cm-emblem, #cm-name, #cm-platform, #cm-text {
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 46px; line-height: 1.02; }
+  #cm-bar, #cm-name, #cm-platform, #cm-text {
     opacity: 0; transition: opacity 400ms ease, transform 400ms cubic-bezier(.2,.8,.2,1); transform: translateY(40px);
   }
-  #cm-tag.lt-visible #cm-bar, #cm-tag.lt-visible #cm-panel, #cm-tag.lt-visible #cm-emblem, #cm-tag.lt-visible #cm-name,
+  #cm-tag.lt-visible #cm-bar, #cm-tag.lt-visible #cm-name,
   #cm-tag.lt-visible #cm-platform, #cm-tag.lt-visible #cm-text { opacity: 1; transform: translateY(0); }
-  #cm-tag.lt-visible #cm-panel, #cm-tag.lt-visible #cm-emblem { transition-delay: 60ms; }
   #cm-tag.lt-visible #cm-name, #cm-tag.lt-visible #cm-platform { transition-delay: 120ms; }
   #cm-tag.lt-visible #cm-text { transition-delay: 180ms; }
 
@@ -311,15 +306,14 @@
   <!-- Comment -->
   <div id="eod-tag" class="lt-tag">
     <img id="eod-logo" src="/projects/community-gladiators/assets/LowerThirds/eod_logo.png?v=2" alt="">
+    <img id="eod-cglogo" src="/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2" alt="">
     <img id="eod-bar" src="/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2" alt="">
     <div id="eod-title" class="lt-text"><span id="eod-title-text">END OF DAY HIGHLIGHTS</span></div>
     <div id="eod-spon-label" class="lt-text" data-sponsorbox><span id="eod-spon-label-text">OFFICIAL SPONSOR</span></div>
   </div>
 
   <div id="cm-tag" class="lt-tag">
-    <div id="cm-bar"></div>
-    <div id="cm-panel"></div>
-    <div id="cm-emblem"></div>
+    <img id="cm-bar" src="/projects/community-gladiators/assets/LowerThirds/comment_banner.png?v=1" alt="">
     <div id="cm-name" class="lt-text"><span id="cm-name-text"></span></div>
     <div id="cm-platform" class="lt-text"><span id="cm-platform-text"></span></div>
     <div id="cm-text"><span id="cm-text-span"></span></div>
@@ -403,9 +397,9 @@ const LT = {
   super:   { page: 'sp-tag', fields: [['sp-label', 'line2'], ['sp-line1-text', 'line1']],
              fit: [['sp-tab', 'sp-label', 44, 22], ['sp-line1', 'sp-line1-text', 72, 36]] },
   comment: { page: 'cm-tag', fields: [['cm-name-text', 'name'], ['cm-platform-text', 'platform'], ['cm-text-span', 'comment']],
-             fit: [['cm-name', 'cm-name-text', 84, 40], ['cm-platform', 'cm-platform-text', 34, 18]], fitMulti: [['cm-text', 50, 26]] },
+             fit: [['cm-name', 'cm-name-text', 40, 20], ['cm-platform', 'cm-platform-text', 22, 12]], fitMulti: [['cm-text', 46, 22]] },
   teamtag: { page: 'tt-tag', fields: [['tt-name-text', 'name'], ['tt-code-text', 'country']], fit: [['tt-name', 'tt-name-text', 58, 28], ['tt-stats', 'tt-stats-text', 54, 30]] },
-  eod: { page: 'eod-tag', fields: [], fit: [['eod-title', 'eod-title-text', 175, 70], ['eod-spon-label', 'eod-spon-label-text', 33.3, 18]] },
+  eod: { page: 'eod-tag', fields: [], fit: [['eod-title', 'eod-title-text', 240, 70], ['eod-spon-label', 'eod-spon-label-text', 33.3, 18]] },
   playerh2h: { page: 'pl-tag', fields: [], fit: [] },
   teamh2h: { page: 'tm-tag', fields: [], fit: [] },
   timerbug: { page: 'tb-tag', fields: [['tb-mapnum-text', 'mapLabel'], ['tb-next-name-text', 'nextName']],
@@ -792,6 +786,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '`') document.getElementById('lt-debug').classList.toggle('open');
 });
 window.showTeamTagDemo = () => showLowerThird('teamtag', { name: 'ADMT MAIN' });
+window.showCommentDemo = () => showLowerThird('comment', { name: 'Namer One', platform: 'Facebook', comment: 'Lorem ipsum dolor sit amet consectetur adipiscing elit vero eu quod quo.' });   // Edit-tab showFn
 window.showEodDemo = () => showLowerThird('eod', {});   // Edit-tab showFn
 window.showTimerBugDemo = () => showLowerThird('timerbug', {});   // Edit-tab showFn
 window.showPlayerH2HL3 = showPlayerH2HL3; window.showTeamH2HL3 = showTeamH2HL3; // Edit-tab showFn

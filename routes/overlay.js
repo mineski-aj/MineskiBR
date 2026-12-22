@@ -715,6 +715,34 @@ router.get('/overlay/todays_map/hide', (req, res) => {
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
 
+// GET /overlay/map_split/show — Map Split (Community Gladiators; standalone, transparent windows)
+router.get('/overlay/map_split/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'mapsplit';
+  state.overlayClients.forEach(c => { try { c.write('event: map_split\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/map_split/hide
+router.get('/overlay/map_split/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: map_split\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
+// GET /overlay/replay/show — Replay (Community Gladiators; standalone, fully transparent)
+router.get('/overlay/replay/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'replay';
+  state.overlayClients.forEach(c => { try { c.write('event: replay\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+
+// GET /overlay/replay/hide
+router.get('/overlay/replay/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: replay\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
 // GET /overlay/caster_headliner/show — Casters + Headliner (Community Gladiators; standalone, no shared header)
 router.get('/overlay/caster_headliner/show', (req, res) => {
   state.fullscreenScene.activeFeature = 'casterheadliner';

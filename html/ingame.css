@@ -750,28 +750,51 @@ body.proj-cg.cg-mp #sb-cg-mp {
 }
 body.proj-cg.cg-mp #sb-cg-mp.sb-slide-in { transform: translateY(0); }
 #sb-cg-mp > div, #sb-cg-mp > img { position: absolute; box-sizing: border-box; }
-/* Layout (centre x = 961):  [score][logo plate][ ---- name | stage | name ---- ][logo plate][score]
-   The wide bar leaves ~20px of air either side of the stage text. Solo modes (MP 1v1 / BR Solo) have no logos, so
-   #sb-cg-mp.solo drops the logo plates and tucks the score plates against the bar. */
-#cg-mp-bar    { left: 681px;  top: 5px; width: 560px; height: 41px;  background: #071838; }
-#cg-mp-t1-plate { left: 494px; top: 5px; width: 187px; height: 119px; background: #071838; }
-#cg-mp-t2-plate { left: 1241px; top: 5px; width: 187px; height: 119px; background: #071838; }
-#cg-mp-t1-splate { left: 424px;  top: 5px; width: 66px; height: 119px; background: #e4edf6; }   /* narrow full-height score box, 4px off the logo plate */
-#cg-mp-t2-splate { left: 1432px; top: 5px; width: 66px; height: 119px; background: #e4edf6; }
-#cg-mp-t1-logo, #cg-mp-t2-logo { width: 100px; height: 100px; top: 15px; object-fit: contain; }
-#cg-mp-t1-logo { left: 538px; }
-#cg-mp-t2-logo { left: 1285px; }
-/* solo (MP 1v1 / BR Solo): the original layout — no logos, the big white score sits on the navy plate beside the bar */
-#sb-cg-mp.solo #cg-mp-t1-logo, #sb-cg-mp.solo #cg-mp-t2-logo, #sb-cg-mp.solo #cg-mp-t1-splate, #sb-cg-mp.solo #cg-mp-t2-splate { display: none; }
-#sb-cg-mp.solo #cg-mp-t1-score { left: 494px;  width: 187px; font-size: 95.8px; color: #fff; }
-#sb-cg-mp.solo #cg-mp-t2-score { left: 1241px; width: 187px; font-size: 95.8px; color: #fff; }
+/* Layout from CODM_CGS3_IN-GAME MP.psb (centre x = 960):
+   [navy score box][frosted logo plate][ --- code | logo NAME   STAGE   NAME logo | code --- ][frosted logo plate][navy score box]
+   Solo modes (MP 1v1 / BR Solo) have no logos, so #sb-cg-mp.solo hides the logo plates + mini logos and moves the score
+   boxes against the bar. */
+#cg-mp-bar    { left: 726px;  top: 6px; width: 469px; height: 39px;  background: #071838; }
+#cg-mp-t1-splate { left: 539px; top: 6px; width: 73px; height: 117px; background: #071838; }
+#cg-mp-t2-splate { left: 1308px; top: 6px; width: 73px; height: 117px; background: #071838; }
+#cg-mp-t1-plate, #cg-mp-t2-plate { top: 6px; height: 117px; background: url('/projects/community-gladiators/assets/Ingame/mp_logo_plate.png') center / 100% 100% no-repeat; }
+#cg-mp-t1-plate { left: 612px;  width: 114px; }
+#cg-mp-t2-plate { left: 1195px; width: 113px; transform: scaleX(-1); }
+#cg-mp-t1-logo, #cg-mp-t2-logo { width: 94px; height: 94px; top: 17px; object-fit: contain; }
+#cg-mp-t1-logo { left: 622px; }
+#cg-mp-t2-logo { left: 1204px; }
+#cg-mp-t1-mini, #cg-mp-t2-mini { width: 33px; height: 32px; top: 10px; object-fit: contain; }
+#cg-mp-t1-mini { left: 782px; }
+#cg-mp-t2-mini { left: 1107px; }
+#cg-mp-t1-flag, #cg-mp-t2-flag { top: 18px; width: 29px; height: 15px; object-fit: cover; }
+#cg-mp-t1-flag { left: 735px; }
+#cg-mp-t2-flag { left: 1157px; }
+#cg-mp-t1-div, #cg-mp-t2-div { top: 11px; width: 5px; height: 28px; background: #fff; }
+#cg-mp-t1-div { left: 773px; }
+#cg-mp-t2-div { left: 1144px; }
+#sb-cg-mp.solo #cg-mp-t1-logo, #sb-cg-mp.solo #cg-mp-t2-logo, #sb-cg-mp.solo #cg-mp-t1-plate, #sb-cg-mp.solo #cg-mp-t2-plate,
+#sb-cg-mp.solo #cg-mp-t1-mini, #sb-cg-mp.solo #cg-mp-t2-mini, #sb-cg-mp.solo #cg-mp-t1-code, #sb-cg-mp.solo #cg-mp-t2-code,
+#sb-cg-mp.solo #cg-mp-t1-div, #sb-cg-mp.solo #cg-mp-t2-div, #sb-cg-mp.solo #cg-mp-t1-flag, #sb-cg-mp.solo #cg-mp-t2-flag { display: none; }
+#sb-cg-mp.solo #cg-mp-t1-splate { left: 653px; }
+#sb-cg-mp.solo #cg-mp-t2-splate { left: 1195px; }
+#sb-cg-mp.solo #cg-mp-t1-score { left: 653px; }
+#sb-cg-mp.solo #cg-mp-t2-score { left: 1195px; }
+/* solo: only the player IGNs — one line each, hugging the stage label (left IGN right-aligned, right IGN left-aligned) */
+#sb-cg-mp.solo #cg-mp-t1-name { left: 735px;  width: 150px; justify-content: flex-end; }
+#sb-cg-mp.solo #cg-mp-t2-name { left: 1035px; width: 150px; justify-content: flex-start; }
+#sb-cg-mp.solo #cg-mp-t1-name span { white-space: nowrap; text-align: right; line-height: 1; }
+#sb-cg-mp.solo #cg-mp-t2-name span { white-space: nowrap; text-align: left;  line-height: 1; }
+#sb-cg-mp.solo #cg-mp-stage { left: 895px; width: 130px; }
 .cg-mp-t {
   display: flex; align-items: center; color: #fff; line-height: 1; white-space: nowrap; overflow: hidden;
   font-family: 'Refrigerator Deluxe', sans-serif; text-transform: uppercase;
 }
 .cg-mp-t span { display: block; transform: translateY(.06em); }
-#cg-mp-t1-name  { left: 693px;  top: 5px; width: 180px; height: 41px; justify-content: flex-end; font-weight: 900; font-size: 29.5px; }
-#cg-mp-t2-name  { left: 1049px; top: 5px; width: 180px; height: 41px; justify-content: flex-start; font-weight: 900; font-size: 29.5px; }
-#cg-mp-stage    { left: 893px;  top: 5px; width: 136px; height: 41px; justify-content: center; font-weight: 500; font-size: 20px; }
-#cg-mp-t1-score { left: 424px;  top: 14px; width: 66px; height: 100px; justify-content: center; font-weight: 900; font-size: 84px; color: #071838; }
-#cg-mp-t2-score { left: 1432px; top: 14px; width: 66px; height: 100px; justify-content: center; font-weight: 900; font-size: 84px; color: #071838; }
+#cg-mp-t1-name  { left: 822px;  top: 6px; width: 92px; height: 39px; justify-content: flex-start; font-weight: 900; font-size: 24px; }
+#cg-mp-t2-name  { left: 1008px; top: 6px; width: 92px; height: 39px; justify-content: flex-end; font-weight: 900; font-size: 24px; }
+#cg-mp-t1-name span, #cg-mp-t2-name span { white-space: normal; line-height: .92; }
+#cg-mp-stage    { left: 916px;  top: 6px; width: 90px; height: 39px; justify-content: center; font-weight: 500; font-size: 16px; }
+#cg-mp-t1-code  { left: 729px;  top: 6px; width: 40px; height: 39px; justify-content: center; font-weight: 900; font-size: 20px; }
+#cg-mp-t2-code  { left: 1152px; top: 6px; width: 40px; height: 39px; justify-content: center; font-weight: 900; font-size: 20px; }
+#cg-mp-t1-score { left: 539px;  top: 6px; width: 73px; height: 117px; justify-content: center; font-weight: 900; font-size: 84px; color: #fff; }
+#cg-mp-t2-score { left: 1308px; top: 6px; width: 73px; height: 117px; justify-content: center; font-weight: 900; font-size: 84px; color: #fff; }

@@ -1,30 +1,5 @@
 {
   "home": {
-    "teamId": "old godz",
-    "lineup": [
-      {
-        "ign": "hatee"
-      },
-      {
-        "ign": "cli"
-      },
-      {
-        "ign": "ace"
-      },
-      {
-        "ign": "deynn"
-      },
-      {
-        "ign": "donut"
-      }
-    ],
-    "name": "old godz",
-    "short": "OLD",
-    "score": 0,
-    "coach": "",
-    "region": "PH"
-  },
-  "away": {
     "teamId": "EXODUS",
     "lineup": [
       {
@@ -44,13 +19,38 @@
       }
     ],
     "name": "EXODUS",
-    "short": "E",
+    "short": "EXODUS",
+    "score": 0,
+    "coach": "",
+    "region": "PH"
+  },
+  "away": {
+    "teamId": "POWERRANGERZ",
+    "lineup": [
+      {
+        "ign": "CSN NyelSB"
+      },
+      {
+        "ign": "Ilovebane"
+      },
+      {
+        "ign": "Emson¿"
+      },
+      {
+        "ign": "8B.XE Tenz"
+      },
+      {
+        "ign": "MarvXE"
+      }
+    ],
+    "name": "POWERRANGERZ",
+    "short": "POWERRANGERZ",
     "score": 0,
     "coach": "",
     "region": "PH"
   },
   "series": "BO3",
-  "game": 1,
+  "game": 3,
   "swapped": false,
   "official": true,
   "week": 1,
@@ -83,12 +83,27 @@
       "result": "1-2"
     },
     {
-      "team1Id": "Suitchy",
-      "team1Name": "Suitchy",
-      "team1Short": "Suitchy",
-      "team2Id": "PrimFL",
-      "team2Name": "PrimFL",
-      "team2Short": "PrimFL",
+      "team1Id": "Astro Syndicate Esports",
+      "team1Name": "Astro Syndicate Esports",
+      "team1Short": "ASTRO",
+      "team2Id": "ABSOLUTE ZERO",
+      "team2Name": "ABSOLUTE ZERO",
+      "team2Short": "AZ",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "7:30 PM",
+      "star": false,
+      "matchType": "regular",
+      "result": ""
+    },
+    {
+      "team1Id": "POWERRANGERZ",
+      "team1Name": "POWERRANGERZ",
+      "team1Short": "P",
+      "team2Id": "old godz",
+      "team2Name": "old godz",
+      "team2Short": "OLD",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -97,68 +112,12 @@
       "matchType": "regular"
     },
     {
-      "team1Id": "Clove262",
-      "team1Name": "Clove262",
-      "team1Short": "Clove262",
-      "team2Id": "XELA Kervs.XE",
-      "team2Name": "XELA Kervs.XE",
-      "team2Short": "XELA Kervs.XE",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "7:30 PM",
-      "star": false,
-      "matchType": "regular"
-    },
-    {
-      "team1Id": "eyekinsiKB.NMR",
-      "team1Name": "eyekinsiKB.NMR",
-      "team1Short": "eyekinsiKB.NMR",
-      "team2Id": "ELN.Bxdman",
-      "team2Name": "ELN.Bxdman",
-      "team2Short": "ELN.Bxdman",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "6:00 PM",
-      "star": false,
-      "matchType": "regular"
-    },
-    {
-      "team1Id": "FTSM.Yagami",
-      "team1Name": "FTSM.Yagami",
-      "team1Short": "FTSM.Yagami",
-      "team2Id": "BPHメAme",
-      "team2Name": "BPHメAme",
-      "team2Short": "BPHメAme",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "6:00 PM",
-      "star": false,
-      "matchType": "regular"
-    },
-    {
-      "team1Id": "Clove262",
-      "team1Name": "Clove262",
-      "team1Short": "Clove262",
-      "team2Id": "SeavVZ",
-      "team2Name": "SeavVZ",
-      "team2Short": "SeavVZ",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "6:00 PM",
-      "star": false,
-      "matchType": "regular"
-    },
-    {
-      "team1Id": "ƝX SLAYR VMS",
-      "team1Name": "ƝX SLAYR VMS",
-      "team1Short": "ƝX SLAYR VMS",
-      "team2Id": "SigbinGaming69",
-      "team2Name": "SigbinGaming69",
-      "team2Short": "SigbinGaming69",
+      "team1Id": "SB PRESTIGE",
+      "team1Name": "SB PRESTIGE",
+      "team1Short": "SB",
+      "team2Id": "ABSOLUTE ZERO",
+      "team2Name": "ABSOLUTE ZERO",
+      "team2Short": "AZ",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -371,12 +330,27 @@
         "result": "1-2"
       },
       {
-        "team1Id": "Suitchy",
-        "team1Name": "Suitchy",
-        "team1Short": "Suitchy",
-        "team2Id": "PrimFL",
-        "team2Name": "PrimFL",
-        "team2Short": "PrimFL",
+        "team1Id": "Astro Syndicate Esports",
+        "team1Name": "Astro Syndicate Esports",
+        "team1Short": "ASTRO",
+        "team2Id": "ABSOLUTE ZERO",
+        "team2Name": "ABSOLUTE ZERO",
+        "team2Short": "AZ",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "7:30 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": ""
+      },
+      {
+        "team1Id": "POWERRANGERZ",
+        "team1Name": "POWERRANGERZ",
+        "team1Short": "P",
+        "team2Id": "old godz",
+        "team2Name": "old godz",
+        "team2Short": "OLD",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -385,68 +359,12 @@
         "matchType": "regular"
       },
       {
-        "team1Id": "Clove262",
-        "team1Name": "Clove262",
-        "team1Short": "Clove262",
-        "team2Id": "XELA Kervs.XE",
-        "team2Name": "XELA Kervs.XE",
-        "team2Short": "XELA Kervs.XE",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "7:30 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "eyekinsiKB.NMR",
-        "team1Name": "eyekinsiKB.NMR",
-        "team1Short": "eyekinsiKB.NMR",
-        "team2Id": "ELN.Bxdman",
-        "team2Name": "ELN.Bxdman",
-        "team2Short": "ELN.Bxdman",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "FTSM.Yagami",
-        "team1Name": "FTSM.Yagami",
-        "team1Short": "FTSM.Yagami",
-        "team2Id": "BPHメAme",
-        "team2Name": "BPHメAme",
-        "team2Short": "BPHメAme",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "Clove262",
-        "team1Name": "Clove262",
-        "team1Short": "Clove262",
-        "team2Id": "SeavVZ",
-        "team2Name": "SeavVZ",
-        "team2Short": "SeavVZ",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "ƝX SLAYR VMS",
-        "team1Name": "ƝX SLAYR VMS",
-        "team1Short": "ƝX SLAYR VMS",
-        "team2Id": "SigbinGaming69",
-        "team2Name": "SigbinGaming69",
-        "team2Short": "SigbinGaming69",
+        "team1Id": "SB PRESTIGE",
+        "team1Name": "SB PRESTIGE",
+        "team1Short": "SB",
+        "team2Id": "ABSOLUTE ZERO",
+        "team2Name": "ABSOLUTE ZERO",
+        "team2Short": "AZ",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",

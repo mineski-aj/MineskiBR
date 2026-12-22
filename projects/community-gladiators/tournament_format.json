@@ -1,37 +1,104 @@
 {
-  "_readme": "Text for the Tournament Format scene. 'mp' = Multiplayer (Match Board mode 5v5), 'br' = Battle Royale. Each card: head, num (big number), unit, and up to 4 centered lines (first line bold). Edit and re-show the scene - no restart needed.",
+  "_readme": "Text for the Tournament Format scene, one block per Match Board mode: 'mp' = 5v5 Multiplayer, 'mp_1v1' = 1v1 Multiplayer, 'br_solo' = Battle Royale Solo, 'br' = Battle Royale (Squad). Each card: head, num (big number), unit, and up to 4 centered lines (first line bold). Edit and re-show the scene - no restart needed.",
   "mp": {
-    "title": "MULTIPLAYER (TEAM)",
+    "title": "MULTIPLAYER (5V5)",
     "cards": [
       {
         "head": "QUALIFIERS",
-        "num": "00",
+        "num": "130",
         "unit": "TEAMS",
         "lines": [
-          "00 TEAMS",
+          "16 TEAMS",
           "WILL PROCEED",
           "TO THE GROUP STAGE"
         ]
       },
       {
         "head": "GROUP STAGE",
-        "num": "00",
+        "num": "16",
         "unit": "TEAMS",
         "lines": [
-          "00 TEAMS",
+          "TOP 8 TEAMS",
           "WILL PROCEED",
-          "TO THE PLAYOFFS"
+          "TO THE GRAND FINALS"
         ]
       },
       {
-        "head": "PLAYOFFS",
-        "num": "00",
+        "head": "GRAND FINALS",
+        "num": "8",
         "unit": "TEAMS",
         "lines": [
-          "DOUBLE ELIMINATION",
-          "ALL THE MATCHES WITHIN THE PLAYOFFS",
-          "EXCEPT GRAND FINALS, WILL BE PLAYED ON",
-          "BEST-OF-THREE SERIES."
+          "SINGLE ELIMINATION",
+          "TOP 8 TEAMS"
+        ]
+      }
+    ]
+  },
+  "mp_1v1": {
+    "title": "MULTIPLAYER (1V1)",
+    "cards": [
+      {
+        "head": "QUALIFIERS",
+        "num": "199",
+        "unit": "PLAYERS",
+        "lines": [
+          "16 PLAYERS",
+          "WILL PROCEED",
+          "TO THE GROUP STAGE"
+        ]
+      },
+      {
+        "head": "GROUP STAGE",
+        "num": "16",
+        "unit": "PLAYERS",
+        "lines": [
+          "TOP 8 PLAYERS",
+          "WILL PROCEED",
+          "TO THE GRAND FINALS"
+        ]
+      },
+      {
+        "head": "GRAND FINALS",
+        "num": "8",
+        "unit": "PLAYERS",
+        "lines": [
+          "SINGLE ELIMINATION",
+          "TOP 8 PLAYERS"
+        ]
+      }
+    ]
+  },
+  "br_solo": {
+    "title": "BATTLE ROYALE (SOLO)",
+    "cards": [
+      {
+        "head": "QUALIFIERS",
+        "num": "244",
+        "unit": "PLAYERS",
+        "lines": [
+          "30 PLAYERS",
+          "WILL PROCEED",
+          "TO THE GROUP STAGE"
+        ]
+      },
+      {
+        "head": "GROUP STAGE",
+        "num": "30",
+        "unit": "PLAYERS",
+        "lines": [
+          "25 PLAYERS",
+          "WILL PROCEED",
+          "TO THE GRAND FINALS"
+        ]
+      },
+      {
+        "head": "GRAND FINALS",
+        "num": "25",
+        "unit": "PLAYERS",
+        "lines": [
+          "25 PLAYERS",
+          "COMPETE FOR",
+          "THE CHAMPIONSHIP"
         ]
       }
     ]
@@ -41,33 +108,32 @@
     "cards": [
       {
         "head": "QUALIFIERS",
-        "num": "00",
+        "num": "428",
         "unit": "TEAMS",
         "lines": [
-          "00 TEAMS",
+          "60 TEAMS",
           "WILL PROCEED",
           "TO THE GROUP STAGE"
         ]
       },
       {
         "head": "GROUP STAGE",
-        "num": "00",
+        "num": "60",
         "unit": "TEAMS",
         "lines": [
-          "00 TEAMS",
+          "25 TEAMS",
           "WILL PROCEED",
           "TO THE PLAYOFFS"
         ]
       },
       {
         "head": "PLAYOFFS",
-        "num": "00",
+        "num": "25",
         "unit": "TEAMS",
         "lines": [
-          "DOUBLE ELIMINATION",
-          "ALL THE MATCHES WITHIN THE PLAYOFFS",
-          "EXCEPT GRAND FINALS, WILL BE PLAYED ON",
-          "BEST-OF-THREE SERIES."
+          "25 TEAMS",
+          "COMPETE FOR",
+          "THE CHAMPIONSHIP"
         ]
       }
     ]

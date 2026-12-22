@@ -872,6 +872,9 @@ try {
     '<div id="cg-mp-bar"></div><div id="cg-mp-t1-splate"></div><div id="cg-mp-t2-splate"></div>' +
     '<div id="cg-mp-t1-plate"></div><div id="cg-mp-t2-plate"></div>' +
     '<img id="cg-mp-t1-logo" alt=""><img id="cg-mp-t2-logo" alt="">' +
+    '<img id="cg-mp-t1-flag" alt=""><img id="cg-mp-t2-flag" alt="">' +
+    '<div id="cg-mp-t1-div"></div><div id="cg-mp-t2-div"></div><img id="cg-mp-t1-mini" alt=""><img id="cg-mp-t2-mini" alt="">' +
+    '<div id="cg-mp-t1-code" class="cg-mp-t"><span></span></div><div id="cg-mp-t2-code" class="cg-mp-t"><span></span></div>' +
     '<div id="cg-mp-t1-name" class="cg-mp-t"><span></span></div>' +
     '<div id="cg-mp-stage" class="cg-mp-t"><span></span></div>' +
     '<div id="cg-mp-t2-name" class="cg-mp-t"><span></span></div>' +
@@ -901,6 +904,14 @@ try {
     sp.style.fontSize = ''; /* back to the CSS size, then shrink to fit */
     if (text) sbFitText(sp, w, max);
   }
+  /* team name: up to two lines, shrinks until it fits the box (width + height) */
+  function setName(id, text, w, max) {
+    var el = document.getElementById(id), sp = el.querySelector('span');
+    if (sp.textContent !== text) sp.textContent = text;
+    var hMax = el.clientHeight || 39, s = max;
+    sp.style.width = w + 'px'; sp.style.fontSize = s + 'px';
+    while ((sp.scrollWidth > w + 1 || sp.offsetHeight > hMax) && s > 9) { s -= 0.5; sp.style.fontSize = s + 'px'; }
+  }
   function update() {
     var ms = window._sbMs;
     if (!on || !ms) return;
@@ -923,18 +934,51 @@ try {
       var h = ms.home || {}, a = ms.away || {};
       var solo = /^(BRSOLO|MP1V1)$/i.test(String(ms.mode || ''));   /* players, not teams: no logos */
       mp.classList.toggle('solo', solo);
-      setT('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), 176, 29.5);
-      setT('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), 176, 29.5);
-      setT('cg-mp-stage', String(ms.stage || '').toUpperCase(), 132, 20);
-      setT('cg-mp-t1-score', String(h.score || 0), solo ? 180 : 60, solo ? 95.8 : 84);
-      setT('cg-mp-t2-score', String(a.score || 0), solo ? 180 : 60, solo ? 95.8 : 84);
-      [['cg-mp-t1-logo', h], ['cg-mp-t2-logo', a]].forEach(function (p) {
-        var im = document.getElementById(p[0]), nm = solo ? '' : String(p[1].name || '').trim();
+      setName('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), solo ? 150 : 92, solo ? 28 : 24);
+      setName('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), solo ? 150 : 92, solo ? 28 : 24);
+      setT('cg-mp-stage', String(ms.stage || '').toUpperCase(), solo ? 130 : 90, solo ? 20 : 16);
+      /* country flag of each side's team (Match Board region); the code text is only the fallback when no flag file exists */
+      [['cg-mp-t1-flag', 'cg-mp-t1-code', h], ['cg-mp-t2-flag', 'cg-mp-t2-code', a]].forEach(function (p) {
+        var fl = document.getElementById(p[0]), cd = String(p[2].region || '').toUpperCase().replace(/[^A-Z]/g, '');
+        var fsrc = (!solo && cd) ? '/flag/' + cd + '_flag.png' : '';
+        fl.style.display = 'none'; setT(p[1], '', 40, 20);
+        if (!fsrc) { fl.removeAttribute('src'); delete fl.dataset.src; delete fl.dataset.applied; return; }
+        fl.dataset.src = fsrc;
+        fl.onload = function () { if (fl.dataset.src === fsrc) { fl.style.display = ''; setT(p[1], '', 40, 20); } };
+        fl.onerror = function () { if (fl.dataset.src === fsrc) { fl.style.display = 'none'; setT(p[1], cd, 40, 20); } };
+        if (fl.dataset.applied !== fsrc) { fl.dataset.applied = fsrc; fl.src = fsrc; } else if (fl.complete && fl.naturalWidth) fl.style.display = '';
+      });
+      setT('cg-mp-t1-score', String(h.score || 0), 66, 84);
+      setT('cg-mp-t2-score', String(a.score || 0), 66, 84);
+      [['cg-mp-t1-logo', h, 'cg-mp-t1-mini'], ['cg-mp-t2-logo', a, 'cg-mp-t2-mini']].forEach(function (p) {
+        var im = document.getElementById(p[0]), mini = document.getElementById(p[2]), nm = solo ? '' : String(p[1].name || '').trim();
         var src = nm ? '/logos/' + encodeURIComponent(nm) + '.png' : '';
         if (im.dataset.src === src) return;
         im.dataset.src = src; im.style.visibility = '';
         im.onerror = function () { im.style.visibility = 'hidden'; };
-        if (src) im.src = src; else im.removeAttribute('src');
+        if (!src) { im.removeAttribute('src'); mini.removeAttribute('src'); return; }
+        /* Logos come with very different transparent padding (one fills its file, another only ~60%), which made
+           them look unequal. Crop each to its visible artwork so every logo fills the same 100x100 box. */
+        var t = new Image();
+        t.onload = function () {
+          if (im.dataset.src !== src) return;
+          try {
+            var w = t.naturalWidth, h = t.naturalHeight, c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            var x = c.getContext('2d'); x.drawImage(t, 0, 0);
+            var d = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+            for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 20) {
+              if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+            }
+            if (x1 < 0) { im.src = mini.src = src; return; }
+            var cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = Math.min(1, 300 / Math.max(cw, ch));
+            var o = document.createElement('canvas'); o.width = Math.max(1, Math.round(cw * k)); o.height = Math.max(1, Math.round(ch * k));
+            o.getContext('2d').drawImage(t, x0, y0, cw, ch, 0, 0, o.width, o.height);
+            im.src = mini.src = o.toDataURL('image/png');
+          } catch (e) { im.src = mini.src = src; }
+        };
+        t.onerror = function () { if (im.dataset.src === src) im.style.visibility = 'hidden'; };
+        t.src = src;
       });
     }
   }
