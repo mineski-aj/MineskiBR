@@ -68,49 +68,62 @@
   ],
   "todayMatches": [
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "KHAOS",
+      "team1Name": "KHAOS",
+      "team1Short": "KHAOS",
+      "team2Id": "EXODUS",
+      "team2Name": "EXODUS",
+      "team2Short": "E",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "6:00 PM",
+      "time": "5:00 PM",
+      "star": false,
+      "matchType": "regular",
+      "result": "1-2"
+    },
+    {
+      "team1Id": "Astro Syndicate Esports",
+      "team1Name": "Astro Syndicate Esports",
+      "team1Short": "ASTRO",
+      "team2Id": "ABSOLUTE ZERO",
+      "team2Name": "ABSOLUTE ZERO",
+      "team2Short": "AZ",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "7:30 PM",
       "star": false,
       "matchType": "regular",
       "result": ""
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "POWERRANGERZ",
+      "team1Name": "POWERRANGERZ",
+      "team1Short": "P",
+      "team2Id": "old godz",
+      "team2Name": "old godz",
+      "team2Short": "OLD",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "6:00 PM",
+      "time": "7:30 PM",
       "star": false,
-      "matchType": "regular",
-      "result": ""
+      "matchType": "regular"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "SB PRESTIGE",
+      "team1Name": "SB PRESTIGE",
+      "team1Short": "SB",
+      "team2Id": "ABSOLUTE ZERO",
+      "team2Name": "ABSOLUTE ZERO",
+      "team2Short": "AZ",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "6:00 PM",
       "star": false,
-      "matchType": "regular",
-      "result": ""
+      "matchType": "regular"
     }
   ],
   "tomorrowMatches": [
@@ -166,7 +179,7 @@
     "Naisou",
     "Wolf"
   ],
-  "stage": "Groupstage - A",
+  "stage": "5v5 MP Finals",
   "todayMapsCount": 12,
   "todayMaps": [
     {
@@ -281,7 +294,7 @@
       "winner": ""
     }
   ],
-  "mode": "BR",
+  "mode": "5v5",
   "games": [
     {
       "mode": "Hardpoint",

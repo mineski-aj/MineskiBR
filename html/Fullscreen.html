@@ -3292,6 +3292,102 @@
     }
     #ms-label span { display: block; transform: translateY(.06em); }
 
+    /* ── BRACKET (Community Gladiators, 8 teams) — CODM_CGS3_TOURNAMENT BRACKET (MP).psb. Data: /api/bracket ── */
+    #bracket-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; color: #071838; text-transform: uppercase;
+    }
+    #bracket-page.bk-on { display: block; }
+    #bracket-page.bk-visible { opacity: 1; }
+    #bracket-page > * { position: absolute; box-sizing: border-box; }
+    #bracket-page .bk-t { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; white-space: nowrap; overflow: hidden; }
+    #bracket-page .bk-t span { display: block; transform: translateY(.04em); }
+    #bracket-page .bk-score, #bracket-page .bk-label { background: #071838; color: #fff; }
+    #bracket-page .bk-logo { object-fit: contain; }
+    #bk-lines { pointer-events: none; }
+    #bracket-page .bk-match { background: #071838; color: #fff; }
+    #bk-match-1        { left: 128px; top: 172px; width: 86px; height: 160px; font-size: 56px; }
+    #bk-match-2        { left: 128px; top: 360px; width: 86px; height: 160px; font-size: 56px; }
+    #bk-match-3        { left: 128px; top: 548px; width: 86px; height: 160px; font-size: 56px; }
+    #bk-match-4        { left: 128px; top: 736px; width: 86px; height: 160px; font-size: 56px; }
+    /* 1v1: IGN only, no logos — the name takes the whole card */
+    #bracket-page.bk-solo .bk-logo { display: none; }
+    #bracket-page.bk-solo .bk-name { margin-left: -77px; min-width: 253px; }
+    #bk-label-4        { left: 1333px; top: 656px; width: 353px; height: 48px; font-size: 38px; }
+    #bk-third-1a-card  { left: 1314px; top: 698px; width: 301px; height: 111px; }
+    #bk-third-1a-logo  { left: 1342px; top: 722px; width: 64px; height: 64px; }
+    #bk-third-1a-name  { left: 1415px; top: 720px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-third-1a-score { left: 1607px; top: 716px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-third-1b-card  { left: 1314px; top: 782px; width: 301px; height: 111px; }
+    #bk-third-1b-logo  { left: 1342px; top: 806px; width: 64px; height: 64px; }
+    #bk-third-1b-name  { left: 1415px; top: 804px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-third-1b-score { left: 1607px; top: 800px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-lines i { position: absolute; display: block; background: #071838; }
+    #bk-title          { left: 460px; top: 30px; width: 1000px; height: 140px; font-size: 150px; }
+    #bk-emblem         { left: 1696px; top: 34px; width: 191px; height: 178px; }
+    #bk-lines          { left: 0px; top: 0px; width: 1920px; height: 1080px; }
+    #bk-footer         { left: 1573px; top: 984px; width: 347px; height: 96px; }
+    #bk-label-1        { left: 234px; top: 910px; width: 353px; height: 48px; font-size: 38px; }
+    #bk-label-2        { left: 786px; top: 910px; width: 353px; height: 48px; font-size: 38px; }
+    #bk-label-3        { left: 1333px; top: 910px; width: 353px; height: 48px; font-size: 38px; }
+    #bk-r1-1a-card     { left: 215px; top: 154px; width: 301px; height: 111px; }
+    #bk-r1-1a-logo     { left: 243px; top: 178px; width: 64px; height: 64px; }
+    #bk-r1-1a-name     { left: 316px; top: 176px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-1a-score    { left: 508px; top: 172px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-1b-card     { left: 215px; top: 238px; width: 301px; height: 111px; }
+    #bk-r1-1b-logo     { left: 243px; top: 262px; width: 64px; height: 64px; }
+    #bk-r1-1b-name     { left: 316px; top: 260px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-1b-score    { left: 508px; top: 256px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-2a-card     { left: 215px; top: 342px; width: 301px; height: 111px; }
+    #bk-r1-2a-logo     { left: 243px; top: 366px; width: 64px; height: 64px; }
+    #bk-r1-2a-name     { left: 316px; top: 364px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-2a-score    { left: 508px; top: 360px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-2b-card     { left: 215px; top: 426px; width: 301px; height: 111px; }
+    #bk-r1-2b-logo     { left: 243px; top: 450px; width: 64px; height: 64px; }
+    #bk-r1-2b-name     { left: 316px; top: 448px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-2b-score    { left: 508px; top: 444px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-3a-card     { left: 215px; top: 530px; width: 301px; height: 111px; }
+    #bk-r1-3a-logo     { left: 243px; top: 554px; width: 64px; height: 64px; }
+    #bk-r1-3a-name     { left: 316px; top: 552px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-3a-score    { left: 508px; top: 548px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-3b-card     { left: 215px; top: 614px; width: 301px; height: 111px; }
+    #bk-r1-3b-logo     { left: 243px; top: 638px; width: 64px; height: 64px; }
+    #bk-r1-3b-name     { left: 316px; top: 636px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-3b-score    { left: 508px; top: 632px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-4a-card     { left: 215px; top: 718px; width: 301px; height: 111px; }
+    #bk-r1-4a-logo     { left: 243px; top: 742px; width: 64px; height: 64px; }
+    #bk-r1-4a-name     { left: 316px; top: 740px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-4a-score    { left: 508px; top: 736px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-r1-4b-card     { left: 215px; top: 802px; width: 301px; height: 111px; }
+    #bk-r1-4b-logo     { left: 243px; top: 826px; width: 64px; height: 64px; }
+    #bk-r1-4b-name     { left: 316px; top: 824px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-r1-4b-score    { left: 508px; top: 820px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-sf-1a-card     { left: 767px; top: 248px; width: 301px; height: 111px; }
+    #bk-sf-1a-logo     { left: 795px; top: 272px; width: 64px; height: 64px; }
+    #bk-sf-1a-name     { left: 868px; top: 270px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-sf-1a-score    { left: 1060px; top: 266px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-sf-1b-card     { left: 767px; top: 332px; width: 301px; height: 111px; }
+    #bk-sf-1b-logo     { left: 795px; top: 356px; width: 64px; height: 64px; }
+    #bk-sf-1b-name     { left: 868px; top: 354px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-sf-1b-score    { left: 1060px; top: 350px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-sf-2a-card     { left: 767px; top: 624px; width: 301px; height: 111px; }
+    #bk-sf-2a-logo     { left: 795px; top: 648px; width: 64px; height: 64px; }
+    #bk-sf-2a-name     { left: 868px; top: 646px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-sf-2a-score    { left: 1060px; top: 642px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-sf-2b-card     { left: 767px; top: 708px; width: 301px; height: 111px; }
+    #bk-sf-2b-logo     { left: 795px; top: 732px; width: 64px; height: 64px; }
+    #bk-sf-2b-name     { left: 868px; top: 730px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-sf-2b-score    { left: 1060px; top: 726px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-f-1a-card      { left: 1314px; top: 436px; width: 301px; height: 111px; }
+    #bk-f-1a-logo      { left: 1342px; top: 460px; width: 64px; height: 64px; }
+    #bk-f-1a-name      { left: 1415px; top: 458px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-f-1a-score     { left: 1607px; top: 454px; width: 79px; height: 76px; font-size: 62px; }
+    #bk-f-1b-card      { left: 1314px; top: 520px; width: 301px; height: 111px; }
+    #bk-f-1b-logo      { left: 1342px; top: 544px; width: 64px; height: 64px; }
+    #bk-f-1b-name      { left: 1415px; top: 542px; width: 176px; height: 68px; font-size: 64px; }
+    #bk-f-1b-score     { left: 1607px; top: 538px; width: 79px; height: 76px; font-size: 62px; }
     #tournament-format-page {
       position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
       display: none; overflow: hidden; background: transparent;
@@ -6397,6 +6493,14 @@
       </div>
     </div>
     <div class="feature-card">
+      <div class="feature-card-label">Bracket</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showBracketScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideBracketScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-bracket" onclick="toggleLocalPreview('bracket', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
       <div class="feature-card-label">Tournament Format</div>
       <div class="feature-card-btns">
         <button class="dbg-btn show" onclick="showTournamentFormatScene()">▶ SHOW</button>
@@ -7918,6 +8022,84 @@
       <img id="ms-label-bg" alt="">
       <div id="ms-label"><span></span></div>
     </div>
+    <div id="bracket-page">
+      <div id="bk-lines"><i style="left:602px;top:248px;width:78px;height:9px"></i><i style="left:602px;top:436px;width:78px;height:9px"></i><i style="left:680px;top:248px;width:9px;height:197px"></i><i style="left:689px;top:342px;width:78px;height:9px"></i><i style="left:602px;top:624px;width:78px;height:9px"></i><i style="left:602px;top:812px;width:78px;height:9px"></i><i style="left:680px;top:624px;width:9px;height:197px"></i><i style="left:689px;top:718px;width:78px;height:9px"></i><i style="left:1152px;top:342px;width:78px;height:9px"></i><i style="left:1152px;top:718px;width:78px;height:9px"></i><i style="left:1230px;top:342px;width:9px;height:385px"></i><i style="left:1239px;top:530px;width:78px;height:9px"></i></div>
+      <div id="bk-title" class="bk-t"><span></span></div>
+      <img id="bk-emblem" src="/projects/community-gladiators/assets/Bracket/emblem.png" alt="">
+      <img id="bk-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <div id="bk-label-1" class="bk-t bk-label"><span></span></div>
+      <div id="bk-label-2" class="bk-t bk-label"><span></span></div>
+      <div id="bk-label-3" class="bk-t bk-label"><span></span></div>
+      <div id="bk-match-1" class="bk-t bk-match"><span>M1</span></div>
+      <div id="bk-match-2" class="bk-t bk-match"><span>M2</span></div>
+      <div id="bk-match-3" class="bk-t bk-match"><span>M3</span></div>
+      <div id="bk-match-4" class="bk-t bk-match"><span>M4</span></div>
+      <div id="bk-label-4" class="bk-t bk-label"><span></span></div>
+      <img id="bk-third-1a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-third-1a-logo" class="bk-logo" alt="">
+      <div id="bk-third-1a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-third-1a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-third-1b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-third-1b-logo" class="bk-logo" alt="">
+      <div id="bk-third-1b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-third-1b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-1a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-1a-logo" class="bk-logo" alt="">
+      <div id="bk-r1-1a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-1a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-1b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-1b-logo" class="bk-logo" alt="">
+      <div id="bk-r1-1b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-1b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-2a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-2a-logo" class="bk-logo" alt="">
+      <div id="bk-r1-2a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-2a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-2b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-2b-logo" class="bk-logo" alt="">
+      <div id="bk-r1-2b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-2b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-3a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-3a-logo" class="bk-logo" alt="">
+      <div id="bk-r1-3a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-3a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-3b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-3b-logo" class="bk-logo" alt="">
+      <div id="bk-r1-3b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-3b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-4a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-4a-logo" class="bk-logo" alt="">
+      <div id="bk-r1-4a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-4a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-r1-4b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-r1-4b-logo" class="bk-logo" alt="">
+      <div id="bk-r1-4b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-r1-4b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-sf-1a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-sf-1a-logo" class="bk-logo" alt="">
+      <div id="bk-sf-1a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-sf-1a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-sf-1b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-sf-1b-logo" class="bk-logo" alt="">
+      <div id="bk-sf-1b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-sf-1b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-sf-2a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-sf-2a-logo" class="bk-logo" alt="">
+      <div id="bk-sf-2a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-sf-2a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-sf-2b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-sf-2b-logo" class="bk-logo" alt="">
+      <div id="bk-sf-2b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-sf-2b-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-f-1a-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-f-1a-logo" class="bk-logo" alt="">
+      <div id="bk-f-1a-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-f-1a-score" class="bk-t bk-score"><span></span></div>
+      <img id="bk-f-1b-card" src="/projects/community-gladiators/assets/Bracket/card.png" alt="">
+      <img id="bk-f-1b-logo" class="bk-logo" alt="">
+      <div id="bk-f-1b-name" class="bk-t bk-name"><span></span></div>
+      <div id="bk-f-1b-score" class="bk-t bk-score"><span></span></div>
+    </div>
     <div id="tournament-format-page">
       <img id="tf-base" alt="">
       <div id="tf-title" class="tf-t"></div>
@@ -9009,6 +9191,15 @@
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showMapSplitScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('bracket', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showBracketScene, 100);
+        } else if (msg.action === 'update') bkRefresh();
+        else if (msg.action === 'hide') hideActiveFeature();
       });
 
       sseSource.addEventListener('tournament_format', (e) => {
@@ -14384,6 +14575,72 @@
     }
 
     /* ════════════════════════════════════════════════
+       BRACKET — standalone scene (not in RANK/POST_FEATURES; shared #bg-video underneath).
+       8 teams, data from /api/bracket (edited in html/bracket-editor.html); re-applied live on save.
+    ════════════════════════════════════════════════ */
+    const bkPage = document.getElementById('bracket-page');
+    async function bkFetch() {
+      /* one bracket per MP mode; any other Match Board mode shows the 5v5 one */
+      let mode = '5v5';
+      try { const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.json()); if (String(ms.mode).toUpperCase() === 'MP1V1') mode = 'MP1V1'; } catch (e) {}
+      bkPage.classList.toggle('bk-solo', mode === 'MP1V1');
+      try { const r = await fetch(buildUrl('/api/bracket?mode=' + mode), { cache: 'no-store' }); return r.ok ? (await r.json()).resolved : null; } catch (e) { return null; }
+    }
+    function bkSet(id, text) { document.getElementById(id).firstElementChild.textContent = text == null ? '' : String(text); }
+    function bkApply(d) {
+      if (!d) return;
+      bkSet('bk-title', d.title);
+      d.labels.forEach((l, i) => bkSet('bk-label-' + (i + 1), l));
+      ['r1', 'sf', 'f', 'third'].forEach(r => (d[r] || []).forEach((m, i) => ['a', 'b'].forEach(s => {
+        const id = 'bk-' + r + '-' + (i + 1) + s, side = m[s];
+        bkSet(id + '-name', side.tag || side.team);
+        bkSet(id + '-score', side.score);
+        const img = document.getElementById(id + '-logo');
+        const src = side.team ? buildUrl('/logos/' + encodeURIComponent(side.team) + '.png') : '';
+        if (img.dataset.src === src) return;
+        img.dataset.src = src;
+        img.onload = () => { img.style.visibility = ''; };
+        img.onerror = () => { img.style.visibility = 'hidden'; };
+        img.style.visibility = 'hidden';
+        if (src) img.src = src; else img.removeAttribute('src');
+      })));
+    }
+    /* shrink-to-fit; needs the page display:block */
+    function bkFitAll() {
+      bkPage.querySelectorAll('.bk-t').forEach(el => {
+        el.style.fontSize = '';
+        let s = parseFloat(getComputedStyle(el).fontSize);
+        const span = el.firstElementChild;
+        while (span.scrollWidth > el.clientWidth - 8 && s > 16) { s -= 1; el.style.fontSize = s + 'px'; }
+      });
+    }
+    async function showBracketScene() {
+      const dataPromise = bkFetch();
+      await transitionTo('bracket');
+      if (activeFeature !== 'bracket') return; /* superseded mid-await */
+      bkApply(await dataPromise);
+      showBgVideo();
+      bkPage.classList.add('bk-on');
+      try { await document.fonts.load('900 60px "Refrigerator Deluxe"'); } catch (e) {}
+      if (activeFeature !== 'bracket') { bkPage.classList.remove('bk-on'); return; }
+      bkFitAll();
+      await preloadMedia(bkPage.querySelectorAll('img[src]'), 1500);
+      if (activeFeature !== 'bracket') { bkPage.classList.remove('bk-on'); return; }
+      void bkPage.offsetWidth;
+      bkPage.classList.add('bk-visible');
+    }
+    function hideBracketScene() {
+      activeFeature = null;
+      bkPage.classList.remove('bk-visible');
+      return new Promise(resolve => setTimeout(() => { bkPage.classList.remove('bk-on'); hideBgVideo(); resolve(); }, 420));
+    }
+    async function bkRefresh() {
+      if (activeFeature !== 'bracket') return;
+      bkApply(await bkFetch());
+      bkFitAll();
+    }
+
+    /* ════════════════════════════════════════════════
        TOURNAMENT FORMAT — standalone scene (no shared header, not in
        RANK_FEATURES/POST_FEATURES; shared #bg-video underneath). Three
        frosted cards (art = the project's #tf-base asset) with live text.
@@ -17111,6 +17368,7 @@
       if (prev === 'casterheadliner') return hideCasterHeadlinerScene();
       if (prev === 'replay') return hideReplayScene();
       if (prev === 'mapsplit') return hideMapSplitScene();
+      if (prev === 'bracket') return hideBracketScene();
       if (prev === 'tournamentformat') return hideTournamentFormatScene();
       if (prev === 'zonebounty') return hideZoneBountyScene();
       if (prev === 'zownedpoints') return hideZownedPointsScene();
@@ -18057,6 +18315,7 @@
           else if (scene.activeFeature === 'casterheadliner') showCasterHeadlinerScene();
           else if (scene.activeFeature === 'replay') showReplayScene();
           else if (scene.activeFeature === 'mapsplit') showMapSplitScene();
+          else if (scene.activeFeature === 'bracket') showBracketScene();
           else if (scene.activeFeature === 'tournamentformat') showTournamentFormatScene();
           else if (scene.activeFeature === 'zonebounty') showZoneBountyScene();
           else if (scene.activeFeature === 'zownedpoints') showZownedPointsScene();
@@ -18132,6 +18391,7 @@
         if (feature === 'casterheadliner') showCasterHeadlinerScene();
         if (feature === 'replay') showReplayScene();
         if (feature === 'mapsplit') showMapSplitScene();
+        if (feature === 'bracket') showBracketScene();
         if (feature === 'tournamentformat') showTournamentFormatScene();
         if (feature === 'zonebounty') showZoneBountyScene();
         if (feature === 'zownedpoints') showZownedPointsScene();
@@ -18159,7 +18419,7 @@
     window.previewTrigger = function(event, action) {
       document.querySelectorAll('.dbg-btn.preview').forEach(b => b.classList.remove('active'));
       if (action === 'show') {
-        const btnMap = { team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp' };
+        const btnMap = { bracket: 'preview-bracket', team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp' };
         const btn = document.getElementById(btnMap[event]);
         if (btn) btn.classList.add('active');
       }
@@ -18200,6 +18460,7 @@
         if (event === 'caster_headliner') showCasterHeadlinerScene();
         if (event === 'replay') showReplayScene();
         if (event === 'map_split') showMapSplitScene();
+        if (event === 'bracket') showBracketScene();
         if (event === 'tournament_format') showTournamentFormatScene();
         if (event === 'zone_bounty') showZoneBountyScene();
         if (event === 'zowned_points') showZownedPointsScene();

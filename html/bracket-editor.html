@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bracket Editor</title>
+<style>
+  body { margin: 0; padding: 24px; background: #111318; color: #e8eaf0; font: 14px system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .col { background: #1a1d25; border-radius: 8px; padding: 14px; width: 340px; }
+  .match { border-top: 1px solid #2c313d; padding: 10px 0; }
+  .match b { display: block; margin-bottom: 6px; color: #9aa3b5; font-size: 12px; }
+  .side { display: flex; gap: 6px; margin-bottom: 6px; }
+  input { background: #0d0f14; color: inherit; border: 1px solid #323846; border-radius: 4px; padding: 6px; min-width: 0; }
+  .team { flex: 1; } .tag { width: 70px; } .score { width: 46px; }
+  .label { width: 100%; box-sizing: border-box; }
+  .bar { margin-top: 18px; display: flex; gap: 12px; align-items: center; }
+  button { background: #2b6cf0; color: #fff; border: 0; border-radius: 4px; padding: 9px 18px; cursor: pointer; }
+  button.alt { background: #3a4050; }
+</style>
+</head>
+<body>
+<h1 id="heading">Bracket Editor · 8 teams</h1>
+<p id="notmp" style="display:none">The bracket is for Multiplayer only. Switch the Match Board to a 5v5 or 1v1 mode.</p>
+<div id="editor" style="display:none">
+<div style="margin-bottom:14px">Title <input id="title"></div>
+<div class="cols" id="cols"></div>
+<datalist id="teams"></datalist>
+<div class="bar">
+  <button id="save">Save</button>
+  <button id="clear" class="alt">Clear teams and scores</button>
+  <span id="status"></span>
+</div>
+<p style="color:#9aa3b5">Winners move on by themselves (Round 1 and Semi-Finals: 2 wins, Finals: 3 wins). Leave a later-round team box empty to keep it automatic. The Semi-Final losers go to the Battle for 3rd.</p>
+</div>
+<script>
+  const ROUNDS = [['r1', 4], ['sf', 2], ['f', 1], ['third', 1]];
+  let mode = null;      /* '5v5' | 'MP1V1' */
+  let tags = {};        /* team name -> Clan Tag from the sheet */
+  const cols = document.getElementById('cols');
+  const statusEl = document.getElementById('status');
+
+  function input(cls, ph, attrs) {
+    const i = document.createElement('input');
+    i.className = cls; i.placeholder = ph;
+    Object.assign(i, attrs || {});
+    return i;
+  }
+  ROUNDS.forEach(([key, count], r) => {
+    const col = document.createElement('div'); col.className = 'col';
+    col.appendChild(input('label', 'Round label', { id: 'label-' + r }));
+    for (let m = 0; m < count; m++) {
+      const box = document.createElement('div'); box.className = 'match';
+      const h = document.createElement('b'); h.textContent = 'Match ' + (m + 1); box.appendChild(h);
+      ['a', 'b'].forEach(s => {
+        const row = document.createElement('div'); row.className = 'side';
+        const id = key + '-' + m + '-' + s;
+        const team = input('team', 'Team', { id: id + '-team' });
+        team.setAttribute('list', 'teams');
+        team.addEventListener('change', () => { $(id + '-tag').value = tags[team.value] || ''; });
+        row.append(team, input('tag', 'Tag', { id: id + '-tag' }), input('score', '0', { id: id + '-score', type: 'number', min: 0, max: 9 }));
+        box.appendChild(row);
+      });
+      col.appendChild(box);
+    }
+    cols.appendChild(col);
+  });
+
+  const $ = id => document.getElementById(id);
+  function fill(res) {
+    const d = res.saved, rv = res.resolved;
+    $('title').value = d.title;
+    d.labels.forEach((l, i) => { $('label-' + i).value = l; });
+    ROUNDS.forEach(([key, count]) => {
+      for (let m = 0; m < count; m++) ['a', 'b'].forEach(s => {
+        const id = key + '-' + m + '-' + s;
+        $(id + '-team').value = d[key][m][s].team;
+        $(id + '-tag').value = d[key][m][s].tag;
+        $(id + '-score').value = d[key][m][s].score;
+        if (key !== 'r1') $(id + '-team').placeholder = rv[key][m][s].team ? 'Auto: ' + rv[key][m][s].team : 'Auto (winner)';
+      });
+    });
+  }
+  function collect() {
+    const d = { title: $('title').value, labels: [0, 1, 2, 3].map(i => $('label-' + i).value) };
+    ROUNDS.forEach(([key, count]) => {
+      d[key] = [];
+      for (let m = 0; m < count; m++) {
+        const match = {};
+        ['a', 'b'].forEach(s => {
+          const id = key + '-' + m + '-' + s;
+          match[s] = { team: $(id + '-team').value, tag: $(id + '-tag').value, score: $(id + '-score').value };
+        });
+        d[key].push(match);
+      }
+    });
+    return d;
+  }
+  async function save() {
+    statusEl.textContent = 'Saving…';
+    try {
+      const r = await fetch('/api/bracket?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collect()) });
+      if (!r.ok) throw new Error(r.status);
+      fill(await r.json());
+      statusEl.textContent = 'Saved';
+    } catch (e) { statusEl.textContent = 'Save failed: ' + e.message; }
+  }
+  $('save').addEventListener('click', save);
+  $('clear').addEventListener('click', () => {
+    if (!confirm('Clear every team and score in the bracket, and save?')) return;
+    document.querySelectorAll('.match input').forEach(i => { i.value = ''; });
+    save();
+  });
+
+  /* MP rosters only: the "MP 5v5 Team" / "MP 1v1 Player (IGN)" tables of the tally sheet. */
+  async function loadTeams(m) {
+    const ext = await fetch('/tally/external', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+    const rows = (ext && ext.rosterRows) || [], hdr = rows[0] || [];
+    const want = m === 'MP1V1' ? /1\s*v\s*1/i : /^mp\s*5v5/i;
+    const col = hdr.findIndex(h => want.test(String(h || '').trim()));
+    tags = {};
+    const names = [];
+    if (col >= 0) {
+      let tagCol = -1;
+      for (let k = col + 1; k < hdr.length && String(hdr[k] || '').trim() && hdr[k] !== '#'; k++) if (/^clan\s*tag$/i.test(String(hdr[k]).trim())) tagCol = k;
+      rows.slice(1).forEach(row => {
+        const n = String(row[col] || '').trim();
+        if (!n || /^(none|n\/a)$/i.test(n)) return;
+        names.push(n);
+        if (tagCol >= 0 && row[tagCol]) tags[n] = String(row[tagCol]).trim();
+      });
+    }
+    $('teams').replaceChildren(...names.sort((a, b) => a.localeCompare(b)).map(n => { const o = document.createElement('option'); o.value = n; return o; }));
+    /* the server fills its sheet cache a few seconds after a restart */
+    if (!names.length) setTimeout(() => { if (mode === m) loadTeams(m); }, 4000);
+  }
+
+  /* Follows the Match Board mode: each MP mode has its own bracket. */
+  async function syncMode() {
+    const s = await fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+    if (!s) return;
+    const m = String(s.mode || '5v5').toUpperCase();
+    const next = m === 'MP1V1' ? 'MP1V1' : m === '5V5' ? '5v5' : null;
+    $('notmp').style.display = next ? 'none' : '';
+    $('editor').style.display = next ? '' : 'none';
+    if (next === mode) return;
+    mode = next;
+    if (!mode) return;
+    $('heading').textContent = 'Bracket Editor · ' + (mode === 'MP1V1' ? 'MP 1v1' : 'MP 5v5') + ' · 8';
+    statusEl.textContent = '';
+    loadTeams(mode);
+    fetch('/api/bracket?mode=' + mode, { cache: 'no-store' }).then(r => r.json()).then(fill)
+      .catch(() => { mode = null; statusEl.textContent = 'Could not load the bracket.'; });
+  }
+  syncMode();
+  setInterval(syncMode, 3000);
+</script>
+</body>
+</html>
