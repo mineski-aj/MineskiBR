@@ -9392,6 +9392,7 @@
     let wtvcStageName = ''; /* Match Board stage — Grand Finals/Showmatch never use the top-team yellow backer */
     /* Community Gladiators layout (see the .wtvc-cg CSS block): set once the active project is known. */
     let wtvcCg = false;
+    let wtvcCgReady = Promise.resolve(); /* settles once wtvcCg is known (a restore-on-load can beat it) */
     let wtvcCgMode = '5v5';   /* '5v5' | 'BR' = the layout FAMILY of the Match Board mode (BRSOLO → 'BR', MP1V1 → '5v5') */
     let wtvcCgSolo = false;   /* BRSOLO / MP1V1: same layouts, but single players — no team logos anywhere */
     /* Match Board modes: '5v5' | 'MP1V1' | 'BR' | 'BRSOLO'. The two SOLO modes reuse the BR / 5v5 screens with logos off. */
@@ -10114,7 +10115,7 @@
     }
     /* Community Gladiators layout switch + its card art (resolved once; the active project doesn't change mid-broadcast). */
     (function wtvcCgInit() {
-      fetch(buildUrl('/api/projects'), { cache: 'no-store' })
+      wtvcCgReady = fetch(buildUrl('/api/projects'), { cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
         .then(d => {
           if (!d || d.active !== 'community-gladiators') return;
@@ -12141,7 +12142,18 @@
       mrrPlayAnimation(maps.length);
     }
 
-    async function showMapRotationScene() {
+    /* Map Rotation adapts to the Match Board mode: BR/BRSOLO = the BR cards below; Gladiators 5v5/1v1 = the
+       series cards (the former standalone "Today's Map" scene). `forceBR` is for the Edit tab. */
+    async function showMapRotationScene(forceBR) {
+      if (forceBR !== true) {
+        const wasActive = activeFeature, wasRequested = requestedFeature;
+        await wtvcCgReady;
+        if (wtvcCg) {
+          const ms = await tdmFetch();
+          if (activeFeature !== wasActive || requestedFeature !== wasRequested) return; /* superseded */
+          if (ms && cgModeFamily(ms) === '5v5') return showTodaysMapScene();
+        }
+      }
       const dataPromise = mrrFetchMaps();
       await transitionTo('maprotation');
       if (activeFeature !== 'maprotation') return; /* superseded mid-await */
@@ -12156,6 +12168,8 @@
       if (wtvcCg) mrrCgTags(maps);
       mrrPlayAnimation(maps.length);
     }
+
+    function showMapRotationBRScene() { return showMapRotationScene(true); }
 
     function hideMapRotationScene() {
       activeFeature = null;

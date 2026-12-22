@@ -2250,7 +2250,8 @@
         { name: 'Tournament Schedule', show: '/overlay/tournament_schedule/show', hide: '/overlay/tournament_schedule/hide' },
         { name: 'Prize Pool', show: '/overlay/prize_pool/show', hide: '/overlay/prize_pool/hide' },
         { name: 'End Slate', show: '/overlay/end_slate/show', hide: '/overlay/end_slate/hide' },
-        { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' },
+        /* Today's Map is off the list: Map Rotation shows it in 5v5/1v1 mode. Scene + routes are kept.
+        { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' }, */
         { name: 'Casters + Headliner', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide' },
         { name: 'Tournament Format', show: '/overlay/tournament_format/show', hide: '/overlay/tournament_format/hide' },
         { name: 'Zone Bounty', show: '/overlay/zone_bounty/show', hide: '/overlay/zone_bounty/hide' },
@@ -6732,7 +6733,7 @@
       defaultsKey: 'sb_edit_defaults_fullscreen_maprotation',
       elements:    MRR_ELEMENTS,
       defaults:    MRR_DEFAULTS,
-      showFn:      'showMapRotationScene',
+      showFn:      'showMapRotationBRScene',
     },
     fullscreen_elimsmap: {
       label:       'Eliminations/Map · Fullscreen',
@@ -7007,7 +7008,7 @@
       showFn:      'showEndSlateScene',
     },
     fullscreen_todaysmap: {
-      label:       "Today's Map · Fullscreen",
+      label:       'Map Rotation (5v5 / 1v1) · Fullscreen',
       file:        'Fullscreen.html',
       styleFile:   'fullscreen',
       defaultsKey: 'sb_edit_defaults_fullscreen_todaysmap',
