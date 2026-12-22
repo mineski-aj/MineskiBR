@@ -1823,6 +1823,8 @@
     end_slate:         'endslate',
     todays_map:        'todaysmap',
     caster_headliner:  'casterheadliner',
+    replay:            'replay',
+    map_split:         'mapsplit',
     tournament_format: 'tournamentformat',
     zone_bounty:       'zonebounty',
     zowned_points:     'zownedpoints',
@@ -1852,7 +1854,7 @@
     groupa: 'Group A', groupb: 'Group B', groupc: 'Group C', groupd: 'Group D', dangerzone: 'Danger Zone',
     qualifiedteams1: 'Qualified Teams 1', qualifiedteams2: 'Qualified Teams 2',
     averageplacement: 'Average Placement', mapplacementavg: 'Map Placement AVG', playerh2h: 'Player H2H', teamh2h: 'Team H2H', zownedrate: 'Zowned Rate', maprotation: 'Map Rotation', elimsmap: 'Eliminations/Map', elimleaders: 'Total Elim Leaders', groupelimleaders: 'Group Elim Leaders', teammapelims: 'Team Map Elims', pointcontribution: 'Point Contribution', teampointpct: 'Team Point Percent', qualelimleaders: 'Qualifier Elim Leaders', totalteamelims: 'Total Team Elims', groupteamelims: 'Group Team Elims', qualteamelims: 'Qualifier Team Elims', playoffselimleaders: 'Playoffs Elim Leaders', playoffsteamelims: 'Playoffs Team Elims',
-    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', casterheadliner: 'Casters + Headliner', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', mapmvp: 'Map MVP',
+    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', casterheadliner: 'Casters + Headliner', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', mapmvp: 'Map MVP',
     postqualified: 'Post Qualified', maphighlights: 'Map Highlights', postmapscene: 'Post Map Scene',
   };
 
@@ -2252,6 +2254,8 @@
         { name: 'End Slate', show: '/overlay/end_slate/show', hide: '/overlay/end_slate/hide' },
         { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' },
         { name: 'Casters + Headliner', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide' },
+        { name: 'Replay', show: '/overlay/replay/show', hide: '/overlay/replay/hide' },
+        { name: 'Map Split', show: '/overlay/map_split/show', hide: '/overlay/map_split/hide' },
         { name: 'Tournament Format', show: '/overlay/tournament_format/show', hide: '/overlay/tournament_format/hide' },
         { name: 'Zone Bounty', show: '/overlay/zone_bounty/show', hide: '/overlay/zone_bounty/hide' },
         { name: 'Zowned Points', show: '/overlay/zowned_points/show', hide: '/overlay/zowned_points/hide' },
@@ -4058,15 +4062,18 @@
     var mode = btn.dataset.mode;
     if (mode === currentMode) return;
     var tk = sessionStorage.getItem('match_token') || '';
+    var prevMode = currentMode;
+    /* optimistic: flip the switch the instant it is clicked; revert below if the server refuses */
+    renderModeSwitch(mode, false);
     /* empty token is fine when dashboard_password is empty; a real 401 below handles the password-protected case */
-    modeSwitchEl.classList.add('busy');
     /* Each game mode keeps its OWN Today's Matches: stash the current list under the mode we're leaving and load
        the list saved for the mode we're entering (a fresh blank one the first time). The Waiting Screen keeps reading
        `todayMatches`, which always holds the active mode's list. */
     function blankMatches() {
       return [1, 2, 3].map(function () { return { team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', score1: 0, score2: 0, vsDisplay: 'VS', time: '6:00 PM', star: false, matchType: 'regular', result: '' }; });
     }
-    fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+    /* use the state we already hold (kept fresh by the SSE 'match' event) — skips a whole GET round trip before the POST */
+    (lastMatchState ? Promise.resolve(lastMatchState) : fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; }))
       .then(function (cur) {
         var by = Object.assign({}, cur.matchesByMode || {});
         by[cur.mode || '5v5'] = cur.todayMatches || [];
@@ -4074,13 +4081,16 @@
         return fetch('/match/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
       })
       .then(function (r) {
-        if (r.status === 401) { window.alert('Match Board login expired - log in again on the Match Board tab.'); modeSwitchEl.classList.remove('busy'); return; }
-        renderModeSwitch(mode);
-      }).catch(function () { modeSwitchEl.classList.remove('busy'); });
+        if (r.status === 401) { window.alert('Match Board login expired - log in again on the Match Board tab.'); renderModeSwitch(prevMode, false); return; }
+        modeSwitchEl.classList.remove('busy');
+        showModeToast(mode);
+      }).catch(function () { renderModeSwitch(prevMode, false); });
   });
+  var lastMatchState = null;
   function modeFromMatch(data) { if (data && modeSwitchEl.classList.contains('on')) renderModeSwitch(data.mode); }
-  dashboardSSE.addEventListener('match', function (e) { try { modeFromMatch(JSON.parse(e.data)); } catch (err) {} });
+  dashboardSSE.addEventListener('match', function (e) { try { var d = JSON.parse(e.data); if (d && d.todayMatches) lastMatchState = d; modeFromMatch(d); } catch (err) {} });
   fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.todayMatches) lastMatchState = d;
     if (modeSwitchEl.classList.contains('on')) renderModeSwitch(d && d.mode, false);
   }).catch(function () {});
 
@@ -4115,13 +4125,19 @@
      listing controls for elements that no longer exist. */
   var SB_DEFAULTS  = {
     /* Community Gladiators 5v5 top score plate + player-cam frame, and the BR map box (ingame.html, body.proj-cg) */
-    '#cg-mp-t1-name':  { left: 693,  top: 5,   width: 180, height: 41,  fontSize: 29.5 },
-    '#cg-mp-stage':    { left: 893,  top: 5,   width: 136, height: 41,  fontSize: 20 },
-    '#cg-mp-t2-name':  { left: 1049, top: 5,   width: 180, height: 41,  fontSize: 29.5 },
-    '#cg-mp-t1-score': { left: 424,  top: 14,  width: 66,  height: 100, fontSize: 84 },
-    '#cg-mp-t2-score': { left: 1432, top: 14,  width: 66,  height: 100, fontSize: 84 },
-    '#cg-mp-t1-logo':  { left: 538,  top: 15,  width: 100, height: 100 },
-    '#cg-mp-t2-logo':  { left: 1285, top: 15,  width: 100, height: 100 },
+    '#cg-mp-t1-name':  { left: 822,  top: 6,   width: 92,  height: 39,  fontSize: 24 },
+    '#cg-mp-stage':    { left: 916,  top: 6,   width: 90,  height: 39,  fontSize: 16 },
+    '#cg-mp-t2-name':  { left: 1008, top: 6,   width: 92,  height: 39,  fontSize: 24 },
+    '#cg-mp-t1-code':  { left: 729,  top: 6,   width: 40,  height: 39,  fontSize: 20 },
+    '#cg-mp-t2-code':  { left: 1152, top: 6,   width: 40,  height: 39,  fontSize: 20 },
+    '#cg-mp-t1-score': { left: 539,  top: 6,   width: 73,  height: 117, fontSize: 84 },
+    '#cg-mp-t2-score': { left: 1308, top: 6,   width: 73,  height: 117, fontSize: 84 },
+    '#cg-mp-t1-logo':  { left: 622,  top: 17,  width: 94,  height: 94 },
+    '#cg-mp-t2-logo':  { left: 1204, top: 17,  width: 94,  height: 94 },
+    '#cg-mp-t1-flag':  { left: 735,  top: 18,  width: 29,  height: 15 },
+    '#cg-mp-t2-flag':  { left: 1157, top: 18,  width: 29,  height: 15 },
+    '#cg-mp-t1-mini':  { left: 782,  top: 10,  width: 33,  height: 32 },
+    '#cg-mp-t2-mini':  { left: 1107, top: 10,  width: 33,  height: 32 },
     '#cg-br-mapbox':   { left: 11,   top: 561, width: 325, height: 366 },
   };
   var ARROW_MAP = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
@@ -4134,6 +4150,12 @@
     { group: 'CG 5v5 Team 2 Score', id: '#cg-mp-t2-score', name: '5v5 · Team 2 score' },
     { group: 'CG 5v5 Team 1 Logo',  id: '#cg-mp-t1-logo',  name: '5v5 · Team 1 logo' },
     { group: 'CG 5v5 Team 2 Logo',  id: '#cg-mp-t2-logo',  name: '5v5 · Team 2 logo' },
+    { group: 'CG 5v5 Team 1 Code',  id: '#cg-mp-t1-code',  name: '5v5 · Team 1 country code' },
+    { group: 'CG 5v5 Team 2 Code',  id: '#cg-mp-t2-code',  name: '5v5 · Team 2 country code' },
+    { group: 'CG 5v5 Team 1 Flag',  id: '#cg-mp-t1-flag',  name: '5v5 · Team 1 flag' },
+    { group: 'CG 5v5 Team 2 Flag',  id: '#cg-mp-t2-flag',  name: '5v5 · Team 2 flag' },
+    { group: 'CG 5v5 Team 1 Mini',  id: '#cg-mp-t1-mini',  name: '5v5 · Team 1 small logo' },
+    { group: 'CG 5v5 Team 2 Mini',  id: '#cg-mp-t2-mini',  name: '5v5 · Team 2 small logo' },
     { group: 'CG BR Map Box',       id: '#cg-br-mapbox',   name: 'BR · Map box' },
   ];
 
@@ -4220,6 +4242,44 @@
     { group: 'Match Row Text', id: '.tsm-score-l, .tsm-score-r',     name: 'Score Size'       },
   ];
 
+
+  /* ── Map Split (Fullscreen.html) — Community Gladiators scene; every piece independently editable ── */
+  var MS_DEFAULTS = {
+    '#ms-logo':     { left: 88,  top: 113, width: 785, height: 217 },
+    '#ms-frame-l':  { left: 40,  top: 373, width: 880, height: 503 },
+    '#ms-frame-r':  { left: 951, top: 71,  width: 927, height: 928 },
+    '#ms-label-bg': { left: 40,  top: 901, width: 579, height: 52 },
+    '#ms-label':    { left: 40,  top: 901, width: 579, height: 52, fontSize: 34 },
+  };
+  var MS_ELEMENTS = [
+    { group: 'Split Logo',        id: '#ms-logo',     name: 'Logo + Winter Cup' },
+    { group: 'Split Feed Frame',  id: '#ms-frame-l',  name: 'Game feed · frame (transparent window)' },
+    { group: 'Split Map Frame',   id: '#ms-frame-r',  name: 'Map · frame (transparent window)' },
+    { group: 'Split Label Bar',   id: '#ms-label-bg', name: 'Bottom label · bar' },
+    { group: 'Split Label Text',  id: '#ms-label',    name: 'Bottom label · text' },
+  ];
+
+  /* ── Replay (Fullscreen.html) — Community Gladiators scene; every piece independently editable ── */
+  var RP_DEFAULTS = {
+    '#rp-frame-main': { left: 40,   top: 150, width: 1328, height: 759 },
+    '#rp-frame-live': { left: 1413, top: 647, width: 458,  height: 262 },
+    '#rp-tag-replay': { left: 23,   top: 33,  width: 432,  height: 227 },
+    '#rp-tag-live':   { left: 1387, top: 556, width: 167,  height: 106 },
+    '#rp-logo':       { left: 1428, top: 150, width: 427,  height: 390 },
+    '#rp-footer':     { left: 1573, top: 984, width: 347, height: 96 },
+    '#rp-label-bg':   { left: 40,   top: 923, width: 579,  height: 52 },
+    '#rp-label':      { left: 40,   top: 923, width: 579,  height: 52, fontSize: 34 },
+  };
+  var RP_ELEMENTS = [
+    { group: 'Replay Feed Frame', id: '#rp-frame-main', name: 'Replay feed · frame (transparent window)' },
+    { group: 'Live Feed Frame',   id: '#rp-frame-live', name: 'Live feed · frame (transparent window)' },
+    { group: 'Replay Tag',        id: '#rp-tag-replay', name: 'REPLAY tag' },
+    { group: 'Live Tag',          id: '#rp-tag-live',   name: 'LIVE tag' },
+    { group: 'Replay Logo',       id: '#rp-logo',       name: 'Logo + Winter Cup' },
+    { group: 'Replay Footer',     id: '#rp-footer',     name: 'Garena + CODM footer' },
+    { group: 'Replay Label Bar',  id: '#rp-label-bg',   name: 'Bottom label · bar' },
+    { group: 'Replay Label Text', id: '#rp-label',      name: 'Bottom label · text' },
+  ];
 
   /* ── Casters + Headliner (Fullscreen.html) — Community Gladiators scene; every piece independently editable ── */
   var CH_DEFAULTS = {
@@ -4623,6 +4683,7 @@
     '#mhl-cg-logo':    { left: 118, top: 92, width: 380, height: 357 },
     '#mhl-cg-title-a': { left: 598,  top: 70,  width: 600, height: 150, fontSize: 150 },
     '#mhl-cg-title-b': { left: 1180, top: 70,  width: 650, height: 150, fontSize: 150 },
+    '#mhl-cg-footer':  { left: 1573, top: 984, width: 347, height: 96 },
     '#mhl-cg-frame':   { left: 603,  top: 228, width: 1252, height: 710 },
     '#mhl-cg-bar':     { left: 51,   top: 460, width: 509, height: 57, fontSize: 40 },
     '#mhl-cg-glass':   { left: 51,   top: 526, width: 509, height: 342 },
@@ -4634,6 +4695,7 @@
     '#pms-logo':    { left: 118, top: 92, width: 380, height: 357 },
     '#pms-title-a': { left: 598,  top: 52,  width: 600, height: 170, fontSize: 165 },
     '#pms-title-b': { left: 1222, top: 52,  width: 560, height: 170, fontSize: 165 },
+    '#pms-footer':  { left: 1573, top: 984, width: 347, height: 96 },
     '#pms-frame':   { left: 603,  top: 228, width: 1252, height: 710 },
     '#pms-bar':     { left: 51,   top: 460, width: 509, height: 57, fontSize: 40 },
     '#pms-glass':   { left: 51,   top: 526, width: 509, height: 342 },
@@ -4645,6 +4707,7 @@
     { group: 'PMS Logo', id: '#pms-logo', name: 'Emblem + Winter Cup' },
     { group: 'PMS Title A', id: '#pms-title-a', name: 'POST MAP' },
     { group: 'PMS Title B', id: '#pms-title-b', name: 'RESULTS' },
+    { group: 'PMS Footer',  id: '#pms-footer',  name: 'Garena + CODM footer' },
     { group: 'PMS Frame',   id: '#pms-frame',   name: 'Video Frame' },
     { group: 'PMS Bar',     id: '#pms-bar',     name: 'MAP WINNER Bar' },
     { group: 'PMS Glass',   id: '#pms-glass',   name: 'Glass Box' },
@@ -4663,6 +4726,7 @@
     { group: 'MHL CG Logo', id: '#mhl-cg-logo', name: 'CG · Emblem + Winter Cup' },
     { group: 'MHL CG Title A', id: '#mhl-cg-title-a', name: 'CG · POST MAP' },
     { group: 'MHL CG Title B', id: '#mhl-cg-title-b', name: 'CG · HIGHLIGHTS' },
+    { group: 'MHL CG Footer',  id: '#mhl-cg-footer',  name: 'CG · Garena + CODM footer' },
     { group: 'MHL CG Frame',   id: '#mhl-cg-frame',   name: 'CG · Video Frame' },
     { group: 'MHL CG Bar',     id: '#mhl-cg-bar',     name: 'CG · MAP WINNER Bar' },
     { group: 'MHL CG Glass',   id: '#mhl-cg-glass',   name: 'CG · Glass Box' },
@@ -4777,6 +4841,7 @@
   /* ── Today's Map (Fullscreen.html) — Community Gladiators 5v5 scene ── */
   var TDM_DEFAULTS = {
     '#tdm-base':     { left: 0, top: 0, width: 1920, height: 1080 },
+    '#tdm-footer':   { left: 1573, top: 984, width: 347, height: 96 },
     '#tdm-t1-logo':  { left: 102, top: 300, width: 95, height: 91 },
     '#tdm-t1-name':  { left: 221, top: 321, width: 420, height: 46, fontSize: 60.6 },
     '#tdm-t1-score': { left: 660, top: 313, width: 73, height: 62, fontSize: 87.5 },
@@ -4803,6 +4868,7 @@
   ];
   var TDM_ELEMENTS = [
     { group: 'Today Map Art',      id: '#tdm-base',     name: 'Header Bars + Logo + Title Art' },
+    { group: 'Today Map Footer',   id: '#tdm-footer',   name: 'Garena + CODM footer' },
     { group: 'Today Map T1 Logo',  id: '#tdm-t1-logo',  name: 'Team 1 · logo' },
     { group: 'Today Map T1 Name',  id: '#tdm-t1-name',  name: 'Team 1 · name' },
     { group: 'Today Map T1 Score', id: '#tdm-t1-score', name: 'Team 1 · score' },
@@ -5288,12 +5354,26 @@
     { group: 'TB Next Name', id: '#tb-next-name', name: 'Next Map Name' },
   ];
 
+  /* ── Comment (LowerThirds.html) — cm-* selectors (Community Gladiators code-drop style banner). ── */
+  var CM_DEFAULTS = {
+    '#cm-bar':      { left: 548,  top: 837, width: 909, height: 243 },
+    '#cm-name':     { left: 950,  top: 884, width: 380, height: 46,  fontSize: 40 },
+    '#cm-platform': { left: 1345, top: 888, width: 100, height: 36,  fontSize: 22 },
+    '#cm-text':     { left: 950,  top: 934, width: 490, height: 104, fontSize: 46 },
+  };
+  var CM_ELEMENTS = [
+    { group: 'CM Banner',   id: '#cm-bar',      name: 'Banner (characters + frost)' },
+    { group: 'CM Name',     id: '#cm-name',     name: 'Commenter name' },
+    { group: 'CM Platform', id: '#cm-platform', name: 'Platform chip' },
+    { group: 'CM Text',     id: '#cm-text',     name: 'Comment text' },
+  ];
+
   /* ── EOD Highlights (LowerThirds.html) — eod-* selectors (Community Gladiators). ── */
   var EOD_DEFAULTS = {
     '#eod-logo':       { left: 0,    top: 0,   width: 352,  height: 100 },
     '#eod-cglogo':     { left: 1740, top: 30,  width: 154,  height: 146 },
     '#eod-bar':        { left: 0,    top: 850, width: 1920, height: 230 },
-    '#eod-title':      { left: 60,   top: 906, width: 1500, height: 124, fontSize: 175 },
+    '#eod-title':      { left: 40,   top: 882, width: 1840, height: 180, fontSize: 240 },
     '#eod-spon-label': { left: 1641, top: 886, width: 245,  height: 28,  fontSize: 33.3 },
     '#eod-spon-logo':  { left: 1632, top: 886, width: 255,  height: 133 },
   };
@@ -5757,6 +5837,7 @@
      Team container is canvas-absolute; logo box / flag / name are its
      children, so THEIR left/top are relative to the container. ── */
   var MWN_DEFAULTS = {
+    '#mwn-footer':    { left: 1573, top: 984, width: 347, height: 96 },
     '#mwn-team-back': { left: 40,  top: 719, width: 1378, height: 270 },
     '#mwn-logo-box':  { left: 81,  top: 30,  width: 213,  height: 213 },
     '#mwn-flag':      { left: 13,  top: 32,  width: 58,   height: 29, fontSize: 28 },
@@ -5776,6 +5857,7 @@
     '#mwn-stats-kp':       { left: 231, top: 539, width: 192, height: 143, fontSize: 168.42 },
   };
   var MWN_ELEMENTS = [
+    { group: 'Map Winner Footer', id: '#mwn-footer', name: 'CG · Garena + CODM footer' },
     { group: 'Map Winner Team Container', id: '#mwn-team-back', name: 'Team Container' },
     { group: 'Map Winner Logo',           id: '#mwn-logo-box',  name: 'Team Logo Box' },
     { group: 'Map Winner Flag',           id: '#mwn-flag',      name: 'Team Country Code' },
@@ -5798,8 +5880,10 @@
   /* ── Map MVP (Fullscreen.html) element defaults — every element is
      canvas-absolute (no shared container), below the shared rank header. ── */
   var MMVP_DEFAULTS = {
-    '#mmvp-cg-title-a':  { left: 1150, top: 175, width: 620, height: 190, fontSize: 208 },
+    '#mmvp-cg-title-a':  { left: 1270, top: 214, width: 562, height: 84,  fontSize: 76 },
     '#mmvp-cg-title-b':  { left: 1150, top: 370, width: 620, height: 300, fontSize: 370 },
+    '#mmvp-footer':      { left: 1573, top: 984, width: 347, height: 96 },
+    '#mmvp-card':        { left: 1270, top: 178, width: 562, height: 744 },
     '#mmvp-photo':       { left: 880, top: 67,  width: 1100, height: 1100 },
     '#mmvp-logo-box':    { left: 80,  top: 320, width: 190, height: 190 },
     '#mmvp-namebar':     { left: 290, top: 320, width: 690, height: 190 },
@@ -5813,6 +5897,8 @@
   var MMVP_ELEMENTS = [
     { group: 'Map MVP CG Title A', id: '#mmvp-cg-title-a', name: 'CG · MAP' },
     { group: 'Map MVP CG Title B', id: '#mmvp-cg-title-b', name: 'CG · MVP' },
+    { group: 'Map MVP Footer',     id: '#mmvp-footer',    name: 'CG · Garena + CODM footer' },
+    { group: 'Map MVP Card',       id: '#mmvp-card',      name: 'CG · stats card' },
     { group: 'Map MVP Photo',       id: '#mmvp-photo',       name: 'Player Photo' },
     { group: 'Map MVP Logo',        id: '#mmvp-logo-box',    name: 'Team Logo Box' },
     { group: 'Map MVP Name Bar',    id: '#mmvp-namebar',     name: 'Name Bar' },
@@ -6834,6 +6920,15 @@
       defaults:    TT_DEFAULTS,
       showFn:      'showTeamTagDemo',
     },
+    lowerthirds_comment: {
+      label:       'Comment · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_comment',
+      elements:    CM_ELEMENTS,
+      defaults:    CM_DEFAULTS,
+      showFn:      'showCommentDemo',
+    },
     lowerthirds_eod: {
       label:       'EOD Highlights · Lower Thirds',
       file:        'LowerThirds.html',
@@ -7014,6 +7109,24 @@
       elements:    TDM_ELEMENTS,
       defaults:    TDM_DEFAULTS,
       showFn:      'showTodaysMapScene',
+    },
+    fullscreen_mapsplit: {
+      label:       'Map Split · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_mapsplit',
+      elements:    MS_ELEMENTS,
+      defaults:    MS_DEFAULTS,
+      showFn:      'showMapSplitScene',
+    },
+    fullscreen_replay: {
+      label:       'Replay · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_replay',
+      elements:    RP_ELEMENTS,
+      defaults:    RP_DEFAULTS,
+      showFn:      'showReplayScene',
     },
     fullscreen_casterheadliner: {
       label:       'Casters + Headliner · Fullscreen',

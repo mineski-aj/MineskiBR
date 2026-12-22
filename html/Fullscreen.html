@@ -3196,7 +3196,7 @@
     #end-slate-page.es-visible { opacity: 1; }
     #end-slate-page > * { position: absolute; box-sizing: border-box; }
     #es-bg-video { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
-    #es-logo { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; mix-blend-mode: hard-light; }
+    #es-logo { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }  /* navy-recoloured at load by cgNavyImg (same as Post Map Results) */
     #es-footer { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; } /* white plate + black CODM logo (footer_white.png) */
     #end-slate-page .es-t {
       display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1;
@@ -3218,8 +3218,9 @@
     #caster-headliner-page.ch-visible { opacity: 1; }
     #caster-headliner-page > * { position: absolute; box-sizing: border-box; }
     #caster-headliner-page img { pointer-events: none; }
-    /* camera windows are real holes: the shared background loop is clipped out of them so a camera keyed in underneath shows through */
-    body:has(#caster-headliner-page.ch-on) #bg-video { clip-path: path(evenodd, "M0 0H1920V1080H0Z M60 70H666V804H60Z M1245 70H1851V804H1245Z"); }
+        /* the shared background loop plays everywhere EXCEPT inside the camera / feed windows, which are cut out to fully transparent */
+    body.cut-ch #bg-video { clip-path: polygon(evenodd, 0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px, 0px 0px, 60px 70px, 666px 70px, 666px 804px, 60px 804px, 60px 70px, 0px 0px, 1245px 70px, 1851px 70px, 1851px 804px, 1245px 804px, 1245px 70px, 0px 0px); }
+    body.cut-rp #bg-video { clip-path: polygon(evenodd, 0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px, 0px 0px, 48px 161px, 1362px 161px, 1362px 900px, 48px 900px, 48px 161px, 0px 0px, 1417px 651px, 1867px 651px, 1867px 905px, 1417px 905px, 1417px 651px, 0px 0px); }
     #ch-card-l { left: 21px;   top: 29px; width: 682px; height: 802px; }
     #ch-card-r { left: 1206px; top: 29px; width: 682px; height: 802px; }
     #ch-logo   { left: 728px; top: 208px; width: 464px; height: 424px; }
@@ -3242,6 +3243,54 @@
       white-space: nowrap; font-size: 42.8px; font-weight: 500; line-height: 1; will-change: transform;
     }
     #ch-ticker-track span { display: block; padding-right: 120px; transform: translateY(.06em); }
+
+    /* ── REPLAY (Community Gladiators) — frame art with a transparent replay-feed window + a small LIVE feed window.
+       The shared background loop is cut out of both feed windows; vMix puts the replay feed and live feed underneath. ── */
+    #replay-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #fff;
+    }
+    #replay-page.rp-on { display: block; }
+    #replay-page.rp-visible { opacity: 1; }
+    #replay-page > * { position: absolute; box-sizing: border-box; }
+    #replay-page img { pointer-events: none; }
+    #rp-frame-main { left: 40px;   top: 150px; width: 1328px; height: 759px; }
+    #rp-frame-live { left: 1413px; top: 647px; width: 458px;  height: 262px; }
+    #rp-tag-replay { left: 23px;   top: 33px;  width: 432px;  height: 227px; }
+    #rp-tag-live   { left: 1387px; top: 556px; width: 167px;  height: 106px; }
+    #rp-logo       { left: 1428px; top: 150px; width: 427px;  height: 390px; }
+    #rp-label-bg   { left: 40px;   top: 923px; width: 579px;  height: 52px; }
+    #rp-footer     { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
+    #rp-label {
+      left: 40px; top: 923px; width: 579px; height: 52px; font-size: 34px; font-weight: 700; letter-spacing: .08em;
+      display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; white-space: nowrap; overflow: hidden;
+    }
+    #rp-label span { display: block; transform: translateY(.06em); }
+
+    /* ── MAP SPLIT (Community Gladiators) — game feed window (left) + map window (right), both transparent;
+       vMix layers the live game feed and the map underneath. The shared background loop is cut out of both windows. ── */
+    #mapsplit-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #fff;
+    }
+    #mapsplit-page.ms-on { display: block; }
+    #mapsplit-page.ms-visible { opacity: 1; }
+    #mapsplit-page > * { position: absolute; box-sizing: border-box; }
+    #mapsplit-page img { pointer-events: none; }
+    body.cut-ms #bg-video { clip-path: polygon(evenodd, 0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px, 0px 0px, 45px 380px, 916px 380px, 916px 870px, 45px 870px, 45px 380px, 0px 0px, 957px 78px, 1872px 78px, 1872px 993px, 957px 993px, 957px 78px, 0px 0px); }
+    #ms-logo    { left: 88px;  top: 113px; width: 785px; height: 217px; }
+    #ms-frame-l { left: 40px;  top: 373px; width: 880px; height: 503px; }
+    #ms-frame-r { left: 951px; top: 71px;  width: 927px; height: 928px; }
+    #ms-label-bg { left: 40px; top: 901px; width: 579px; height: 52px; }
+    #ms-label {
+      left: 40px; top: 901px; width: 579px; height: 52px; font-size: 34px; font-weight: 700; letter-spacing: .08em;
+      display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; white-space: nowrap; overflow: visible;
+    }
+    #ms-label span { display: block; transform: translateY(.06em); }
 
     #tournament-format-page {
       position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
@@ -3325,6 +3374,7 @@
     #todaysmap-page.tdm-on { display: block; }
     #todaysmap-page.tdm-visible { opacity: 1; }
     #todaysmap-page > * { position: absolute; box-sizing: border-box; }
+    #tdm-footer { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
     #tdm-base { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
     #tdm-cards { left: 0; top: 0; width: 1920px; height: 1080px; }
     #todaysmap-page .tdm-t {
@@ -4551,6 +4601,9 @@
     body.proj-cg #rnk-header-stageday .rnk-stage::after { content: ' |'; }
 
     /* Map Winner */
+    /* white Garena + CODM footer plate (same art as End Slate / Map Highlights) */
+    #mwn-footer, #mmvp-footer { display: none; }
+    body.proj-cg #mwn-footer, body.proj-cg #mmvp-footer { display: block; position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
     body.proj-cg #mwn-photos-back { display: none !important; }
     body.proj-cg #mwn-logo-box, body.proj-cg #mwn-flag { display: none !important; }
     /* team logo (only when /logos/<team>.png exists; otherwise the name-only plate stays) */
@@ -4769,25 +4822,27 @@
     body.proj-cg #rnk-header.cg-nohead { display: none !important; }
     body.proj-cg #mmvp-photo, body.proj-cg #mmvp-logo-box, body.proj-cg #mmvp-namebar, body.proj-cg #mmvp-flag { display: none !important; }
     /* team logo above the name (only when /logos/<team>.png exists; otherwise the name sits alone as before) */
-    body.proj-cg #map-mvp-page.cg-has-logo #mmvp-logo-box { display: flex !important; left: 431px; top: 170px; width: 300px; height: 300px; background: transparent; }
+    body.proj-cg #map-mvp-page.cg-has-logo #mmvp-logo-box { display: flex !important; left: 138px; top: 756px; width: 160px; height: 160px; background: transparent; z-index: 2; }
+    body.proj-cg #map-mvp-page.cg-has-logo #mmvp-name { padding-left: 200px; }
     body.proj-cg #mmvp-cg-title-a, body.proj-cg #mmvp-cg-title-b {
       position: absolute; display: flex; align-items: center; justify-content: flex-start; white-space: nowrap; line-height: 1;
       font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase;
     }
-    body.proj-cg #mmvp-cg-title-a { left: 1150px; top: 175px; width: 620px; height: 190px; font-size: 208px; color: #0a1a45; }
-    body.proj-cg #mmvp-cg-title-b { left: 1150px; top: 370px; width: 620px; height: 300px; font-size: 370px; color: transparent;
-      background: linear-gradient(180deg, #f4f8fc 0%, #bccfe2 45%, #8aa5c2 100%); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-stroke: 3px rgba(255,255,255,.7); filter: drop-shadow(0 4px 7px rgba(30,60,100,.5)); }
+    /* Same layout as Map Winner: frosted name plate bottom-left (logo inside), frosted stats card on the right. */
+    #mmvp-card { display: none; }
+    body.proj-cg #mmvp-card { display: block; position: absolute; left: 1270px; top: 178px; width: 562px; height: 744px;
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(196,214,232,.45) 55%, rgba(255,255,255,.55)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 30px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.22); }
+    body.proj-cg #mmvp-cg-title-b { display: none !important; }
+    body.proj-cg #mmvp-cg-title-a { left: 1270px; top: 214px; width: 562px; height: 84px; font-size: 76px; color: #0a1a45; justify-content: center; }
     body.proj-cg #mmvp-name, body.proj-cg #mmvp-elims-label, body.proj-cg #mmvp-elims-value,
-    body.proj-cg #mmvp-kp-label, body.proj-cg #mmvp-kp-value { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; padding: 0 16px; }
+    body.proj-cg #mmvp-kp-label, body.proj-cg #mmvp-kp-value { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase; color: #0a1a45; background: transparent; border: 0; box-shadow: none; padding: 0 16px; justify-content: center; text-align: center; }
     body.proj-cg #map-mvp-page .mmvp-fit { transform: translateY(0.03em); }
-    body.proj-cg #mmvp-name { left: 131px; top: 485px; width: 900px; height: 110px; font-size: 92px; padding: 0 28px; color: #0a1a45;
-      background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(190,208,228,.55) 55%, rgba(255,255,255,.65)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 14px rgba(255,255,255,.6), 0 4px 12px rgba(20,40,80,.2); }
-    body.proj-cg #mmvp-elims-label, body.proj-cg #mmvp-kp-label { left: 1150px; width: 411px; height: 71px; font-size: 46px; color: #fff; background: #0a1a45; }
-    body.proj-cg #mmvp-elims-value, body.proj-cg #mmvp-kp-value { left: 1579px; width: 110px; height: 62px; font-size: 56px; color: #0a1a45; padding: 0 6px;
-      background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(190,208,228,.55) 55%, rgba(255,255,255,.65)); border: 2px solid rgba(255,255,255,.75); }
-    body.proj-cg #mmvp-elims-label { top: 707px; } body.proj-cg #mmvp-elims-value { top: 712px; }
-    body.proj-cg #mmvp-kp-label { top: 793px; } body.proj-cg #mmvp-kp-value { top: 798px; }
+    body.proj-cg #mmvp-name { left: 118px; top: 750px; width: 1072px; height: 172px; font-size: 100px; padding: 0 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(196,214,232,.45) 55%, rgba(255,255,255,.55)); border: 2px solid rgba(255,255,255,.75); box-shadow: inset 0 0 22px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.22); }
+    body.proj-cg #mmvp-elims-label, body.proj-cg #mmvp-kp-label { left: 1310px; width: 482px; height: 44px; font-size: 38px; font-weight: 700; }
+    body.proj-cg #mmvp-elims-value, body.proj-cg #mmvp-kp-value { left: 1310px; width: 482px; height: 210px; font-size: 230px; padding: 0 6px; }
+    body.proj-cg #mmvp-elims-label { top: 336px; } body.proj-cg #mmvp-elims-value { top: 376px; }
+    body.proj-cg #mmvp-kp-label { top: 606px; }   body.proj-cg #mmvp-kp-value { top: 648px; }
 
     /* ── FINAL TEAM PAGE ── */
     #final-team-page {
@@ -5628,9 +5683,8 @@
       font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 150px; text-transform: uppercase;
     }
     #mhl-cg-title-a { left: 598px; width: 600px; color: #0a1a45; }
-    #mhl-cg-title-b { left: 1180px; width: 650px; color: transparent;
-      background: linear-gradient(180deg, #ffffff 0%, #cfdcea 45%, #9fb6cf 100%); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-stroke: 2px rgba(255,255,255,.55); filter: drop-shadow(0 3px 6px rgba(40,70,110,.35)); }
+    #mhl-cg-title-b { left: 1180px; width: 650px; color: #0a1a45; -webkit-text-stroke: 0; text-shadow: 0 0 10px rgba(255,255,255,.85), 0 2px 4px rgba(255,255,255,.6); }
+    #mhl-cg-footer { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }   /* white Garena + CODM plate, same as End Slate / Waiting */
     #mhl-cg-frame { left: 603px; top: 228px; width: 1252px; height: 710px; border: 6px solid rgba(255,255,255,.88);
       box-shadow: 0 0 0 3px rgba(200,220,240,.35), 0 8px 24px rgba(20,40,80,.3); pointer-events: none; }
     #mhl-cg-bar { left: 51px; top: 460px; width: 509px; height: 57px; background: #0a1a45; color: #fff;
@@ -5662,9 +5716,8 @@
     }
     #pms-logo, #mhl-cg-logo { left: 118px; top: 92px; width: 380px; height: 357px; }
     #pms-title-a { left: 598px; width: 600px; color: #0a1a45; }
-    #pms-title-b { left: 1222px; width: 560px; color: transparent;
-      background: linear-gradient(180deg, #ffffff 0%, #cfdcea 45%, #9fb6cf 100%); -webkit-background-clip: text; background-clip: text;
-      -webkit-text-stroke: 2px rgba(255,255,255,.55); filter: drop-shadow(0 3px 6px rgba(40,70,110,.35)); }
+    #pms-title-b { left: 1222px; width: 560px; color: #0a1a45; -webkit-text-stroke: 0; text-shadow: 0 0 10px rgba(255,255,255,.85), 0 2px 4px rgba(255,255,255,.6); }
+    #pms-footer { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
     #pms-frame { left: 603px; top: 228px; width: 1252px; height: 710px; border: 6px solid rgba(255,255,255,.88);
       box-shadow: 0 0 0 3px rgba(200,220,240,.35), 0 8px 24px rgba(20,40,80,.3); pointer-events: none; }
     #pms-bar { left: 51px; top: 460px; width: 509px; height: 57px; background: #0a1a45; color: #fff;
@@ -5684,6 +5737,26 @@
     #mhl-cg-name.cg-has-logo, #pms-name.cg-has-logo { top: 745px; height: 115px; }
     /* Exact copy of #rnk-sponsorbox (see that rule's own comment) —
        same position/size/asset/font, just this scene's own ids. */
+    /* Community Gladiators: the highlight clip is layered in underneath from vMix — cut the background loop out of the frame window so it is fully transparent */
+    /* these two scenes play their own loop, so the shared idle loop underneath must not show through the cut-out window */
+    body.cut-hl #bg-video { visibility: hidden; }
+    body.proj-cg #mhl-bg-video, body.proj-cg #pms-bg-video { clip-path: polygon(evenodd, 0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px, 0px 0px, 609px 234px, 1849px 234px, 1849px 932px, 609px 932px, 609px 234px, 0px 0px); }
+    /* Community Gladiators text boxes (Refrigerator Deluxe / Penumbra): boxes are tight to the cap height, so overflow:hidden clipped the top/bottom of big digits
+       and words (e.g. the 0 scores and GAME 3). Let them overflow vertically — width is still handled by each scene's shrink-to-fit, so nothing is cut and everything stays centred. */
+    #todaysmap-page .tdm-t,
+    #todaysmap-page .tdm-card-name,
+    #todaysmap-page .tdm-card-mode,
+    #tournament-format-page .tf-t,
+    #end-slate-page .es-t,
+    #caster-headliner-page .ch-t,
+    #replay-page #rp-label,
+    body.proj-cg .mrr-cg-tag,
+    body.proj-cg .mrr-cg-wname,
+    #waiting-screen-page.wtvc-cg #wtvc-cg-mode,
+    #mhl-cg-name,
+    #pms-name,
+    #mhl-cg-bar,
+    #pms-bar { overflow: visible !important; }
     #mhl-sponsor {
       position: absolute;
       left: 1647px; top: 29px;
@@ -6308,6 +6381,22 @@
       </div>
     </div>
     <div class="feature-card">
+      <div class="feature-card-label">Replay</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showReplayScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideReplayScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-replay" onclick="toggleLocalPreview('replay', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-label">Map Split</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showMapSplitScene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hideMapSplitScene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-mapsplit" onclick="toggleLocalPreview('mapsplit', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+    <div class="feature-card">
       <div class="feature-card-label">Tournament Format</div>
       <div class="feature-card-btns">
         <button class="dbg-btn show" onclick="showTournamentFormatScene()">▶ SHOW</button>
@@ -6799,6 +6888,7 @@
     </div>
     <div id="todaysmap-page">
       <img id="tdm-base" alt="">
+      <img id="tdm-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <img id="tdm-t1-logo" alt="">
       <div id="tdm-t1-name" class="tdm-t tdm-l"><span></span></div>
       <div id="tdm-t1-score" class="tdm-t tdm-r"><span></span></div>
@@ -7792,7 +7882,7 @@
     </div>
     <div id="end-slate-page">
       <video id="es-bg-video" src="/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_kvloop.webm" loop muted playsinline></video>
-      <img id="es-logo" src="/projects/community-gladiators/assets/Waiting%20Timer/title.png" alt="">
+      <img id="es-logo" alt="">
       <div id="es-t1" class="es-t"><span>THANKS FOR</span></div>
       <div id="es-t2" class="es-t"><span>WATCHING!</span></div>
       <img id="es-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
@@ -7810,6 +7900,23 @@
       <img id="ch-bar" alt="">
       <div id="ch-headline" class="ch-t"><span></span></div>
       <div id="ch-ticker"><div id="ch-ticker-track"></div></div>
+    </div>
+    <div id="replay-page">
+      <img id="rp-frame-main" alt="">
+      <img id="rp-frame-live" alt="">
+      <img id="rp-tag-replay" alt="">
+      <img id="rp-tag-live" alt="">
+      <img id="rp-logo" alt="">
+      <img id="rp-label-bg" alt="">
+      <img id="rp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <div id="rp-label"><span></span></div>
+    </div>
+    <div id="mapsplit-page">
+      <img id="ms-logo" alt="">
+      <img id="ms-frame-l" alt="">
+      <img id="ms-frame-r" alt="">
+      <img id="ms-label-bg" alt="">
+      <div id="ms-label"><span></span></div>
     </div>
     <div id="tournament-format-page">
       <img id="tf-base" alt="">
@@ -8154,6 +8261,7 @@
       <div id="zrh-banner-trophy-r" class="zrh-banner-ico zrh-pop zrh-d50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
     </div>
     <div id="map-winner-page">
+      <img id="mwn-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <div id="mwn-photos-back">
         <img class="mwn-photo" id="mwn-photo-1" alt="">
         <img class="mwn-photo" id="mwn-photo-2" alt="">
@@ -8179,7 +8287,9 @@
       </div>
     </div>
     <div id="map-mvp-page" class="mmvp-empty">
-      <div class="mmvp-el" id="mmvp-cg-title-a"><span>MAP</span></div>
+      <img class="mmvp-el" id="mmvp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <div class="mmvp-el" id="mmvp-card"></div>
+      <div class="mmvp-el" id="mmvp-cg-title-a"><span>MAP MVP</span></div>
       <div class="mmvp-el" id="mmvp-cg-title-b"><span>MVP</span></div>
       <img class="mmvp-el" id="mmvp-photo" alt="">
       <div class="mmvp-el" id="mmvp-logo-box"><img id="mmvp-logo-img" alt=""></div>
@@ -8435,6 +8545,7 @@
       <canvas class="mhl-cg" id="mhl-cg-logo"></canvas>
       <div class="mhl-cg" id="mhl-cg-title-a"><span>POST MAP</span></div>
       <div class="mhl-cg" id="mhl-cg-title-b"><span>HIGHLIGHTS</span></div>
+      <img class="mhl-cg" id="mhl-cg-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <div class="mhl-cg" id="mhl-cg-frame"></div>
       <div class="mhl-cg" id="mhl-cg-bar"><span>MAP WINNER</span></div>
       <div class="mhl-cg" id="mhl-cg-glass"></div>
@@ -8452,6 +8563,7 @@
       <canvas class="pms-el" id="pms-logo"></canvas>
       <div class="pms-el" id="pms-title-a"><span>POST MAP</span></div>
       <div class="pms-el" id="pms-title-b"><span>RESULTS</span></div>
+      <img class="pms-el" id="pms-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <div class="pms-el" id="pms-frame"></div>
       <div class="pms-el" id="pms-bar"><span>MAP WINNER</span></div>
       <div class="pms-el" id="pms-glass"></div>
@@ -8880,6 +8992,22 @@
         if (msg.action === 'show') {
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showCasterHeadlinerScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('replay', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showReplayScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('map_split', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showMapSplitScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
       });
 
@@ -10124,6 +10252,7 @@
           /* rank family (Overall/Map/Group Ranking, Map Winner...): KV loop background, navy emblem, KP/RP labels */
           rnkBgVideoEl.src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
           cgBuildNavyLogo(document.getElementById('rnk-cg-logo'), 1320, 105, 460, 425);
+          cgNavyImg(document.getElementById('es-logo'));
           cgBuildNavyLogo(document.getElementById('pms-logo'), 1260, 105, 580, 545);
           cgBuildNavyLogo(document.getElementById('mhl-cg-logo'), 1260, 105, 580, 545);
           document.querySelectorAll('.ovr-hc-kp, .grk-hc-kp').forEach(e => { e.textContent = 'KP'; });
@@ -10757,6 +10886,17 @@
     }
     /* The only logo art available is a white, flat-grey-background export (Waiting Timer/title.png) — key the white
        out to a navy-filled canvas so it reads like the design's navy emblem on the light KV background. */
+    function cgNavyImg(img) {
+      const im = new Image();
+      im.onload = () => {
+        const cv = document.createElement("canvas"); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+        const c = cv.getContext("2d"); c.drawImage(im, 0, 0);
+        const d = c.getImageData(0, 0, cv.width, cv.height), px = d.data;
+        for (let i = 0; i < px.length; i += 4) { const a = Math.max(0, Math.min(255, (px[i] - 185) * 255 / 55)); px[i] = 10; px[i + 1] = 26; px[i + 2] = 69; px[i + 3] = a; }
+        c.putImageData(d, 0, 0); img.src = cv.toDataURL("image/png");
+      };
+      im.src = "/projects/community-gladiators/assets/Waiting%20Timer/title.png";
+    }
     function cgBuildNavyLogo(canvas, sx, sy, sw, sh) {
       const im = new Image();
       im.onload = () => {
@@ -14255,12 +14395,15 @@
     const tfPage = document.getElementById('tournament-format-page');
 
     async function tfLoadConfig() {
-      const mode = await cgFetchMode();
+      /* Match Board mode: '5v5' | 'MP1V1' | 'BR' | 'BRSOLO' -> config key mp | mp_1v1 | br | br_solo */
+      let mode = '5v5';
+      try { const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.json()); mode = String(ms.mode || '5v5').toUpperCase(); } catch (e) {}
+      const key = mode === 'BRSOLO' ? 'br_solo' : mode === 'MP1V1' ? 'mp_1v1' : mode === 'BR' ? 'br' : 'mp';
       try {
         const pr = await fetch(buildUrl('/api/projects'), { cache: 'no-store' }).then(r => r.json());
         const r = await fetch('/projects/' + encodeURIComponent(pr.active) + '/tournament_format.json', { cache: 'no-store' });
         const cfg = r.ok ? await r.json() : null;
-        return cfg ? (cfg[mode === 'BR' ? 'br' : 'mp'] || cfg.mp || null) : null;
+        return cfg ? (cfg[key] || cfg.mp || null) : null;
       } catch (e) { return null; }
     }
     function tfSet(id, text, max, min) {
@@ -14378,13 +14521,14 @@
       if (activeFeature !== 'casterheadliner') return; /* superseded mid-await */
       chApply(await dataPromise);
       showBgVideo();
+      document.body.classList.add('cut-ch');
       chPage.classList.add('ch-on'); /* display:block so fit can measure, still opacity 0 */
       try { await Promise.all(['900', '700', '500'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"'))); } catch (e) {}
-      if (activeFeature !== 'casterheadliner') { chPage.classList.remove('ch-on'); return; }
+      if (activeFeature !== 'casterheadliner') { chPage.classList.remove('ch-on'); document.body.classList.remove('cut-ch'); return; }
       chFitAll();
       chStartTicker();
       await preloadMedia(chPage.querySelectorAll('img'), 1500);
-      if (activeFeature !== 'casterheadliner') { chPage.classList.remove('ch-on'); return; }
+      if (activeFeature !== 'casterheadliner') { chPage.classList.remove('ch-on'); document.body.classList.remove('cut-ch'); return; }
       void chPage.offsetWidth; /* force reflow so the opacity transition runs */
       chPage.classList.add('ch-visible');
     }
@@ -14394,10 +14538,87 @@
       return new Promise(resolve => {
         setTimeout(() => {
           chPage.classList.remove('ch-on');
+          document.body.classList.remove('cut-ch');
           if (chTickerAnim) { chTickerAnim.cancel(); chTickerAnim = null; }
           hideBgVideo();
           resolve();
         }, 420);
+      });
+    }
+
+    /* ════════════════════════════════════════════════
+       REPLAY — standalone scene (not in RANK/POST_FEATURES). Fully transparent: only the frames, tags, logo and
+       the bottom label are drawn; the replay feed (big window) and live feed (small window) come from vMix underneath.
+       Label = "<STAGE> MAP n/N | GROUP X" from the Match Board (stage, map number, Today's Maps count + group pick).
+    ════════════════════════════════════════════════ */
+    const rpPage = document.getElementById('replay-page');
+    async function rpLabelText() {
+      try {
+        const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+        if (!ms) return '';
+        const stage = String(ms.stage || '').split(/\s+-\s+/)[0].trim().toUpperCase();
+        const idx = Math.max(1, parseInt(ms.match, 10) || 1) - 1;
+        const total = parseInt(ms.todayMapsCount, 10) || (ms.todayMaps || []).length || 0;
+        const g = String(((ms.todayMaps || [])[idx] || {}).groupMatch || '').trim().toUpperCase();
+        let t = stage + '  MAP ' + (idx + 1) + (total ? '/' + total : '');
+        if (g) t += '  |  ' + (/^[A-D]/.test(g) ? 'GROUP ' : '') + g;
+        return t;
+      } catch (e) { return ''; }
+    }
+    async function showReplayScene() {
+      const labelPromise = rpLabelText();
+      await transitionTo('replay');
+      if (activeFeature !== 'replay') return; /* superseded mid-await */
+      const lbl = document.getElementById('rp-label');
+      lbl.firstElementChild.textContent = await labelPromise;
+      showBgVideo();
+      document.body.classList.add('cut-rp');
+      rpPage.classList.add('rp-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await document.fonts.load('700 34px "Refrigerator Deluxe"'); } catch (e) {}
+      if (activeFeature !== 'replay') { rpPage.classList.remove('rp-on'); document.body.classList.remove('cut-rp'); return; }
+      lbl.style.fontSize = '34px';
+      let s = 34; while (lbl.scrollWidth > lbl.clientWidth + 1 && s > 16) { s -= 1; lbl.style.fontSize = s + 'px'; }
+      await preloadMedia(rpPage.querySelectorAll('img'), 1500);
+      if (activeFeature !== 'replay') { rpPage.classList.remove('rp-on'); document.body.classList.remove('cut-rp'); return; }
+      void rpPage.offsetWidth; /* force reflow so the opacity transition runs */
+      rpPage.classList.add('rp-visible');
+    }
+    function hideReplayScene() {
+      activeFeature = null;
+      rpPage.classList.remove('rp-visible');
+      return new Promise(resolve => {
+        setTimeout(() => { rpPage.classList.remove('rp-on'); document.body.classList.remove('cut-rp'); hideBgVideo(); resolve(); }, 420);
+      });
+    }
+
+    /* ════════════════════════════════════════════════
+       MAP SPLIT — standalone scene. Two transparent windows (game feed left, map right) cut out of the shared
+       background loop; the frames, logo lockup and bottom label are drawn. Label = same text as Replay.
+    ════════════════════════════════════════════════ */
+    const msPage = document.getElementById('mapsplit-page');
+    async function showMapSplitScene() {
+      const labelPromise = rpLabelText();
+      await transitionTo('mapsplit');
+      if (activeFeature !== 'mapsplit') return; /* superseded mid-await */
+      const lbl = document.getElementById('ms-label');
+      lbl.firstElementChild.textContent = await labelPromise;
+      showBgVideo();
+      document.body.classList.add('cut-ms');
+      msPage.classList.add('ms-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await document.fonts.load('700 34px "Refrigerator Deluxe"'); } catch (e) {}
+      if (activeFeature !== 'mapsplit') { msPage.classList.remove('ms-on'); document.body.classList.remove('cut-ms'); return; }
+      lbl.style.fontSize = '34px';
+      let s = 34; while (lbl.scrollWidth > lbl.clientWidth + 1 && s > 16) { s -= 1; lbl.style.fontSize = s + 'px'; }
+      await preloadMedia(msPage.querySelectorAll('img'), 1500);
+      if (activeFeature !== 'mapsplit') { msPage.classList.remove('ms-on'); document.body.classList.remove('cut-ms'); return; }
+      void msPage.offsetWidth; /* force reflow so the opacity transition runs */
+      msPage.classList.add('ms-visible');
+    }
+    function hideMapSplitScene() {
+      activeFeature = null;
+      msPage.classList.remove('ms-visible');
+      return new Promise(resolve => {
+        setTimeout(() => { msPage.classList.remove('ms-on'); document.body.classList.remove('cut-ms'); hideBgVideo(); resolve(); }, 420);
       });
     }
 
@@ -16888,6 +17109,8 @@
       if (prev === 'todaysmap') return hideTodaysMapScene();
       if (prev === 'endslate') return hideEndSlateScene();
       if (prev === 'casterheadliner') return hideCasterHeadlinerScene();
+      if (prev === 'replay') return hideReplayScene();
+      if (prev === 'mapsplit') return hideMapSplitScene();
       if (prev === 'tournamentformat') return hideTournamentFormatScene();
       if (prev === 'zonebounty') return hideZoneBountyScene();
       if (prev === 'zownedpoints') return hideZownedPointsScene();
@@ -17320,6 +17543,7 @@
       mhlBgVideo.currentTime = 0;
       mhlBgVideo.play().catch(() => {});
       mhlSponsorLoop.start();
+      document.body.classList.add('cut-hl');
       mhlPage.classList.add('mhl-on');
       void mhlPage.offsetWidth; /* force reflow so the opacity transition runs */
       mhlPage.classList.add('mhl-visible');
@@ -17336,6 +17560,7 @@
       mhlSponsorLoop.stop();
       return new Promise(resolve => setTimeout(() => {
         mhlPage.classList.remove('mhl-on');
+        document.body.classList.remove('cut-hl');
         mhlBgVideo.pause();
         resolve();
       }, 420));
@@ -17365,6 +17590,7 @@
       if (activeFeature !== 'postmapscene') return;
       pmsBgVideo.currentTime = 0;
       pmsBgVideo.play().catch(() => {});
+      document.body.classList.add('cut-hl');
       pmsPage.classList.add('pms-on');
       void pmsPage.offsetWidth;
       pmsPage.classList.add('pms-visible');
@@ -17380,6 +17606,7 @@
       pmsPage.classList.remove('pms-visible');
       return new Promise(resolve => setTimeout(() => {
         pmsPage.classList.remove('pms-on');
+        document.body.classList.remove('cut-hl');
         pmsBgVideo.pause();
         resolve();
       }, 420));
@@ -17828,6 +18055,8 @@
           else if (scene.activeFeature === 'todaysmap') showTodaysMapScene();
           else if (scene.activeFeature === 'endslate') showEndSlateScene();
           else if (scene.activeFeature === 'casterheadliner') showCasterHeadlinerScene();
+          else if (scene.activeFeature === 'replay') showReplayScene();
+          else if (scene.activeFeature === 'mapsplit') showMapSplitScene();
           else if (scene.activeFeature === 'tournamentformat') showTournamentFormatScene();
           else if (scene.activeFeature === 'zonebounty') showZoneBountyScene();
           else if (scene.activeFeature === 'zownedpoints') showZownedPointsScene();
@@ -17901,6 +18130,8 @@
         if (feature === 'todaysmap') showTodaysMapScene();
         if (feature === 'endslate') showEndSlateScene();
         if (feature === 'casterheadliner') showCasterHeadlinerScene();
+        if (feature === 'replay') showReplayScene();
+        if (feature === 'mapsplit') showMapSplitScene();
         if (feature === 'tournamentformat') showTournamentFormatScene();
         if (feature === 'zonebounty') showZoneBountyScene();
         if (feature === 'zownedpoints') showZownedPointsScene();
@@ -17967,6 +18198,8 @@
         if (event === 'todays_map') showTodaysMapScene();
         if (event === 'end_slate') showEndSlateScene();
         if (event === 'caster_headliner') showCasterHeadlinerScene();
+        if (event === 'replay') showReplayScene();
+        if (event === 'map_split') showMapSplitScene();
         if (event === 'tournament_format') showTournamentFormatScene();
         if (event === 'zone_bounty') showZoneBountyScene();
         if (event === 'zowned_points') showZownedPointsScene();
