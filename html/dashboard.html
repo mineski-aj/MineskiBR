@@ -4187,6 +4187,7 @@
      channel, lets the video show through its transparent gaps), and the
      countdown element. */
   var WT_DEFAULTS = {
+    '#wt-shadow': { left: 1155, top: 15, width: 765, height: 687 },
     '#wt-bg-video':    { left: 0,    top: 0,  width: 1920, height: 1080 },
     '#wt-bg-art':      { left: 0,    top: 0,  width: 1920, height: 1080 },
     '#wt-timer-value': { left: 23,   top: 17, width: 396,  height: 130, fontSize: 154.6 },
@@ -4199,6 +4200,7 @@
   };
 
   var WT_ELEMENTS = [
+    { group: 'Waiting Timer Shadow', id: '#wt-shadow', name: 'CG · Shadow behind logo' },
     { group: 'Background', id: '#wt-bg-video',    name: 'Background Video' },
     { group: 'Background Art', id: '#wt-bg-art',  name: 'Poster Art' },
     { group: 'Timer',      id: '#wt-timer-value', name: 'Countdown Timer' },
@@ -4312,8 +4314,8 @@
     '#ch-name-r':   { left: 1249, top: 698, width: 600,  height: 55, fontSize: 74.9 },
     '#ch-handle-r': { left: 1349, top: 759, width: 400,  height: 26, fontSize: 26 },
     '#ch-logo':     { left: 728,  top: 208, width: 464,  height: 424 },
-    '#ch-ribbon':   { left: 780,  top: 654, width: 361,  height: 32 },
-    '#ch-mode':     { left: 780,  top: 654, width: 361,  height: 32, fontSize: 34 },
+    '#ch-ribbon':   { left: 726,  top: 650, width: 469,  height: 48 },
+    '#ch-mode':     { left: 750,  top: 650, width: 421,  height: 48, fontSize: 40 },
     '#ch-bar':      { left: 21,   top: 822, width: 1866, height: 255 },
     '#ch-headline': { left: 64,   top: 886, width: 1740, height: 76, fontSize: 104.8 },
     '#ch-ticker':   { left: 67,   top: 995, width: 1773, height: 44 },
@@ -4916,6 +4918,7 @@
 
   /* ── Overall Ranking (Fullscreen.html) element defaults ──────────────── */
   var OVR_DEFAULTS = {
+    '#ovr-footer':    { left: 1573, top: 984, width: 347, height: 96 },
     '#ovr-col-left':  { left: 40,  top: 282, width: 905, height: 672 },
     '#ovr-col-right': { left: 973, top: 282, width: 905, height: 672 },
     '#ovr-zone-chip': { left: 630, top: 968, width: 46, height: 34, fontSize: 28 },
@@ -4924,6 +4927,7 @@
     '#ovr-won-text':  { left: 1017, top: 968, width: 273, height: 34, fontSize: 28 },
   };
   var OVR_ELEMENTS = [
+    { group: 'Overall Ranking Footer', id: '#ovr-footer', name: 'CG · Garena + CODM footer' },
     { group: 'Overall Ranking Column 1-10',  id: '#ovr-col-left',  name: 'Scoreboard Column (Teams 1-10)' },
     { group: 'Overall Ranking Column 11-20', id: '#ovr-col-right', name: 'Scoreboard Column (Teams 11-20)' },
     { group: 'Overall Ranking Zone Chip', id: '#ovr-zone-chip', name: 'In The Zone Legend — Z! Chip' },
@@ -4934,10 +4938,12 @@
 
   /* ── Map Ranking (Fullscreen.html) element defaults ── */
   var MRK_DEFAULTS = {
+    '#mrk-footer':    { left: 1573, top: 984, width: 347, height: 96 },
     '#mrk-col-left':  { left: 40,  top: 282, width: 905, height: 672 },
     '#mrk-col-right': { left: 973, top: 282, width: 905, height: 672 },
   };
   var MRK_ELEMENTS = [
+    { group: 'Map Ranking Footer', id: '#mrk-footer', name: 'CG · Garena + CODM footer' },
     { group: 'Map Ranking Column 1-10',  id: '#mrk-col-left',  name: 'Scoreboard Column (Teams 1-10)' },
     { group: 'Map Ranking Column 11-20', id: '#mrk-col-right', name: 'Scoreboard Column (Teams 11-20)' },
   ];

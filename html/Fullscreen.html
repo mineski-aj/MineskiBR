@@ -810,6 +810,9 @@
       object-fit: contain;
       pointer-events: none;
     }
+    /* soft shadow behind the logo/title (PSB "Layer 11"); painted before the title, so no z-index */
+    #wt-shadow { display: none; position: absolute; left: 1155px; top: 15px; width: 765px; height: 687px; pointer-events: none; }
+    body.proj-cg #wt-shadow { display: block; }
     #wt-season { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1; }
     #wt-plate  { left: 1390px; top: 691px; width: 318px; height: 159px; z-index: 1; }
     #wt-label  { left: 1484px; top: 707px; width: 130px; height: 27px; z-index: 2; }
@@ -3224,7 +3227,7 @@
     #ch-card-l { left: 21px;   top: 29px; width: 682px; height: 802px; }
     #ch-card-r { left: 1206px; top: 29px; width: 682px; height: 802px; }
     #ch-logo   { left: 728px; top: 208px; width: 464px; height: 424px; }
-    #ch-ribbon { left: 780px; top: 654px; width: 361px; height: 32px; }
+    #ch-ribbon { left: 726px; top: 650px; width: 469px; height: 48px; }
     #ch-bar    { left: 21px;  top: 822px; width: 1866px; height: 255px; }
     #caster-headliner-page .ch-t {
       display: flex; align-items: center; justify-content: center; text-align: center;
@@ -3235,7 +3238,9 @@
     #ch-name-l { left: 64px; } #ch-name-r { left: 1249px; }
     #ch-handle-l, #ch-handle-r { top: 759px; width: 400px; height: 26px; font-size: 26px; font-weight: 500; }
     #ch-handle-l { left: 164px; } #ch-handle-r { left: 1349px; }
-    #ch-mode { left: 780px; top: 654px; width: 361px; height: 32px; font-size: 34px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+    #ch-mode { left: 750px; top: 650px; width: 421px; height: 48px; font-size: 40px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+    /* caps-only label: centre the letters themselves in the ribbon (measured), and drop the trailing letter-space */
+    #caster-headliner-page #ch-mode span { transform: translateY(-.025em); margin-right: -.04em; }
     #ch-headline { left: 64px; top: 886px; width: 1740px; height: 76px; font-size: 104.8px; font-weight: 900; justify-content: flex-start; text-align: left; }
     #ch-ticker { left: 67px; top: 995px; width: 1773px; height: 44px; overflow: hidden; }
     #ch-ticker-track {
@@ -4701,6 +4706,8 @@
     #mwn-footer, #mmvp-footer { display: none; }
     body.proj-cg #mwn-footer, body.proj-cg #mmvp-footer { display: block; position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
     body.proj-cg #mwn-photos-back { display: none !important; }
+    #ovr-footer, #mrk-footer { display: none; }
+    body.proj-cg #ovr-footer, body.proj-cg #mrk-footer { display: block; position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
     body.proj-cg #mwn-logo-box, body.proj-cg #mwn-flag { display: none !important; }
     /* team logo (only when /logos/<team>.png exists; otherwise the name-only plate stays) */
     body.proj-cg #mwn-team-back.cg-has-logo #mwn-logo-box { display: flex !important; left: 20px; top: 6px; width: 160px; height: 160px; background: transparent; }
@@ -6752,6 +6759,7 @@
       <video id="wt-bg-video" src="/assets/gbrc_loopbg_waiting.webm" loop muted playsinline></video>
       <img id="wt-season" alt="">
       <img id="wt-bg-art" src="/assets/Waiting Timer/waiting_background.png" alt="">
+      <img id="wt-shadow" src="/projects/community-gladiators/assets/Waiting%20Timer/shadow.png" alt="">
       <img id="wt-plate" alt="">
       <img id="wt-codm-logo" src="/assets/Waiting Timer/codm_yellow.png" alt="">
       <img id="wt-label" alt="">
@@ -6855,6 +6863,7 @@
       </div>
     </div>
     <div id="overall-ranking-page">
+      <img id="ovr-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <div class="ovr-col" id="ovr-col-left">
         <div class="ovr-col-header">
           <img class="ovr-col-header-bg" src="/assets/Overall%20Ranking/scoreheader.png" alt="">
@@ -6887,6 +6896,7 @@
       <div id="ovr-won-text"><span>TEAM WON VIA ZOWNED!</span></div>
     </div>
     <div id="map-ranking-page">
+      <img id="mrk-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <div class="mrk-col" id="mrk-col-left">
         <div class="mrk-col-header"><img class="mrk-col-header-bg" src="/assets/Overall%20Ranking/scoreheader.png" alt=""></div>
         <div class="mrk-col-rows"></div>
@@ -14755,7 +14765,7 @@
         els.forEach(el => { el.style.fontSize = sz + 'px'; });
       });
       chFit(document.getElementById('ch-headline'), 104.8, 50);
-      chFit(document.getElementById('ch-mode'), 34, 18);
+      chFit(document.getElementById('ch-mode'), 40, 18);
     }
     function chStartTicker() {
       const track = document.getElementById('ch-ticker-track');
