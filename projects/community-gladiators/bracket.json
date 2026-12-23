@@ -10,49 +10,49 @@
     "r1": [
       {
         "a": {
-          "team": "ABSOLUTE ZERO",
-          "tag": "AZ",
-          "score": 2
-        },
-        "b": {
-          "team": "EXODUS",
-          "tag": "EXO",
-          "score": 1
-        }
-      },
-      {
-        "a": {
-          "team": "Astro Syndicate Esports",
-          "tag": "TNHTS",
+          "team": "",
+          "tag": "",
           "score": ""
         },
         "b": {
-          "team": "SB PRESTIGE",
-          "tag": "SB",
+          "team": "",
+          "tag": "",
           "score": ""
         }
       },
       {
         "a": {
-          "team": "SB PRESTIGE",
-          "tag": "SB",
+          "team": "",
+          "tag": "",
           "score": ""
         },
         "b": {
-          "team": "old godz",
-          "tag": "OG.Ɍ",
+          "team": "",
+          "tag": "",
           "score": ""
         }
       },
       {
         "a": {
-          "team": "SB PRESTIGE",
-          "tag": "SB",
+          "team": "",
+          "tag": "",
           "score": ""
         },
         "b": {
-          "team": "POWERRANGERZ",
-          "tag": "None",
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
           "score": ""
         }
       }
