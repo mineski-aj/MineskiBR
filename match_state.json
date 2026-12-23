@@ -20,7 +20,7 @@
     ],
     "name": "EXODUS",
     "short": "EXODUS",
-    "score": 0,
+    "score": 1,
     "coach": "",
     "region": "PH"
   },
@@ -45,7 +45,7 @@
     ],
     "name": "POWERRANGERZ",
     "short": "POWERRANGERZ",
-    "score": 0,
+    "score": 2,
     "coach": "",
     "region": "PH"
   },
@@ -151,56 +151,56 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 1,
+  "match": 2,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
-    "endAt": 1794120399578,
+    "endAt": 1798013625950,
     "remaining": 1800
   },
-  "map": "Isolated",
+  "map": "Blackout",
   "enCasters": [
     "Leo",
     "Naisou",
     "Wolf"
   ],
-  "stage": "Groupstage - A",
+  "stage": "Groupstage - B",
   "todayMapsCount": 12,
   "todayMaps": [
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "",
+      "winner": "ASC ELITE MAIN CC LN",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
       "groupMatch": "A",
-      "winner": "",
+      "winner": "YKBM ZENITH LN",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "CHANGE WORLD",
-      "mapName": "Isolated",
+      "winner": "SE NEKO MT PHR",
+      "mapName": "Krai",
       "done": false
     },
     {
       "time": "",
-      "mapName": "Isolated",
+      "mapName": "Alcatraz",
       "groupMatch": "B",
-      "winner": ""
+      "winner": "UNBOTHERED TYRANT"
     },
     {
       "time": "",
-      "mapName": "Isolated",
+      "mapName": "Rebirth Island",
       "groupMatch": "B",
-      "winner": ""
+      "winner": "NG AMETHYST LN"
     },
     {
       "time": "",
@@ -281,22 +281,22 @@
       "winner": ""
     }
   ],
-  "mode": "BRSOLO",
+  "mode": "BR",
   "games": [
     {
       "mode": "Hardpoint",
       "map": "Firing Range",
-      "winner": ""
+      "winner": "home"
     },
     {
       "mode": "Search & Destroy",
       "map": "Standoff",
-      "winner": ""
+      "winner": "away"
     },
     {
       "mode": "Control",
       "map": "Coastal",
-      "winner": ""
+      "winner": "away"
     }
   ],
   "matchesByMode": {
@@ -314,7 +314,7 @@
         "time": "5:00 PM",
         "star": false,
         "matchType": "regular",
-        "result": "1-2"
+        "result": ""
       },
       {
         "team1Id": "Astro Syndicate Esports",
@@ -346,12 +346,54 @@
         "matchType": "regular"
       },
       {
-        "team1Id": "SB PRESTIGE",
-        "team1Name": "SB PRESTIGE",
-        "team1Short": "SB",
-        "team2Id": "ABSOLUTE ZERO",
-        "team2Name": "ABSOLUTE ZERO",
-        "team2Short": "AZ",
+        "team1Id": "Astro Syndicate Esports",
+        "team1Name": "Astro Syndicate Esports",
+        "team1Short": "ASTRO",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "EXODUS",
+        "team1Name": "EXODUS",
+        "team1Short": "E",
+        "team2Id": "old godz",
+        "team2Name": "old godz",
+        "team2Short": "OLD",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "EXODUS",
+        "team2Name": "EXODUS",
+        "team2Short": "E",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",

@@ -3413,7 +3413,12 @@
       if (feat.checkKey) {
         var ctb = el('button', 'btn btn-toggle btn-toggle-off', '○ Hidden');
         ctb.addEventListener('click', (function (f) { return function () {
-          fetch(checkOverlayStates[f.checkKey] ? f.hide : f.show).catch(function () {});
+          var go = function () { fetch(checkOverlayStates[f.checkKey] ? f.hide : f.show).catch(function () {}); };
+          /* the comment tag stays empty until a comment is applied in the Dynamic tab - say so instead of doing nothing */
+          if (f.checkKey !== 'lowerthird_comment' || checkOverlayStates[f.checkKey]) { go(); return; }
+          fetch('/api/dynamic-comment-selection', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+            if (c && c.comment) go(); else window.alert('No comment picked. Open the Dynamic tab, choose a comment, press Apply, then Show.');
+          }).catch(go);
         }; })(feat));
         checkToggleBtns[feat.checkKey] = ctb;
         applyCheckToggleBtn(feat.checkKey, !!checkOverlayStates[feat.checkKey]);
