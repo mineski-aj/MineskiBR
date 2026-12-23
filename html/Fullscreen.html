@@ -12449,7 +12449,8 @@
       const l = document.querySelector('#mrr-cg-tag-l span'), r = document.querySelector('#mrr-cg-tag-r span');
       const total = Math.max(maps.length, ...maps.map(m => parseInt(m.label, 10) || 0));
       l.textContent = ('MAP ' + num + '/' + total + (gm ? ' | GROUP ' + gm : '')).toUpperCase();
-      r.textContent = String(ms.stage || '').toUpperCase();
+      /* any group stage ("Groupstage - B") reads just "Group Stage" here; the left tag already names the group */
+      r.textContent = (/^\s*group\s*stage/i.test(ms.stage || '') ? 'Group Stage' : String(ms.stage || '')).toUpperCase();
       document.getElementById('mrr-cg-tag-r').style.visibility = ms.stage ? 'visible' : 'hidden';
       ovrFitText(document.getElementById('mrr-cg-tag-l'), 34.2, 16);
       ovrFitText(document.getElementById('mrr-cg-tag-r'), 34.2, 16);
@@ -17722,6 +17723,18 @@
        Winner's stat card uses. */
     async function mhlFetchWinner() {
       try {
+        /* Gladiators 5v5/1v1: the tally sheet only holds BR maps, so the winner is the last series game
+           marked won on the Match Board. */
+        await wtvcCgReady;
+        if (wtvcCg) {
+          const ms = await tdmFetch();
+          if (ms && cgModeFamily(ms) === '5v5') {
+            const g = (ms.games || []).filter(x => x.winner === 'home' || x.winner === 'away').pop();
+            const t = g && ms[g.winner];
+            const name = t && (t.name || t.teamId);
+            return name ? { name: name, region: t.region || '' } : null;
+          }
+        }
         const res = await fetch(buildUrl('/api/current-map-standings'), { cache: 'no-store' });
         const cm = res.ok ? await res.json() : null;
         const teams = (cm && cm.teams) || [];
