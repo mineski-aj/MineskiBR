@@ -310,9 +310,26 @@ router.post('/api/map-mvp-selection', (req, res) => {
   res.json({ ok: true, ...sel });
 });
 
+// Community Gladiators MP modes (5v5 / 1v1) have no tally stats: the players
+// are the Match Board's two sides. null in BR, or outside that project.
+function mpMvpFeed() {
+  if (projects.getActiveProject() !== 'community-gladiators') return null;
+  const ms = require('../lib/matchState').get();
+  const mode = String(ms.mode || '5v5').toUpperCase();
+  if (mode === 'BR' || mode === 'BRSOLO') return null;
+  const solo = mode === 'MP1V1';
+  const teams = [ms.home, ms.away].filter(t => t && (t.name || t.teamId)).map(t => ({
+    name: t.name || t.teamId,
+    logoKey: t.teamId || t.name,
+    region: t.region || '',
+    players: (t.lineup || []).map(p => p && p.ign).filter(Boolean).map(ign => ({ name: ign })),
+  }));
+  return { mp: true, solo, sheet: solo ? 'MP 1v1' : 'MP 5v5', map: null, teams };
+}
+
 // Picker feed: live sheet / map number + every team's players with kills.
 router.get('/api/map-mvp-players', (req, res) => {
-  res.set('Cache-Control', 'no-store').json(require('../lib/tallyRoster').getMapPlayerKills());
+  res.set('Cache-Control', 'no-store').json(mpMvpFeed() || require('../lib/tallyRoster').getMapPlayerKills());
 });
 
 // Overlay feed: the picked player resolved against the live map data.
@@ -321,6 +338,12 @@ router.get('/api/map-mvp-players', (req, res) => {
 // the current sheet/map anymore.
 router.get('/api/map-mvp', (req, res) => {
   const sel = readMapMvpSelection();
+  const mp = mpMvpFeed();
+  if (mp) {
+    const t = mp.teams.find(x => x.name === sel.team && x.players.some(p => p.name === sel.player));
+    const picked = t ? { name: sel.player, team: t.name, logoKey: t.logoKey, photoFolder: mp.solo ? 'SOLO' : t.name, solo: mp.solo } : null;
+    return res.set('Cache-Control', 'no-store').json({ mp: true, player: picked });
+  }
   const live = require('../lib/tallyRoster').getMapPlayerKills();
   let player = null;
   const team = live.teams.find(t => t.name === sel.team);

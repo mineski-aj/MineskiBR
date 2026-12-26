@@ -4863,6 +4863,25 @@
     #v5w-name .mwn-name-text { display: block; max-width: 100%; }
     #v5w-footer { position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; z-index: 6; pointer-events: none; }
 
+    /* Gladiators 5v5 / 1v1 MVP — no stats: photo + plate (logo, name) on the plain loop. Own elements, so BR's Edit-tab
+       positions never touch them. .mmvp-mp hides the BR pieces. */
+    #mpmvp-photo, #mpmvp-plate { display: none; }
+    #map-mvp-page.mmvp-mp > .mmvp-el:not(#mmvp-footer) { display: none !important; }
+    #map-mvp-page.mmvp-mp:not(.mmvp-empty) #mpmvp-photo { display: block; position: absolute; left: 530px; top: 170px; width: 860px; height: 720px;
+      object-fit: contain; object-position: center bottom;
+      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); }
+    #map-mvp-page.mmvp-mp:not(.mmvp-empty) #mpmvp-plate { display: block; position: absolute; left: 424px; top: 690px; width: 1072px; height: 172px;
+      background: linear-gradient(135deg, rgba(255,255,255,.93), rgba(214,227,241,.9) 55%, rgba(255,255,255,.92)); border: 2px solid rgba(255,255,255,.9);
+      box-shadow: inset 0 0 22px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.3); }
+    #mpmvp-logo-box { position: absolute; left: 20px; top: 6px; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; }
+    #mpmvp-logo-img { width: 100%; height: 100%; object-fit: contain; }
+    #mpmvp-name { position: absolute; left: 190px; top: 0; width: 862px; height: 172px; display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; line-height: 1; color: #0a1a45; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; text-transform: uppercase; }
+    #mpmvp-name .mwn-name-text { display: block; max-width: 100%; }
+    #mpmvp-plate.mpmvp-nologo #mpmvp-logo-box { display: none; }
+    #mpmvp-plate.mpmvp-nologo #mpmvp-name { left: 20px; width: 1032px; }
+    body:has(#map-mvp-page.mmvp-on.mmvp-mp) #rnk-header-stageday, body:has(#map-mvp-page.mmvp-on.mmvp-mp) #rnk-header-mapname { display: none !important; }
+
     /* ── MAP MVP PAGE ──
        Manually-picked MVP of the current map (Dynamic tab → Map MVP). Sits
        under the shared #rnk-header (RANK_FEATURES family, label "Map MVP"),
@@ -8536,6 +8555,11 @@
       <div class="mmvp-el" id="mmvp-cg-title-a"><span>MAP MVP</span></div>
       <div class="mmvp-el" id="mmvp-cg-title-b"><span>MVP</span></div>
       <img class="mmvp-el" id="mmvp-photo" alt="">
+      <img id="mpmvp-photo" alt="">
+      <div id="mpmvp-plate">
+        <div id="mpmvp-logo-box"><img id="mpmvp-logo-img" alt=""></div>
+        <div id="mpmvp-name"><span class="mwn-name-text"></span></div>
+      </div>
       <div class="mmvp-el" id="mmvp-logo-box"><img id="mmvp-logo-img" alt=""></div>
       <div class="mmvp-el" id="mmvp-namebar"></div>
       <div class="mmvp-el" id="mmvp-flag"><span></span></div>
@@ -15849,11 +15873,40 @@
       });
     }
 
+    async function mpmvpRender(p) {
+      const feature = 'mapmvp';
+      const photo = mmvpEl('mpmvp-photo');
+      await new Promise(resolve => {
+        photo.style.visibility = 'hidden';
+        photo.onload = () => { photo.style.visibility = ''; resolve(); };
+        photo.onerror = () => {
+          if (!photo.src.includes('/photos/placeholder.png')) { photo.src = '/photos/placeholder.png'; return; }
+          resolve();
+        };
+        photo.src = mwnPhotoUrl(p.photoFolder, p.name, 'FRONT');
+      });
+      /* 1v1 players have no team logo (solo modes hide logos everywhere) */
+      const logoUrl = '/logos/' + encodeURIComponent(p.logoKey) + '.png';
+      const url = p.solo ? '' : ((await mwnProbe(logoUrl)) ? logoUrl : CG_LOGO_PH);
+      if (activeFeature !== feature) return;
+      mmvpEl('mpmvp-plate').classList.toggle('mpmvp-nologo', !url);
+      if (url) { mmvpEl('mpmvp-logo-img').src = url; await cgBackLogo(mmvpEl('mpmvp-logo-img'), mmvpEl('mpmvp-logo-box')); }
+      mmvpPage.classList.remove('mmvp-empty');
+      const nameEl = mmvpEl('mpmvp-name');
+      nameEl.querySelector('.mwn-name-text').textContent = p.name;
+      await mwnFitName(nameEl);
+    }
+
     async function mmvpRender(data) {
       const animate = mmvpAnimPending;
       mmvpAnimPending = false;
       const p = data && data.player;
+      const mp = !!(data && data.mp);
+      mmvpPage.classList.toggle('mmvp-mp', mp);
+      if (mp) { rnkHeaderEl.classList.remove('cg-nohead'); if (!rnkBgVideoEl.src.endsWith(CG_RANK_BG)) { rnkBgVideoEl.src = CG_RANK_BG; rnkBgVideoEl.play().catch(() => {}); } }
+      else if (CG_ON()) { rnkHeaderEl.classList.add('cg-nohead'); cgUseKvBg(); }
       if (!p) { mmvpPage.classList.add('mmvp-empty'); mmvpPhotoKey = ''; return; }
+      if (mp) return mpmvpRender(p);
       const flagCode = String(p.region || '').toUpperCase();
       const hasFlag = !!flagCode;
       const logoUrl = '/logos/' + encodeURIComponent(p.team) + '.png';
