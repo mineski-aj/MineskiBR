@@ -1656,6 +1656,8 @@
     return Promise.all([
       fetch('/api/tally-roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
       fetch('/tally/external', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+      /* MP 1v1 finalists: when this file lists players, ONLY they are offered in MP 1v1 (not the sheet's full entry list). */
+      fetch('/projects/community-gladiators/mp1v1_players.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
     ]).then(function (res) {
       var d = res[0];
       v5TeamsLegacy = ((d && d.teams) || []).map(function (t) {
@@ -1663,6 +1665,8 @@
       }).sort(function (a, b) { return a.name.localeCompare(b.name); });
       var before = JSON.stringify([v5TeamsLegacy, modeRosters]);
       modeRosters = parseModeRosters(res[1] && res[1].rosterRows);
+      var solo = (res[2] && res[2].players) || [];
+      if (solo.length) modeRosters.MP1V1 = solo.map(function (p) { return { name: p.name, region: p.region || '', players: [p.name] }; });
       v5SetTeamsForMode();
       var empty = !v5TeamsLegacy.length && !Object.keys(modeRosters).length;
       /* The server fills its sheet cache a few seconds after (re)start — until then both lists are empty. Keep asking. */

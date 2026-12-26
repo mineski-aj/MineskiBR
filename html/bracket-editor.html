@@ -114,6 +114,15 @@
 
   /* MP rosters only: the "MP 5v5 Team" / "MP 1v1 Player (IGN)" tables of the tally sheet. */
   async function loadTeams(m) {
+    /* MP 1v1 finalists file (shared with Match Board): when it lists players, only they are offered. */
+    if (m === 'MP1V1') {
+      const f = await fetch('/projects/community-gladiators/mp1v1_players.json', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+      if (f && f.players && f.players.length) {
+        tags = {};
+        $('teams').replaceChildren(...f.players.map(p => { const o = document.createElement('option'); o.value = p.name; return o; }));
+        return;
+      }
+    }
     const ext = await fetch('/tally/external', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
     const rows = (ext && ext.rosterRows) || [], hdr = rows[0] || [];
     const want = m === 'MP1V1' ? /1\s*v\s*1/i : /^mp\s*5v5/i;
