@@ -8,6 +8,7 @@ const matchState = require('../lib/matchState');
 const elimsMap = require('../lib/elimsMap');
 const playerH2H = require('../lib/playerH2H');
 const teamH2H = require('../lib/teamH2H');
+const projects = require('../lib/projects');
 
 // GET /api/player-photos — basenames with both FRONT and VICTORY photos available
 const PHOTOS_DIR = path.join(__dirname, '..', 'photos');
@@ -842,6 +843,30 @@ router.get('/overlay/map_winner/hide', (req, res) => {
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
 
+// 5v5 Winner L — rank-header family, same shape as Map Winner.
+router.get('/overlay/v5_winner_l/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'v5winl';
+  state.overlayClients.forEach(c => { try { c.write('event: v5_winner_l\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+router.get('/overlay/v5_winner_l/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: v5_winner_l\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
+// 5v5 Winner R — rank-header family, same shape as Map Winner.
+router.get('/overlay/v5_winner_r/show', (req, res) => {
+  state.fullscreenScene.activeFeature = 'v5winr';
+  state.overlayClients.forEach(c => { try { c.write('event: v5_winner_r\ndata: {"action":"show"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "show" });
+});
+router.get('/overlay/v5_winner_r/hide', (req, res) => {
+  state.fullscreenScene.activeFeature = null;
+  state.overlayClients.forEach(c => { try { c.write('event: v5_winner_r\ndata: {"action":"hide"}\n\n'); } catch {} });
+  res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
+});
+
 // GET /overlay/map_mvp/show — rank-header family (same as Map Winner
 // above): just activeFeature + the feature's own SSE event. The picked
 // player lives in map_mvp_selection.json (routes/devapi.js).
@@ -1102,7 +1127,9 @@ router.get('/overlay/debugoff', (req, res) => {
 
 // GET /overlay/features — return current feature toggle states
 router.get('/overlay/features', (req, res) => {
-  res.set({ 'Cache-Control': 'no-store' }).json(state.featureToggles);
+  const toggles = { ...state.featureToggles };
+  projects.getDisabledFeatures().forEach(f => { toggles[f] = false; });
+  res.set({ 'Cache-Control': 'no-store' }).json(toggles);
 });
 
 // GET /overlay/feature/:feature/enable|disable
@@ -1113,6 +1140,9 @@ router.get('/overlay/feature/:feature/:action', (req, res) => {
     return res.status(400).json({ ok: false, error: 'unknown feature or action' });
   }
   const enabled = action === 'enable';
+  if (enabled && projects.getDisabledFeatures().includes(feature)) {
+    return res.status(409).json({ ok: false, error: `${feature} is disabled for the active project` });
+  }
   state.featureToggles[feature] = enabled;
   const payload = JSON.stringify({ feature, enabled });
   state.overlayClients.forEach(c => { try { c.write(`event: featuretoggle\ndata: ${payload}\n\n`); } catch {} });

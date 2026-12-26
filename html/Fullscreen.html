@@ -4839,6 +4839,30 @@
     #mwn-stats-rp       { left: 13px;  top: 539px; width: 192px; height: 143px; font-weight: 700; font-size: 168.42px; color: #ffffff; }
     #mwn-stats-kp       { left: 231px; top: 539px; width: 192px; height: 143px; font-weight: 700; font-size: 168.42px; color: #ffffff; }
 
+    /* ── 5v5 WINNER L / R — manual "this side won" card: that team's five players, name plate in front ── */
+    #v5win-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden;
+      background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #v5win-page.v5w-on { display: block; }
+    /* title only — no stage / day / map line under it on these two (:has drops it as soon as the page is hidden) */
+    body:has(#v5win-page.v5w-on) #rnk-header-stageday, body:has(#v5win-page.v5w-on) #rnk-header-mapname { display: none !important; }
+    #v5win-page.v5w-visible { opacity: 1; }
+    .v5w-photo { position: absolute; top: 170px; width: 760px; height: 680px; object-fit: contain; object-position: center bottom; display: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); }
+    #v5w-photo-1 { left: -20px; z-index: 1; }
+    #v5w-photo-2 { left: 280px; z-index: 2; }
+    #v5w-photo-3 { left: 580px; z-index: 3; }
+    #v5w-photo-4 { left: 880px; z-index: 2; }
+    #v5w-photo-5 { left: 1180px; z-index: 1; }
+    #v5w-plate { position: absolute; left: 424px; top: 690px; width: 1072px; height: 172px; z-index: 5;
+      background: linear-gradient(135deg, rgba(255,255,255,.93), rgba(214,227,241,.9) 55%, rgba(255,255,255,.92)); border: 2px solid rgba(255,255,255,.9);
+      box-shadow: inset 0 0 22px rgba(255,255,255,.6), 0 6px 18px rgba(20,40,80,.3); }
+    #v5w-logo-box { position: absolute; left: 20px; top: 6px; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; }
+    #v5w-logo-img { width: 100%; height: 100%; object-fit: contain; }
+    #v5w-name { position: absolute; left: 190px; top: 0; width: 862px; height: 172px; display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; line-height: 1; color: #0a1a45; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 100px; text-transform: uppercase; }
+    #v5w-name .mwn-name-text { display: block; max-width: 100%; }
+    #v5w-footer { position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; z-index: 6; pointer-events: none; }
+
     /* ── MAP MVP PAGE ──
        Manually-picked MVP of the current map (Dynamic tab → Map MVP). Sits
        under the shared #rnk-header (RANK_FEATURES family, label "Map MVP"),
@@ -6561,6 +6585,22 @@
     </div>
 
     <!-- MAP WINNER -->
+      <div class="feature-card">
+        <div class="feature-card-label">5v5 Winner L</div>
+        <div class="feature-card-btns">
+          <button class="dbg-btn show" onclick="showV5WinnerScene('L')">▶ SHOW</button>
+          <button class="dbg-btn hide" onclick="hideV5WinnerScene()">■ HIDE</button>
+          <button class="dbg-btn preview" id="preview-v5winl" onclick="toggleLocalPreview('v5winl', this)">◈ PREVIEW</button>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-label">5v5 Winner R</div>
+        <div class="feature-card-btns">
+          <button class="dbg-btn show" onclick="showV5WinnerScene('R')">▶ SHOW</button>
+          <button class="dbg-btn hide" onclick="hideV5WinnerScene()">■ HIDE</button>
+          <button class="dbg-btn preview" id="preview-v5winr" onclick="toggleLocalPreview('v5winr', this)">◈ PREVIEW</button>
+        </div>
+      </div>
     <div class="feature-card">
       <div class="feature-card-label">Map Winner</div>
       <div class="feature-card-btns">
@@ -8452,6 +8492,18 @@
       <div id="zrh-banner-trophy-l" class="zrh-banner-ico zrh-pop zrh-d49"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
       <div id="zrh-banner-trophy-r" class="zrh-banner-ico zrh-pop zrh-d50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
     </div>
+    <div id="v5win-page">
+      <img class="v5w-photo" id="v5w-photo-1" alt="">
+      <img class="v5w-photo" id="v5w-photo-2" alt="">
+      <img class="v5w-photo" id="v5w-photo-3" alt="">
+      <img class="v5w-photo" id="v5w-photo-4" alt="">
+      <img class="v5w-photo" id="v5w-photo-5" alt="">
+      <div id="v5w-plate">
+        <div id="v5w-logo-box"><img id="v5w-logo-img" alt=""></div>
+        <div id="v5w-name"><span class="mwn-name-text"></span></div>
+      </div>
+      <img id="v5w-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+    </div>
     <div id="map-winner-page">
       <img id="mwn-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
       <div id="mwn-photos-back">
@@ -9257,6 +9309,22 @@
         if (msg.action === 'show') {
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showZoneRushScene, 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('v5_winner_l', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(() => showV5WinnerScene('L'), 100);
+        } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('v5_winner_r', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(() => showV5WinnerScene('R'), 100);
         } else if (msg.action === 'hide') hideActiveFeature();
       });
 
@@ -13774,9 +13842,12 @@
       } catch (e) { return null; }
     }
 
-    function pcpSetImg(img, src) {
+    function pcpSetImg(img, src, fallback) {
       img.style.display = '';
-      img.onerror = () => { img.style.display = 'none'; };
+      img.onerror = () => {
+        if (fallback) { const f = fallback; fallback = null; img.src = f; return; }
+        img.style.display = 'none';
+      };
       img.src = src;
     }
 
@@ -13807,7 +13878,7 @@
         /* Number inside a bar segment only when the segment is wide enough to hold it. */
         row.querySelector('.pcp-elimval').style.display = (pct / 100 * PCP_BAR_W) < 40 ? 'none' : '';
         row.querySelector('.pcp-placeval').style.display = (restPct / 100 * PCP_BAR_W) < 40 ? 'none' : '';
-        pcpSetImg(row.querySelector('.pcp-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png');
+        pcpSetImg(row.querySelector('.pcp-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
         pcpSetImg(row.querySelector('.pcp-teamlogo'), '/logos/' + encodeURIComponent(p.team) + '.png');
         ovrFitText(row.querySelector('.pcp-name'), 30, 14);
         /* Same --ep clamp as Team Point Percent: the % label always reveals at
@@ -15472,7 +15543,8 @@
         settled.push(new Promise(resolve => {
           img.onload = () => { img.style.display = 'block'; resolve(true); };
           img.onerror = () => {
-            if (!img.src.includes('/photos/FRONT/')) { img.src = mwnPhotoUrl(teamName, name, 'FRONT'); return; }
+            if (!img.src.includes('/photos/FRONT/') && !img.src.includes('/photos/placeholder.png')) { img.src = mwnPhotoUrl(teamName, name, 'FRONT'); return; }
+            if (!img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
             img.style.display = 'none'; resolve(false);
           };
           img.src = mwnPhotoUrl(teamName, name);
@@ -15585,6 +15657,90 @@
       ]);
     }
 
+    /* ════ 5v5 WINNER L / R — L = Match Board home (left) team, R = away (right). Triggered by hand, so it
+       does not read games[].winner. Only shows in the CG project with Match Board mode 5v5 (not 1v1 / BR).
+       RANK_FEATURES family: shared header labeled "Map Winner". ════ */
+    const v5wPage = document.getElementById('v5win-page');
+    let v5wSide = 'home';
+    async function v5wFetchData() {
+      const ms = await tdmFetch();
+      const t = ms && ms[v5wSide];
+      if (!t) return null;
+      return { name: t.name || t.teamId || '', logoKey: t.teamId || t.name || '', players: (t.lineup || []).map(p => p && p.ign).filter(Boolean).slice(0, 5) };
+    }
+    async function v5wRender(data) {
+      const plate = document.getElementById('v5w-plate');
+      const feature = activeFeature;
+      const imgs = [1, 2, 3, 4, 5].map(i => document.getElementById('v5w-photo-' + i));
+      const d = data && data.name ? data : null;
+      const loaded = await Promise.all(imgs.map((img, i) => new Promise(resolve => {
+        const ign = d && d.players[i];
+        img.style.display = 'none';
+        if (!ign) return resolve(false);
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = mwnPhotoUrl(d.name, ign, 'FRONT');
+      })));
+      if (activeFeature !== feature) return;
+      /* spread the photos that exist evenly around the middle slot; margin keeps Edit-tab positions valid */
+      const left = img => parseFloat(getComputedStyle(img).left) || 0;
+      const present = imgs.filter((img, i) => loaded[i]);
+      const pitch = (left(imgs[4]) - left(imgs[0])) / 4;
+      const centre = (left(imgs[0]) + left(imgs[4])) / 2;
+      imgs.forEach(img => { img.style.marginLeft = ''; });
+      present.forEach((img, k) => {
+        const off = k - (present.length - 1) / 2;
+        img.style.marginLeft = (centre + off * pitch - left(img)) + 'px';
+        img.style.zIndex = String(Math.round(3 - Math.min(2, Math.abs(off))));
+        img.style.display = 'block';
+      });
+      if (!d) { plate.style.display = 'none'; return; }
+      plate.style.display = '';
+      const logo = document.getElementById('v5w-logo-img');
+      const url = '/logos/' + encodeURIComponent(d.logoKey) + '.png';
+      logo.src = (await mwnProbe(url)) ? url : CG_LOGO_PH;
+      await cgBackLogo(logo, document.getElementById('v5w-logo-box'));
+      const nameEl = document.getElementById('v5w-name');
+      nameEl.querySelector('.mwn-name-text').textContent = d.name;
+      await mwnFitName(nameEl);
+    }
+    const v5wPolls = { v5winl: rnkMakeLivePoll(v5wFetchData, v5wRender, 'v5winl'), v5winr: rnkMakeLivePoll(v5wFetchData, v5wRender, 'v5winr') };
+
+    async function showV5WinnerScene(side, force) {
+      const feature = side === 'R' ? 'v5winr' : 'v5winl';
+      const wasActive = activeFeature, wasRequested = requestedFeature;
+      await wtvcCgReady;
+      const ms = await tdmFetch();
+      if (activeFeature !== wasActive || requestedFeature !== wasRequested) return; /* superseded */
+      if (!force && !(wtvcCg && ms && cgModeKey(ms) === '5v5')) return;
+      await transitionTo(feature);
+      if (activeFeature !== feature) return;
+      v5wSide = side === 'R' ? 'away' : 'home';
+      rnkShowHeader('Map Winner');
+      rnkHeaderEl.classList.remove('cg-notitle'); /* Gladiators hides this title on Map Winner itself; these two keep it */
+      if (CG_ON() && !rnkBgVideoEl.src.endsWith(CG_RANK_BG)) rnkBgVideoEl.src = CG_RANK_BG; /* plain loop, no characters (Map Winner may have left the KV one in) */
+      rnkShowBgVideo();
+      const data = await v5wFetchData();
+      if (activeFeature !== feature) return;
+      v5wPage.classList.add('v5w-on'); /* display:block first so the name can be measured */
+      await v5wRender(data);
+      if (activeFeature !== feature) return;
+      v5wPage.classList.add('v5w-visible');
+      v5wPolls[feature].start(data);
+    }
+    /* Edit tab: needs something on screen whatever mode the Match Board is in */
+    function showV5WinnerDemo() { return showV5WinnerScene('L', true); }
+
+    function hideV5WinnerScene() {
+      activeFeature = null;
+      v5wPolls.v5winl.stop(); v5wPolls.v5winr.stop();
+      v5wPage.classList.remove('v5w-visible');
+      const headerP = duringRankTransition ? Promise.resolve() : rnkHideHeader();
+      return Promise.all([headerP, new Promise(resolve => {
+        setTimeout(() => { v5wPage.classList.remove('v5w-on'); rnkHideBgVideo(); resolve(); }, 420);
+      })]);
+    }
+
     /* ════════════════════════════════════════════════
        MAP MVP — the MVP of the current map, picked by hand in the
        Dynamic tab (POST /api/map-mvp-selection). /api/map-mvp resolves that
@@ -15685,7 +15841,10 @@
       img.style.display = 'none';
       return new Promise(resolve => {
         img.onload = () => { img.style.display = 'block'; resolve(); };
-        img.onerror = () => { img.style.display = 'none'; resolve(); };
+        img.onerror = () => {
+          if (!img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
+          img.style.display = 'none'; resolve();
+        };
         img.src = '/photos/FRONT/' + encodeURIComponent(team) + '/' + encodeURIComponent(name) + '.png';
       });
     }
@@ -17281,7 +17440,7 @@
        header, only its own scoreboard content. Same precedent as
        cpDuringPostTransition above. */
     let duringRankTransition = false;
-    const RANK_FEATURES = new Set(['overallranking', 'overallranking2', 'mapranking', 'slotteams', 'groupa', 'groupb', 'groupc', 'groupd', 'dangerzone', 'qualifiedteams1', 'qualifiedteams2', 'maprotation', 'playoffselimleaders', 'playoffsteamelims', 'elimsmap', 'elimleaders', 'groupelimleaders', 'teammapelims', 'teampointpct', 'pointcontribution', 'qualelimleaders', 'totalteamelims', 'groupteamelims', 'qualteamelims', 'tournamentschedule', 'prizepool', 'zownedpoints', 'mapwinner', 'mapmvp', 'postqualified', 'teamlineup', 'zownedrate', 'averageplacement', 'mapplacementavg', 'playerh2h', 'teamh2h']);
+    const RANK_FEATURES = new Set(['overallranking', 'overallranking2', 'mapranking', 'slotteams', 'groupa', 'groupb', 'groupc', 'groupd', 'dangerzone', 'qualifiedteams1', 'qualifiedteams2', 'maprotation', 'playoffselimleaders', 'playoffsteamelims', 'elimsmap', 'elimleaders', 'groupelimleaders', 'teammapelims', 'teampointpct', 'pointcontribution', 'qualelimleaders', 'totalteamelims', 'groupteamelims', 'qualteamelims', 'tournamentschedule', 'prizepool', 'zownedpoints', 'mapwinner', 'v5winl', 'v5winr', 'mapmvp', 'postqualified', 'teamlineup', 'zownedrate', 'averageplacement', 'mapplacementavg', 'playerh2h', 'teamh2h']);
 
     /* Keeps server-side state.fullscreenScene.<key> (and thus the dashboard's
        Control-tab board toggles/live indicator) in sync with board
@@ -17402,6 +17561,7 @@
       if (prev === 'zonerush') return hideZoneRushScene();
       if (prev === 'teamlineup') return hideTeamLineupScene();
       if (prev === 'mapwinner') return hideMapWinnerScene();
+      if (prev === 'v5winl' || prev === 'v5winr') return hideV5WinnerScene();
       if (prev === 'mapmvp') return hideMapMvpScene();
       if (prev === 'highlights') return hideHighlights();
       if (prev === 'mvp')       return hideMvpScene();
@@ -18361,6 +18521,8 @@
           else if (scene.activeFeature === 'zonerush') showZoneRushScene();
           else if (scene.activeFeature === 'teamlineup') showTeamLineupScene();
           else if (scene.activeFeature === 'mapwinner') showMapWinnerScene();
+          else if (scene.activeFeature === 'v5winl')    showV5WinnerScene('L');
+          else if (scene.activeFeature === 'v5winr')    showV5WinnerScene('R');
           else if (scene.activeFeature === 'mapmvp') showMapMvpScene();
           else if (scene.activeFeature === 'highlights') showHighlights();
           else if (scene.activeFeature === 'mvp')        showMvpScene();
@@ -18437,6 +18599,8 @@
         if (feature === 'zonerush') showZoneRushScene();
         if (feature === 'teamlineup') showTeamLineupScene();
         if (feature === 'mapwinner') showMapWinnerScene();
+        if (feature === 'v5winl') showV5WinnerScene('L');
+        if (feature === 'v5winr') showV5WinnerScene('R');
         if (feature === 'mapmvp') showMapMvpScene();
         if (feature === 'highlights') showHighlights();
         if (feature === 'mvp')        showMvpScene();
@@ -18456,7 +18620,7 @@
     window.previewTrigger = function(event, action) {
       document.querySelectorAll('.dbg-btn.preview').forEach(b => b.classList.remove('active'));
       if (action === 'show') {
-        const btnMap = { bracket: 'preview-bracket', team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp' };
+        const btnMap = { bracket: 'preview-bracket', team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp', v5_winner_l: 'preview-v5winl', v5_winner_r: 'preview-v5winr' };
         const btn = document.getElementById(btnMap[event]);
         if (btn) btn.classList.add('active');
       }
@@ -18506,6 +18670,8 @@
         if (event === 'zone_rush') showZoneRushScene();
         if (event === 'team_lineup') showTeamLineupScene();
         if (event === 'map_winner') showMapWinnerScene();
+        if (event === 'v5_winner_l') showV5WinnerScene('L');
+        if (event === 'v5_winner_r') showV5WinnerScene('R');
         if (event === 'map_mvp') showMapMvpScene();
         if (event === 'highlights') showHighlights();
         if (event === 'mvp')        showMvpScene();
