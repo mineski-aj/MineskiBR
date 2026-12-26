@@ -1850,6 +1850,8 @@
     zone_rush:         'zonerush',
     team_lineup:       'teamlineup',
     map_winner:        'mapwinner',
+    v5_winner_l:       'v5winl',
+    v5_winner_r:       'v5winr',
     map_mvp:           'mapmvp',
     post_qualified:   'postqualified',
     map_highlights:    'maphighlights',
@@ -1871,7 +1873,7 @@
     groupa: 'Group A', groupb: 'Group B', groupc: 'Group C', groupd: 'Group D', dangerzone: 'Danger Zone',
     qualifiedteams1: 'Qualified Teams 1', qualifiedteams2: 'Qualified Teams 2',
     averageplacement: 'Average Placement', mapplacementavg: 'Map Placement AVG', playerh2h: 'Player H2H', teamh2h: 'Team H2H', zownedrate: 'Zowned Rate', maprotation: 'Map Rotation', elimsmap: 'Eliminations/Map', elimleaders: 'Total Elim Leaders', groupelimleaders: 'Group Elim Leaders', teammapelims: 'Team Map Elims', pointcontribution: 'Point Contribution', teampointpct: 'Team Point Percent', qualelimleaders: 'Qualifier Elim Leaders', totalteamelims: 'Total Team Elims', groupteamelims: 'Group Team Elims', qualteamelims: 'Qualifier Team Elims', playoffselimleaders: 'Playoffs Elim Leaders', playoffsteamelims: 'Playoffs Team Elims',
-    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', casterheadliner: 'Casters + Headliner', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', mapmvp: 'Map MVP',
+    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', casterheadliner: 'Casters + Headliner', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
     postqualified: 'Post Qualified', maphighlights: 'Map Highlights', postmapscene: 'Post Map Scene',
   };
 
@@ -2287,6 +2289,8 @@
           { label: 'Page 3', action: '/overlay/team_lineup/page/3' },
         ] },
         { name: 'Map Winner', show: '/overlay/map_winner/show', hide: '/overlay/map_winner/hide' },
+        { name: '5v5 Winner L', show: '/overlay/v5_winner_l/show', hide: '/overlay/v5_winner_l/hide', cgOnly: true },
+        { name: '5v5 Winner R', show: '/overlay/v5_winner_r/show', hide: '/overlay/v5_winner_r/hide', cgOnly: true },
         { name: 'Map MVP', show: '/overlay/map_mvp/show', hide: '/overlay/map_mvp/hide' },
         { name: 'Post Qualified', show: '/overlay/post_qualified/show', hide: '/overlay/post_qualified/hide' },
         { name: 'Map Highlights', show: '/overlay/map_highlights/show', hide: '/overlay/map_highlights/hide' },
@@ -6028,6 +6032,28 @@
   /* ── Map Winner (Fullscreen.html) element defaults ────────────────────
      Team container is canvas-absolute; logo box / flag / name are its
      children, so THEIR left/top are relative to the container. ── */
+  var V5W_DEFAULTS = {
+    '#v5w-plate': { left: 424, top: 690, width: 1072, height: 172 },
+    '#v5w-logo-box': { left: 20, top: 6, width: 160, height: 160 },
+    '#v5w-name': { left: 190, top: 0, width: 862, height: 172, fontSize: 100 },
+    '#v5w-photo-1': { left: -20, top: 170, width: 760, height: 680 },
+    '#v5w-photo-2': { left: 280, top: 170, width: 760, height: 680 },
+    '#v5w-photo-3': { left: 580, top: 170, width: 760, height: 680 },
+    '#v5w-photo-4': { left: 880, top: 170, width: 760, height: 680 },
+    '#v5w-photo-5': { left: 1180, top: 170, width: 760, height: 680 },
+    '#v5w-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var V5W_ELEMENTS = [
+    { group: '5v5 Winner Plate', id: '#v5w-plate', name: 'Plate' },
+    { group: '5v5 Winner Team Logo', id: '#v5w-logo-box', name: 'Team Logo' },
+    { group: '5v5 Winner Team Name', id: '#v5w-name', name: 'Team Name' },
+    { group: '5v5 Winner Player Photo 1', id: '#v5w-photo-1', name: 'Player Photo 1' },
+    { group: '5v5 Winner Player Photo 2', id: '#v5w-photo-2', name: 'Player Photo 2' },
+    { group: '5v5 Winner Player Photo 3', id: '#v5w-photo-3', name: 'Player Photo 3' },
+    { group: '5v5 Winner Player Photo 4', id: '#v5w-photo-4', name: 'Player Photo 4' },
+    { group: '5v5 Winner Player Photo 5', id: '#v5w-photo-5', name: 'Player Photo 5' },
+    { group: '5v5 Winner CG · Garena + CODM footer', id: '#v5w-footer', name: 'CG · Garena + CODM footer' },
+  ];
   var MWN_DEFAULTS = {
     '#mwn-footer':    { left: 1573, top: 984, width: 347, height: 96 },
     '#mwn-team-back': { left: 40,  top: 719, width: 1378, height: 270 },
@@ -7391,6 +7417,15 @@
       elements:    MWN_ELEMENTS,
       defaults:    MWN_DEFAULTS,
       showFn:      'showMapWinnerScene',
+    },
+    fullscreen_v5winner: {
+      label:       '5v5 Winner L / R · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_v5winner',
+      elements:    V5W_ELEMENTS,
+      defaults:    V5W_DEFAULTS,
+      showFn:      'showV5WinnerDemo',
     },
     fullscreen_mapmvp: {
       label:       'Map MVP · Fullscreen',

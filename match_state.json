@@ -1,14 +1,26 @@
 {
   "home": {
-    "teamId": "ASTRO Seav",
+    "teamId": "SB PRESTIGE",
     "lineup": [
       {
-        "ign": "ASTRO Seav"
+        "ign": "SB Pacify"
+      },
+      {
+        "ign": "SB SamPots"
+      },
+      {
+        "ign": "SB Kerv"
+      },
+      {
+        "ign": "ZL Heshy"
+      },
+      {
+        "ign": "SB Doms"
       }
     ],
-    "name": "ASTRO Seav",
-    "short": "ASTRO Seav",
-    "score": 0,
+    "name": "SB PRESTIGE",
+    "short": "SB",
+    "score": 1,
     "coach": "",
     "region": "PH"
   },
@@ -19,14 +31,14 @@
         "ign": "XELA Kervs.XE"
       }
     ],
-    "name": "XELA Kervs.XE",
-    "short": "XELA Kervs.XE",
+    "name": "POWERRANGERZ",
+    "short": "POWERRANGERZ",
     "score": 0,
     "coach": "",
     "region": "PH"
   },
   "series": "BO3",
-  "game": 1,
+  "game": 2,
   "swapped": false,
   "official": true,
   "week": 1,
@@ -56,7 +68,7 @@
       "time": "5:00 PM",
       "star": false,
       "matchType": "regular",
-      "result": ""
+      "result": "1-2"
     },
     {
       "team1Id": "Astro Syndicate Esports",
@@ -69,35 +81,6 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "7:30 PM",
-      "star": false,
-      "matchType": "regular",
-      "result": ""
-    },
-    {
-      "team1Id": "POWERRANGERZ",
-      "team1Name": "POWERRANGERZ",
-      "team1Short": "P",
-      "team2Id": "old godz",
-      "team2Name": "old godz",
-      "team2Short": "OLD",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "7:30 PM",
-      "star": false,
-      "matchType": "regular"
-    },
-    {
-      "team1Id": "Astro Syndicate Esports",
-      "team1Name": "Astro Syndicate Esports",
-      "team1Short": "ASTRO",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "6:00 PM",
       "star": false,
       "matchType": "regular"
     },
@@ -130,12 +113,26 @@
       "matchType": "regular"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "POWERRANGERZ",
+      "team1Name": "POWERRANGERZ",
+      "team1Short": "P",
+      "team2Id": "old godz",
+      "team2Name": "old godz",
+      "team2Short": "OLD",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "7:30 PM",
+      "star": false,
+      "matchType": "regular"
+    },
+    {
+      "team1Id": "SB PRESTIGE",
+      "team1Name": "SB PRESTIGE",
+      "team1Short": "SB",
+      "team2Id": "ABSOLUTE ZERO",
+      "team2Name": "ABSOLUTE ZERO",
+      "team2Short": "AZ",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -182,16 +179,16 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 2,
+  "match": 1,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
-    "endAt": 1798013625950,
+    "endAt": 1794120399578,
     "remaining": 1800
   },
-  "map": "Blackout",
+  "map": "Isolated",
   "enCasters": [
     "Leo",
     "Naisou",
@@ -203,35 +200,35 @@
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "ASC ELITE MAIN CC LN",
+      "winner": "",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
       "groupMatch": "A",
-      "winner": "YKBM ZENITH LN",
+      "winner": "",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "SE NEKO MT PHR",
-      "mapName": "Krai",
+      "winner": "CHANGE WORLD",
+      "mapName": "Isolated",
       "done": false
     },
     {
       "time": "",
-      "mapName": "Alcatraz",
+      "mapName": "Isolated",
       "groupMatch": "B",
-      "winner": "UNBOTHERED TYRANT"
+      "winner": ""
     },
     {
       "time": "",
-      "mapName": "Rebirth Island",
+      "mapName": "Isolated",
       "groupMatch": "B",
-      "winner": "NG AMETHYST LN"
+      "winner": ""
     },
     {
       "time": "",
@@ -321,12 +318,12 @@
     },
     {
       "mode": "Search & Destroy",
-      "map": "",
+      "map": "Standoff",
       "winner": ""
     },
     {
       "mode": "Control",
-      "map": "",
+      "map": "Coastal",
       "winner": ""
     }
   ],
@@ -345,7 +342,7 @@
         "time": "5:00 PM",
         "star": false,
         "matchType": "regular",
-        "result": ""
+        "result": "1-2"
       },
       {
         "team1Id": "Astro Syndicate Esports",
@@ -377,54 +374,12 @@
         "matchType": "regular"
       },
       {
-        "team1Id": "Astro Syndicate Esports",
-        "team1Name": "Astro Syndicate Esports",
-        "team1Short": "ASTRO",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "EXODUS",
-        "team1Name": "EXODUS",
-        "team1Short": "E",
-        "team2Id": "old godz",
-        "team2Name": "old godz",
-        "team2Short": "OLD",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "EXODUS",
-        "team2Name": "EXODUS",
-        "team2Short": "E",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
+        "team1Id": "SB PRESTIGE",
+        "team1Name": "SB PRESTIGE",
+        "team1Short": "SB",
+        "team2Id": "ABSOLUTE ZERO",
+        "team2Name": "ABSOLUTE ZERO",
+        "team2Short": "AZ",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
