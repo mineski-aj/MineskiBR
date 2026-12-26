@@ -153,9 +153,28 @@
   }
   select:focus { border-color: #4455aa; }
   select option, select optgroup { background: #13131c; color: #ddd; }
+  .soc-input { width: 100%; box-sizing: border-box; background: #1a1a22; border: 1px solid #2a2a35; border-radius: 6px; color: #fff; font: inherit; font-size: 13px; padding: 10px; }
+  .soc-input:focus { outline: none; border-color: #4a6fd0; }
+  .soc-input:disabled { opacity: .45; }
+  .mvp-mode { font-size: 11px; font-weight: 700; color: #00cc88; background: #0f2a20; border: 1px solid #1c4a38; border-radius: 4px; padding: 3px 9px; }
   .mvp-row { display: flex; align-items: center; gap: 8px; }
   .mvp-current { font-size: 12px; color: #888; }
   .mvp-current b { color: #ffe800; font-weight: 700; }
+
+  /* ── Champion picker ── */
+  .badge-chm { background: #3a2a08; color: #ffb52e; border: 1px solid #6a4a10; }
+  .chm-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chm-modes button { font: inherit; font-size: 12px; font-weight: 600; color: #b8b8c8; background: #1b1b28; border: 1px solid #2c2c40; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  .chm-modes button.on { background: #33415f; border-color: #5577cc; color: #fff; }
+  .chm-modes button .live { color: #00cc88; font-size: 11px; margin-left: 6px; }
+  .chm-photos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chm-photos label { width: 104px; border: 1px solid #252535; border-radius: 8px; padding: 6px; font-size: 11px; color: #bbb; cursor: pointer; text-align: center; }
+  .chm-photos label.off { opacity: .4; }
+  .chm-photos img { display: block; width: 90px; height: 90px; object-fit: contain; background: #24334a; border-radius: 5px; margin-bottom: 5px; }
+  .chm-photos span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
+  .chm-note { font-size: 12px; color: #888; line-height: 1.5; }
+  .chm-note b { color: #ffb52e; }
+  .chm-check { font-size: 12px; color: #bbb; display: flex; align-items: center; gap: 7px; }
 
   /* ── Comment picker ── */
   .badge-cmt { background: #1a3a2a; color: #3ddc97; border: 1px solid #2a5a40; }
@@ -213,10 +232,29 @@
     </div>
   </div>
 
+  <!-- Caster handles — the @ line under each name in the Casters + Headliner scene. Community Gladiators only. -->
+  <div class="panel" id="soc-panel" style="display:none">
+    <div class="panel-header">
+      <span class="panel-badge badge-ph">CASTER SOCIALS</span>
+      <button id="soc-save-btn" class="panel-save-btn" onclick="saveSocials()">Save</button>
+      <span id="soc-status" class="panel-save-status">—</span>
+      <span class="panel-label-sub">Remembered per caster. Leave empty to use @ + the caster's name.</span>
+    </div>
+    <div class="field">
+      <label class="field-label" for="soc-0" id="soc-label-0">Left caster</label>
+      <input type="text" id="soc-0" class="soc-input" maxlength="60" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label class="field-label" for="soc-1" id="soc-label-1">Right caster</label>
+      <input type="text" id="soc-1" class="soc-input" maxlength="60" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+
   <!-- Map MVP Panel — who the Map MVP scene (Fullscreen) features -->
   <div class="panel">
     <div class="panel-header">
       <span class="panel-badge badge-mvp">MAP MVP</span>
+      <span class="mvp-mode" id="mvp-mode" style="display:none" title="Follows the Match Board's game mode. Each mode keeps its own pick."></span>
       <button id="mvp-apply-btn" class="panel-save-btn" onclick="applyMvp()">Apply</button>
       <button class="panel-save-btn" onclick="clearMvp()">Clear</button>
       <span id="mvp-status" class="panel-save-status">—</span>
@@ -227,6 +265,24 @@
       <select id="mvp-select"></select>
     </div>
     <div class="mvp-current" id="mvp-current">—</div>
+  </div>
+
+  <!-- Champion Panel — who the Champion scene (Fullscreen) features, one pick per game mode. Community Gladiators only. -->
+  <div class="panel" id="chm-panel" style="display:none">
+    <div class="panel-header">
+      <span class="panel-badge badge-chm">CHAMPION</span>
+      <button id="chm-apply-btn" class="panel-save-btn" onclick="applyChampion()">Apply</button>
+      <button class="panel-save-btn" onclick="clearChampion()">Clear</button>
+      <span id="chm-status" class="panel-save-status">—</span>
+    </div>
+    <div class="chm-modes" id="chm-modes"></div>
+    <div class="field">
+      <label class="field-label" for="chm-select" id="chm-select-label">Team</label>
+      <select id="chm-select"></select>
+    </div>
+    <div class="chm-photos" id="chm-photos"></div>
+    <label class="chm-check" id="chm-showname-row"><input type="checkbox" id="chm-showname"> Show the player's name on the banner</label>
+    <div class="chm-note" id="chm-note">—</div>
   </div>
 
   <!-- Comment Panel — pick from the tally sheet's "Dynamic Comments" tab -->
@@ -320,6 +376,55 @@
 
   load();
 
+  /* ── Caster socials ──
+     Boxes follow the Match Board's first two casters; the 5s refresh never overwrites a box you've typed in and not saved. */
+  const socNames = ['', ''], socTouched = [false, false];
+  const socEl = i => document.getElementById('soc-' + i);
+  function setSocStatus(s, text) {
+    const el = document.getElementById('soc-status');
+    el.className = 'panel-save-status ' + s;
+    el.textContent = text || '—';
+  }
+  async function refreshSocials() {
+    try {
+      const [h, ms] = await Promise.all([
+        fetch('/api/caster-handles', { cache: 'no-store' }).then(r => r.ok ? r.json() : { enabled: false }),
+        fetch('/match/state', { cache: 'no-store' }).then(r => r.json()),
+      ]);
+      document.getElementById('soc-panel').style.display = h.enabled ? '' : 'none';
+      if (!h.enabled) return;
+      [0, 1].forEach(i => {
+        let n = String((ms.casters || [])[i] || '').trim();
+        if (n.toLowerCase() === 'none') n = '';
+        if (n !== socNames[i]) { socNames[i] = n; socTouched[i] = false; }
+        document.getElementById('soc-label-' + i).textContent = (i ? 'Right' : 'Left') + ' caster — ' + (n || 'none picked on the Match Board');
+        const el = socEl(i);
+        el.disabled = !n;
+        el.placeholder = n ? '@' + n.replace(/\s+/g, '') : '';
+        if (!socTouched[i]) el.value = (n && h.handles[n.toLowerCase()]) || '';
+      });
+    } catch (e) {}
+  }
+  async function saveSocials() {
+    const handles = {};
+    [0, 1].forEach(i => { if (socNames[i] && !(socNames[i] in handles && !socTouched[i])) handles[socNames[i]] = socEl(i).value; });
+    setSocStatus('saving', 'Saving…');
+    try {
+      const r = await fetch('/api/caster-handles', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ handles }) });
+      if (!r.ok) throw new Error();
+      socTouched[0] = socTouched[1] = false;
+      setSocStatus('saved', 'Saved');
+      setTimeout(() => { if (!socTouched[0] && !socTouched[1]) setSocStatus(''); }, 2000);
+      await refreshSocials();
+    } catch (e) { setSocStatus('error', 'Error'); }
+  }
+  [0, 1].forEach(i => {
+    socEl(i).addEventListener('input', () => { socTouched[i] = true; setSocStatus('dirty', 'Unsaved changes'); });
+    socEl(i).addEventListener('keydown', e => { if (e.key === 'Enter') saveSocials(); });
+  });
+  refreshSocials();
+  setInterval(refreshSocials, 5000);
+
   /* ── Map MVP picker ──
      Players come from /api/map-mvp-players (live tally sheet, current map),
      the saved pick from /api/map-mvp-selection. The list refreshes every
@@ -328,6 +433,7 @@
   const mvpSel = document.getElementById('mvp-select');
   let mvpSaved = { team: '', player: '' }; /* what the server has */
   let mvpTouched = false;                  /* dropdown changed, not applied */
+  let mvpMode = null;                      /* game mode the list belongs to (one saved pick per mode); null = project without modes */
   const mvpKey = (team, player) => JSON.stringify([team, player]);
 
   function setMvpStatus(s) {
@@ -361,7 +467,8 @@
     mvpSel.value = found ? keep : '';
     /* the saved pick may not be on this sheet/map any more */
     const cur = document.getElementById('mvp-current');
-    if (!mvpSaved.player) cur.textContent = 'No player picked — the scene shows only its header.';
+    if (!teams.length && !mvpSaved.player) cur.textContent = 'No players in this list yet' + (live && live.mp ? ' — pick the two teams on the Match Board.' : ' — the ' + ((live && live.sheet) || 'tally') + ' tab has no players.');
+    else if (!mvpSaved.player) cur.textContent = 'No player picked — the scene shows only its header.';
     else {
       const t = teams.find(x => x.name === mvpSaved.team);
       const p = t && t.players.find(x => x.name === mvpSaved.player);
@@ -381,6 +488,11 @@
         fetch('/api/map-mvp-selection', { cache: 'no-store' }).then(r => r.json()),
       ]);
       mvpSaved = { team: sel.team || '', player: sel.player || '' };
+      if ((sel.mode || null) !== mvpMode) { /* game mode changed: drop the other mode's unapplied choice */
+        mvpMode = sel.mode || null; mvpTouched = false; setMvpStatus('');
+      }
+      const tag = document.getElementById('mvp-mode');
+      tag.textContent = sel.modeLabel || ''; tag.style.display = sel.modeLabel ? '' : 'none';
       renderMvpList(live);
     } catch (e) {
       document.getElementById('mvp-map-label').textContent = 'Could not load players';
@@ -393,7 +505,7 @@
       const r = await fetch('/api/map-mvp-selection', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ team, player }),
+        body: JSON.stringify({ team, player, mode: mvpMode || undefined }),
       });
       if (!r.ok) throw new Error();
       mvpTouched = false;
@@ -486,6 +598,119 @@
   });
   refreshComments();
   setInterval(refreshComments, 5000);
+
+  /* ── Champion picker ──
+     One saved pick per game mode (/api/champion-options + /api/champion-selection). The scene shows the pick of the
+     Match Board's current mode; the buttons here only choose which mode's pick is being edited. */
+  const CHM_MODES = [['5v5', 'MP 5v5'], ['MP1V1', 'MP 1v1'], ['BR', 'BR Squad'], ['BRSOLO', 'BR Solo']];
+  const chmSel = document.getElementById('chm-select');
+  const chmName = document.getElementById('chm-showname');
+  let chmMode = null, chmLive = null, chmData = null, chmTouched = false, chmDraft = null, chmDrawn = '';
+  const chmLabel = m => (CHM_MODES.find(x => x[0] === m) || ['', m])[1];
+
+  function setChmStatus(s) {
+    const el = document.getElementById('chm-status');
+    el.className = 'panel-save-status ' + s;
+    el.textContent = s === 'saving' ? 'Saving…' : s === 'saved' ? 'Saved' : s === 'error' ? 'Error' : s === 'dirty' ? 'Not applied' : '—';
+  }
+  function chmTouch() { chmTouched = true; setChmStatus('dirty'); drawChampion(); }
+  function drawChampion() {
+    const d = chmData; if (!d) return;
+    const key = JSON.stringify([d, chmDraft, chmMode, chmLive]);
+    if (key === chmDrawn) return; /* nothing new: leave an open dropdown alone */
+    chmDrawn = key;
+    const modes = document.getElementById('chm-modes');
+    modes.innerHTML = '';
+    CHM_MODES.forEach(([m, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.className = m === chmMode ? 'on' : '';
+      if (m === chmLive) { const s = document.createElement('span'); s.className = 'live'; s.textContent = '● current mode'; b.appendChild(s); }
+      b.addEventListener('click', () => {
+        if (m === chmMode) return;
+        if (chmTouched && !confirm('The ' + chmLabel(chmMode) + ' champion is not applied yet. Leave without applying?')) return;
+        loadChampion(m);
+      });
+      modes.appendChild(b);
+    });
+    document.getElementById('chm-select-label').textContent = d.solo ? 'Player' : 'Team';
+    chmSel.innerHTML = '';
+    const none = document.createElement('option');
+    none.value = ''; none.textContent = d.entries.length ? (d.solo ? '— Select a player —' : '— Select a team —') : 'Loading the sheet…';
+    chmSel.appendChild(none);
+    d.entries.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t.name;
+      o.textContent = t.name + (t.photos.length ? (d.solo ? '' : ' (' + t.photos.length + ' photos)') : ' — no photo yet');
+      chmSel.appendChild(o);
+    });
+    chmSel.value = chmDraft.name;
+    const team = d.entries.find(t => t.name === chmDraft.name), box = document.getElementById('chm-photos');
+    box.innerHTML = '';
+    ((team && team.photos) || []).forEach(p => {
+      const l = document.createElement('label'), im = document.createElement('img'), n = document.createElement('span');
+      const on = d.solo || !chmDraft.hidden.includes(p.name);
+      l.className = on ? '' : 'off'; l.title = p.name;
+      im.src = p.url; im.alt = ''; l.appendChild(im);
+      if (!d.solo) {
+        const c = document.createElement('input'); c.type = 'checkbox'; c.checked = on;
+        c.addEventListener('change', () => {
+          chmDraft.hidden = c.checked ? chmDraft.hidden.filter(x => x !== p.name) : chmDraft.hidden.concat(p.name);
+          chmTouch();
+        });
+        l.appendChild(c);
+      }
+      n.textContent = p.name; l.appendChild(n); box.appendChild(l);
+    });
+    document.getElementById('chm-showname-row').style.display = d.solo ? '' : 'none';
+    chmName.checked = chmDraft.showName;
+    const saved = d.pick, note = [];
+    note.push(saved.name ? 'Saved ' + esc(chmLabel(chmMode)) + ' champion: <b>' + esc(saved.name) + '</b>.' : 'No ' + esc(chmLabel(chmMode)) + ' champion saved yet.');
+    if (team && !team.photos.length) note.push('No photo found, so a grey silhouette will show.');
+    if (team && !d.solo && team.photos.length) {
+      const on = team.photos.filter(p => !chmDraft.hidden.includes(p.name)).length;
+      note.push(on > d.maxPhotos ? 'Only the first ' + d.maxPhotos + ' ticked photos fit. Untick some.' : on + ' of ' + team.photos.length + ' photos will show. Untick anyone who should not be in the banner.');
+    }
+    if (chmMode !== chmLive) note.push('It goes on screen when the game mode is ' + esc(chmLabel(chmMode)) + '.');
+    document.getElementById('chm-note').innerHTML = note.join(' ');
+  }
+  let chmReq = 0;
+  async function loadChampion(mode) {
+    const req = ++chmReq;
+    try {
+      const r = await fetch('/api/champion-options' + (mode ? '?mode=' + encodeURIComponent(mode) : ''), { cache: 'no-store' });
+      if (!r.ok) return; /* older server without this route: keep the panel hidden */
+      const d = await r.json();
+      if (req !== chmReq) return;
+      document.getElementById('chm-panel').style.display = d.enabled ? '' : 'none';
+      if (!d.enabled) return;
+      const switched = d.mode !== chmMode, modeChanged = chmLive !== null && d.liveMode !== chmLive;
+      chmLive = d.liveMode;
+      if (modeChanged && !chmTouched && d.mode !== d.liveMode) return loadChampion(d.liveMode); /* follow the game mode */
+      chmMode = d.mode; chmData = d;
+      if (switched) { chmTouched = false; setChmStatus(''); }
+      if (!chmTouched) chmDraft = { name: d.pick.name, hidden: d.pick.hidden.slice(), showName: d.pick.showName };
+      drawChampion();
+    } catch (e) {}
+  }
+  async function saveChampion(pick) {
+    const mode = chmMode; if (!mode) return;
+    setChmStatus('saving');
+    try {
+      const r = await fetch('/api/champion-selection', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ mode }, pick)),
+      });
+      if (!r.ok) throw new Error();
+      chmTouched = false; setChmStatus('saved');
+      setTimeout(() => { if (!chmTouched) setChmStatus(''); }, 2000);
+      await loadChampion(mode);
+    } catch (e) { setChmStatus('error'); }
+  }
+  function applyChampion() { if (chmDraft) saveChampion(chmDraft); }
+  function clearChampion() { saveChampion({ name: '', hidden: [], showName: true }); }
+  chmSel.addEventListener('change', () => { chmDraft = { name: chmSel.value, hidden: [], showName: chmDraft.showName }; chmTouch(); });
+  chmName.addEventListener('change', () => { chmDraft.showName = chmName.checked; chmTouch(); });
+  loadChampion();
+  setInterval(() => loadChampion(chmMode), 5000);
 
   mvpSel.addEventListener('change', () => { mvpTouched = true; setMvpStatus('dirty'); });
   refreshMvp();

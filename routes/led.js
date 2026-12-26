@@ -137,7 +137,7 @@ router.get('/led/champion/:slug/hide', (req, res) => {
 });
 
 // Finals MVP (LED) — Champion LED's duplicate with ONE player: whoever is picked in the dashboard's Dynamic tab
-// (Map MVP picker, map_mvp_selection.json — read fresh on every show, so a new pick is always what goes up).
+// (Map MVP picker, lib/mapMvp.js — the current game mode's pick, read fresh on every show, so a new pick is always what goes up).
 // A single show/hide pair; show answers 409 and does nothing if no player is picked. SSE event led_finals_mvp { action, team, player }.
 // GET /led/finalsmvp/show | /led/finalsmvp/hide | /led/finalsmvp/state
 state.ledFinalsMvp = state.ledFinalsMvp || { team: null, player: null };
@@ -146,10 +146,8 @@ function ledFinalsMvpSend(payload) {
   state.overlayClients.forEach(c => { try { c.write(line); } catch {} });
 }
 function readMvpPick() {
-  try {
-    const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'map_mvp_selection.json'), 'utf8'));
-    return { team: String(d.team || '').trim(), player: String(d.player || '').trim() };
-  } catch (e) { return { team: '', player: '' }; }
+  const d = require('../lib/mapMvp').read();
+  return { team: d.team, player: d.player };
 }
 router.get('/led/finalsmvp/state', (req, res) => res.set(noStore).json(state.ledFinalsMvp));
 router.get('/led/finalsmvp/show', (req, res) => {

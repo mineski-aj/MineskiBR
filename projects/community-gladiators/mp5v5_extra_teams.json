@@ -1,0 +1,50 @@
+{
+  "only": [
+    "ZL MTE CONQUERORS",
+    "ABSOLUTE ZERO",
+    "SB PRESTIGE",
+    "Astro Syndicate Esports",
+    "EXODUS",
+    "KHAOS",
+    "POWERRANGERZ",
+    "ASCENDANTS"
+  ],
+  "teams": [
+    {
+      "name": "ASCENDANTS",
+      "tag": "ASC",
+      "region": "PH",
+      "players": [
+        "HANS",
+        "MIGZU",
+        "REVY",
+        "RYTAS",
+        "SKAI",
+        "ZORA"
+      ]
+    },
+    {
+      "name": "ZL MTE CONQUERORS",
+      "tag": "ZL.MTE",
+      "region": "PH",
+      "players": [
+        "zl.mte bsan",
+        "zl.mte jade",
+        "zl.mte magic",
+        "zl.mte monstarKB",
+        "zl.mte sly0h",
+        "zl.mte vlad"
+      ]
+    }
+  ],
+  "renames": {
+    "EXODUS": {
+      "ELN 自控": "EXDxAlecxa",
+      "TWELVE51": "EXDxRanza",
+      "CSN 哈迪斯": "EXDxHxdes"
+    },
+    "KHAOS": {
+      "KHS Seqqi": "KHS Jok"
+    }
+  }
+}

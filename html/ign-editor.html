@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit IGN</title>
+<style>
+  :root { --bg: #0d0d12; --panel: #15161e; --panel2: #1c1e29; --line: #2b2e3d; --text: #e9ebf3; --dim: #8d93a8; --accent: #5b7cfa; --win: #2fbf8f; --warn: #f0a63a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px 'Segoe UI', system-ui, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  .seg button { background: var(--panel); border: 1px solid var(--line); padding: 7px 14px; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+  .seg button.sel { background: #22305a; border-color: var(--accent); }
+  #status { margin-left: auto; font-size: 13px; color: var(--dim); max-width: 620px; }
+  #status.ok { color: var(--win); } #status.err { color: #ff7b7b; }
+  .wrap { padding: 18px 20px 28px; }
+  .help { color: var(--dim); font-size: 13px; line-height: 1.5; margin: 0 0 16px; max-width: 820px; }
+  #groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 14px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card.live { border-color: var(--win); }
+  .card h2 { font-size: 14px; font-weight: 600; margin: 0 0 8px; display: flex; gap: 10px; align-items: center; }
+  .card h2 span, .p em { font-size: 11px; font-style: normal; color: var(--win); font-weight: 600; }
+  .p { display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--line); padding: 6px 0; }
+  .p img, .p .no { width: 40px; height: 40px; flex: none; border-radius: 6px; background: var(--panel2); object-fit: cover; object-position: top; }
+  .p .no { display: flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1.1; text-align: center; color: var(--warn); }
+  .p .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .p small { display: block; color: var(--dim); font-size: 12px; }
+  .p input { flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--accent); border-radius: 6px; padding: 8px 10px; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 7px 13px; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: #4a4f66; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  #none { padding: 24px 20px; color: var(--dim); }
+  @media (max-width: 480px) { #groups { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="top"><h1>Edit IGN</h1><div class="seg" id="modes"><button data-m="5v5">MP 5v5</button><button data-m="MP1V1">MP 1v1</button></div><span id="status" role="status"></span></div>
+<div id="none">Loading…</div>
+<div class="wrap" id="main" hidden>
+  <p class="help">Saving changes the IGN right away on the Match Board, lineups, Map MVP, MVP Stats, Champion, bracket and photo. The Google Sheet is not changed.</p>
+  <div id="groups"></div>
+</div>
+<script>
+  const $ = id => document.getElementById(id);
+  /* the main server when it has this feature, else the small helper on this computer (Tools/ign-editor-server.js) */
+  const BASES = ['', 'http://127.0.0.1:3001'];
+  let base = null, view = null, mode = null, boardMode = null, edit = null, busy = false, built = '';
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  function status(t, cls, clear) { $('status').textContent = t || ''; $('status').className = cls || ''; clearTimeout(status.t); if (clear) status.t = setTimeout(() => status(''), clear); }
+
+  async function load() {
+    for (const b of BASES) {
+      try {
+        const r = await fetch(b + '/api/ign', { cache: 'no-store' });
+        const j = await r.json();
+        if (r.ok && 'enabled' in j) { base = b; return j; }
+      } catch (e) {}
+    }
+    throw new Error();
+  }
+  function render() {
+    const ok = view && view.enabled;
+    $('main').hidden = !ok; $('none').hidden = !!ok;
+    if (!ok) { built = ''; $('none').textContent = view ? 'Edit IGN is for the Community Gladiators project only.' : 'Could not load the players. Edit IGN starts working after the next server restart.'; return; }
+    if (!mode) mode = (view.groups.find(g => g.live) || { mode: '5v5' }).mode;
+    document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('sel', b.dataset.m === mode));
+    const groups = view.groups.filter(g => g.mode === mode).sort((a, b) => b.live - a.live);
+    const sig = JSON.stringify([groups, edit && [edit.team, edit.ign]]);
+    if (sig === built) return; /* nothing new to draw: typing is never interrupted */
+    built = sig;
+    const box = $('groups'); box.innerHTML = '';
+    groups.forEach(g => {
+      const c = el('div', 'card' + (g.live ? ' live' : '')), h = el('h2', '', g.team || 'MP 1v1 players');
+      if (g.live) h.append(el('span', '', g.team ? 'Playing now' : ''));
+      c.append(h);
+      if (!g.players.length) c.append(el('div', 'p', 'No players listed.'));
+      g.players.forEach(p => c.append(row(g, p)));
+      box.append(c);
+    });
+    const i = box.querySelector('input');
+    if (i) { i.focus(); if (edit.fresh) { i.select(); edit.fresh = false; } else i.setSelectionRange(edit.pos || 0, edit.pos || 0); }
+  }
+  function row(g, p) {
+    const r = el('div', 'p');
+    if (p.photo) { const im = el('img'); im.src = p.photo; im.alt = ''; r.append(im); } else r.append(el('div', 'no', 'No photo'));
+    if (edit && edit.team === g.team && edit.ign === p.ign && edit.mode === g.mode) {
+      const i = el('input'); i.value = edit.value; i.maxLength = 40; i.autocomplete = 'off'; i.spellcheck = false; i.setAttribute('aria-label', 'New IGN for ' + p.ign);
+      i.oninput = () => { edit.value = i.value; edit.pos = i.selectionStart; };
+      i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) save(); if (e.key === 'Escape') cancel(); };
+      const s = el('button', 'btn primary', 'Save'), x = el('button', 'btn', 'Cancel');
+      s.onclick = save; x.onclick = cancel;
+      r.append(i, s, x);
+    } else {
+      const n = el('div', 'nm', p.ign);
+      if (p.live) n.append(' ', el('em', '', 'Playing now'));
+      if (p.was) n.append(el('small', '', 'On the sheet: ' + p.was));
+      const b = el('button', 'btn', 'Edit');
+      b.onclick = () => { if (busy) return; edit = { mode: g.mode, team: g.team, ign: p.ign, value: p.ign, fresh: true }; status(''); render(); };
+      r.append(n, b);
+    }
+    return r;
+  }
+  function cancel() { if (busy) return; edit = null; status(''); render(); }
+  async function save() {
+    if (busy || !edit) return;
+    const to = edit.value.trim();
+    if (!to) { status('Type the new IGN.', 'err'); return; }
+    if (to === edit.ign) { cancel(); return; }
+    busy = true; status('Saving…');
+    document.querySelectorAll('#groups .btn, #groups input').forEach(b => { b.disabled = true; });
+    try {
+      let r;
+      try { r = await fetch(base + '/api/ign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: edit.mode, team: edit.team, from: edit.ign, to }) }); }
+      catch (e) { throw new Error('No answer from the server. Check the list before trying again.'); }
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Could not save.');
+      if (j.view) view = j.view;
+      edit = null;
+      const d = j.result;
+      status(d.from + ' is now ' + d.to + '.' + (d.onBoard ? ' The current match is updated too.' : '') +
+        (d.photoKept ? ' A photo named ' + d.to + ' already existed, so that one is used.' : !d.hasPhoto ? ' There is no photo for this player yet.' : ''), 'ok', 12000);
+    } catch (e) { status(e.message, 'err'); }
+    busy = false; built = ''; render();
+    refresh();
+  }
+  document.querySelectorAll('#modes button').forEach(b => { b.onclick = () => { if (busy) return; mode = b.dataset.m; edit = null; status(''); render(); }; });
+  async function refresh() {
+    if (busy) return;
+    try {
+      const [v, ms] = await Promise.all([load(), fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null)]);
+      if (busy) return;
+      view = v;
+      /* follow the game mode when it is switched on the dashboard; a list picked by hand stays until then, and an open edit is never closed */
+      const m = ms && String(ms.mode || '5v5').toUpperCase();
+      if (m && m !== boardMode && !edit) { boardMode = m; if (m === 'MP1V1') mode = 'MP1V1'; else if (m === '5V5') mode = '5v5'; }
+    }
+    catch (e) { if (view) { status('Connection lost. Retrying…', 'err', 6000); return; } }
+    render();
+  }
+  refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

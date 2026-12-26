@@ -1572,10 +1572,13 @@
      ══════════════════════════════════════════════════════════════ */
   var isCGProject = false;
   var v5Teams = [];
-  var V5_GAME_MODES = ['Hardpoint', 'Search & Destroy', 'Control'];
+  var V5_GAME_MODES = ['Hardpoint', 'Search & Destroy', 'Control', 'Team Death Match'];
+  /* default order of play (S3 rulebook) for games that have no mode saved yet */
+  var V5_ORDER = { '5v5': ['Hardpoint', 'Search & Destroy', 'Control'], 'MP1V1': ['Team Death Match', 'Hardpoint', 'Search & Destroy', 'Team Death Match', 'Search & Destroy'] };
   var V5_MAPS = ['Firing Range', 'Standoff', 'Summit', 'Raid', 'Takeoff', 'Crossfire',
                  'Terminal', 'Tunisia', 'Coastal', 'Hackney Yard', 'Crash', 'Nuketown',
-                 'Slums', 'Meltdown', 'Hijacked'];
+                 'Slums', 'Meltdown', 'Hijacked', 'Hacienda', 'Combine', 'Arsenal', 'Crossroads Strike',
+                 'Nuketown Russia', 'Killhouse', 'Rust', 'Shipment', 'Cage'];
   var V5_STARTERS = 5;
 
   /* Modes: 5v5 + MP1V1 use the fixtures/series UI (isV5); BR + BRSOLO use the map-list UI. The two SOLO modes
@@ -1682,7 +1685,7 @@
   function v5Games() {
     var n = v5SeriesLen();
     var g = (localState.games || []).slice(0, n).map(function (x) { return Object.assign({ mode: '', map: '', winner: '' }, x); });
-    for (var i = g.length; i < n; i++) g.push({ mode: V5_GAME_MODES[i % V5_GAME_MODES.length], map: '', winner: '' });
+    for (var i = g.length; i < n; i++) { var ord = V5_ORDER[localState.mode] || V5_ORDER['5v5']; g.push({ mode: ord[i % ord.length], map: '', winner: '' }); }
     return g;
   }
   function v5Scores(games) {

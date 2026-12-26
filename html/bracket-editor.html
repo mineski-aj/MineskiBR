@@ -4,144 +4,399 @@
 <meta charset="UTF-8">
 <title>Bracket Editor</title>
 <style>
-  body { margin: 0; padding: 24px; background: #111318; color: #e8eaf0; font: 14px system-ui, sans-serif; }
-  h1 { font-size: 18px; margin: 0 0 16px; }
-  .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
-  .col { background: #1a1d25; border-radius: 8px; padding: 14px; width: 340px; }
-  .match { border-top: 1px solid #2c313d; padding: 10px 0; }
-  .match b { display: block; margin-bottom: 6px; color: #9aa3b5; font-size: 12px; }
-  .side { display: flex; gap: 6px; margin-bottom: 6px; }
-  input { background: #0d0f14; color: inherit; border: 1px solid #323846; border-radius: 4px; padding: 6px; min-width: 0; }
-  .team { flex: 1; } .tag { width: 70px; } .score { width: 46px; }
-  .label { width: 100%; box-sizing: border-box; }
-  .bar { margin-top: 18px; display: flex; gap: 12px; align-items: center; }
-  button { background: #2b6cf0; color: #fff; border: 0; border-radius: 4px; padding: 9px 18px; cursor: pointer; }
-  button.alt { background: #3a4050; }
+  :root { --bg: #0d0d12; --panel: #15161e; --panel2: #1c1e29; --line: #2b2e3d; --text: #e9ebf3; --dim: #8d93a8; --accent: #5b7cfa; --win: #2fbf8f; --warn: #f0a63a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px 'Segoe UI', system-ui, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  .mode { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: #203058; color: #b9c8ff; }
+  #status { margin-left: auto; font-size: 13px; color: var(--dim); }
+  #status.dirty { color: var(--warn); } #status.ok { color: var(--win); } #status.err { color: #ff7b7b; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 8px 14px; }
+  .btn:hover:not(:disabled) { border-color: #4a4f66; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+  .wrap { padding: 18px 20px 28px; overflow-x: auto; }
+  .titlerow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .titlerow label { color: var(--dim); font-size: 13px; }
+  .text { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  #title { width: 320px; max-width: 60vw; }
+
+  .rounds { display: grid; grid-template-columns: repeat(3, minmax(262px, 400px)); column-gap: 44px; min-width: 874px; }
+  .rlabel { width: 100%; text-align: center; font-weight: 600; font-size: 13px; }
+  .round { display: flex; flex-direction: column; position: relative; height: 580px; margin-top: 12px; }
+  .slot { flex: 1 1 0; display: flex; align-items: center; position: relative; }
+  /* connector lines between rounds */
+  .slot.out::before { content: ''; position: absolute; left: 100%; top: 50%; width: 22px; border-top: 2px solid var(--line); }
+  .slot.out::after { content: ''; position: absolute; left: calc(100% + 20px); width: 2px; background: var(--line); }
+  .slot.out:nth-child(odd)::after { top: 50%; bottom: 0; }
+  .slot.out:nth-child(even)::after { top: 0; bottom: 50%; }
+  .slot.in > .card::before { content: ''; position: absolute; right: 100%; top: 50%; width: 23px; border-top: 2px solid var(--line); }
+
+  .card { position: relative; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .chead { display: flex; justify-content: space-between; padding: 5px 10px; font-size: 12px; color: var(--dim); }
+  .chead .done { color: var(--win); }
+  .side { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px; border-top: 1px solid var(--line); }
+  .side:last-child { border-radius: 0 0 7px 7px; }
+  .side.win { background: rgba(47, 191, 143, .13); box-shadow: inset 3px 0 0 var(--win); }
+  .side.lose .pick { opacity: .5; }
+  .pick { flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; gap: 8px; text-align: left; background: none; border: 1px solid transparent; border-radius: 5px; padding: 0 6px 0 4px; }
+  .pick:hover, .pick[aria-expanded="true"] { background: var(--panel2); border-color: var(--line); }
+  .pick .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13px; }
+  .pick.empty .nm { color: var(--dim); font-weight: 400; }
+  .pick .car { color: var(--dim); font-size: 10px; }
+  .auto { font-size: 10px; color: #b9c8ff; background: #203058; border-radius: 3px; padding: 1px 4px; }
+  .logo { flex: none; width: 26px; height: 26px; border-radius: 4px; background: #262938; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; font-weight: 600; color: var(--dim); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; }
+  .tag { width: 50px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 6px 2px; font-size: 11px; }
+  .tag:disabled { opacity: .55; }
+  .score { display: flex; align-items: center; }
+  .score button { width: 20px; height: 28px; border: 1px solid var(--line); background: var(--panel2); padding: 0; line-height: 1; }
+  .score button:first-child { border-radius: 5px 0 0 5px; } .score button:last-child { border-radius: 0 5px 5px 0; }
+  .score button:disabled { opacity: .35; cursor: default; }
+  .score span { width: 24px; text-align: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .champ { position: absolute; top: 24px; left: 0; right: 0; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--panel); }
+  .champ small { display: block; color: var(--dim); margin-bottom: 6px; }
+  .champ b { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; }
+  .champ.set { border-color: var(--win); }
+  .third { position: absolute; bottom: 0; left: 0; right: 0; }
+  .third .rlabel { margin-bottom: 8px; }
+
+  /* narrow window: tag goes under the name so the team name stays readable */
+  @media (max-width: 1240px) {
+    .rounds { column-gap: 36px; min-width: 858px; }
+    .slot.out::before { width: 18px; } .slot.out::after { left: calc(100% + 16px); } .slot.in > .card::before { width: 19px; }
+    .round { height: 740px; }
+    .side { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 34px 24px; column-gap: 6px; row-gap: 0; align-content: center; height: 68px; }
+    .pick { height: 34px; }
+    .pick .nm { white-space: normal; line-height: 1.15; max-height: 2.3em; overflow-wrap: anywhere; }
+    .pick.empty .nm { font-size: 12px; }
+    .tag { grid-row: 2; grid-column: 1; margin-left: 39px; width: 74px; height: 22px; padding: 0 4px; }
+    .score { grid-row: 1 / 3; grid-column: 2; }
+  }
+
+  #warn { margin-top: 16px; color: var(--warn); font-size: 13px; }
+  .help { margin-top: 10px; color: var(--dim); font-size: 13px; max-width: 80ch; line-height: 1.5; }
+  .foot { margin-top: 14px; display: flex; gap: 10px; }
+  #notmp { padding: 24px 20px; color: var(--dim); }
+
+  #menu { position: fixed; z-index: 20; width: 300px; background: var(--panel2); border: 1px solid #434861; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); display: flex; flex-direction: column; }
+  #menu[hidden] { display: none; }
+  #menu input { margin: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  #list { overflow-y: auto; padding: 0 6px 6px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 9px; border: 0; background: none; text-align: left; padding: 6px 7px; border-radius: 5px; }
+  .opt.act { background: #31364c; }
+  .opt .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .opt .used { font-size: 11px; color: var(--dim); }
+  .opt.cur .nm { font-weight: 700; color: #b9c8ff; }
+  .none { padding: 8px; color: var(--dim); font-size: 13px; }
 </style>
 </head>
 <body>
-<h1 id="heading">Bracket Editor · 8 teams</h1>
 <p id="notmp" style="display:none">The bracket is for Multiplayer only. Switch the Match Board to a 5v5 or 1v1 mode.</p>
 <div id="editor" style="display:none">
-<div style="margin-bottom:14px">Title <input id="title"></div>
-<div class="cols" id="cols"></div>
-<datalist id="teams"></datalist>
-<div class="bar">
-  <button id="save">Save</button>
-  <button id="clear" class="alt">Clear teams and scores</button>
-  <span id="status"></span>
+  <div class="top">
+    <h1>Bracket Editor</h1><span class="mode" id="modeName"></span>
+    <span id="status" role="status"></span>
+    <button class="btn" id="revert">Undo changes</button>
+    <button class="btn primary" id="save">Save</button>
+  </div>
+  <div class="wrap">
+    <div class="titlerow"><label for="title">Title on screen</label><input class="text" id="title" maxlength="40"></div>
+    <div id="board"></div>
+    <div id="warn"></div>
+    <div class="help">Click a team to choose from the full list. Winners move to the next round by themselves, and the Semi-Final losers go to the Battle for 3rd. The overlay changes only when you press Save (or Ctrl+S).</div>
+    <div class="foot">
+      <button class="btn" id="clearScores">Clear scores</button>
+      <button class="btn" id="clearAll">Clear teams and scores</button>
+    </div>
+  </div>
 </div>
-<p style="color:#9aa3b5">Winners move on by themselves (Round 1 and Semi-Finals: 2 wins, Finals: 3 wins). Leave a later-round team box empty to keep it automatic. The Semi-Final losers go to the Battle for 3rd.</p>
-</div>
+<div id="menu" hidden><input id="search" placeholder="Search or type a name" autocomplete="off" aria-label="Search teams"><div id="list"></div></div>
 <script>
-  const ROUNDS = [['r1', 4], ['sf', 2], ['f', 1], ['third', 1]];
-  let mode = null;      /* '5v5' | 'MP1V1' */
-  let tags = {};        /* team name -> Clan Tag from the sheet */
-  const cols = document.getElementById('cols');
-  const statusEl = document.getElementById('status');
-
-  function input(cls, ph, attrs) {
-    const i = document.createElement('input');
-    i.className = cls; i.placeholder = ph;
-    Object.assign(i, attrs || {});
-    return i;
-  }
-  ROUNDS.forEach(([key, count], r) => {
-    const col = document.createElement('div'); col.className = 'col';
-    col.appendChild(input('label', 'Round label', { id: 'label-' + r }));
-    for (let m = 0; m < count; m++) {
-      const box = document.createElement('div'); box.className = 'match';
-      const h = document.createElement('b'); h.textContent = 'Match ' + (m + 1); box.appendChild(h);
-      ['a', 'b'].forEach(s => {
-        const row = document.createElement('div'); row.className = 'side';
-        const id = key + '-' + m + '-' + s;
-        const team = input('team', 'Team', { id: id + '-team' });
-        team.setAttribute('list', 'teams');
-        team.addEventListener('change', () => { $(id + '-tag').value = tags[team.value] || ''; });
-        row.append(team, input('tag', 'Tag', { id: id + '-tag' }), input('score', '0', { id: id + '-score', type: 'number', min: 0, max: 9 }));
-        box.appendChild(row);
-      });
-      col.appendChild(box);
-    }
-    cols.appendChild(col);
-  });
-
+  /* Wins needed per round: must match ROUNDS in routes/bracket.js */
+  const WINS = { r1: 2, sf: 2, f: 3, third: 2 };
+  const COUNT = { r1: 4, sf: 2, f: 1, third: 1 };
+  const NAMES = { r1: i => 'Match ' + (i + 1), sf: i => 'Semi-Final ' + (i + 1), f: () => 'Final', third: () => 'Third place' };
   const $ = id => document.getElementById(id);
-  function fill(res) {
-    const d = res.saved, rv = res.resolved;
-    $('title').value = d.title;
-    d.labels.forEach((l, i) => { $('label-' + i).value = l; });
-    ROUNDS.forEach(([key, count]) => {
-      for (let m = 0; m < count; m++) ['a', 'b'].forEach(s => {
-        const id = key + '-' + m + '-' + s;
-        $(id + '-team').value = d[key][m][s].team;
-        $(id + '-tag').value = d[key][m][s].tag;
-        $(id + '-score').value = d[key][m][s].score;
-        if (key !== 'r1') $(id + '-team').placeholder = rv[key][m][s].team ? 'Auto: ' + rv[key][m][s].team : 'Auto (winner)';
-      });
-    });
+  let mode = null;       /* '5v5' | 'MP1V1' */
+  let data = null;       /* what is being edited */
+  let savedJson = '';    /* last saved copy, to know if there are changes */
+  let teams = [];        /* names from the sheet / finalists file */
+  let sheetTags = {};    /* team -> Clan Tag from the sheet */
+  const usedTags = {};   /* team -> tag typed in a bracket (the sheet has no tag for some teams) */
+  const drafts = {};     /* unsaved edits kept when the mode is switched */
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  const copy = o => JSON.parse(JSON.stringify(o));
+  const dirty = () => !!data && JSON.stringify(data) !== savedJson;
+  const num = v => Number(v) || 0;
+
+  /* ── same rules as routes/bracket.js resolve(), so winners move on before saving ── */
+  function winSide(m, key) {
+    const a = num(m.a.score), b = num(m.b.score), w = WINS[key];
+    return a >= w && a > b ? 'a' : b >= w && b > a ? 'b' : null;
   }
-  function collect() {
-    const d = { title: $('title').value, labels: [0, 1, 2, 3].map(i => $('label-' + i).value) };
-    ROUNDS.forEach(([key, count]) => {
-      d[key] = [];
-      for (let m = 0; m < count; m++) {
-        const match = {};
-        ['a', 'b'].forEach(s => {
-          const id = key + '-' + m + '-' + s;
-          match[s] = { team: $(id + '-team').value, tag: $(id + '-tag').value, score: $(id + '-score').value };
-        });
-        d[key].push(match);
+  function resolve(d) {
+    const o = copy(d);
+    [['sf', 'r1'], ['f', 'sf']].forEach(([key, prev]) => o[key].forEach((m, i) => ['a', 'b'].forEach((s, j) => {
+      if (m[s].team) return;
+      const p = o[prev][i * 2 + j], w = winSide(p, prev);
+      if (w) { m[s].team = p[w].team; m[s].tag = p[w].tag; }
+    })));
+    o.sf.forEach((m, i) => {
+      const side = o.third[0][i ? 'b' : 'a'], w = winSide(m, 'sf');
+      if (side.team || !w) return;
+      const l = m[w === 'a' ? 'b' : 'a'];
+      if (l.team) { side.team = l.team; side.tag = l.tag; }
+    });
+    return o;
+  }
+  function source(key, i, s) {
+    const n = i * 2 + (s === 'b' ? 1 : 0);
+    if (key === 'sf') return 'Winner of Match ' + (n + 1);
+    if (key === 'f') return 'Winner of Semi-Final ' + (n + 1);
+    if (key === 'third') return 'Loser of Semi-Final ' + (n + 1);
+    return '';
+  }
+
+  /* ── drawing ── */
+  function logo(name) {
+    const box = el('span', 'logo', name ? name.trim().charAt(0).toUpperCase() : '');
+    if (name && mode === '5v5') {
+      const im = new Image(); im.alt = '';
+      im.onload = () => box.replaceChildren(im);
+      im.src = '/logos/' + encodeURIComponent(name) + '.png';
+    }
+    return box;
+  }
+  function sideRow(key, i, s, rv) {
+    const own = data[key][i][s], shown = rv[key][i][s], win = winSide(rv[key][i], key);
+    const id = key + '-' + i + '-' + s, isAuto = key !== 'r1' && !own.team;
+    const row = el('div', 'side' + (win ? (win === s ? ' win' : ' lose') : ''));
+
+    const pick = el('button', 'pick' + (shown.team ? '' : ' empty'));
+    pick.type = 'button'; pick.id = id + '-pick'; pick.setAttribute('aria-expanded', 'false');
+    pick.title = shown.team || '';
+    pick.append(logo(shown.team), el('span', 'nm', shown.team || source(key, i, s) || 'Choose team'));
+    pick.append(isAuto && shown.team ? el('span', 'auto', 'Auto') : el('span', 'car', '▼'));
+    pick.addEventListener('click', () => openMenu(pick, key, i, s));
+
+    const tag = el('input', 'tag');
+    tag.id = id + '-tag'; tag.maxLength = 20; tag.placeholder = 'Tag'; tag.value = shown.tag || '';
+    tag.setAttribute('aria-label', 'Tag'); tag.disabled = isAuto;
+    tag.addEventListener('input', () => { own.tag = tag.value; if (own.team && tag.value) usedTags[own.team] = tag.value; changed(); });
+    tag.addEventListener('change', render); /* carries the tag into later rounds */
+
+    const sc = el('div', 'score'), other = num(data[key][i][s === 'a' ? 'b' : 'a'].score);
+    const max = other >= WINS[key] ? WINS[key] - 1 : WINS[key]; /* both sides cannot win */
+    const btn = (label, name, off, next) => {
+      const b = el('button', '', label); b.type = 'button'; b.id = id + '-' + name; b.disabled = off;
+      b.setAttribute('aria-label', name === 'plus' ? 'Add a win' : 'Remove a win');
+      b.addEventListener('click', () => { own.score = next(); render(); });
+      return b;
+    };
+    sc.append(
+      btn('−', 'minus', own.score === '', () => num(own.score) > 0 ? num(own.score) - 1 : ''),
+      el('span', '', own.score === '' ? '–' : own.score),
+      btn('+', 'plus', num(own.score) >= max, () => num(own.score) + 1));
+    row.append(pick, tag, sc);
+    return row;
+  }
+  function card(key, i, rv) {
+    const c = el('div', 'card'), h = el('div', 'chead');
+    h.append(el('span', '', NAMES[key](i)), winSide(rv[key][i], key) ? el('span', 'done', 'Finished') : el('span', '', 'First to ' + WINS[key]));
+    c.append(h, sideRow(key, i, 'a', rv), sideRow(key, i, 'b', rv));
+    return c;
+  }
+  function labelInput(n) {
+    const t = el('input', 'text rlabel'); t.id = 'label-' + n; t.maxLength = 40; t.value = data.labels[n];
+    t.setAttribute('aria-label', 'Round name');
+    t.addEventListener('input', () => { data.labels[n] = t.value; changed(); });
+    return t;
+  }
+  function render() {
+    if (!data) return;
+    const rv = resolve(data), focusId = document.activeElement && document.activeElement.id;
+    const grid = el('div', 'rounds');
+    [0, 1, 2].forEach(n => grid.append(labelInput(n)));
+    ['r1', 'sf', 'f'].forEach(key => {
+      const col = el('div', 'round');
+      for (let i = 0; i < COUNT[key]; i++) {
+        const slot = el('div', 'slot' + (key !== 'f' ? ' out' : '') + (key !== 'r1' ? ' in' : ''));
+        slot.append(card(key, i, rv)); col.append(slot);
       }
+      if (key === 'f') {
+        const w = winSide(rv.f[0], 'f'), name = w && rv.f[0][w].team;
+        const ch = el('div', 'champ' + (name ? ' set' : '')), b = el('b');
+        if (name) b.append(logo(name), el('span', '', name)); else b.textContent = 'Not decided';
+        ch.append(el('small', '', 'Champion'), b);
+        const th = el('div', 'third'); th.append(labelInput(3), card('third', 0, rv));
+        col.append(ch, th);
+      }
+      grid.append(col);
     });
-    return d;
+    $('board').replaceChildren(grid);
+    if (focusId && $(focusId) && $('board').contains($(focusId))) $(focusId).focus({ preventScroll: true });
+    const seen = {}, dup = new Set();
+    data.r1.forEach(m => ['a', 'b'].forEach(s => { const t = m[s].team; if (t) { if (seen[t]) dup.add(t); seen[t] = 1; } }));
+    $('warn').textContent = dup.size ? 'Used more than once in the first round: ' + [...dup].join(', ') : '';
+    changed();
   }
+  function status(text, cls) { $('status').textContent = text; $('status').className = cls || ''; }
+  function changed() {
+    const d = dirty();
+    $('save').disabled = $('revert').disabled = !d;
+    if (d) status('Unsaved changes', 'dirty');
+    else if ($('status').className === 'dirty') status('');
+  }
+
+  /* ── team picker: always opens with the full list, the search box only narrows it ── */
+  let target = null, act = 0, opts = [];
+  function openMenu(btn, key, i, s) {
+    if (target && target.btn === btn) return closeMenu();
+    closeMenu();
+    target = { btn, key, i, s };
+    btn.setAttribute('aria-expanded', 'true');
+    $('search').value = '';
+    $('menu').hidden = false;
+    const r = btn.getBoundingClientRect(), below = innerHeight - r.bottom - 12, above = r.top - 12;
+    const up = below < 260 && above > below;
+    $('menu').style.maxHeight = Math.min(400, Math.max(up ? above : below, 160)) + 'px';
+    $('menu').style.left = Math.max(8, Math.min(r.left, innerWidth - 308)) + 'px';
+    $('menu').style.top = up ? 'auto' : r.bottom + 4 + 'px';
+    $('menu').style.bottom = up ? innerHeight - r.top + 4 + 'px' : 'auto';
+    drawMenu(true);
+    $('search').focus({ preventScroll: true });
+    loadTeams(mode); /* picks up teams just added to the sheet */
+  }
+  function closeMenu() {
+    if (!target) return;
+    const b = $(target.btn.id); if (b) b.setAttribute('aria-expanded', 'false');
+    target = null; $('menu').hidden = true;
+  }
+  function drawMenu(reset) {
+    if (!target) return;
+    const { key, i, s } = target, cur = data[key][i][s].team, q = $('search').value.trim(), ql = q.toLowerCase();
+    const where = {};
+    data.r1.forEach((m, n) => ['a', 'b'].forEach(x => { if (m[x].team) where[m[x].team] = 'Match ' + (n + 1); }));
+    const all = [...new Set(teams.concat(Object.keys(where)))].sort((a, b) => a.localeCompare(b));
+    opts = [];
+    if (!q && (cur || key !== 'r1')) opts.push({ value: '', text: key === 'r1' ? 'Remove team' : 'Automatic: ' + source(key, i, s).toLowerCase() });
+    all.filter(n => n.toLowerCase().includes(ql)).forEach(n => opts.push({ value: n, text: n, team: true, used: where[n] }));
+    if (q && !all.some(n => n.toLowerCase() === ql)) opts.push({ value: q, text: 'Use "' + q + '"' });
+    if (reset) act = Math.max(0, opts.findIndex(o => o.team && (q || o.value === cur)));
+    act = Math.min(act, Math.max(0, opts.length - 1));
+    const list = $('list'), top = list.scrollTop;
+    list.replaceChildren(...opts.map((o, n) => {
+      const b = el('button', 'opt' + (n === act ? ' act' : '') + (o.team && o.value === cur ? ' cur' : ''));
+      b.type = 'button'; b.tabIndex = -1;
+      if (o.team) b.append(logo(o.value));
+      b.append(el('span', 'nm', o.text));
+      if (o.used) b.append(el('span', 'used', o.used));
+      b.addEventListener('click', () => choose(o.value));
+      b.addEventListener('mousemove', () => { if (act !== n) { act = n; mark(); } });
+      return b;
+    }));
+    if (!teams.length) list.append(el('div', 'none', 'Loading the team list…'));
+    list.scrollTop = top;
+    if (reset) mark(true);
+  }
+  function mark(scroll) {
+    [...$('list').querySelectorAll('.opt')].forEach((b, n) => { b.classList.toggle('act', n === act); if (scroll && n === act) b.scrollIntoView({ block: 'nearest' }); });
+  }
+  function choose(name) {
+    const { btn, key, i, s } = target, own = data[key][i][s];
+    if (name !== own.team) { own.team = name; own.tag = name ? (usedTags[name] || sheetTags[name] || '') : ''; }
+    const id = btn.id;
+    closeMenu(); render();
+    if ($(id)) $(id).focus({ preventScroll: true });
+  }
+  $('search').addEventListener('input', () => drawMenu(true));
+  $('search').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = Math.max(0, Math.min(opts.length - 1, act + (e.key === 'ArrowDown' ? 1 : -1))); mark(true); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (opts[act]) choose(opts[act].value); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); const id = target.btn.id; closeMenu(); $(id).focus(); }
+  });
+  document.addEventListener('mousedown', e => { if (target && !$('menu').contains(e.target) && !e.target.closest('.pick')) closeMenu(); });
+  addEventListener('scroll', e => { if (target && !$('menu').contains(e.target)) closeMenu(); }, true);
+  addEventListener('resize', closeMenu);
+  addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) closeMenu(); }, 0));
+
+  /* ── load / save ── */
+  function setData(saved) {
+    savedJson = JSON.stringify(saved);
+    data = copy(saved);
+    ['r1', 'sf', 'f', 'third'].forEach(k => data[k].forEach(m => ['a', 'b'].forEach(s => { if (m[s].team && m[s].tag) usedTags[m[s].team] = m[s].tag; })));
+    $('title').value = data.title;
+  }
+  let saving = false;
   async function save() {
-    statusEl.textContent = 'Saving…';
+    if (!mode || saving || !dirty()) return;
+    saving = true;
+    const m = mode, sent = JSON.stringify(data);
+    status('Saving…');
     try {
-      const r = await fetch('/api/bracket?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collect()) });
-      if (!r.ok) throw new Error(r.status);
-      fill(await r.json());
-      statusEl.textContent = 'Saved';
-    } catch (e) { statusEl.textContent = 'Save failed: ' + e.message; }
+      const r = await fetch('/api/bracket?mode=' + m, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: sent });
+      if (!r.ok) throw new Error('server answered ' + r.status);
+      const saved = (await r.json()).saved;
+      if (mode !== m) { delete drafts[m]; return; }
+      if (JSON.stringify(data) === sent) { closeMenu(); setData(saved); status('Saved', 'ok'); render(); }
+      else { savedJson = JSON.stringify(saved); changed(); } /* edited while saving: keep those edits */
+    } catch (e) { if (mode === m) status('Save failed: ' + e.message, 'err'); }
+    finally { saving = false; }
   }
   $('save').addEventListener('click', save);
-  $('clear').addEventListener('click', () => {
-    if (!confirm('Clear every team and score in the bracket, and save?')) return;
-    document.querySelectorAll('.match input').forEach(i => { i.value = ''; });
-    save();
-  });
+  addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); } });
+  $('title').addEventListener('input', () => { data.title = $('title').value; changed(); });
+  $('revert').addEventListener('click', () => { if (confirm('Undo every change since the last save?')) { setData(JSON.parse(savedJson)); render(); } });
+  function clear(withTeams) {
+    ['r1', 'sf', 'f', 'third'].forEach(k => data[k].forEach(m => ['a', 'b'].forEach(s => { m[s].score = ''; if (withTeams) { m[s].team = ''; m[s].tag = ''; } })));
+    render();
+  }
+  $('clearScores').addEventListener('click', () => { if (confirm('Clear every score? The overlay changes when you press Save.')) clear(false); });
+  $('clearAll').addEventListener('click', () => { if (confirm('Clear every team and score? The overlay changes when you press Save.')) clear(true); });
 
   /* MP rosters only: the "MP 5v5 Team" / "MP 1v1 Player (IGN)" tables of the tally sheet. */
+  function setTeams(m, names, tags) {
+    if (mode !== m) return;
+    names = [...new Set(names)];
+    const same = JSON.stringify(names) === JSON.stringify(teams);
+    teams = names; sheetTags = tags;
+    if (!same) drawMenu(false);
+  }
   async function loadTeams(m) {
     /* MP 1v1 finalists file (shared with Match Board): when it lists players, only they are offered. */
     if (m === 'MP1V1') {
       const f = await fetch('/projects/community-gladiators/mp1v1_players.json', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
-      if (f && f.players && f.players.length) {
-        tags = {};
-        $('teams').replaceChildren(...f.players.map(p => { const o = document.createElement('option'); o.value = p.name; return o; }));
-        return;
-      }
+      if (f && f.players && f.players.length) return setTeams(m, f.players.map(p => p.name), {});
     }
     const ext = await fetch('/tally/external', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
     const rows = (ext && ext.rosterRows) || [], hdr = rows[0] || [];
-    const want = m === 'MP1V1' ? /1\s*v\s*1/i : /^mp\s*5v5/i;
+    const want = m === 'MP1V1' ? /1\s*v\s*1/i : /^mp\s*5v5/i, blank = /^(none|n\/a)$/i;
     const col = hdr.findIndex(h => want.test(String(h || '').trim()));
-    tags = {};
-    const names = [];
+    const tags = {}, names = [];
     if (col >= 0) {
       let tagCol = -1;
       for (let k = col + 1; k < hdr.length && String(hdr[k] || '').trim() && hdr[k] !== '#'; k++) if (/^clan\s*tag$/i.test(String(hdr[k]).trim())) tagCol = k;
       rows.slice(1).forEach(row => {
         const n = String(row[col] || '').trim();
-        if (!n || /^(none|n\/a)$/i.test(n)) return;
+        if (!n || blank.test(n)) return;
         names.push(n);
-        if (tagCol >= 0 && row[tagCol]) tags[n] = String(row[tagCol]).trim();
+        const t = tagCol >= 0 ? String(row[tagCol] || '').trim() : '';
+        if (t && !blank.test(t)) tags[n] = t;
       });
     }
-    $('teams').replaceChildren(...names.sort((a, b) => a.localeCompare(b)).map(n => { const o = document.createElement('option'); o.value = n; return o; }));
+    if (names.length) return setTeams(m, names, tags);
     /* the server fills its sheet cache a few seconds after a restart */
-    if (!names.length) setTimeout(() => { if (mode === m) loadTeams(m); }, 4000);
+    clearTimeout(loadTeams._t);
+    loadTeams._t = setTimeout(() => { if (mode === m && !teams.length) loadTeams(m); }, 4000);
   }
 
   /* Follows the Match Board mode: each MP mode has its own bracket. */
@@ -153,13 +408,22 @@
     $('notmp').style.display = next ? 'none' : '';
     $('editor').style.display = next ? '' : 'none';
     if (next === mode) return;
-    mode = next;
+    if (mode && dirty()) drafts[mode] = copy(data); else delete drafts[mode];
+    closeMenu();
+    mode = next; data = null; teams = []; sheetTags = {};
+    $('board').replaceChildren(); $('warn').textContent = '';
+    $('save').disabled = $('revert').disabled = true;
     if (!mode) return;
-    $('heading').textContent = 'Bracket Editor · ' + (mode === 'MP1V1' ? 'MP 1v1' : 'MP 5v5') + ' · 8';
-    statusEl.textContent = '';
-    loadTeams(mode);
-    fetch('/api/bracket?mode=' + mode, { cache: 'no-store' }).then(r => r.json()).then(fill)
-      .catch(() => { mode = null; statusEl.textContent = 'Could not load the bracket.'; });
+    $('modeName').textContent = mode === 'MP1V1' ? 'MP 1v1' : 'MP 5v5';
+    status('Loading…');
+    loadTeams(next);
+    try {
+      const res = await fetch('/api/bracket?mode=' + next, { cache: 'no-store' }).then(r => r.json());
+      if (mode !== next) return;
+      setData(res.saved);
+      if (drafts[next]) { data = drafts[next]; delete drafts[next]; $('title').value = data.title; }
+      status(''); render();
+    } catch (e) { if (mode === next) { mode = null; status('Could not load the bracket.', 'err'); } }
   }
   syncMode();
   setInterval(syncMode, 3000);

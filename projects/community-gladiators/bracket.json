@@ -1,6 +1,6 @@
 {
   "5v5": {
-    "title": "MP TEAM",
+    "title": "MULTIPLAYER 5V5",
     "labels": [
       "QUARTER FINALS (BO3)",
       "SEMI-FINALS (BO3)",
@@ -10,50 +10,50 @@
     "r1": [
       {
         "a": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "ABSOLUTE ZERO",
+          "tag": "AZ",
+          "score": 2
         },
         "b": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "POWERRANGERZ",
+          "tag": "PR",
+          "score": 0
         }
       },
       {
         "a": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "EXODUS",
+          "tag": "EXD",
+          "score": 2
         },
         "b": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "SB PRESTIGE",
+          "tag": "SB",
+          "score": 1
         }
       },
       {
         "a": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "ASCENDANTS",
+          "tag": "ASC",
+          "score": 0
         },
         "b": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "ZL MTE CONQUERORS",
+          "tag": "ZL.MTE",
+          "score": 2
         }
       },
       {
         "a": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "Astro Syndicate Esports",
+          "tag": "ASE",
+          "score": 2
         },
         "b": {
-          "team": "",
-          "tag": "",
-          "score": ""
+          "team": "KHAOS",
+          "tag": "KHS",
+          "score": 0
         }
       }
     ],

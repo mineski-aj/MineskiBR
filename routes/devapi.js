@@ -288,26 +288,17 @@ router.post('/api/dynamic-comment-selection', (req, res) => {
 // { team, player } (names, since the tally sheet has no ids) and resolved
 // against the same live data on every read, so the kills / kill
 // participation shown always match the sheet right now.
-const MAP_MVP_SELECTION_FILE = path.join(__dirname, '..', 'map_mvp_selection.json');
-
-function readMapMvpSelection() {
-  try {
-    const d = JSON.parse(fs.readFileSync(MAP_MVP_SELECTION_FILE, 'utf8'));
-    return { team: String(d.team || ''), player: String(d.player || '') };
-  } catch (e) {
-    return { team: '', player: '' };
-  }
-}
+// Community Gladiators keeps one pick per game mode — see lib/mapMvp.js.
+const mapMvp = require('../lib/mapMvp');
 
 router.get('/api/map-mvp-selection', (req, res) => {
-  res.set('Cache-Control', 'no-store').json(readMapMvpSelection());
+  res.set('Cache-Control', 'no-store').json(mapMvp.read());
 });
 
 router.post('/api/map-mvp-selection', (req, res) => {
-  const b = req.body || {};
-  const sel = { team: String(b.team || '').trim(), player: String(b.player || '').trim() };
-  fs.writeFileSync(MAP_MVP_SELECTION_FILE, JSON.stringify(sel));
-  res.json({ ok: true, ...sel });
+  /* a pick made here carries no stats: the MVP Stats tab puts them on together with the player */
+  try { const sel = mapMvp.write(req.body || {}); require('../lib/mvpStats').clearActive(sel.mode); res.json({ ok: true, ...sel }); }
+  catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
 // Community Gladiators MP modes (5v5 / 1v1) have no tally stats: the players
@@ -337,12 +328,12 @@ router.get('/api/map-mvp-players', (req, res) => {
 // this map. player is null when nothing is picked or the pick isn't on
 // the current sheet/map anymore.
 router.get('/api/map-mvp', (req, res) => {
-  const sel = readMapMvpSelection();
+  const sel = mapMvp.read();
   const mp = mpMvpFeed();
   if (mp) {
     const t = mp.teams.find(x => x.name === sel.team && x.players.some(p => p.name === sel.player));
     const picked = t ? { name: sel.player, team: t.name, logoKey: t.logoKey, photoFolder: mp.solo ? 'SOLO' : t.name, solo: mp.solo } : null;
-    return res.set('Cache-Control', 'no-store').json({ mp: true, player: picked });
+    return res.set('Cache-Control', 'no-store').json({ mp: true, player: picked, stats: require('../lib/mvpStats').forPick(mapMvp.currentMode(), picked) });
   }
   const live = require('../lib/tallyRoster').getMapPlayerKills();
   let player = null;
@@ -350,7 +341,7 @@ router.get('/api/map-mvp', (req, res) => {
   const p = team && team.players.find(x => x.name === sel.player);
   if (team && p) {
     player = {
-      name: p.name, team: team.name, region: team.region,
+      name: p.name, team: team.name, region: team.region, solo: mapMvp.currentMode() === 'BRSOLO',
       kills: p.kills, teamKills: team.kills,
       kp: team.kills > 0 ? Math.round((p.kills / team.kills) * 100) : 0,
     };
@@ -485,6 +476,30 @@ router.post('/api/dynamic-content', (req, res) => {
   };
   fs.writeFileSync(DYNAMIC_FILE, JSON.stringify(data, null, 2));
   res.set('Cache-Control', 'no-store').json({ ok: true, data });
+});
+
+// Caster social handles (Casters + Headliner scene, Community Gladiators) — remembered PER CASTER NAME (lower-cased) in
+// projects/<id>/caster_handles.json, edited in the Dynamic tab. A caster without one gets "@" + their name.
+// GET -> { enabled, handles: { "pica": "@pica.codm" } }; POST { handles: { "PICA": "pica.codm" } } merges, '' removes.
+const handleKey = n => String(n || '').trim().toLowerCase();
+const handlesFile = () => projects.getProjectScopedFilePath('caster_handles.json');
+function readHandles() {
+  try { return JSON.parse(fs.readFileSync(handlesFile(), 'utf8')) || {}; } catch { return {}; }
+}
+router.get('/api/caster-handles', (req, res) => {
+  const enabled = projects.getActiveProject() === 'community-gladiators';
+  res.set('Cache-Control', 'no-store').json({ enabled, handles: enabled ? readHandles() : {} });
+});
+router.post('/api/caster-handles', (req, res) => {
+  if (projects.getActiveProject() !== 'community-gladiators') return res.status(409).json({ ok: false, error: 'not available in this project' });
+  const all = readHandles();
+  Object.entries((req.body && req.body.handles) || {}).forEach(([name, value]) => {
+    const key = handleKey(name), h = String(value || '').trim().replace(/^@+\s*/, '').slice(0, 60);
+    if (!key || key === 'none' || key === '__proto__') return;
+    if (h) all[key] = '@' + h; else delete all[key];
+  });
+  try { fs.writeFileSync(handlesFile(), JSON.stringify(all, null, 2)); res.json({ ok: true, handles: all }); }
+  catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
 // vMix Data Sources needs the JSON root to be an array of row objects (it

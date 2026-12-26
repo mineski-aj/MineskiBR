@@ -967,6 +967,8 @@
   <button class="tab-btn" data-page="elimtracker">Elim Tracker</button>
   <button class="tab-btn" data-page="playoffs">Playoffs</button>
   <button class="tab-btn" data-page="bracket" style="display:none">Bracket</button>
+  <button class="tab-btn" data-page="mvpstats" style="display:none">MVP Stats</button>
+  <button class="tab-btn" data-page="igneditor" style="display:none">Edit IGN</button>
   <button class="tab-btn" data-page="sponsors">Sponsors</button>
   <button class="tab-btn" data-page="edit">Edit</button>
   <button class="tab-btn" data-page="settings">Settings</button>
@@ -1029,6 +1031,14 @@
 <!-- Page: Sponsors -->
 <div id="page-bracket" class="page">
   <iframe id="bracket-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+</div>
+
+<!-- Page: MVP Stats — post-match stats for the Map MVP scene (MP 5v5 / 1v1 only). Fetch-only. -->
+<div id="page-igneditor" class="page">
+  <iframe id="igneditor-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+</div>
+<div id="page-mvpstats" class="page">
+  <iframe id="mvpstats-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
 </div>
 
 <div id="page-sponsors" class="page">
@@ -1393,9 +1403,31 @@
     var f = document.getElementById('bracket-iframe');
     if (f.getAttribute('src') === 'about:blank') f.src = '/html/bracket-editor.html';
   });
+  /* MVP Stats tab: same rule as Bracket (Multiplayer modes only, loaded on first open). */
+  var mvpStatsTabBtn = document.querySelector('.tab-btn[data-page="mvpstats"]');
+  function applyMvpStatsTab(mode) {
+    var mp = /^(5v5|mp1v1)$/i.test(String(mode || '5v5')) && bracketTabBtn.style.display !== 'none';
+    if (!mp && mvpStatsTabBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
+    mvpStatsTabBtn.style.display = mp ? '' : 'none';
+  }
+  mvpStatsTabBtn.addEventListener('click', function () {
+    var f = document.getElementById('mvpstats-iframe');
+    if (f.getAttribute('src') === 'about:blank') f.src = '/html/mvp-stats.html';
+  });
+  /* Edit IGN tab: same rule as MVP Stats. */
+  var ignTabBtn = document.querySelector('.tab-btn[data-page="igneditor"]');
+  function applyIgnTab() {
+    var on = mvpStatsTabBtn.style.display !== 'none';
+    if (!on && ignTabBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
+    ignTabBtn.style.display = on ? '' : 'none';
+  }
+  ignTabBtn.addEventListener('click', function () {
+    var f = document.getElementById('igneditor-iframe');
+    if (f.getAttribute('src') === 'about:blank') f.src = '/html/ign-editor.html';
+  });
   function pollStageForTab() {
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { applyPlayoffsTabStage(d && d.stage); applyBracketTab(d && d.mode); }).catch(function () {});
+      .then(function (d) { applyPlayoffsTabStage(d && d.stage); applyBracketTab(d && d.mode); applyMvpStatsTab(d && d.mode); applyIgnTab(); }).catch(function () {});
   }
   pollStageForTab();
   setInterval(pollStageForTab, 3000);
@@ -1843,6 +1875,7 @@
     map_split:         'mapsplit',
     tournament_format: 'tournamentformat',
     bracket: 'bracket',
+    champion: 'champion',
     zone_bounty:       'zonebounty',
     zowned_points:     'zownedpoints',
     points_system:         'pointssystem',
@@ -1873,7 +1906,7 @@
     groupa: 'Group A', groupb: 'Group B', groupc: 'Group C', groupd: 'Group D', dangerzone: 'Danger Zone',
     qualifiedteams1: 'Qualified Teams 1', qualifiedteams2: 'Qualified Teams 2',
     averageplacement: 'Average Placement', mapplacementavg: 'Map Placement AVG', playerh2h: 'Player H2H', teamh2h: 'Team H2H', zownedrate: 'Zowned Rate', maprotation: 'Map Rotation', elimsmap: 'Eliminations/Map', elimleaders: 'Total Elim Leaders', groupelimleaders: 'Group Elim Leaders', teammapelims: 'Team Map Elims', pointcontribution: 'Point Contribution', teampointpct: 'Team Point Percent', qualelimleaders: 'Qualifier Elim Leaders', totalteamelims: 'Total Team Elims', groupteamelims: 'Group Team Elims', qualteamelims: 'Qualifier Team Elims', playoffselimleaders: 'Playoffs Elim Leaders', playoffsteamelims: 'Playoffs Team Elims',
-    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', casterheadliner: 'Casters + Headliner', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
+    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', champion: 'Champion', casterheadliner: 'Casters + Headliner', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
     postqualified: 'Post Qualified', maphighlights: 'Map Highlights', postmapscene: 'Post Map Scene',
   };
 
@@ -1882,7 +1915,7 @@
     if (!fullscreenLiveBadge) return;
     var parts = [];
     if (fullscreenSceneState.activeFeature) {
-      parts.push(FULLSCREEN_ACTIVE_FEATURE_NAMES[fullscreenSceneState.activeFeature] || fullscreenSceneState.activeFeature);
+      parts.push(fullscreenFeatureShown('caster_center') ? 'Caster Center' : FULLSCREEN_ACTIVE_FEATURE_NAMES[fullscreenSceneState.activeFeature] || fullscreenSceneState.activeFeature);
     }
     /* Matchboard/Middleboard are no longer independent top-level controls
        (see "Postgame Items" consolidation) — they're always just a side
@@ -1902,7 +1935,74 @@
     }
   }
 
+  /* ── CASTER CENTER ── one caster instead of two. Both caster rows use the server's caster_headliner show/hide; the match
+     state's casterCenter (0 = two casters, 1-3 = that Match Board caster alone) tells Fullscreen.html which one to draw. */
+  var casterCenterSlot = 0;      /* what the server has */
+  var casterCenterPick = 1;      /* what the row's list is set to */
+  var casterNames = [];
+  function applyCasterState(d) {
+    if (!d || !Array.isArray(d.casters)) return;
+    var before = JSON.stringify([casterCenterSlot, casterNames]);
+    casterCenterSlot = parseInt(d.casterCenter, 10) || 0;
+    casterNames = d.casters.map(function (n) { n = String(n || '').trim(); return /^none$/i.test(n) ? '' : n; });
+    if (casterCenterSlot) casterCenterPick = casterCenterSlot;
+    else if (!casterNames[casterCenterPick - 1]) casterCenterPick = (casterNames.findIndex(Boolean) + 1) || 1;
+    if (JSON.stringify([casterCenterSlot, casterNames]) === before) return;
+    fillCasterCenterSelects();
+    refreshFullscreenFeatureButtons();
+  }
+  function fillCasterCenterSelects() {
+    document.querySelectorAll('select.caster-center-select').forEach(function (s) {
+      s.innerHTML = '';
+      casterNames.forEach(function (n, i) { if (n) s.add(new Option(n, i + 1)); });
+      if (!s.options.length) s.add(new Option('No casters on the Match Board', ''));
+      s.value = String(casterCenterPick);
+    });
+  }
+  function setCasterCenter(slot) {
+    return fetch('/match/state', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: sessionStorage.getItem('match_token') || '', casterCenter: slot }) }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 401 ? 'Match Board login expired. Log in again on the Match Board tab.' : 'The server did not accept the change.');
+      casterCenterSlot = slot;
+    });
+  }
+  /* Copy links: from this server when it has the scene's own routes (routes/casterCenter.js), else from the helper on this computer. */
+  var casterCenterLinkBase = null;
+  ['', 'http://127.0.0.1:3001'].reduce(function (p, b) {
+    return p.then(function (found) {
+      return found || fetch(b + '/api/caster-center', { cache: 'no-store' }).then(function (r) { return r.ok ? { base: b } : null; }).catch(function () { return null; });
+    });
+  }, Promise.resolve(null)).then(function (f) { if (f) casterCenterLinkBase = f.base; });
+  function buildCasterCenterCopyBtn(action) {
+    var b = document.createElement('button');
+    b.className = 'btn btn-copy';
+    b.innerHTML = '<span class="copy-icon">⧉</span> ' + action;
+    b.addEventListener('click', function () {
+      if (casterCenterLinkBase === null) { alert('The link is not ready. Open the "Edit IGN helper" terminal, then refresh this page.'); return; }
+      var show = action === 'show', name = casterNames[casterCenterPick - 1];
+      if (show && !name) { alert('Pick a caster on the Match Board first.'); return; }
+      copyRoute(casterCenterLinkBase + '/overlay/caster_center/' + action + (show ? '?caster=' + casterCenterPick : ''), 'Caster Center ' + (show ? name + ' ' : '') + action + ' route', b);
+    });
+    return b;
+  }
+  function buildCasterCenterSelect() {
+    var wrap = el('div', 'mvp-select-row');
+    var s = document.createElement('select');
+    s.className = 'edit-ctrl-input caster-center-select';
+    s.setAttribute('aria-label', 'Caster to show');
+    s.addEventListener('change', function () {
+      casterCenterPick = parseInt(s.value, 10) || 1;
+      fillCasterCenterSelects();
+      if (fullscreenFeatureShown('caster_center')) setCasterCenter(casterCenterPick).catch(function (e) { alert(e.message); });
+    });
+    wrap.appendChild(el('span', 'edit-ctrl-label', 'Caster'));
+    wrap.appendChild(s);
+    setTimeout(fillCasterCenterSelects, 0); /* once it is in the page */
+    return wrap;
+  }
+
   function fullscreenFeatureShown(key) {
+    if (key === 'caster_center' || key === 'caster_headliner') return fullscreenSceneState.activeFeature === 'casterheadliner' && (casterCenterSlot > 0) === (key === 'caster_center');
     if (FULLSCREEN_BOOL_KEYS.indexOf(key) !== -1) return !!fullscreenSceneState[key];
     var af = FULLSCREEN_ACTIVE_FEATURE_MAP[key];
     return af ? fullscreenSceneState.activeFeature === af : false;
@@ -1927,19 +2027,36 @@
 
   function loadFullscreenScene() {
     return fetch('/overlay/fullscreen-scene').then(function(r){ return r.json(); }).then(function(d) {
+      /* leaving the caster scene: back to two casters, so a copied caster_headliner route always means that one */
+      var left = fullscreenSceneState.activeFeature === 'casterheadliner' && d && d.activeFeature !== 'casterheadliner';
       fullscreenSceneState = d || fullscreenSceneState;
+      if (left && casterCenterSlot) setCasterCenter(0).catch(function () {});
       refreshFullscreenFeatureButtons();
     }).catch(function(){});
   }
   loadFullscreenScene();
 
   function toggleFullscreenFeature(feat, key, body) {
+    /* Champion with nobody picked for this mode would go up without a team: say so instead */
+    if (key === 'champion' && !feat._picked && !fullscreenFeatureShown(key)) {
+      fetch('/api/champion', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.name) toggleFullscreenFeature(Object.assign({}, feat, { _picked: true }), key, body);
+        else alert('No champion picked for this game mode. Open the Dynamic tab, choose one under Champion, press Apply, then Show.');
+      }).catch(function () { alert('Could not check the champion pick. If this feature was just added, restart the server.'); });
+      return;
+    }
     /* No .then(loadFullscreenScene) here — the SSE listeners below already
        refetch the authoritative scene snapshot the instant any of
        these routes broadcasts, so the button stays correct even when
        the change came from elsewhere (another tab, Hide All, etc). */
     var shown = !fullscreenFeatureShown(key);
-    fetch(shown ? feat.show : feat.hide).then(function (r) {
+    var url = shown ? feat.show : feat.hide, ready = Promise.resolve();
+    if (key === 'caster_center' || key === 'caster_headliner') {
+      url = '/overlay/caster_headliner/' + (shown ? 'show' : 'hide');
+      if (shown && key === 'caster_center' && !casterNames[casterCenterPick - 1]) { alert('Pick a caster on the Match Board first.'); return; }
+      if (shown) ready = setCasterCenter(key === 'caster_center' ? casterCenterPick : 0).catch(function (e) { alert(e.message); throw e; });
+    }
+    ready.then(function () { return fetch(url); }).then(function (r) {
       if (r.ok && body) {
         body.classList.remove('flash-ok');
         void body.offsetWidth;
@@ -1978,7 +2095,7 @@
 
     function trigger(action) {
       var iw = previewIframe && previewIframe.contentWindow;
-      if (iw && typeof iw.previewTrigger === 'function') iw.previewTrigger(eventName, action);
+      if (iw && typeof iw.previewTrigger === 'function') iw.previewTrigger(eventName, action, eventName === 'caster_center' ? casterCenterPick : undefined);
     }
     function turnOff() {
       active = false;
@@ -2027,6 +2144,9 @@
   // this page opens zero real connections of its own, same as every other
   // overlay page now; see CLAUDE.md's "Dashboard architecture" section.
   var dashboardSSE = createOverlaySSE();
+
+  dashboardSSE.addEventListener('match', function (e) { try { applyCasterState(JSON.parse(e.data)); } catch (err) {} });
+  fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(applyCasterState).catch(function () {});
 
   dashboardSSE.addEventListener('featuretoggle', function (e) {
     try {
@@ -2274,10 +2394,13 @@
         /* Today's Map is off the list: Map Rotation shows it in 5v5/1v1 mode. Scene + routes are kept.
         { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' }, */
         { name: 'Casters + Headliner', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide' },
+        /* one caster in the middle. Not real routes: see CASTER CENTER below (it goes through caster_headliner) */
+        { name: 'Caster Center (1 caster)', show: '/overlay/caster_center/show', hide: '/overlay/caster_center/hide', cgOnly: true, noCopy: true, casterCenterSelect: true },
         { name: 'Replay', show: '/overlay/replay/show', hide: '/overlay/replay/hide' },
         { name: 'Map Split', show: '/overlay/map_split/show', hide: '/overlay/map_split/hide' },
         { name: 'Tournament Format', show: '/overlay/tournament_format/show', hide: '/overlay/tournament_format/hide' },
         { name: 'Bracket', show: '/overlay/bracket/show', hide: '/overlay/bracket/hide', editPage: '/html/bracket-editor.html' },
+        { name: 'Champion', show: '/overlay/champion/show', hide: '/overlay/champion/hide', cgOnly: true },
         { name: 'Zone Bounty', show: '/overlay/zone_bounty/show', hide: '/overlay/zone_bounty/hide' },
         { name: 'Zowned Points', show: '/overlay/zowned_points/show', hide: '/overlay/zowned_points/hide' },
         { name: 'Points System', show: '/overlay/points_system/show', hide: '/overlay/points_system/hide' },
@@ -2380,7 +2503,7 @@
   /* ── DOM helpers ──────────────────────────────────────────── */
   var _copyTipTimer = null;
   function copyRoute(path, label, triggerEl) {
-    var url = window.location.origin + path;
+    var url = /^https?:/.test(path) ? path : window.location.origin + path;
     function showTip() {
       var tip = document.getElementById('copy-tooltip');
       tip.textContent = label + ' copied!';
@@ -3434,11 +3557,17 @@
         (fullscreenFeatureBtns[key] = fullscreenFeatureBtns[key] || []).push(tb);
         applyFullscreenFeatureBtn(key);
         fb.appendChild(tb);
+        if (feat.casterCenterSelect) { /* plain Show / Hide next to the status button; each does nothing when it is already so */
+          fb.appendChild(btn('Show', 'btn-show', function () { if (!fullscreenFeatureShown(key)) toggleFullscreenFeature(feat, key, body); }));
+          fb.appendChild(btn('Hide', 'btn-hide', function () { if (fullscreenFeatureShown(key)) toggleFullscreenFeature(feat, key, body); }));
+          fb.appendChild(buildCasterCenterCopyBtn('show'));
+          fb.appendChild(buildCasterCenterCopyBtn('hide'));
+        }
       } else {
         if (feat.show) fb.appendChild(btn('Show', 'btn-show', function () { hit(feat.show, body); }));
         if (feat.hide) fb.appendChild(btn('Hide', 'btn-hide', function () { hit(feat.hide, body); }));
       }
-      if (feat.show) {
+      if (feat.show && !feat.noCopy) {
         var csb = document.createElement('button');
         csb.className = 'btn btn-copy';
         csb.innerHTML = '<span class="copy-icon">⧉</span> show';
@@ -3447,7 +3576,7 @@
         })(feat.show, feat.name, csb);
         fb.appendChild(csb);
       }
-      if (feat.hide) {
+      if (feat.hide && !feat.noCopy) {
         var chb = document.createElement('button');
         chb.className = 'btn btn-copy';
         chb.innerHTML = '<span class="copy-icon">⧉</span> hide';
@@ -3481,6 +3610,7 @@
       if (feat.wtvcPageSpeed) fr.appendChild(buildWtvcPageSpeedControl());
       if (feat.h2hSelect) fr.appendChild(buildH2HSelect());
       if (feat.teamH2hSelect) fr.appendChild(buildTeamH2HSelect());
+      if (feat.casterCenterSelect) fr.appendChild(buildCasterCenterSelect());
       if (feat.dayToggle) fr.appendChild(buildMapRotationDayToggle());
       if (feat.elimsMapSelect) fr.appendChild(buildElimsMapSelect(feat.elimsMapSelect === true ? 'elims_map' : feat.elimsMapSelect));
       return fr;
@@ -4345,7 +4475,74 @@
     { group: 'Ticker',             id: '#ch-ticker',   name: 'Ticker (scrolling text)' },
   ];
 
+  /* ── Caster Center (Fullscreen.html) — one caster in the middle ── */
+  var CC_DEFAULTS = {
+    '#cc-card':     { left: 619,  top: 29,  width: 682,  height: 802 },
+    '#cc-name':     { left: 660,  top: 698, width: 600,  height: 55, fontSize: 74.9 },
+    '#cc-handle':   { left: 760,  top: 759, width: 400,  height: 26, fontSize: 26 },
+    '#cc-logo':     { left: 78,   top: 190, width: 464,  height: 424 },
+    '#cc-ribbon':   { left: 76,   top: 632, width: 469,  height: 48 },
+    '#cc-mode':     { left: 100,  top: 632, width: 421,  height: 48, fontSize: 40 },
+    '#cc-operator': { left: 1500, top: 72,  width: 420,  height: 841 },
+    '#cc-bar':      { left: 21,   top: 822, width: 1866, height: 255 },
+    '#cc-headline': { left: 64,   top: 886, width: 1740, height: 76, fontSize: 104.8 },
+    '#cc-ticker':   { left: 67,   top: 995, width: 1773, height: 44 },
+  };
+  var CC_ELEMENTS = [
+    { group: 'Caster Frame',  id: '#cc-card',     name: 'Caster · frame (camera window)' },
+    { group: 'Caster Name',   id: '#cc-name',     name: 'Caster · name' },
+    { group: 'Caster Handle', id: '#cc-handle',   name: 'Caster · handle' },
+    { group: 'Logo',          id: '#cc-logo',     name: 'Logo + Title' },
+    { group: 'Mode Ribbon',   id: '#cc-ribbon',   name: 'Mode Ribbon' },
+    { group: 'Mode Label',    id: '#cc-mode',     name: 'Mode Label' },
+    { group: 'Operator',      id: '#cc-operator', name: 'Operator' },
+    { group: 'Headliner Bar', id: '#cc-bar',      name: 'Headline + Ticker Bar' },
+    { group: 'Headline',      id: '#cc-headline', name: 'Headline Text' },
+    { group: 'Ticker',        id: '#cc-ticker',   name: 'Ticker (scrolling text)' },
+  ];
+
   /* ── Bracket (Fullscreen.html) — Community Gladiators, 8 teams; every piece independently editable ── */
+  /* ── Champion (Fullscreen.html) — Community Gladiators. Photo spots are the six-player layout. ── */
+  var CHM_DEFAULTS = {
+    '#chm-title': { left: 132, top: 244, width: 1656, height: 253 },
+    '#chm-operator': { left: 1586, top: 411, width: 334, height: 669 },
+    '#chm-front': { left: 0, top: 440, width: 1920, height: 640 },
+    '#chm-label': { left: 568, top: 829, width: 781, height: 95 },
+    '#chm-logo-box': { left: 587, top: 912, width: 161, height: 136 },
+    '#chm-name': { left: 774, top: 912, width: 555, height: 136, fontSize: 104 },
+    '#chm-photo-1': { left: -130, top: 383, width: 740, height: 740 },
+    '#chm-photo-2': { left: 97, top: 280, width: 830, height: 830 },
+    '#chm-photo-3': { left: 300, top: 148, width: 1000, height: 1000 },
+    '#chm-photo-4': { left: 638, top: 186, width: 960, height: 960 },
+    '#chm-photo-5': { left: 1005, top: 315, width: 830, height: 830 },
+    '#chm-photo-6': { left: 1342, top: 401, width: 740, height: 740 },
+    '#chm-photo-7': { left: 1342, top: 401, width: 740, height: 740 },
+    '#chm-photo-8': { left: 1342, top: 401, width: 740, height: 740 },
+    '#chm-solo-photo': { left: 590, top: 130, width: 740, height: 740 },
+    '#chm-solo-name': { left: 740, top: 700, width: 442, height: 55, fontSize: 40 },
+    '#chm-solo-title': { left: 424, top: 751, width: 1079, height: 274 },
+    '#chm-solo-label': { left: 647, top: 948, width: 627, height: 110 },
+  };
+  var CHM_ELEMENTS = [
+    { group: 'Champion Team CHAMPION title', id: '#chm-title', name: 'Team · CHAMPION title' },
+    { group: 'Champion Team Operator (right)', id: '#chm-operator', name: 'Team · Operator (right)' },
+    { group: 'Champion Team Front art (operator, sparks, fade)', id: '#chm-front', name: 'Team · Front art (operator, sparks, fade)' },
+    { group: 'Champion Team Mode bar', id: '#chm-label', name: 'Team · Mode bar' },
+    { group: 'Champion Team Logo box', id: '#chm-logo-box', name: 'Team · Logo box' },
+    { group: 'Champion Team Team name', id: '#chm-name', name: 'Team · Team name' },
+    { group: 'Champion Team Player photo 1', id: '#chm-photo-1', name: 'Team · Player photo 1' },
+    { group: 'Champion Team Player photo 2', id: '#chm-photo-2', name: 'Team · Player photo 2' },
+    { group: 'Champion Team Player photo 3', id: '#chm-photo-3', name: 'Team · Player photo 3' },
+    { group: 'Champion Team Player photo 4', id: '#chm-photo-4', name: 'Team · Player photo 4' },
+    { group: 'Champion Team Player photo 5', id: '#chm-photo-5', name: 'Team · Player photo 5' },
+    { group: 'Champion Team Player photo 6', id: '#chm-photo-6', name: 'Team · Player photo 6' },
+    { group: 'Champion Team Player photo 7', id: '#chm-photo-7', name: 'Team · Player photo 7' },
+    { group: 'Champion Team Player photo 8', id: '#chm-photo-8', name: 'Team · Player photo 8' },
+    { group: 'Champion Solo Player photo', id: '#chm-solo-photo', name: 'Solo · Player photo' },
+    { group: 'Champion Solo Player name', id: '#chm-solo-name', name: 'Solo · Player name' },
+    { group: 'Champion Solo CHAMPION title', id: '#chm-solo-title', name: 'Solo · CHAMPION title' },
+    { group: 'Champion Solo Mode bar', id: '#chm-solo-label', name: 'Solo · Mode bar' },
+  ];
   var BK_DEFAULTS = {
     '#bk-match-1': { left: 128, top: 172, width: 86, height: 160, fontSize: 56 },
     '#bk-match-2': { left: 128, top: 360, width: 86, height: 160, fontSize: 56 },
@@ -6102,6 +6299,11 @@
     '#mpmvp-plate': { left: 424, top: 690, width: 1072, height: 172 },
     '#mpmvp-logo-box': { left: 20, top: 6, width: 160, height: 160 },
     '#mpmvp-name': { left: 190, top: 0, width: 862, height: 172, fontSize: 100 },
+    '#mpmvp-st-card':  { left: 1270, top: 230, width: 562, height: 632 },
+    '#mpmvp-st-photo': { left: 1272, top: 232, width: 558, height: 200 },
+    '#mpmvp-st-map':   { left: 1272, top: 346, width: 558, height: 86, fontSize: 70 },
+    '#mpmvp-st-mode':  { left: 1272, top: 432, width: 558, height: 58, fontSize: 38 },
+    '#mpmvp-st-rows':  { left: 1272, top: 490, width: 558, height: 370 },
     '#mmvp-cg-title-a':  { left: 1270, top: 214, width: 562, height: 84,  fontSize: 76 },
     '#mmvp-cg-title-b':  { left: 1150, top: 370, width: 620, height: 300, fontSize: 370 },
     '#mmvp-footer':      { left: 1573, top: 984, width: 347, height: 96 },
@@ -6123,6 +6325,11 @@
     { group: 'MP MVP Plate', id: '#mpmvp-plate', name: '5v5 / 1v1 · Plate' },
     { group: 'MP MVP Team Logo', id: '#mpmvp-logo-box', name: '5v5 / 1v1 · Team Logo' },
     { group: 'MP MVP Player Name', id: '#mpmvp-name', name: '5v5 / 1v1 · Player Name' },
+    { group: 'MP MVP Stats Card', id: '#mpmvp-st-card', name: '5v5 / 1v1 · Stats card' },
+    { group: 'MP MVP Stats Map Photo', id: '#mpmvp-st-photo', name: '5v5 / 1v1 · Stats map photo' },
+    { group: 'MP MVP Stats Map', id: '#mpmvp-st-map', name: '5v5 / 1v1 · Stats map name' },
+    { group: 'MP MVP Stats Mode', id: '#mpmvp-st-mode', name: '5v5 / 1v1 · Stats game mode' },
+    { group: 'MP MVP Stats Rows', id: '#mpmvp-st-rows', name: '5v5 / 1v1 · Stats list' },
     { group: 'Map MVP Footer',     id: '#mmvp-footer',    name: 'CG · Garena + CODM footer' },
     { group: 'Map MVP Card',       id: '#mmvp-card',      name: 'CG · stats card' },
     { group: 'Map MVP Photo',       id: '#mmvp-photo',       name: 'Player Photo' },
@@ -7363,6 +7570,24 @@
       defaults:    CH_DEFAULTS,
       showFn:      'showCasterHeadlinerScene',
     },
+    fullscreen_castercenter: {
+      label:       'Caster Center · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_castercenter',
+      elements:    CC_ELEMENTS,
+      defaults:    CC_DEFAULTS,
+      showFn:      'showCasterCenterScene',
+    },
+    fullscreen_champion: {
+      label:       'Champion · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_champion',
+      elements:    CHM_ELEMENTS,
+      defaults:    CHM_DEFAULTS,
+      showFn:      'showChampionDemo',
+    },
     fullscreen_bracket: {
       label:       'Bracket · Fullscreen',
       file:        'Fullscreen.html',
@@ -7442,7 +7667,7 @@
       defaultsKey: 'sb_edit_defaults_fullscreen_mapmvp',
       elements:    MMVP_ELEMENTS,
       defaults:    MMVP_DEFAULTS,
-      showFn:      'showMapMvpScene',
+      showFn:      'showMapMvpEdit',
     },
     fullscreen_postqualified: {
       label:       'Post Qualified · Fullscreen',
