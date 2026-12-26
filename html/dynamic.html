@@ -348,11 +348,11 @@
     let found = false;
     teams.forEach(t => {
       const g = document.createElement('optgroup');
-      g.label = t.name + ' — ' + t.kills + ' kills';
+      g.label = live.mp ? t.name : t.name + ' — ' + t.kills + ' kills';
       t.players.forEach(p => {
         const o = document.createElement('option');
         o.value = mvpKey(t.name, p.name);
-        o.textContent = p.name + ' (' + p.kills + ')';
+        o.textContent = live.mp ? p.name : p.name + ' (' + p.kills + ')';
         if (o.value === keep) found = true;
         g.appendChild(o);
       });
@@ -365,10 +365,11 @@
     else {
       const t = teams.find(x => x.name === mvpSaved.team);
       const p = t && t.players.find(x => x.name === mvpSaved.player);
-      cur.innerHTML = p
+      cur.innerHTML = p && live.mp ? 'On air: <b>' + esc(p.name) + '</b> (' + esc(t.name) + ')'
+        : p
         ? 'On air: <b>' + esc(p.name) + '</b> (' + esc(t.name) + ') — ' + p.kills + ' elims, '
             + (t.kills > 0 ? Math.round(p.kills / t.kills * 100) : 0) + '% kill participation'
-        : 'Saved pick <b>' + esc(mvpSaved.player) + '</b> (' + esc(mvpSaved.team) + ') is not on the current map — scene shows only its header.';
+        : 'Saved pick <b>' + esc(mvpSaved.player) + '</b> (' + esc(mvpSaved.team) + ') is not ' + (live.mp ? 'in this match' : 'on the current map') + ' — scene shows only its header.';
     }
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
