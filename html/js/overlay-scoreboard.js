@@ -211,7 +211,7 @@ function sbUpdateMh1Tally() {
     tallyEl.textContent = 'Map ' + _sbMatchNum + ' | ';
     var b = document.createElement('b');
     b.style.fontWeight = '700';
-    b.textContent = 'Group ' + _sbLiveTallyTab;
+    b.textContent = 'Group ' + _sbLiveTallyTab.replace(/^group\s+/i, '');
     tallyEl.appendChild(b);
     sbFitText(tallyEl, SB_MH1_TEXT_WIDTH, SB_MH1_TALLY_MAXSIZE);
     return;
@@ -883,13 +883,9 @@ try {
   scene.appendChild(mp);
 
   var box = document.createElement('div');
-  box.id = 'cg-br-mapbox'; box.className = 'nopic';
-  box.innerHTML = '<div id="cg-br-mapname"><span></span></div><div id="cg-br-maptag"><span></span></div><img id="cg-br-mappic" alt="">';
+  box.id = 'cg-br-mapbox';
+  box.innerHTML = '<div id="cg-br-mapname"><span></span></div><div id="cg-br-maptag"><span></span></div>';
   scene.appendChild(box);
-  var pic = box.querySelector('#cg-br-mappic');
-  pic.onload = function() { box.classList.remove('nopic'); };
-  pic.onerror = function() { box.classList.add('nopic'); pic.style.display = 'none'; };
-
   window.sbCgSlide = function(v) {
     shown = !!v;
     if (!on) return;
@@ -897,7 +893,6 @@ try {
     box.classList.toggle('sb-slide-in', shown);
   };
 
-  function slug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
   function setT(id, text, w, max) {
     var sp = document.querySelector('#' + id + ' span');
     if (sp.textContent !== text) sp.textContent = text;
@@ -921,15 +916,11 @@ try {
     if (br) {
       var row = (ms.todayMaps || [])[(ms.match || 1) - 1] || {};
       var mapName = String(row.mapName || '').trim();
-      var gm = String(row.groupMatch || '').trim().replace(/\s*\+\s*/g, '+');
+      var st = /^groupstage\s*-\s*([a-d])$/i.exec(ms.stage || '');   /* the chosen tally sheet's group, same as the headers */
+      var gm = st ? st[1].toUpperCase() : String(row.groupMatch || '').trim().replace(/\s*\+\s*/g, '+');
       var label = (/playoffs/i.test(ms.stage || '') && row.label) ? row.label : (ms.match || 1);
       setT('cg-br-mapname', mapName, 126, 29.4);
       setT('cg-br-maptag', 'Map ' + label + (gm ? ' | Group ' + gm : ''), 170, 25);
-      var src = mapName ? '/projects/community-gladiators/assets/Ingame/map_' + slug(mapName) + '.png' : '';
-      if (pic.dataset.src !== src) {
-        pic.dataset.src = src; pic.style.display = '';
-        if (src) pic.src = src; else { pic.removeAttribute('src'); box.classList.add('nopic'); }
-      }
     } else {
       var h = ms.home || {}, a = ms.away || {};
       var solo = /^(BRSOLO|MP1V1)$/i.test(String(ms.mode || ''));   /* players, not teams: no logos */

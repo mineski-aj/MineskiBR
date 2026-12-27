@@ -22,6 +22,8 @@ const fs         = require('fs');
 const matchState = require('./lib/matchState');
 const teamLineups = require('./lib/teamLineups');
 const projects   = require('./lib/projects');
+const stageSync  = require('./lib/cgStageSync');
+stageSync.stageFollowsTab(); // at startup: the chosen tally sheet decides the Stage
 
 function getMatchPassword() {
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).dashboard_password || ''; }
@@ -54,7 +56,9 @@ app.post('/match/state', function (req, res) {
   var token = body.token;
   if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   delete body.token;
+  const previous = stageSync.snapshot();
   matchState.set(body);
+  stageSync.afterMatchSave(previous);
   res.json({ ok: true, state: matchState.get() });
 });
 
@@ -113,7 +117,8 @@ app.get('/sponsors/:filename', function (req, res, next) {
 
 // Windows can't have ':' (or other reserved characters) in a file name, so logo files are stored with those characters
 // removed — e.g. the roster's "NRX 4:13" lives at logos/NRX 413.png. Overlays still ask for /logos/<exact team name>.png.
-app.use(['/logos', '/photos'], function (req, res, next) { // photos too: photos/FRONT/NRX 413/, APOC SAPUL.png
+// Player photos (/photos, /hires) follow the same rule.
+app.use(['/logos', '/photos', '/hires'], function (req, res, next) {
   try {
     var decoded = decodeURIComponent(req.url.split('?')[0]);
     var safe = decoded.replace(/[<>:"|?*]/g, '');
