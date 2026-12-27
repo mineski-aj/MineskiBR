@@ -484,6 +484,11 @@
        buildMvpPlayerSelect) — the caster picks who's MVP from the live
        Game API's current seat list instead of a separate MVP API. */
     .mvp-select-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    /* who is on screen, under the two caster scenes' buttons: same label column and line height for both */
+    .caster-line { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; min-height: 28px; }
+    .caster-line-label { flex: 0 0 64px; font-size: 11px; font-weight: 600; color: #7070a0; }
+    .caster-line-names { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: #ccccdd; overflow-wrap: anywhere; }
+    .caster-line .caster-center-select { flex: 1; width: auto; min-width: 0; text-align: left; }
     .mvp-player-select {
       flex: 1; background: #14141e; border: 1px solid #2a2a3a; border-radius: 4px;
       color: #ddd; font-size: 12px; padding: 4px 6px;
@@ -1906,7 +1911,7 @@
     groupa: 'Group A', groupb: 'Group B', groupc: 'Group C', groupd: 'Group D', dangerzone: 'Danger Zone',
     qualifiedteams1: 'Qualified Teams 1', qualifiedteams2: 'Qualified Teams 2',
     averageplacement: 'Average Placement', mapplacementavg: 'Map Placement AVG', playerh2h: 'Player H2H', teamh2h: 'Team H2H', zownedrate: 'Zowned Rate', maprotation: 'Map Rotation', elimsmap: 'Eliminations/Map', elimleaders: 'Total Elim Leaders', groupelimleaders: 'Group Elim Leaders', teammapelims: 'Team Map Elims', pointcontribution: 'Point Contribution', teampointpct: 'Team Point Percent', qualelimleaders: 'Qualifier Elim Leaders', totalteamelims: 'Total Team Elims', groupteamelims: 'Group Team Elims', qualteamelims: 'Qualifier Team Elims', playoffselimleaders: 'Playoffs Elim Leaders', playoffsteamelims: 'Playoffs Team Elims',
-    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', champion: 'Champion', casterheadliner: 'Casters + Headliner', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
+    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', champion: 'Champion', casterheadliner: 'Caster Scene Duo', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
     postqualified: 'Post Qualified', maphighlights: 'Map Highlights', postmapscene: 'Post Map Scene',
   };
 
@@ -1938,7 +1943,7 @@
   /* ── CASTER CENTER ── one caster instead of two. Both caster rows use the server's caster_headliner show/hide; the match
      state's casterCenter (0 = two casters, 1-3 = that Match Board caster alone) tells Fullscreen.html which one to draw. */
   var casterCenterSlot = 0;      /* what the server has */
-  var casterCenterPick = 1;      /* what the row's list is set to */
+  var casterCenterPick = 3;      /* what the row's list is set to; starts on the Match Board's Caster Center field */
   var casterNames = [];
   function applyCasterState(d) {
     if (!d || !Array.isArray(d.casters)) return;
@@ -1957,6 +1962,9 @@
       casterNames.forEach(function (n, i) { if (n) s.add(new Option(n, i + 1)); });
       if (!s.options.length) s.add(new Option('No casters on the Match Board', ''));
       s.value = String(casterCenterPick);
+    });
+    document.querySelectorAll('.caster-line-names').forEach(function (n) { /* the duo always shows the first two Match Board slots */
+      n.textContent = casterNames.slice(0, 2).filter(Boolean).join(' + ') || 'No casters on the Match Board';
     });
   }
   function setCasterCenter(slot) {
@@ -1986,7 +1994,7 @@
     return b;
   }
   function buildCasterCenterSelect() {
-    var wrap = el('div', 'mvp-select-row');
+    var wrap = el('div', 'caster-line');
     var s = document.createElement('select');
     s.className = 'edit-ctrl-input caster-center-select';
     s.setAttribute('aria-label', 'Caster to show');
@@ -1995,9 +2003,16 @@
       fillCasterCenterSelects();
       if (fullscreenFeatureShown('caster_center')) setCasterCenter(casterCenterPick).catch(function (e) { alert(e.message); });
     });
-    wrap.appendChild(el('span', 'edit-ctrl-label', 'Caster'));
+    wrap.appendChild(el('span', 'caster-line-label', '1 caster'));
     wrap.appendChild(s);
     setTimeout(fillCasterCenterSelects, 0); /* once it is in the page */
+    return wrap;
+  }
+  function buildCasterDuoNames() {
+    var wrap = el('div', 'caster-line');
+    wrap.appendChild(el('span', 'caster-line-label', '2 casters'));
+    wrap.appendChild(el('span', 'caster-line-names'));
+    setTimeout(fillCasterCenterSelects, 0);
     return wrap;
   }
 
@@ -2393,9 +2408,9 @@
         { name: 'End Slate', show: '/overlay/end_slate/show', hide: '/overlay/end_slate/hide' },
         /* Today's Map is off the list: Map Rotation shows it in 5v5/1v1 mode. Scene + routes are kept.
         { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' }, */
-        { name: 'Casters + Headliner', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide' },
+        { name: 'Caster Scene Duo', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide', casterDuoNames: true },
         /* one caster in the middle. Not real routes: see CASTER CENTER below (it goes through caster_headliner) */
-        { name: 'Caster Center (1 caster)', show: '/overlay/caster_center/show', hide: '/overlay/caster_center/hide', cgOnly: true, noCopy: true, casterCenterSelect: true },
+        { name: 'Caster Center', show: '/overlay/caster_center/show', hide: '/overlay/caster_center/hide', cgOnly: true, noCopy: true, casterCenterSelect: true },
         { name: 'Replay', show: '/overlay/replay/show', hide: '/overlay/replay/hide' },
         { name: 'Map Split', show: '/overlay/map_split/show', hide: '/overlay/map_split/hide' },
         { name: 'Tournament Format', show: '/overlay/tournament_format/show', hide: '/overlay/tournament_format/hide' },
@@ -3557,9 +3572,7 @@
         (fullscreenFeatureBtns[key] = fullscreenFeatureBtns[key] || []).push(tb);
         applyFullscreenFeatureBtn(key);
         fb.appendChild(tb);
-        if (feat.casterCenterSelect) { /* plain Show / Hide next to the status button; each does nothing when it is already so */
-          fb.appendChild(btn('Show', 'btn-show', function () { if (!fullscreenFeatureShown(key)) toggleFullscreenFeature(feat, key, body); }));
-          fb.appendChild(btn('Hide', 'btn-hide', function () { if (fullscreenFeatureShown(key)) toggleFullscreenFeature(feat, key, body); }));
+        if (feat.casterCenterSelect) {
           fb.appendChild(buildCasterCenterCopyBtn('show'));
           fb.appendChild(buildCasterCenterCopyBtn('hide'));
         }
@@ -3611,6 +3624,7 @@
       if (feat.h2hSelect) fr.appendChild(buildH2HSelect());
       if (feat.teamH2hSelect) fr.appendChild(buildTeamH2HSelect());
       if (feat.casterCenterSelect) fr.appendChild(buildCasterCenterSelect());
+      if (feat.casterDuoNames) fr.appendChild(buildCasterDuoNames());
       if (feat.dayToggle) fr.appendChild(buildMapRotationDayToggle());
       if (feat.elimsMapSelect) fr.appendChild(buildElimsMapSelect(feat.elimsMapSelect === true ? 'elims_map' : feat.elimsMapSelect));
       return fr;
@@ -7562,7 +7576,7 @@
       showFn:      'showReplayScene',
     },
     fullscreen_casterheadliner: {
-      label:       'Casters + Headliner · Fullscreen',
+      label:       'Caster Scene Duo · Fullscreen',
       file:        'Fullscreen.html',
       styleFile:   'fullscreen',
       defaultsKey: 'sb_edit_defaults_fullscreen_casterheadliner',

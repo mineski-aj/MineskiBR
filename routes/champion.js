@@ -27,7 +27,8 @@ const modeOf = q => {
 };
 const liveMode = () => modeOf(require('../lib/matchState').get().mode);
 const isActive = () => projects.getActiveProject() === PROJECT;
-const same = s => String(s || '').normalize('NFC').trim().toLowerCase();
+/* < > : " | ? * cannot be in a Windows file name, so photo folders/files are stored without them (NRX 4:13 -> NRX 413) */
+const same = s => String(s || '').replace(/[<>:"|?*]/g, '').normalize('NFC').trim().toLowerCase();
 const readJson = f => { try { return JSON.parse(fs.readFileSync(projects.getProjectScopedFilePath(f), 'utf8')) || {}; } catch { return {}; } };
 
 /* ── who can be picked ── */

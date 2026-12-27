@@ -1,25 +1,25 @@
 {
   "home": {
-    "teamId": "ZL MTE CONQUERORS",
+    "teamId": "ABSOLUTE ZERO",
     "lineup": [
       {
-        "ign": "zl.mte bsan"
+        "ign": "AZ.Ryù"
       },
       {
-        "ign": "zl.mte jade"
+        "ign": "AZ.Yen"
       },
       {
-        "ign": "zl.mte magic"
+        "ign": "AZ.Dodge"
       },
       {
-        "ign": "zl.mte sly0h"
+        "ign": "AZ.Yosh"
       },
       {
-        "ign": "zl.mte vlad"
+        "ign": "AZ.Prince"
       }
     ],
-    "name": "ZL MTE CONQUERORS",
-    "short": "ZL",
+    "name": "ABSOLUTE ZERO",
+    "short": "AZ",
     "score": 0,
     "coach": "",
     "region": "PH"
@@ -45,12 +45,12 @@
     ],
     "name": "Astro Syndicate Esports",
     "short": "ASTRO",
-    "score": 1,
+    "score": 0,
     "coach": "",
     "region": "PH"
   },
-  "series": "BO3",
-  "game": 2,
+  "series": "BO5",
+  "game": 1,
   "swapped": false,
   "official": true,
   "week": 1,
@@ -153,54 +153,54 @@
   ],
   "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 4,
+  "match": 2,
   "countdownLabelAuto": true,
   "timer": {
     "running": false,
     "endAt": null,
-    "remaining": 300
+    "remaining": 600
   },
-  "map": "Isolated",
+  "map": "Blackout",
   "enCasters": [
     "Leo",
     "Naisou",
     "Wolf"
   ],
-  "stage": "Groupstage - B",
+  "stage": "Groupstage - C",
   "todayMapsCount": 12,
   "todayMaps": [
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "HA AQUARIUS",
+      "winner": "UNBOTHERED RAKUZA CC",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
       "groupMatch": "A",
-      "winner": "ROYAL LYCAN CC",
+      "winner": "YKBM ZENITH LN",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "AVX DELTA FOC",
-      "mapName": "Isolated",
+      "winner": "SE NEKO MT PHR",
+      "mapName": "Krai",
       "done": false
     },
     {
       "time": "",
-      "mapName": "Isolated",
+      "mapName": "Alcatraz",
       "groupMatch": "B",
-      "winner": "UNBOTHERED NEMESIS"
+      "winner": "UNBOTHERED TYRANT"
     },
     {
       "time": "",
-      "mapName": "Blackout",
+      "mapName": "Rebirth Island",
       "groupMatch": "B",
-      "winner": ""
+      "winner": "NG AMETHYST LN"
     },
     {
       "time": "",
@@ -212,11 +212,11 @@
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "C",
-      "winner": "TIRADORES SIKLAB"
+      "winner": ""
     },
     {
       "time": "",
-      "mapName": "Blackout",
+      "mapName": "Isolated",
       "groupMatch": "C",
       "winner": ""
     },
@@ -230,11 +230,11 @@
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "D",
-      "winner": "COB PYRITE"
+      "winner": ""
     },
     {
       "time": "",
-      "mapName": "Blackout",
+      "mapName": "Isolated",
       "groupMatch": "D",
       "winner": ""
     },
@@ -285,79 +285,136 @@
   "games": [
     {
       "mode": "Hardpoint",
-      "map": "Arsenal",
-      "winner": "away"
+      "map": "Summit",
+      "winner": ""
     },
     {
       "mode": "Search & Destroy",
-      "map": "Coastal",
+      "map": "Tunisia",
       "winner": ""
     },
     {
       "mode": "Control",
       "map": "Crossroads Strike",
       "winner": ""
+    },
+    {
+      "mode": "Hardpoint",
+      "map": "Arsenal",
+      "winner": ""
+    },
+    {
+      "mode": "Search & Destroy",
+      "map": "Coastal",
+      "winner": ""
     }
   ],
   "matchesByMode": {
     "5v5": [
       {
-        "team1Id": "KHAOS",
-        "team1Name": "KHAOS",
-        "team1Short": "KHAOS",
+        "team1Id": "ABSOLUTE ZERO",
+        "team1Name": "ABSOLUTE ZERO",
+        "team1Short": "AZ",
+        "team2Id": "POWERRANGERZ",
+        "team2Name": "POWERRANGERZ",
+        "team2Short": "P",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "2-0"
+      },
+      {
+        "team1Id": "EXODUS",
+        "team1Name": "EXODUS",
+        "team1Short": "E",
+        "team2Id": "SB PRESTIGE",
+        "team2Name": "SB PRESTIGE",
+        "team2Short": "SB",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:45 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "2-1"
+      },
+      {
+        "team1Id": "ASCENDANTS",
+        "team1Name": "ASCENDANTS",
+        "team1Short": "A",
+        "team2Id": "ZL MTE CONQUERORS",
+        "team2Name": "ZL MTE CONQUERORS",
+        "team2Short": "ZL",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "7:30 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "0-2"
+      },
+      {
+        "team1Id": "Astro Syndicate Esports",
+        "team1Name": "Astro Syndicate Esports",
+        "team1Short": "ASTRO",
+        "team2Id": "KHAOS",
+        "team2Name": "KHAOS",
+        "team2Short": "KHAOS",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "8:15 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "2-0"
+      },
+      {
+        "team1Id": "ABSOLUTE ZERO",
+        "team1Name": "ABSOLUTE ZERO",
+        "team1Short": "AZ",
         "team2Id": "EXODUS",
         "team2Name": "EXODUS",
         "team2Short": "E",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
-        "time": "5:00 PM",
+        "time": "9:00 PM",
         "star": false,
         "matchType": "regular",
-        "result": "1-2"
+        "result": "2-0"
       },
       {
-        "team1Id": "Astro Syndicate Esports",
-        "team1Name": "Astro Syndicate Esports",
-        "team1Short": "ASTRO",
-        "team2Id": "ABSOLUTE ZERO",
-        "team2Name": "ABSOLUTE ZERO",
-        "team2Short": "AZ",
+        "team1Id": "ZL MTE CONQUERORS",
+        "team1Name": "ZL MTE CONQUERORS",
+        "team1Short": "ZL",
+        "team2Id": "Astro Syndicate Esports",
+        "team2Name": "Astro Syndicate Esports",
+        "team2Short": "ASTRO",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
-        "time": "7:30 PM",
+        "time": "9:45 PM",
         "star": false,
         "matchType": "regular",
-        "result": ""
+        "result": "0-2"
       },
       {
-        "team1Id": "POWERRANGERZ",
-        "team1Name": "POWERRANGERZ",
-        "team1Short": "P",
-        "team2Id": "old godz",
-        "team2Name": "old godz",
-        "team2Short": "OLD",
+        "team1Id": "ABSOLUTE ZERO",
+        "team1Name": "ABSOLUTE ZERO",
+        "team1Short": "AZ",
+        "team2Id": "Astro Syndicate Esports",
+        "team2Name": "Astro Syndicate Esports",
+        "team2Short": "ASTRO",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
-        "time": "7:30 PM",
+        "time": "10:30 PM",
         "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "SB PRESTIGE",
-        "team1Name": "SB PRESTIGE",
-        "team1Short": "SB",
-        "team2Id": "ABSOLUTE ZERO",
-        "team2Name": "ABSOLUTE ZERO",
-        "team2Short": "AZ",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
+        "matchType": "regular",
+        "result": "0-2"
       }
     ],
     "BR": [

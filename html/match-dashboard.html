@@ -80,6 +80,16 @@
     .meta-field { display: flex; flex-direction: column; gap: 5px; }
     .meta-field.grow { flex: 1; }
     .meta-label { font-size: 11px; color: #555; }
+    /* Casters grouped by the scene that shows them (Community Gladiators, see cgTalentLayout) */
+    .cg-casters { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 14px; }
+    .cg-caster-group { min-width: 0; padding: 12px 14px 14px; background: #13131c; border: 1px solid #24243a; border-radius: 8px; }
+    .cg-caster-title { font-size: 13px; font-weight: 700; color: #aabbff; margin-bottom: 10px; }
+    .cg-caster-group .meta-label, .cg-talent-more .meta-label { color: #8a8aa8; }
+    .cg-caster-group .meta-field { min-width: 0; }
+    .cg-talent-more { margin-top: 10px; }
+    .cg-talent-more summary { font-size: 12px; color: #8a8aa8; cursor: pointer; padding: 4px 0; }
+    .cg-talent-more summary:hover { color: #aabbff; }
+    @media (max-width: 620px) { .cg-casters { grid-template-columns: 1fr; } }
     .game-display {
       background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px;
       color: #aabbff; font-size: 15px; font-weight: 600; padding: 6px 16px;
@@ -420,7 +430,7 @@
     </div>
 
     <!-- Row 3: Hosts -->
-    <div class="meta-row" style="margin-top:12px;">
+    <div class="meta-row" id="hosts-row" style="margin-top:12px;">
       <div class="meta-field grow">
         <div class="meta-label">Host 1</div>
         <input type="text" id="host-0" list="talent-list" autocomplete="off" value="None">
@@ -436,7 +446,7 @@
     </div>
 
     <!-- Row 4: Casters -->
-    <div class="meta-row" style="margin-top:10px;">
+    <div class="meta-row" id="casters-row" style="margin-top:10px;">
       <div class="meta-field grow">
         <div class="meta-label">Caster 1</div>
         <input type="text" id="caster-0" list="talent-list" autocomplete="off" value="None">
@@ -452,7 +462,7 @@
     </div>
 
     <!-- Row 5: EN Casters -->
-    <div class="meta-row" style="margin-top:10px;">
+    <div class="meta-row" id="en-casters-row" style="margin-top:10px;">
       <div class="meta-field grow">
         <div class="meta-label">EN Caster 1</div>
         <input type="text" id="en-caster-0" list="talent-list" autocomplete="off" value="None">
@@ -917,6 +927,39 @@
     push({ official: this.checked });
   });
 
+  /* Community Gladiators: the same three caster fields, grouped by the scene that shows them (casters[0]/[1] = Caster Scene
+     Duo, casters[2] = Caster Center). Hosts and EN casters are not on any Gladiators scene, so they fold away. The inputs are
+     only moved, so their values, ids and saving stay exactly as they were. */
+  function cgTalentLayout() {
+    var row = document.getElementById('casters-row');
+    if (!row || document.querySelector('.cg-casters')) return;
+    function group(title, fields) {
+      var g = document.createElement('div'), t = document.createElement('div'), r = document.createElement('div');
+      g.className = 'cg-caster-group'; t.className = 'cg-caster-title'; r.className = 'meta-row';
+      t.textContent = title;
+      fields.forEach(function (f) {
+        var field = document.getElementById(f[0]).closest('.meta-field');
+        field.querySelector('.meta-label').textContent = f[1];
+        r.appendChild(field);
+      });
+      g.appendChild(t); g.appendChild(r);
+      return g;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'cg-casters';
+    wrap.appendChild(group('Caster Scene Duo', [['caster-0', 'Left caster'], ['caster-1', 'Right caster']]));
+    wrap.appendChild(group('Caster Center', [['caster-2', 'Center caster']]));
+    row.parentNode.insertBefore(wrap, row);
+    row.remove();
+    var more = document.createElement('details'), sum = document.createElement('summary');
+    more.className = 'cg-talent-more';
+    sum.textContent = 'Hosts and EN casters (not used in any scene)';
+    more.appendChild(sum);
+    more.appendChild(document.getElementById('hosts-row'));
+    more.appendChild(document.getElementById('en-casters-row'));
+    wrap.parentNode.insertBefore(more, wrap.nextSibling);
+  }
+
   /* ── MODE (5v5 / BR) ── Only shown for the Community Gladiators project. */
   document.getElementById('mode').addEventListener('change', function () {
     localState.mode = this.value;
@@ -928,6 +971,7 @@
       if (d && d.active === 'community-gladiators') {
         isCGProject = true;
         cgFillStageOptions();
+        cgTalentLayout();
         BR_MAPS_MAX = 12; /* Gladiators: up to 12 maps a day */
         ['today', 'tomorrow'].forEach(function (k) {
           var cs = document.getElementById(MAPS_CONFIG[k].countSelId);

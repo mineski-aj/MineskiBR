@@ -62,24 +62,24 @@
         "a": {
           "team": "",
           "tag": "",
-          "score": ""
+          "score": 2
         },
         "b": {
           "team": "",
           "tag": "",
-          "score": ""
+          "score": 0
         }
       },
       {
         "a": {
           "team": "",
           "tag": "",
-          "score": ""
+          "score": 0
         },
         "b": {
           "team": "",
           "tag": "",
-          "score": ""
+          "score": 2
         }
       }
     ],
@@ -88,12 +88,12 @@
         "a": {
           "team": "",
           "tag": "",
-          "score": ""
+          "score": 0
         },
         "b": {
           "team": "",
           "tag": "",
-          "score": ""
+          "score": 2
         }
       }
     ],
