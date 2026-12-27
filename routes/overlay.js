@@ -1286,8 +1286,9 @@ router.get('/overlay/lowerthird/hideall', (req, res) => {
 // Ingame Events → Kill Events: fire a test popup ON AIR (every open ingame.html).
 // ?tier=1 (MERCENARY!, 5 kills) | 2 (ULTIMATE MERCENARY!, 10 kills). Uses the
 // current map's top killer when the live sheet has one, else a sample name.
-router.get('/overlay/ingame_event/kill/test', (req, res) => {
-  const tier = parseInt(req.query.tier, 10) === 2 ? 2 : 1;
+// /overlay/ingame_event/rising/test = Community Gladiators' RISING GLADIATOR (3 kills).
+router.get(['/overlay/ingame_event/kill/test', '/overlay/ingame_event/rising/test'], (req, res) => {
+  const tier = /rising/.test(req.path) ? 0.5 : parseInt(req.query.tier, 10) === 2 ? 2 : 1;
   let pick = { name: 'Player One', team: 'ADMT PYRITE', country: 'PH' };
   try {
     const live = require('../lib/tallyRoster').getMapPlayerKills();
@@ -1297,9 +1298,21 @@ router.get('/overlay/ingame_event/kill/test', (req, res) => {
     }));
     if (best) pick = best;
   } catch (e) {}
-  const payload = JSON.stringify({ action: 'kill_test', tier, name: pick.name, team: pick.team, country: pick.country, kills: tier === 2 ? 10 : 5 });
+  const payload = JSON.stringify({ action: 'kill_test', tier, name: pick.name, team: pick.team, country: pick.country, kills: tier === 2 ? 10 : tier === 0.5 ? 3 : 5 });
   state.overlayClients.forEach(c => { try { c.write('event: ingame_event\ndata: ' + payload + '\n\n'); } catch {} });
   res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, tier, player: pick.name });
+});
+
+// Community Gladiators → FIRST BLOOD on air for a player picked on the Control tab (?team=&name=, must be on the live sheet).
+router.get('/overlay/ingame_event/firstblood', (req, res) => {
+  const live = require('../lib/tallyRoster').getMapPlayerKills();
+  const team = (live.teams || []).find(t => t.name === String(req.query.team || ''));
+  const player = team && team.players.find(p => p.name === String(req.query.name || ''));
+  res.set({ 'Cache-Control': 'no-store' });
+  if (!player) return res.status(400).json({ ok: false, error: 'player not on the live sheet' });
+  const payload = JSON.stringify({ action: 'first_blood', name: player.name, team: team.name, country: team.region, solo: /solo/i.test(live.sheet || '') });
+  state.overlayClients.forEach(c => { try { c.write('event: ingame_event\ndata: ' + payload + '\n\n'); } catch {} });
+  res.json({ ok: true, player: player.name });
 });
 
 module.exports = router;

@@ -688,7 +688,7 @@
 @font-face { font-family: 'Refrigerator Deluxe'; font-weight: 900; src: url('/fonts/RefrigeratorDeluxe-Heavy.otf') format('opentype'); }
 @font-face { font-family: 'Penumbra Serif'; font-weight: 600; src: url('/fonts/PenumbraSerifStd-Semibold.otf') format('opentype'); }
 
-#sb-cg-mp, #cg-br-mapbox { display: none; }
+#sb-cg-mp, #cg-br-mapbox, #cg-mp-tag { display: none; }
 body.proj-cg #sb-sponsorbar { display: none !important; }
 
 /* ── BR: standings plate ── */
@@ -705,6 +705,8 @@ body.proj-cg.cg-br .ssr-rank, body.proj-cg.cg-br .ssr-pts, body.proj-cg.cg-br .s
 body.proj-cg.cg-br .ssr-team-name {
   font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; font-size: 29.4px; color: #071838;
 }
+/* 21-25 squads (Group BR Finals): 27px rows, so smaller text */
+body.proj-cg.cg-br .sb-tight .ssr-rank, body.proj-cg.cg-br .sb-tight .ssr-pts, body.proj-cg.cg-br .sb-tight .ssr-elim, body.proj-cg.cg-br .sb-tight .ssr-team-name { font-size: 25px; }
 body.proj-cg.cg-br .ssr-rank { left: 18px; width: 40px; color: #071838; }
 body.proj-cg.cg-br .ssr-team { left: 78px; width: 198px; }
 body.proj-cg.cg-br .ssr-team-name { transform-origin: left center; }
@@ -741,6 +743,54 @@ body.proj-cg.cg-br #cg-br-mapbox.sb-slide-in { transform: translateX(0); }
 #cg-br-mapname { left: 21px; width: 126px; font-weight: 900; font-size: 29.4px; }
 #cg-br-maptag  { left: 148px; width: 170px; font-weight: 500; font-size: 25px; justify-content: flex-end; }
 #cg-br-mapname span, #cg-br-maptag span { display: block; transform: translateY(.06em); }
+
+/* ── MP (5v5 / 1v1): bottom-centre event tag. Navy side = Winter Cup logo in white, frost side = the Match Board stage.
+   Slides in/out with the score plate. ── */
+body.proj-cg.cg-mp #cg-mp-tag {
+  display: flex; position: absolute; left: 556px; top: 968px; width: 808px; height: 102px; z-index: 28; overflow: hidden;
+  background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center / 1200px 260px no-repeat;
+  box-shadow: 0 6px 18px rgba(7,24,56,.4);
+  transform: translateY(150px); transition: transform .6s cubic-bezier(0,0,.2,1);
+}
+body.proj-cg.cg-mp #cg-mp-tag.sb-slide-in { transform: translateY(0); }
+#cg-mp-tag-logo { flex: none; width: 36%; height: 100%; background: #071838; display: flex; align-items: center; justify-content: center; }
+#cg-mp-tag-logo img { width: 86%; height: 78%; object-fit: contain; filter: brightness(0) invert(1); }
+#cg-mp-tag-text {
+  flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  background: rgba(255,255,255,.45); color: #071838; line-height: 1; text-transform: uppercase;
+  font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; font-size: 72px; letter-spacing: .02em;
+}
+#cg-mp-tag-text span { display: block; transform: translateY(.05em); }
+
+/* ── MP 1v1: player card (js/overlay-pov1v1.js) in the Winter Cup KV look (frost + navy, same family as the event tag and
+   the Head to Head L3s). Sits on the in-game name bar; the head rises out of the top. --c = the side box's colour, red or blue in every mode. ── */
+#cg-pov { display: none; }
+body.proj-cg.cg-mp #cg-pov {
+  --c: #1c5fc2;
+  display: block; position: absolute; left: 1411px; top: 676px; width: 488px; height: 118px; z-index: 29;
+  font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1;
+  transform: translateX(560px); transition: transform .5s cubic-bezier(0,0,.2,1);
+}
+body.proj-cg.cg-mp #cg-pov.pov-on { transform: translateX(0); }
+body.proj-cg.cg-mp #cg-pov[data-color="red"] { --c: #c4232f; }
+#cg-pov > div { position: absolute; }
+#cg-pov-bg {
+  left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; border-top: 5px solid #0a1a45;
+  background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') left center / 900px 210px no-repeat;
+  box-shadow: 0 4px 14px rgba(7,24,56,.4);
+}
+#cg-pov-photo { left: 0; bottom: 0; width: 32%; height: calc(100% + 30px); overflow: hidden; }
+#cg-pov-photo img { position: absolute; top: 0; left: 50%; height: 206px; transform: translateX(-50%); filter: drop-shadow(0 2px 6px rgba(7,24,56,.5)); }
+#cg-pov-info { left: 32%; right: 0; top: 5px; bottom: 0; }
+#cg-pov-info > div { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
+#cg-pov-info span { display: block; transform: translateY(.05em); }
+#cg-pov-name { left: 0; top: 0; width: 100%; height: 50%; color: #0a1a45; background: linear-gradient(90deg, rgba(255,255,255,.9), rgba(226,237,248,.72)); }
+#cg-pov-side { left: 0; top: 50%; width: 58%; height: 50%; color: #fff; background: var(--c); }
+#cg-pov-mode, #cg-pov-map { left: 58%; width: 42%; color: #0a1a45; background: rgba(169,191,217,.6); }
+#cg-pov-mode { top: 50%; height: 26%; align-items: flex-end; }
+#cg-pov-map  { top: 76%; height: 24%; align-items: flex-start; }
+#cg-pov-photo img, #cg-pov-info span { transition: opacity .2s ease; }
+#cg-pov.pov-swap #cg-pov-photo img, #cg-pov.pov-swap #cg-pov-info span { opacity: 0; }
 
 /* ── 5v5: top score plate + player cam frame ── */
 body.proj-cg.cg-mp #sb-cg-mp {
@@ -797,3 +847,166 @@ body.proj-cg.cg-mp #sb-cg-mp.sb-slide-in { transform: translateY(0); }
 #cg-mp-t2-code  { left: 1152px; top: 6px; width: 40px; height: 39px; justify-content: center; font-weight: 900; font-size: 20px; }
 #cg-mp-t1-score { left: 539px;  top: 6px; width: 73px; height: 117px; justify-content: center; font-weight: 900; font-size: 84px; color: #fff; }
 #cg-mp-t2-score { left: 1308px; top: 6px; width: 73px; height: 117px; justify-content: center; font-weight: 900; font-size: 84px; color: #fff; }
+
+/* ── kill events (Community Gladiators): RAGING GLADIATOR 5-9 kills (.cgk-t1) / SUPREME GLADIATOR 10+ (.cgk-t2).
+   KV colours only (navy, steel, sky, snow): RISING steel, RAGING navy, SUPREME snow with navy letters (like the WINTER CUP title), FIRST BLOOD sky.
+   js/overlay-killevents-cg.js. #cgk-root is only the state layer (.cgk-on, .cgk-in, .cgk-out); each piece moves on its own.
+   Stays inside the free gameplay area of the Head to Head L3s (x 612-1498, bottom 1070); the photo rises above it. ── */
+#cgk-root { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; pointer-events: none; z-index: 800;
+  --a: #9fd3ee; --navy: #0a1a45; font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; }
+#cgk-root.cgk-t2 { --a: #7cc4e8; }
+#cgk-root.cgk-t0 { --a: #cfdfee; }   /* RISING GLADIATOR 3-4 */
+#cgk-root.cgk-t3 { --a: #5fb8e6; }   /* FIRST BLOOD */
+#cgk-root.cgk-on { display: block; }
+#cgk-root > * { position: absolute; box-sizing: border-box; opacity: 0; }
+#cgk-root .cgk-t { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; }
+#cgk-root .cgk-t > span { display: block; transform: translateY(.05em); }
+#cgk-box { left: 612px; top: 862px; width: 886px; height: 208px; z-index: 1; background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') left center / 1300px 300px no-repeat; box-shadow: 0 10px 26px rgba(7,24,56,.5); }
+#cgk-line { left: 612px; top: 856px; width: 886px; height: 8px; z-index: 4; background: linear-gradient(90deg, var(--navy), var(--a) 42%, #fff 52%, var(--c) 64%, var(--navy)); }
+#cgk-emblem { left: 640px; top: 850px; width: 220px; height: 201px; z-index: 2; object-fit: contain; }
+#cgk-photo { left: 574px; top: 762px; width: 308px; height: 308px; z-index: 5; overflow: hidden; }
+#cgk-photo img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 3px 9px rgba(7,24,56,.6)); }
+#cgk-title { left: 880px; top: 864px; width: 618px; height: 104px; font-size: 84px; z-index: 3; background: linear-gradient(100deg, #071838, #0f2a6b 55%, #071838); }
+#cgk-title > span { background: linear-gradient(180deg, #fff 30%, #a9d8f0 82%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+#cgk-root.cgk-t2 #cgk-title { background: linear-gradient(100deg, #9fd0ea, #f6fbff 32%, #fff 62%, #a9d6ee); }
+#cgk-root.cgk-t2 #cgk-title > span { background-image: linear-gradient(180deg, #1d4a86 12%, #0a1a45 62%); }
+#cgk-root.cgk-t0 #cgk-title { background: linear-gradient(100deg, #17305f, #3f6596 55%, #17305f); }
+#cgk-root.cgk-t0 #cgk-title > span { background-image: linear-gradient(180deg, #fff 40%, #d3e0ee 88%); }
+#cgk-root.cgk-t0 #cgk-kills { color: var(--navy); background: linear-gradient(180deg, #f4f8fc, #b9cde2); }
+#cgk-root.cgk-t3 #cgk-title { background: linear-gradient(100deg, #071838, #2380b8 50%, #071838); }
+#cgk-root.cgk-t3 #cgk-title > span { background-image: linear-gradient(180deg, #fff 45%, #c4e7f8 88%); }
+#cgk-title::after { content: ''; position: absolute; top: 0; left: 0; width: 120px; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: translateX(-240px) skewX(-20deg); }
+#cgk-root.cgk-t2 #cgk-title::after { background: linear-gradient(90deg, transparent, rgba(95,184,230,.55), transparent); }
+#cgk-name { left: 880px; top: 968px; width: 448px; height: 58px; font-size: 50px; z-index: 3; color: var(--navy); background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(236,243,250,.92)); }
+#cgk-logo { left: 880px; top: 1026px; width: 44px; height: 44px; z-index: 3; padding: 3px; background: #fff; }
+#cgk-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#cgk-team { left: 924px; top: 1026px; width: 404px; height: 44px; font-size: 28px; z-index: 3; color: var(--navy); background: rgba(169,191,217,.88); }
+#cgk-kills { left: 1328px; top: 968px; width: 170px; height: 102px; font-size: 92px; z-index: 3; color: #fff; background: linear-gradient(180deg, #2f6ea6, #15376f); }
+#cgk-root.cgk-t2 #cgk-kills { background: linear-gradient(180deg, #12306b, #071838); }
+#cgk-root.cgk-t3 #cgk-kills { color: var(--navy); background: linear-gradient(180deg, #c9eafa, #74c0e6); }
+#cgk-root #cgk-kills > span { display: flex; align-items: center; }
+#cgk-kills b { font-weight: 900; } #cgk-kills i { font-style: normal; font-size: .33em; margin-left: .22em; }
+#cgk-flash { left: 760px; top: 770px; width: 760px; height: 300px; z-index: 7; background: radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(196,231,248,.7) 34%, rgba(124,196,232,0) 68%); }
+#cgk-shards { left: 1190px; top: 916px; width: 1px; height: 1px; z-index: 6; }
+#cgk-root.cgk-on #cgk-shards { opacity: 1; }
+.cgk-shard { position: absolute; left: 0; top: 0; background: linear-gradient(135deg, #fff 15%, var(--a) 60%, #2f6ea6); -webkit-clip-path: polygon(50% 0, 100% 70%, 30% 100%, 0 35%); clip-path: polygon(50% 0, 100% 70%, 30% 100%, 0 35%); opacity: 0; animation: cgkShard 900ms cubic-bezier(.1,.7,.3,1) forwards; }
+.cgk-shard.cgk-tint { background: linear-gradient(135deg, #fff, var(--c) 55%); }
+/* one player per entry in BR Solo: no team, the name takes both rows */
+#cgk-root.cgk-solo #cgk-name { height: 102px; }
+#cgk-root.cgk-solo #cgk-team, #cgk-root.cgk-solo #cgk-logo, #cgk-root.cgk-nologo #cgk-logo { display: none; }
+#cgk-root.cgk-nologo #cgk-team { left: 880px; width: 448px; }
+/* ── the four entrances. --d = when the panels start (set by the script, after the medallion's move); --c = the small colour accent. ── */
+#cgk-root.cgk-t3 { --c: #ff5a66; } #cgk-root.cgk-t0 { --c: #5fe0d2; } #cgk-root.cgk-t1 { --c: #a18bff; } #cgk-root.cgk-t2 { --c: #ffd36b; }
+#cgk-root #cgk-kills { box-shadow: inset 0 -6px 0 var(--c); }
+#cgk-fxb { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 0; }
+#cgk-fxf { left: 0; top: 0; width: 1920px; height: 1080px; z-index: 4; }   /* under the photo: no snow on faces */
+#cgk-hero { left: 935px; top: 740px; width: 240px; height: 240px; z-index: 7; }
+#cgk-root.cgk-on #cgk-fxb, #cgk-root.cgk-on #cgk-fxf, #cgk-root.cgk-on #cgk-hero { opacity: 1; }
+#cgk-fxb > *, #cgk-fxf > * { position: absolute; }
+.cgk-coin { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; border-radius: 50%; border: 7px solid #f4fbff;
+  background: radial-gradient(circle at 34% 26%, #fff, #dceefa 42%, #8fc4e2 100%); box-shadow: 0 0 0 4px var(--c), 0 0 34px rgba(190,230,250,.95); }
+.cgk-coin::after { content: ''; position: absolute; left: 13%; top: 15%; width: 74%; height: 70%; background: url('/projects/community-gladiators/assets/Replay/logo.png') center top / 100% auto no-repeat; }
+/* snow, ice and light */
+.cgk-flake { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23fff' stroke-width='7' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M0 0V-44M0-24l-13-12M0-24l13-12'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.cgk-dot { border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(150,210,240,.9); }
+.cgk-tint { background: var(--c); }
+.cgk-drift { opacity: 0; animation: cgkDrift 2s linear infinite; }
+.cgk-streak { opacity: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff); animation: cgkDrift 700ms linear infinite; }
+.cgk-streak.cgk-tint { background: linear-gradient(90deg, rgba(255,255,255,0), var(--c)); }
+.cgk-pull { opacity: 0; animation: cgkPull 700ms cubic-bezier(.6,0,.9,.5) both; }
+.cgk-ring { opacity: 0; left: 1069px; top: 796px; width: 240px; height: 240px; border-radius: 50%; border: 10px solid #eaf7ff; box-shadow: 0 0 0 4px var(--c); animation: cgkRing 620ms ease-out forwards; }
+.cgk-spike { bottom: 218px; opacity: 0; transform-origin: 50% 100%; background: linear-gradient(115deg, #fff 30%, #a8dcf3 52%, #4f9fca); -webkit-clip-path: polygon(46% 0, 100% 100%, 0 100%); clip-path: polygon(46% 0, 100% 100%, 0 100%); animation: cgkSpike 420ms cubic-bezier(.2,1.5,.4,1) both; }
+.cgk-rays { opacity: 0; left: 939px; top: 565px; width: 500px; height: 500px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,255,255,.75) 0 7deg, rgba(255,255,255,0) 14deg 23deg, var(--c) 30deg 33deg, rgba(255,255,255,0) 40deg 45deg);
+  -webkit-mask-image: radial-gradient(circle, #000 15%, transparent 68%); mask-image: radial-gradient(circle, #000 15%, transparent 68%); animation: cgkRays 7s linear both; }
+/* FIRST BLOOD: slab of ice with the crest frozen inside, two halves of the same picture */
+.cgk-half { opacity: 0; left: 612px; top: 800px; width: 886px; height: 270px; background: url('/projects/community-gladiators/assets/Replay/logo.png') center 14px / 266px auto no-repeat, linear-gradient(115deg, rgba(255,255,255,.85) 0 12%, rgba(255,255,255,.1) 30%, rgba(255,255,255,.55) 52%, rgba(120,185,220,.25) 74%, rgba(255,255,255,.7)), url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') left center / 1300px 300px no-repeat, #cfe6f3; }
+.cgk-half.a { -webkit-clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); transform-origin: 20% 100%; animation: cgkHalfA 1080ms linear both; }
+.cgk-half.b { -webkit-clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); transform-origin: 80% 100%; animation: cgkHalfB 1080ms linear both; }
+.cgk-cut { opacity: 0; left: 1039px; top: 680px; width: 32px; height: 510px; background: linear-gradient(90deg, rgba(255,90,102,0), #ff3f4f 28%, #fff 46%, #fff 54%, #ff3f4f 72%, rgba(255,90,102,0)); -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); animation: cgkCut 420ms linear 500ms forwards; }
+/* RISING: winter sun behind the bar, aurora, rank-up arrows */
+.cgk-sun { opacity: 0; left: 1064px; top: 722px; width: 250px; height: 250px; border-radius: 50%; border: 7px solid #f4fbff; box-shadow: 0 0 0 4px var(--c), 0 0 46px 8px rgba(150,235,228,.75); background: url('/projects/community-gladiators/assets/Replay/logo.png') center 12px / 164px auto no-repeat, linear-gradient(180deg, #fff, #cfeaf4 45%, #8fd0dc); animation: cgkSun 900ms cubic-bezier(.2,.9,.25,1) 140ms both; }
+.cgk-aurora { opacity: 0; top: 640px; height: 224px; transform-origin: 50% 100%; background: linear-gradient(0deg, var(--c), rgba(120,190,240,.55) 45%, rgba(255,255,255,0)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); mask-image: linear-gradient(90deg, transparent, #000 50%, transparent); animation: cgkAurora 2600ms ease-in-out infinite alternate; }
+.cgk-up { opacity: 0; left: 1069px; top: 850px; width: 240px; height: 120px; background: linear-gradient(180deg, #fff, var(--c)); -webkit-clip-path: polygon(50% 0, 100% 62%, 100% 100%, 50% 38%, 0 100%, 0 62%); clip-path: polygon(50% 0, 100% 62%, 100% 100%, 50% 38%, 0 100%, 0 62%); animation: cgkUp 620ms cubic-bezier(.3,.1,.4,1) forwards; }
+.cgk-slash { opacity: 0; left: 560px; width: 990px; height: 9px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 40%, var(--c) 75%, rgba(255,255,255,0)); animation: cgkSlash 420ms cubic-bezier(.2,.8,.2,1) both; }
+#cgk-crack { left: 755px; top: 735px; width: 600px; height: 400px; overflow: visible; }
+#cgk-crack polyline { fill: none; stroke: #fff; stroke-width: 5; stroke-linejoin: bevel; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: cgkCrack 480ms cubic-bezier(.1,.9,.3,1) forwards; }
+#cgk-crack polyline.c { stroke: var(--c); stroke-width: 3; }
+.cgk-glint { opacity: 0; background: radial-gradient(ellipse at center, #fff, rgba(255,255,255,0) 65%); animation: cgkGlow 1500ms ease-in-out infinite; }
+.cgk-glint::before, .cgk-glint::after { content: ''; position: absolute; left: 50%; top: 50%; background: #fff; box-shadow: 0 0 8px var(--c); }
+.cgk-glint::before { width: 3px; height: 100%; margin: -50% 0 0 -1px; } .cgk-glint::after { width: 100%; height: 3px; margin: -1px 0 0 -50%; }
+/* in: shared */
+#cgk-root.cgk-in #cgk-box    { animation: cgkWipe 380ms cubic-bezier(.2,.9,.2,1) var(--d) both; }
+#cgk-root.cgk-in #cgk-line   { animation: cgkWipe 420ms cubic-bezier(.2,.9,.2,1) calc(var(--d) + 100ms) both; }
+#cgk-root.cgk-in #cgk-emblem { animation: cgkEmblem 600ms ease-out calc(var(--d) + 200ms) both; }
+#cgk-root.cgk-in #cgk-photo  { animation: cgkShow 200ms ease-out calc(var(--d) + 240ms) both; }
+#cgk-root.cgk-in #cgk-photo img { animation: cgkRise 560ms cubic-bezier(.22,.9,.3,1) calc(var(--d) + 240ms) both; }
+#cgk-root.cgk-in #cgk-title  { animation: cgkWipe 300ms cubic-bezier(.2,.9,.2,1) calc(var(--d) + 200ms) both; }
+#cgk-root.cgk-in #cgk-title > span { animation: cgkSlam 380ms cubic-bezier(.2,1.3,.4,1) calc(var(--d) + 320ms) both; }
+#cgk-root.cgk-in #cgk-title::after { animation: cgkGlint 900ms ease-in-out calc(var(--d) + 1300ms) 1, cgkGlint 900ms ease-in-out calc(var(--d) + 3000ms) 1; }
+#cgk-root.cgk-in #cgk-name   { animation: cgkSlide 340ms ease-out calc(var(--d) + 480ms) both; }
+#cgk-root.cgk-in #cgk-team, #cgk-root.cgk-in #cgk-logo { animation: cgkSlide 340ms ease-out calc(var(--d) + 560ms) both; }
+#cgk-root.cgk-in #cgk-kills  { animation: cgkPop 380ms cubic-bezier(.2,1.5,.4,1) calc(var(--d) + 620ms) both; }
+/* FIRST BLOOD: an ice slab with the crest slams down, cracks, and one red cut splits it: the panels are behind it */
+#cgk-root.cgk-t3.cgk-in #cgk-box, #cgk-root.cgk-t3.cgk-in #cgk-line { animation-name: cgkOpen; }
+#cgk-root.cgk-t3.cgk-in #cgk-title { animation-name: cgkOpen; animation-delay: var(--d); }
+#cgk-root.cgk-t3.cgk-in #cgk-flash { animation: cgkFlash 460ms ease-out 520ms both; }
+#cgk-root.cgk-t3.cgk-in { animation: cgkShake 240ms linear 190ms 1, cgkShake 380ms linear 540ms 1; }
+#cgk-root.cgk-t3 #cgk-shards { left: 1055px; top: 935px; }
+#cgk-root.cgk-t3 #cgk-title { background: radial-gradient(ellipse at 50% 115%, rgba(255,90,102,.62), rgba(255,90,102,0) 62%), linear-gradient(100deg, #071838, #1f6f9f 50%, #071838); }
+/* RISING: the crest comes up behind the bar like a winter sun and the panels grow up out of the snow */
+#cgk-root.cgk-t0.cgk-in #cgk-box, #cgk-root.cgk-t0.cgk-in #cgk-title { animation-name: cgkGrow; }
+#cgk-root.cgk-t0.cgk-in #cgk-title > span { animation-name: cgkLift; animation-duration: 520ms; }
+#cgk-root.cgk-t0.cgk-in #cgk-name, #cgk-root.cgk-t0.cgk-in #cgk-team, #cgk-root.cgk-t0.cgk-in #cgk-logo, #cgk-root.cgk-t0.cgk-in #cgk-kills { animation-name: cgkLift; }
+#cgk-root.cgk-t0 #cgk-title { background: radial-gradient(ellipse at 50% 120%, rgba(95,224,210,.55), rgba(95,224,210,0) 65%), linear-gradient(100deg, #17305f, #3f6596 55%, #17305f); }
+/* RAGING: the medallion is thrown across like a blade, the panels are cut open behind it, then a blizzard */
+#cgk-root.cgk-t1.cgk-in .cgk-coin { animation: cgkHeroBlade 680ms cubic-bezier(.35,.1,.6,1) both; }
+#cgk-root.cgk-t1.cgk-in .cgk-coin.g1 { animation: cgkHeroGhost 680ms cubic-bezier(.35,.1,.6,1) 45ms both; }
+#cgk-root.cgk-t1.cgk-in .cgk-coin.g2 { animation: cgkHeroGhost 680ms cubic-bezier(.35,.1,.6,1) 90ms both; }
+#cgk-root.cgk-t1.cgk-in #cgk-title > span { animation-name: cgkRush; }
+#cgk-root.cgk-t1.cgk-in { animation: cgkShake 300ms linear 560ms 1, cgkShake 260ms linear 2300ms 1; }
+#cgk-root.cgk-t1 #cgk-title { background: radial-gradient(ellipse at 85% 50%, rgba(161,139,255,.55), rgba(161,139,255,0) 60%), linear-gradient(100deg, #071838, #0f2a6b 55%, #071838); }
+/* SUPREME: snow is pulled into the medallion, it bursts, ice crystals grow, and it stays on top as a spinning crown */
+#cgk-root.cgk-t2.cgk-in .cgk-coin { animation: cgkHeroSupreme 1500ms linear both, cgkCrown 2.4s linear 1500ms infinite; }
+#cgk-root.cgk-t2.cgk-in #cgk-box, #cgk-root.cgk-t2.cgk-in #cgk-line, #cgk-root.cgk-t2.cgk-in #cgk-title { animation-name: cgkOpen; }
+#cgk-root.cgk-t2.cgk-in #cgk-flash { animation: cgkFlash 560ms ease-out 840ms both; }
+#cgk-root.cgk-t2.cgk-in { animation: cgkShake 420ms linear 890ms 1; }
+#cgk-root.cgk-t2 #cgk-title { background: linear-gradient(0deg, rgba(255,211,107,.6), rgba(255,211,107,0) 40%), linear-gradient(100deg, #9fd0ea, #f6fbff 32%, #fff 62%, #a9d6ee); }
+#cgk-root.cgk-in .cgk-coin.g1, #cgk-root.cgk-in .cgk-coin.g2 { visibility: hidden; }
+#cgk-root.cgk-t1.cgk-in .cgk-coin.g1, #cgk-root.cgk-t1.cgk-in .cgk-coin.g2 { visibility: visible; }
+/* out: the whole thing drops off the bottom together */
+#cgk-root.cgk-out { animation: cgkDrop 480ms cubic-bezier(.6,0,.9,.4) both !important; }
+@keyframes cgkHalfA { 0% { opacity: 0; transform: translateY(-210px); animation-timing-function: ease-in; } 6% { opacity: 1; } 18% { opacity: 1; transform: none; } 53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3,.2,.6,1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-190px,40px) rotate(-7deg); } }
+@keyframes cgkHalfB { 0% { opacity: 0; transform: translateY(-210px); animation-timing-function: ease-in; } 6% { opacity: 1; } 18% { opacity: 1; transform: none; } 53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3,.2,.6,1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(190px,70px) rotate(8deg); } }
+@keyframes cgkCut { 0% { opacity: 1; transform: rotate(38.3deg) translateY(-260px) scaleY(.05); } 22%, 45% { opacity: 1; transform: rotate(38.3deg); } 100% { opacity: 0; transform: rotate(38.3deg) scaleX(3); } }
+@keyframes cgkSun { 0% { opacity: 1; transform: translateY(190px); } 60% { opacity: 1; transform: translateY(-12px); } 100% { opacity: 1; transform: none; } }
+@keyframes cgkAurora { 0% { opacity: .25; transform: skewX(-9deg) scaleY(.75); } 100% { opacity: .75; transform: skewX(9deg) scaleY(1.05); } }
+@keyframes cgkUp { 0% { opacity: 0; transform: translateY(210px); } 25%, 60% { opacity: .95; } 100% { opacity: 0; transform: translateY(-170px); } }
+@keyframes cgkHeroBlade { 0% { opacity: 0; transform: translate(-520px,70px) rotate(-900deg) scale(.95); } 10%, 88% { opacity: 1; } 100% { opacity: 0; transform: translate(430px,40px) rotate(360deg) scale(1.05); } }
+@keyframes cgkHeroGhost { 0% { opacity: 0; transform: translate(-520px,70px) rotate(-900deg) scale(.9); } 12%, 80% { opacity: .35; } 100% { opacity: 0; transform: translate(430px,40px) rotate(360deg) scale(1); } }
+@keyframes cgkHeroSupreme { 0% { opacity: 0; transform: translate(134px,-60px) perspective(1100px) rotateY(0) scale(.2); } 10% { opacity: 1; } 50% { transform: translate(134px,-60px) perspective(1100px) rotateY(900deg) scale(1.05); } 58% { transform: translate(134px,-60px) perspective(1100px) rotateY(1080deg) scale(1.3); } 68% { transform: translate(134px,-60px) perspective(1100px) rotateY(1080deg) scale(1); } 100% { opacity: 1; transform: translate(134px,-50px) perspective(1100px) rotateY(1440deg) scale(.5); } }
+/* spins without ever showing the mirrored back: edge-on it jumps from 90 to -90 degrees, which looks the same */
+@keyframes cgkCrown { 0% { opacity: 1; transform: translate(134px,-50px) perspective(1100px) rotateY(0) scale(.5); } 50% { transform: translate(134px,-50px) perspective(1100px) rotateY(90deg) scale(.5); } 50.01% { transform: translate(134px,-50px) perspective(1100px) rotateY(-90deg) scale(.5); } 100% { opacity: 1; transform: translate(134px,-50px) perspective(1100px) rotateY(0) scale(.5); } }
+@keyframes cgkOpen  { from { opacity: 1; clip-path: inset(0 50% 0 50%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes cgkGrow  { from { opacity: 1; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes cgkLift  { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: translateY(.05em); } }
+@keyframes cgkRush  { from { opacity: 0; transform: translate(-460px,.05em) skewX(-32deg); } 70% { opacity: 1; transform: translate(16px,.05em) skewX(7deg); } to { opacity: 1; transform: translate(0,.05em); } }
+@keyframes cgkDrift { 0% { opacity: 0; transform: none; } 15%, 75% { opacity: var(--o,.95); } 100% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--r,0deg)); } }
+@keyframes cgkPull  { from { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--r)); } 30% { opacity: 1; } to { opacity: 1; transform: scale(.2); } }
+@keyframes cgkRing  { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(2.3); } }
+@keyframes cgkSpike { from { opacity: 1; transform: rotate(var(--r)) scaleY(0); } to { opacity: 1; transform: rotate(var(--r)) scaleY(1); } }
+@keyframes cgkRays  { 0% { opacity: 0; transform: rotate(0) scale(.4); } 8% { opacity: .9; transform: rotate(9deg) scale(1); } 100% { opacity: .55; transform: rotate(110deg) scale(1); } }
+@keyframes cgkSlash { 0% { opacity: 0; transform: translateX(-300px) rotate(-6deg) scaleX(.2); } 45% { opacity: 1; transform: rotate(-6deg); } 100% { opacity: 0; transform: translateX(200px) rotate(-6deg) scaleX(.6); } }
+@keyframes cgkCrack { 0% { opacity: 1; stroke-dashoffset: 1; } 30%, 60% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes cgkGlow  { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: rotate(45deg); } }
+@keyframes cgkWipe   { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes cgkShow   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cgkRise   { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes cgkEmblem { from { opacity: 0; transform: scale(1.5); } to { opacity: .3; transform: none; } }
+@keyframes cgkSlam   { from { opacity: 0; transform: translateY(.05em) scale(2.4); } to { opacity: 1; transform: translateY(.05em); } }
+@keyframes cgkSlide  { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes cgkPop    { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes cgkFlash  { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes cgkGlint  { from { transform: translateX(-240px) skewX(-20deg); } to { transform: translateX(760px) skewX(-20deg); } }
+@keyframes cgkShake  { 0%,100% { transform: none; } 20% { transform: translate(-7px,3px); } 40% { transform: translate(7px,-3px); } 60% { transform: translate(-4px,-2px); } 80% { transform: translate(4px,2px); } }
+@keyframes cgkDrop   { from { transform: none; } 60% { opacity: 1; } to { opacity: 0; transform: translateY(340px); } }
+@keyframes cgkShard  { from { opacity: 1; transform: none; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }

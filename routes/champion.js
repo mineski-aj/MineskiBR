@@ -152,4 +152,5 @@ router.get('/api/champion', (req, res) => {
   });
 });
 
+router.soloPhoto = soloPhoto; /* also used by routes/pov1v1.js */
 module.exports = router;

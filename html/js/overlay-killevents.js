@@ -18,7 +18,14 @@
    - V2 (featureToggles.killevents_v2): same detection/queue, but plays the two CODM_GBRC_KILLEVENTS webm banners with
      an HTML name/kills strip + photo timed to the webm (playV2, ingame.css "killevents V2").
    - 'ingame_event' SSE { action:'kill_test', tier, name, team, country } is the
-     Control tab's "on air" test; keTest(tier) is the local-only preview. ── */
+     Control tab's "on air" test; keTest(tier) is the local-only preview.
+   - Community Gladiators: same detection and queue, drawn by overlay-killevents-cg.js (RISING 3-4 / RAGING 5-9 / SUPREME 10+).
+     It also has FIRST BLOOD (tier 3), once per map: the player with the first kill typed on a map that had none. If kills of
+     several players arrive together the sheet cannot tell who was first, so nothing plays: use the Control tab's player
+     picker ('ingame_event' SSE { action:'first_blood' }). A page loaded while the only kill on the map is that first 1 still
+     plays it, once (remembered in localStorage). As soon as the sheet shows the whole map at 0 again
+     (tests cleared) every popup is ready again. Waiting popups follow the sheet: kills are kept up to date,
+     and one that was corrected below its level is dropped. ── */
 
 (function killEvents() {
   var scene = document.getElementById('scene');
@@ -28,8 +35,9 @@
     { tier: 2, kills: 10, title: 'ULTIMATE MERCENARY!' },
     { tier: 1, kills: 5,  title: 'MERCENARY!' },
   ];
+  var CG_TIERS = TIERS.concat({ tier: 0.5, kills: 3 });   /* Gladiators only: RISING GLADIATOR */
   var IN_MS = 900, HOLD_MS = 3000, OUT_MS = 500;
-  var POLL_MS = 2000;
+  var POLL_MS = 2000, CLEAR_POLLS = 1, GAP_MS = 400;   /* GAP_MS: clear screen between two Gladiators popups */
 
   /* ── DOM (every piece independently positionable — see ingame.css) ── */
   var root = document.createElement('div');
@@ -107,14 +115,20 @@
   }
 
   /* ── playback queue ── */
-  var queue = [], playing = false, timers = [], watchdog = null;
+  var queue = [], playing = false, timers = [], watchdog = null, gap = null;
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
   function play(item, hold) {
     playing = true;
+    clearTimeout(gap);
     var def = TIERS.filter(function (t) { return t.tier === item.tier; })[0] || TIERS[1];
     clearTimeout(watchdog);
+    if (isCg()) {                             /* Community Gladiators: its own popup, no V1/V2 */
+      watchdog = setTimeout(function () { if (playing && !hold) { console.warn('[killevents cg] watchdog reset'); finish(); } }, window.cgKill.MAX_MS);
+      window.cgKill.play(item, hold, finish);
+      return;
+    }
     if (item.v2 != null ? item.v2 : v2) { playV2(item, def, hold); return; }
     /* Safety net: whatever goes wrong mid-popup, never stay "playing" forever (that would
        silently swallow every later milestone). */
@@ -174,12 +188,20 @@
     clearTimeout(watchdog);
     root.className = '';
     root2.className = '';
+    if (window.cgKill) window.cgKill.stop();
     stopVideos();
     $('ke-sparks').innerHTML = '';
+    clearTimeout(gap);
+    if (isCg()) { gap = setTimeout(function () { playing = false; if (queue.length) play(queue.shift()); }, GAP_MS); return; }
     playing = false;
     if (queue.length) play(queue.shift());
   }
-  function enqueue(item) { if (playing) queue.push(item); else play(item); }
+  function isCg() { return !!window.cgKill && document.body.classList.contains('proj-cg'); }
+  function enqueue(item) {
+    /* still waiting with his lower level when he reaches the higher one: only the higher one plays */
+    if (isCg()) queue = queue.filter(function (q) { return !(q.name === item.name && q.team === item.team && item.tier !== 3 && q.tier < item.tier); });
+    if (playing) queue.push(item); else play(item);
+  }
 
   /* ── arm / disarm ── */
   var enabled = true, v2 = false;   /* v2: Control tab → Kill Events → V2 toggle (featureToggles.killevents_v2, default off) */
@@ -187,28 +209,55 @@
     .then(function (d) { enabled = !(d && d.killevents === false); v2 = !!(d && d.killevents_v2 === true); }).catch(function () {});
 
   /* ── milestone detection ── */
-  var baseMap = null, last = {}, fired = {};
+  var baseMap = null, last = {}, fired = {}, fbDone = true, zeroPolls = 0, hadKills = false, memFb = '';   /* hadKills: only a map that had kills can be "cleared" */
+  /* the map whose first blood this browser already showed: survives a page reload */
+  function fbSeen(v) {
+    if (v != null) { memFb = v; try { localStorage.setItem('ke_first_blood', v); } catch (e) {} }
+    try { return localStorage.getItem('ke_first_blood') || memFb; } catch (e) { return memFb; }
+  }
   function poll() {
     fetch('/api/map-mvp-players', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.teams || !d.teams.length) return;
       var mapKey = (d.sheet || '') + '|' + (d.map || '');
       var seeding = baseMap !== mapKey;
-      if (seeding) { baseMap = mapKey; last = {}; fired = {}; }
+      if (seeding) { baseMap = mapKey; last = {}; fired = {}; if (isCg()) queue = []; }
+      {   /* first blood: followed from the first poll (the project may not be known yet), only plays in Gladiators */
+        var scorers = [];
+        d.teams.forEach(function (t) { t.players.forEach(function (p) { if (p.kills > 0) scorers.push({ t: t, p: p }); }); });
+        zeroPolls = scorers.length ? 0 : zeroPolls + 1;
+        if (scorers.length || seeding) hadKills = scorers.length > 0;
+        /* page (re)loaded while the very first kill is the only one on the map: still play it (next poll), unless it was shown already */
+        if (seeding) fbDone = !!d.mp || (scorers.length > 0 && !(scorers.length === 1 && scorers[0].p.kills === 1 && fbSeen() !== mapKey));
+        else if (zeroPolls >= CLEAR_POLLS && hadKills && !d.mp && isCg()) { hadKills = false; last = {}; fired = {}; fbDone = false; fbSeen(''); }   /* map cleared in the sheet (tests): start over */
+        else if (!fbDone && scorers.length) {
+          fbDone = true;
+          if (scorers.length > 1) console.warn('[killevents] first blood unclear:', scorers.length, 'players got kills at once');
+          else if (enabled && isCg()) { fbSeen(mapKey); enqueue({ tier: 3, name: scorers[0].p.name, team: scorers[0].t.name, country: scorers[0].t.region, kills: 1, solo: /solo/i.test(d.sheet || '') }); }
+        }
+      }
       d.teams.forEach(function (t) {
         t.players.forEach(function (p) {
           var key = t.name + '||' + p.name, prev = last[key], k = p.kills || 0;
           last[key] = k;
           if (seeding || prev == null) {
             // baseline: whatever tier they're already past counts as "seen"
-            TIERS.forEach(function (tr) { if (k >= tr.kills) fired[key] = Math.max(fired[key] || 0, tr.tier); });
+            CG_TIERS.forEach(function (tr) { if (k >= tr.kills) fired[key] = Math.max(fired[key] || 0, tr.tier); });
             return;
           }
-          var hit = TIERS.filter(function (tr) { return k >= tr.kills && tr.tier > (fired[key] || 0); })[0];
+          if (isCg()) queue = queue.filter(function (q) {
+            if (q.tier === 3 || q.test || q.name !== p.name || q.team !== t.name) return true;
+            var need = CG_TIERS.filter(function (tr) { return tr.tier === q.tier; })[0].kills;
+            if (k >= need) { q.kills = k; return true; }
+            var now = CG_TIERS.filter(function (tr) { return k >= tr.kills; })[0];
+            fired[key] = now ? now.tier : 0;   /* never shown: may still play when he really gets there */
+            return false;
+          });
+          var hit = (isCg() ? CG_TIERS : TIERS).filter(function (tr) { return k >= tr.kills && tr.tier > (fired[key] || 0); })[0];
           if (!hit) return;
           fired[key] = hit.tier;
           if (!enabled) return;
           console.log('[killevents] milestone', hit.tier, t.name, p.name, k);
-          enqueue({ tier: hit.tier, name: p.name, team: t.name, country: t.region, kills: k });
+          enqueue({ tier: hit.tier, name: p.name, team: t.name, country: t.region, kills: k, solo: /solo/i.test(d.sheet || '') });
         });
       });
     }).catch(function (e) { console.warn('[killevents] poll failed', e); });
@@ -224,23 +273,25 @@
     sse.addEventListener('ingame_event', function (e) {
       try {
         var d = JSON.parse(e.data);
-        if (d.action === 'kill_test') enqueue({ tier: d.tier === 2 ? 2 : 1, name: d.name, team: d.team, country: d.country, kills: d.kills });
+        if (d.action === 'first_blood' && isCg()) { fbDone = true; hadKills = false; if (baseMap) fbSeen(baseMap); enqueue({ tier: 3, name: d.name, team: d.team, country: d.country, kills: 1, solo: !!d.solo }); }
+        if (d.action === 'kill_test') enqueue(Object.assign({ tier: d.tier === 2 || (d.tier === 0.5 && isCg()) ? d.tier : 1, name: d.name, team: d.team, country: d.country, kills: d.kills, test: true, solo: !!d.name && d.name === d.team }, d.name === 'Player One' ? sample() : {}));
       } catch (err) {}
     });
   }
 
   /* ── local test hooks (Control-tab Preview buttons / Edit tab) ── */
   var SAMPLE = { name: 'IVY VoìdGIZY', team: 'POISON IVY GIZY', country: 'PH' };
+  function sample() { return isCg() ? window.cgKill.SAMPLE : SAMPLE; }
   /* forceV2: the preview iframe skips SSE, so the dashboard passes its own V2 toggle state in (true/false); omitted = this page's own. */
   window.keTest = function (tier, player, forceV2) {
-    var t = tier === 2 ? 2 : 1;
+    var t = tier === 2 || ((tier === 3 || tier === 0.5) && isCg()) ? tier : 1;
     clearTimers(); queue = []; root.className = ''; root2.className = ''; stopVideos(); playing = false;
-    play(Object.assign({ tier: t, kills: t === 2 ? 10 : 5, v2: forceV2 == null ? null : !!forceV2 }, SAMPLE, player || {}));
+    play(Object.assign({ tier: t, kills: t === 3 ? 1 : t === 2 ? 10 : t === 0.5 ? 3 : 5, v2: forceV2 == null ? null : !!forceV2 }, sample(), player || {}));
   };
   /* Edit tab: frozen on screen (no out) so the pieces can be dragged around. */
   window.keShowDemo = function () {
     clearTimers(); queue = []; root.className = ''; root2.className = ''; stopVideos(); playing = false;
-    play(Object.assign({ tier: 1, kills: 5, v2: false }, SAMPLE), true);
+    play(Object.assign({ tier: 1, kills: 5, v2: false }, sample()), true);
   };
   /* Edit tab (V2): frozen on the webm's hold frame. Tier 2 = Ultimate, tier 1 = Mercenary. */
   window.keShowDemoV2 = function (tier) {

@@ -142,6 +142,7 @@ app.use(express.static(path.join(__dirname), {
 // Routes
 app.use(require('./routes/feed'));
 app.use(require('./routes/casterCenter')); // before overlay: its /overlay/:slot takes any name
+app.use(require('./routes/pov1v1')); // before overlay too
 app.use(require('./routes/overlay'));
 app.use(require('./routes/bracket'));
 app.use(require('./routes/champion'));

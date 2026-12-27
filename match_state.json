@@ -1,50 +1,26 @@
 {
   "home": {
-    "teamId": "ABSOLUTE ZERO",
+    "teamId": "ELN.Bxdman",
     "lineup": [
       {
-        "ign": "AZ.Ryù"
-      },
-      {
-        "ign": "AZ.Yen"
-      },
-      {
-        "ign": "AZ.Dodge"
-      },
-      {
-        "ign": "AZ.Yosh"
-      },
-      {
-        "ign": "AZ.Prince"
+        "ign": "ELN.Bxdman"
       }
     ],
-    "name": "ABSOLUTE ZERO",
-    "short": "AZ",
+    "name": "ELN.Bxdman",
+    "short": "ELN.Bxdman",
     "score": 0,
     "coach": "",
     "region": "PH"
   },
   "away": {
-    "teamId": "Astro Syndicate Esports",
+    "teamId": "eyekinsiKB.NMR",
     "lineup": [
       {
-        "ign": "Seav.VZ"
-      },
-      {
-        "ign": "Sanji"
-      },
-      {
-        "ign": "Bxdman"
-      },
-      {
-        "ign": "itamioshire"
-      },
-      {
-        "ign": "Eevee"
+        "ign": "eyekinsiKB.NMR"
       }
     ],
-    "name": "Astro Syndicate Esports",
-    "short": "ASTRO",
+    "name": "eyekinsiKB.NMR",
+    "short": "eyekinsiKB.NMR",
     "score": 0,
     "coach": "",
     "region": "PH"
@@ -151,9 +127,9 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 12,
+  "match": 1,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
@@ -166,7 +142,7 @@
     "Naisou",
     "Wolf"
   ],
-  "stage": "Groupstage - D",
+  "stage": "Grand Finals - Group BR",
   "todayMapsCount": 12,
   "todayMaps": [
     {
@@ -466,12 +442,12 @@
     ],
     "MP1V1": [
       {
-        "team1Id": "BPHメAme",
-        "team1Name": "BPHメAme",
-        "team1Short": "BPHメAme",
-        "team2Id": "Clove262",
-        "team2Name": "Clove262",
-        "team2Short": "Clove262",
+        "team1Id": "FTSM.Yagami",
+        "team1Name": "FTSM.Yagami",
+        "team1Short": "FTSM.Yagami",
+        "team2Id": "ZOL.V DREI",
+        "team2Name": "ZOL.V DREI",
+        "team2Short": "ZOL.V DREI",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -499,9 +475,9 @@
         "team1Id": "FTSM.Yagami",
         "team1Name": "FTSM.Yagami",
         "team1Short": "FTSM.Yagami",
-        "team2Id": "SigbinGaming69",
-        "team2Name": "SigbinGaming69",
-        "team2Short": "SigbinGaming69",
+        "team2Id": "XELA Kervs.XE",
+        "team2Name": "XELA Kervs.XE",
+        "team2Short": "XELA Kervs.XE",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -509,6 +485,76 @@
         "star": false,
         "matchType": "regular",
         "result": ""
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
+      },
+      {
+        "team1Id": "",
+        "team1Name": "",
+        "team1Short": "",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular"
       }
     ],
     "BRSOLO": [

@@ -176,6 +176,7 @@
   #pl-box   { position: absolute; left: 330px; top: 770px; width: 1260px; height: 270px; background: #e9e9e9;
               border: 6px solid #0a0a0a; border-top: 10px solid #ffe600; overflow: hidden; }
   #pl-bg    { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  #pl-strip { position: absolute; display: none; }  /* Community Gladiators only, see #tm-cg-style */
   #pl-title { position: absolute; left: 690px; top: 718px; width: 540px; height: 58px; background: #0a0a0a; color: #ffe600;
               font-family: 'Anton', sans-serif; font-size: 38px; }
   #pl-photo-a, #pl-photo-b { position: absolute; top: 470px; width: 570px; height: 570px; object-fit: contain; object-position: bottom; }
@@ -227,6 +228,7 @@
   #tm-box   { position: absolute; left: 330px; top: 770px; width: 1260px; height: 270px; background: #e9e9e9;
               border: 6px solid #0a0a0a; border-top: 10px solid #ffe600; overflow: hidden; }
   #tm-bg    { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  #tm-strip { position: absolute; display: none; }  /* Community Gladiators only, see #tm-cg-style */
   #tm-title { position: absolute; left: 690px; top: 718px; width: 540px; height: 58px; background: #0a0a0a; color: #ffe600;
               font-family: 'Anton', sans-serif; font-size: 38px; }
   #tm-logo-a, #tm-logo-b { position: absolute; top: 790px; width: 190px; height: 190px; object-fit: contain; }
@@ -277,6 +279,76 @@
   #lt-debug.open { display: flex; }
   #lt-debug input { background: #222; color: #fff; border: 1px solid #444; padding: 4px 6px; width: 220px; }
   #lt-debug button { padding: 4px 10px; cursor: pointer; }
+</style>
+<!-- Player + Team H2H L3, Community Gladiators look (frost + navy). Switched on only while that project is active (see cgReady).
+     Plain selectors on purpose, so the dashboard Edit tab's saved positions still win. -->
+<style id="tm-cg-style" media="not all">
+  /* ── Player H2H: photos pop out of the box, team plate + name plate over the chest.
+     Same gameplay box as Team H2H: between the Winter Cup plate and the player HUD ── */
+  #pl-box { left: 612px; top: 846px; width: 886px; height: 224px; border: 0; background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center bottom -2px / 1300px 250px no-repeat;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 10px 26px rgba(7,24,56,.45); }
+  #pl-strip { display: block; left: 612px; top: 846px; width: 886px; height: 6px; background: #0a1a45; }
+  #pl-title { left: 875px; top: 808px; width: 360px; height: 44px; background: #0a1a45; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 35px; letter-spacing: .03em; }
+  #pl-title span, #pl-name-a span, #pl-name-b span { display: block; transform: translateY(.04em); }
+  #pl-photo-a, #pl-photo-b { filter: drop-shadow(0 4px 10px rgba(7,24,56,.5)); }
+  #pl-plate-a, #pl-plate-b { background: linear-gradient(90deg, #fff, #dce9f6); }
+  #pl-logo-a, #pl-logo-b { padding: 3px; background: #fff; }
+  #pl-code-a, #pl-code-b { color: #0a1a45; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; }
+  #pl-name-a, #pl-name-b { background: #0a1a45; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 36px; }
+  #pl-row-1, #pl-row-2, #pl-row-3 { background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(226,237,248,.93)); }
+  #pl-photo-a { left: 587px; top: 750px; width: 320px; height: 320px; }
+  #pl-photo-b { left: 1203px; top: 750px; width: 320px; height: 320px; }
+  #pl-plate-a { left: 622px; top: 980px; width: 250px; height: 36px; }
+  #pl-plate-b { left: 1238px; top: 980px; width: 250px; height: 36px; }
+  #pl-logo-a { left: 622px; top: 968px; width: 48px; height: 48px; }
+  #pl-logo-b { left: 1440px; top: 968px; width: 48px; height: 48px; }
+  #pl-code-a { left: 670px; top: 980px; width: 202px; height: 36px; }
+  #pl-code-b { left: 1238px; top: 980px; width: 202px; height: 36px; }
+  #pl-name-a { left: 622px; top: 1016px; width: 250px; height: 46px; }
+  #pl-name-b { left: 1238px; top: 1016px; width: 250px; height: 46px; }
+  #pl-row-1 { left: 882px; top: 860px; width: 346px; height: 62px; }
+  #pl-row-2 { left: 882px; top: 930px; width: 346px; height: 62px; }
+  #pl-row-3 { left: 882px; top: 1000px; width: 346px; height: 62px; }
+  .pl-label { left: 76px; top: 4px; width: 194px; height: 28px; background: transparent; border: 0; color: #0a1a45; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: .04em; }
+  .pl-bar   { left: 84px; top: 35px; width: 178px; height: 18px; border: 0; background: #a9bfd9; }
+  .pl-bar.pl-a-win { background: #a9bfd9; } .pl-bar.pl-a-win .pl-fill { background: #0a1a45; }
+  .pl-bar.pl-b-win { background: #0a1a45; } .pl-bar.pl-b-win .pl-fill { background: #a9bfd9; }
+  .pl-bar.pl-tie   { background: #6f8fb5; } .pl-bar.pl-tie .pl-fill { background: #6f8fb5; border-right: 4px solid #fff; }
+  .pl-lval, .pl-rval { color: #0a1a45; padding: 0; justify-content: center; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 42px; }
+  .pl-lval { left: 1px; top: 0px; width: 82px; height: 62px; } .pl-rval { left: 263px; top: 0px; width: 82px; height: 62px; }
+  #pl-code-a span, #pl-code-b span, .pl-label span, .pl-lval span, .pl-rval span { transform: translateY(.04em); }
+
+  /* ── Team H2H ── */
+  /* Fits the free area between the ingame Winter Cup plate and the player HUD: x 612-1498, y 808-1070 */
+  #tm-box { left: 612px; top: 846px; width: 886px; height: 224px; border: 0;
+            background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center bottom -2px / 1300px 250px no-repeat;  /* seen only until the KV loop plays */
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 10px 26px rgba(7,24,56,.45); }
+  #tm-strip { display: block; left: 612px; top: 846px; width: 886px; height: 6px; background: #0a1a45; }
+  #tm-title { left: 875px; top: 808px; width: 360px; height: 44px; background: #0a1a45; color: #fff;
+              font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 37px; letter-spacing: .03em; }
+  #tm-title span { display: block; transform: translateY(.04em); }
+  /* logo on top, team name in a slim bar under it */
+  #tm-logo-a, #tm-logo-b { padding: 4px; background: rgba(255,255,255,.88); }
+  #tm-tag-a, #tm-tag-b { padding: 0; background: #0a1a45; color: #fff; white-space: nowrap;
+              font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 40px; line-height: .98; }
+  #tm-row-1, #tm-row-2, #tm-row-3 { background: linear-gradient(90deg, rgba(255,255,255,.86), rgba(226,237,248,.8)); }
+  #tm-logo-a { left: 668px; top: 860px; width: 138px; height: 138px; }
+  #tm-logo-b { left: 1304px; top: 860px; width: 138px; height: 138px; }
+  #tm-tag-a { left: 622px; top: 1004px; width: 230px; height: 58px; }
+  #tm-tag-b { left: 1258px; top: 1004px; width: 230px; height: 58px; }
+  #tm-row-1 { left: 862px; top: 860px; width: 386px; height: 62px; }
+  #tm-row-2 { left: 862px; top: 930px; width: 386px; height: 62px; }
+  #tm-row-3 { left: 862px; top: 1000px; width: 386px; height: 62px; }
+  .tm-label { left: 92px; top: 4px; width: 202px; height: 28px; background: transparent; border: 0; color: #0a1a45;
+              font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: .04em; }
+  .tm-bar   { left: 96px; top: 35px; width: 194px; height: 18px; border: 0; background: #a9bfd9; }
+  .tm-bar.tm-a-win { background: #a9bfd9; } .tm-bar.tm-a-win .tm-fill { background: #0a1a45; }
+  .tm-bar.tm-b-win { background: #0a1a45; } .tm-bar.tm-b-win .tm-fill { background: #a9bfd9; }
+  .tm-bar.tm-tie   { background: #6f8fb5; } .tm-bar.tm-tie .tm-fill { background: #6f8fb5; border-right: 4px solid #fff; }
+  .tm-lval, .tm-rval { top: 0; width: 92px; height: 62px; color: #0a1a45; padding: 0; justify-content: center;
+              font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 44px; }
+  .tm-lval { left: 2px; } .tm-rval { left: 292px; }
+  #tm-tag-a > span, #tm-tag-b > span, .tm-label span, .tm-lval span, .tm-rval span { transform: translateY(.04em); }
 </style>
 </head>
 <body>
@@ -335,6 +407,7 @@
   <!-- Player H2H L3 -->
   <div id="pl-tag" class="lt-tag">
     <div id="pl-box" class="pl-anim pl-from-b"><video id="pl-bg" src="/assets/gbrc_loopbg.webm" muted loop playsinline preload="auto"></video></div>
+    <div id="pl-strip" class="pl-anim pl-from-b"></div>
     <div id="pl-title" class="lt-text pl-anim pl-from-b pl-d1"><span>PLAYER HEAD TO HEAD</span></div>
     <img id="pl-photo-a" class="pl-anim pl-from-l pl-d1" src="" alt="">
     <img id="pl-photo-b" class="pl-anim pl-from-r pl-d1" src="" alt="">
@@ -354,6 +427,7 @@
   <!-- Team H2H L3 -->
   <div id="tm-tag" class="lt-tag">
     <div id="tm-box" class="tm-anim tm-from-b"><video id="tm-bg" src="/assets/gbrc_loopbg.webm" muted loop playsinline preload="auto"></video></div>
+    <div id="tm-strip" class="tm-anim tm-from-b"></div>
     <div id="tm-title" class="lt-text tm-anim tm-from-b tm-d1"><span>TEAM HEAD TO HEAD</span></div>
     <img id="tm-logo-a" class="tm-anim tm-from-l tm-d1" src="" alt="">
     <img id="tm-logo-b" class="tm-anim tm-from-r tm-d1" src="" alt="">
@@ -437,6 +511,7 @@ const PL_ROWS = [
   { key: 'best',   label: 'BEST MAP ELIMS', fmt: v => String(Math.round(v)) },
 ];
 async function plFetch() {
+  await cgReady;
   try { const r = await fetch('/api/player-h2h', { cache: 'no-store' }); return r.ok ? await r.json() : null; }
   catch (e) { return null; }
 }
@@ -450,16 +525,22 @@ function plSetImg(img, src, fallback) {
 function plSet(id, text) { const el = document.getElementById(id); el.querySelector('span').textContent = text; return el; }
 /* Must run once #pl-tag is display:block — the fits measure real layout. */
 function plApply(data) {
-  const a = data && data.a, b = data && data.b;
+  /* no maps played yet: "-" instead of 0 */
+  const st = p => p && tmCg && !p.maps ? Object.assign({}, p, { perMap: null, share: null, best: null }) : p;
+  const a = st(data && data.a), b = st(data && data.b);
   [['a', a], ['b', b]].forEach(([side, p]) => {
     plSetImg(document.getElementById('pl-photo-' + side), p ? '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png' : '', '/photos/placeholder.png');
-    plSetImg(document.getElementById('pl-logo-' + side), p ? '/logos/' + encodeURIComponent(p.team) + '.png' : '');
-    const code = plSet('pl-code-' + side, p ? (p.country || '') : '');
+    plSetImg(document.getElementById('pl-logo-' + side), p ? '/logos/' + photoPart(p.team) + '.png' : '');
+    const code = plSet('pl-code-' + side, p ? (tmCg ? p.team : p.country || '') : '');
     const name = plSet('pl-name-' + side, p ? p.name : '');
+    /* the font has no reversed E: draw it as a mirrored E so it matches the other letters */
+    if (tmCg && p) name.querySelector('span').innerHTML = p.name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/Ǝ/g, '<b style="display:inline-block;font-weight:inherit;transform:scaleX(-1)">E</b>');
+    if (tmCg) { cgFitLine(code, 26, 14); cgFitLine(name, 36, 16); return; }
     lowerThirdFit(code, code.querySelector('span'), 34, 16);
     lowerThirdFit(name, name.querySelector('span'), 34, 16);
   });
   ltFillRows('pl', PL_ROWS, a, b);
+  if (tmCg) cgFitVals('pl', 42);
 }
 /* Shared by the H2H L3 tags: value text, label, and the split bar (higher side yellow, lower black;
    lowerBetter rows invert that). */
@@ -471,8 +552,10 @@ function ltFillRows(prefix, rows, a, b) {
     row.querySelector('.' + prefix + '-rval span').textContent = bv == null ? '-' : r.fmt(bv);
     const lab = row.querySelector('.' + prefix + '-label');
     lab.querySelector('span').textContent = r.label;
-    lowerThirdFit(lab, lab.querySelector('span'), 22, 12);
+    lowerThirdFit(lab, lab.querySelector('span'), tmCg ? (prefix === 'pl' ? 24 : 26) : 22, 12);
     const tot = (av || 0) + (bv || 0);
+    const lo = tmCg && !(av > 0 && bv > 0) ? 0 : 18;   // CG: against a 0 the bar is completely full
+    const flip = tmCg && r.lowerBetter && av > 0 && bv > 0;   // CG: the better (lower) side gets the longer part
     const bar = row.querySelector('.' + prefix + '-bar');
     /* Equal as DISPLAYED (e.g. 25.9% vs 26.1% both read 26%) counts as a tie. */
     const x = av || 0, y = bv || 0, same = r.fmt(x) === r.fmt(y);
@@ -480,12 +563,13 @@ function ltFillRows(prefix, rows, a, b) {
     bar.classList.toggle(prefix + '-a-win', aWins);
     bar.classList.toggle(prefix + '-b-win', bWins);
     bar.classList.toggle(prefix + '-tie', !aWins && !bWins);
-    row.querySelector('.' + prefix + '-fill').style.width = same ? '50%' : (tot > 0 ? Math.max(18, Math.min(82, (av || 0) / tot * 100)) : 50) + '%';
+    row.querySelector('.' + prefix + '-fill').style.width = same ? '50%' : (tot > 0 ? Math.max(lo, Math.min(100 - lo, ((flip ? bv : av) || 0) / tot * 100)) : 50) + '%';
   });
 }
 async function showPlayerH2HL3() {
   const page = document.getElementById('pl-tag'), vid = document.getElementById('pl-bg');
   clearTimeout(ltTimers.playerh2h);
+  if (document.fonts) await Promise.race([document.fonts.load("900 40px 'Refrigerator Deluxe'").catch(() => {}), new Promise(r => setTimeout(r, 1000))]);   // fits need the real font
   const data = await plFetch();
   page.classList.add('lt-on');
   void page.offsetWidth;
@@ -515,8 +599,32 @@ const TM_ROWS = [
   { key: 'avgPlace', label: 'AVG PLACEMENT',  fmt: v => v.toFixed(1), lowerBetter: true },
   { key: 'winRate',  label: 'WIN RATE',       fmt: v => Math.round(v) + '%' },
 ];
+/* Community Gladiators active? Turns on #tm-cg-style. Resolved once per page load; Show waits for it. */
+let tmCg = false;
+const cgReady = fetch('/api/projects', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  tmCg = !!d && d.active === 'community-gladiators';
+  if (tmCg) {
+    document.getElementById('tm-cg-style').media = 'all';
+    ['tm-bg', 'pl-bg'].forEach(id => { document.getElementById(id).src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm'; });
+  }
+}).catch(() => {});
+/* A team with no maps played yet has no stats: show "-" instead of 0.0 */
+function tmNoStats(t) { return t && !t.maps ? Object.assign({}, t, { perMap: null, avgPlace: null, winRate: null, points: null }) : t; }
+/* Community Gladiators: Total Points instead of Win Rate (most teams have no map win, so it was 0% vs 0%) */
+const TM_ROWS_CG = [TM_ROWS[0], TM_ROWS[1], { key: 'points', label: 'TOTAL POINTS', fmt: v => String(Math.round(v)) }];
 async function tmFetch() {
-  try { const r = await fetch('/api/team-h2h', { cache: 'no-store' }); return r.ok ? await r.json() : null; }
+  await cgReady;
+  try {
+    /* CG compares Total Points (placement points + elims, the sheet's own total), which only /api/tally-roster has */
+    const [r, ro] = await Promise.all([fetch('/api/team-h2h', { cache: 'no-store' }),
+      tmCg ? fetch('/api/tally-roster', { cache: 'no-store' }).then(x => x.json()).catch(() => null) : null]);
+    const d = r.ok ? await r.json() : null;
+    if (d && tmCg) [d.a, d.b].forEach(t => {
+      const m = t && ((ro && ro.teams) || []).find(x => x.name === t.name);
+      if (t) t.points = m ? m.totalScore : null;
+    });
+    return d;
+  }
   catch (e) { return null; }
 }
 /* DISPLAY ONLY: LEAP MAIN is written with the reversed E (Ǝ) like the player IGNs. The fonts have no Ǝ glyph,
@@ -525,22 +633,47 @@ function teamNameHtml(n) {
   return String(n == null ? '' : n).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; })
     .replace(/^LEAP MAIN$/i, 'L<span style="display:inline-block;transform:scaleX(-1)">E</span>AP MAIN');
 }
+/* CG name bar: one line when that stays big enough to read, else two lines. */
+function tmFitName(box, sp, name) {
+  const fits = () => sp.scrollWidth <= box.clientWidth - 12 && sp.offsetHeight <= box.clientHeight;
+  const shrink = (max, min) => { let z = max; box.style.fontSize = z + 'px'; while (!fits() && z > min) box.style.fontSize = (--z) + 'px'; };
+  box.style.whiteSpace = 'nowrap'; shrink(40, 29);
+  const w = String(name || '').split(' ');
+  if (fits() || w.length < 2) { if (!fits()) shrink(29, 14); return; }
+  let cut = 1, best = Infinity;   // the split that leaves the two lines closest in length
+  for (let i = 1; i < w.length; i++) { const m = Math.max(w.slice(0, i).join(' ').length, w.slice(i).join(' ').length); if (m < best) { best = m; cut = i; } }
+  sp.innerHTML = teamNameHtml(w.slice(0, cut).join(' ')) + '<br>' + teamNameHtml(w.slice(cut).join(' '));
+  shrink(29, 14);
+}
+/* one line, shrunk until it leaves 6px each side */
+function cgFitLine(box, max, min) {
+  const s = box.querySelector('span'); let z = max; box.style.fontSize = z + 'px';
+  while (s.offsetWidth > box.clientWidth - 12 && z > min) box.style.fontSize = (--z) + 'px';
+}
+/* CG values: "100%" is wider than the slot at full size */
+function cgFitVals(prefix, max) {
+  document.querySelectorAll('.' + prefix + '-lval, .' + prefix + '-rval').forEach(b => { const s = b.querySelector('span'); let z = max;
+    b.style.fontSize = z + 'px'; while (s.scrollWidth > b.clientWidth - 6 && z > 24) b.style.fontSize = (--z) + 'px'; });
+}
 function tmApply(data) {
-  const a = data && data.a, b = data && data.b;
+  const a = tmNoStats(data && data.a), b = tmNoStats(data && data.b);
   [['a', a], ['b', b]].forEach(([side, t]) => {
-    plSetImg(document.getElementById('tm-logo-' + side), t ? '/logos/' + encodeURIComponent(t.name) + '.png' : '');
+    plSetImg(document.getElementById('tm-logo-' + side), t ? '/logos/' + photoPart(t.name) + '.png' : '');
     /* "PH - TEAM NAME": the code stays on one line, the name may wrap to a 2nd row; shrink until it fits the bar. */
     const tag = document.getElementById('tm-tag-' + side), sp = tag.querySelector('span');
     sp.textContent = '';
     if (t) {
-      if (t.country) { const cc = document.createElement('span'); cc.className = 'tm-cc'; cc.textContent = t.country + ' - '; sp.appendChild(cc); }
+      if (t.country && !tmCg) { const cc = document.createElement('span'); cc.className = 'tm-cc'; cc.textContent = t.country + ' - '; sp.appendChild(cc); }
       { const nm = document.createElement('span'); nm.innerHTML = teamNameHtml(t.name); sp.appendChild(nm); }
     }
-    lowerThirdFitMulti(tag, 34, 12);
+    if (tmCg) tmFitName(tag, sp, t && t.name); else lowerThirdFitMulti(tag, 34, 12);
   });
-  ltFillRows('tm', TM_ROWS, a, b);
+  ltFillRows('tm', tmCg ? TM_ROWS_CG : TM_ROWS, a, b);
+  if (tmCg) cgFitVals('tm', 44);
 }
 async function showTeamH2HL3() {
+  /* names are measured to fit, so wait (max 1s) for the real font, which only loads on first use */
+  if (document.fonts) await Promise.race([document.fonts.load("900 40px 'Refrigerator Deluxe'").catch(() => {}), new Promise(r => setTimeout(r, 1000))]);
   const page = document.getElementById('tm-tag'), vid = document.getElementById('tm-bg');
   clearTimeout(ltTimers.teamh2h);
   const data = await tmFetch();

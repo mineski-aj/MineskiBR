@@ -4885,6 +4885,14 @@
     body.proj-cg .ovr-row, body.proj-cg .ovr-row-cell, body.proj-cg .ovr-col .rnk-logo-cell { height: 47px; }
     body.proj-cg .ovr-row-cell { font-size: 36px; }
     body.proj-cg .ovr-col .rnk-logo-img { width: 40px; height: 40px; }
+    body.proj-cg .ovr-row .ovr-rc-chg { left: 2px; width: 42px; font-size: 25px; } /* fits "+12" */
+    /* Map Ranking (CG) with more than 20 squads (Group BR Finals): 15 rows per column, sizes as Overall Ranking */
+    body.proj-cg .mrk-15 .mrk-col-header, body.proj-cg .mrk-15 .mrk-col-header-cell { height: 48px; }
+    body.proj-cg .mrk-15 .mrk-col-header-cell { font-size: 36px; }
+    body.proj-cg .mrk-15 .mrk-col-rows { height: 705px; }
+    body.proj-cg .mrk-15 .mrk-row, body.proj-cg .mrk-15 .mrk-row-cell, body.proj-cg .mrk-15 .rnk-logo-cell { height: 47px; }
+    body.proj-cg .mrk-15 .mrk-row-cell { font-size: 36px; }
+    body.proj-cg .mrk-15 .rnk-logo-img { width: 40px; height: 40px; }
     /* top 25 overall qualify */
     body.proj-cg .ovr-col-rows > .ovr-row.ovr-qual:nth-child(n) { background: linear-gradient(90deg, #ffd23f, #ffe58a); box-shadow: inset 0 -2px 0 rgba(10,26,69,.35); }
     /* grk table */
@@ -12018,9 +12026,10 @@
       container.innerHTML = '';
       items.forEach((q, i) => {
         const row = mrkBuildRow(q, compact);
-        row.style.top = (42 + i * 63) + 'px';
+        const small = mrkPage.classList.contains('mrk-15');
+        row.style.top = (small ? 33 + i * 47 : 42 + i * 63) + 'px';
         container.appendChild(row);
-        ovrFitText(row.querySelector('.mrk-rc-name'), CG_ON() ? 41 : 34.79, 17);
+        ovrFitText(row.querySelector('.mrk-rc-name'), small ? 36 : CG_ON() ? 41 : 34.79, 17);
       });
       rnkAnimateRows(container);
     }
@@ -12034,13 +12043,16 @@
 
     function mrkRenderTeams(teams) {
       const compact = mrkIsCompactStage();
+      const small = CG_ON() && teams.length > 20; /* Gladiators finals: 25 squads */
+      const size = small ? 15 : 10;
+      mrkPage.classList.toggle('mrk-15', small);
       const mrkSolo = teams.length <= 10;
       document.getElementById('mrk-col-left').classList.toggle('rnk-col-solo', mrkSolo);
       document.getElementById('mrk-col-right').classList.toggle('rnk-col-right-hidden', mrkSolo);
       mrkFillHeader(document.querySelector('#mrk-col-left .mrk-col-header'), compact);
       mrkFillHeader(document.querySelector('#mrk-col-right .mrk-col-header'), compact);
-      mrkFillColumn(document.querySelector('#mrk-col-left .mrk-col-rows'), teams.slice(0, 10), compact);
-      mrkFillColumn(document.querySelector('#mrk-col-right .mrk-col-rows'), teams.slice(10, 20), compact);
+      mrkFillColumn(document.querySelector('#mrk-col-left .mrk-col-rows'), teams.slice(0, size), compact);
+      mrkFillColumn(document.querySelector('#mrk-col-right .mrk-col-rows'), teams.slice(size, size * 2), compact);
     }
     const mrkLivePoll = rnkMakeLivePoll(mrkFetchScoreboard, mrkRenderTeams, 'mapranking');
 

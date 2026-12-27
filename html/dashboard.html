@@ -1367,6 +1367,10 @@
   fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     if (!d || d.active !== 'community-gladiators') return;
     hideTableTeams = true; cgProjectActive = true;
+    Object.assign(PL_DEFAULTS, PL_CG_DEFAULTS); PL_ELEMENTS.push({ group: 'PL Strip', id: '#pl-strip', name: 'Navy top line' });
+    KE_ELEMENTS.length = 0; [].push.apply(KE_ELEMENTS, CGK_ELEMENTS);   /* Kill Events: Gladiator popup instead of the old one */
+    Object.keys(KE_DEFAULTS).forEach(function (k) { delete KE_DEFAULTS[k]; }); Object.assign(KE_DEFAULTS, CGK_DEFAULTS);
+    Object.assign(TM_DEFAULTS, TM_CG_DEFAULTS); TM_CG_ELEMENTS.forEach(function (e) { TM_ELEMENTS.push(e); });
     var itzBtn = document.querySelector('.tab-btn[data-page="inthezone"]');
     if (itzBtn) {
       if (itzBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
@@ -2153,6 +2157,25 @@
   // overlay page now; see CLAUDE.md's "Dashboard architecture" section.
   var dashboardSSE = createOverlaySSE();
 
+  /* Player H2H pair changed elsewhere (Dynamic tab, another dashboard): keep the Control tab's dropdowns in step. */
+  dashboardSSE.addEventListener('player_h2h', function (e) {
+    try { if (JSON.parse(e.data).action !== 'refresh') return; } catch (err) { return; }
+    document.querySelectorAll('.playerh2h-picker').forEach(function (w) { if (w._sync) w._sync(); });
+  });
+  /* MP 1v1 player card: status line in the Ingame controls */
+  function pov1v1Now(d) {
+    var n = document.getElementById('pov1v1-now');
+    if (n) n.textContent = !d.enabled ? 'Works in MP 1v1 mode only.'
+      : (d.shown ? '● On air: ' : '○ Hidden, ready: ') + (d.name || 'no player picked') + ' · ' + d.label + (d.mode ? ' · ' + d.mode : '') + (d.name && !d.photo ? ' · no photo' : '');
+  }
+  dashboardSSE.addEventListener('ingame_event', function (e) {
+    try { var d = JSON.parse(e.data); if (d.action === 'pov1v1') pov1v1Now(d); } catch (err) {}
+  });
+  /* Team H2H pair changed elsewhere (Dynamic tab, another dashboard): keep the Control tab's dropdowns in step. */
+  dashboardSSE.addEventListener('team_h2h', function (e) {
+    try { if (JSON.parse(e.data).action !== 'refresh') return; } catch (err) { return; }
+    document.querySelectorAll('.teamh2h-picker').forEach(function (w) { if (w._sync) w._sync(); });
+  });
   dashboardSSE.addEventListener('match', function (e) { try { applyCasterState(JSON.parse(e.data)); } catch (err) {} });
   fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(applyCasterState).catch(function () {});
 
@@ -2452,6 +2475,7 @@
       id: 'ingame_scoreboard',
       name: 'Ingame',
       file: 'ingame.html',
+      pov1v1: true,   /* MP 1v1 player card: links + what is on it now (see buildControlBody) */
       checkToggles: [
         { name: 'Scoreboard', key: 'scoreboard' },
       ],
@@ -3255,6 +3279,32 @@
       });
     }
 
+    /* MP 1v1 player card (routes/pov1v1.js): every button is also a copyable link for Bitfocus. */
+    if (ov.pov1v1 && cgProjectActive) {
+      body.appendChild(el('div', 'divider'));
+      body.appendChild(el('div', 'features-label', 'MP 1v1 Player Card'));
+      var povNow = el('div', 'feature-name', '—');
+      povNow.id = 'pov1v1-now';
+      povNow.style.cssText = 'padding:2px 0 8px;opacity:.85';
+      body.appendChild(povNow);
+      [['Switch player', 'switch'], ['Swap sides', 'swap_sides'], ['Player 1', 'player1'], ['Player 2', 'player2'], ['Show card', 'show'], ['Hide card', 'hide']].forEach(function (p) {
+        var fr = el('div', 'feature-row'), btns = el('div', 'feature-btns'), path = '/overlay/pov1v1/' + p[1];
+        fr.appendChild(el('div', 'feature-name', p[0]));
+        var go = el('button', 'btn btn-action', '▶ Run');
+        go.addEventListener('click', function () {
+          fetch(path, { cache: 'no-store' }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Restart the server to turn on the 1v1 links.' }; }); })
+            .then(function (d) { if (!d.ok) povNow.textContent = '⚠ ' + d.error; }).catch(function () { povNow.textContent = '⚠ Server not reachable'; });
+        });
+        var cb = el('button', 'btn btn-copy');
+        cb.title = 'Copy ' + p[0] + ' route';
+        cb.innerHTML = '<span class="copy-icon">⧉</span>';
+        cb.addEventListener('click', function () { copyRoute(path, p[0] + ' route', cb); });
+        btns.appendChild(go); btns.appendChild(cb); fr.appendChild(btns); body.appendChild(fr);
+      });
+      fetch('/overlay/pov1v1/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(pov1v1Now)
+        .catch(function () { povNow.textContent = '⚠ Restart the server to turn on the 1v1 links.'; });
+    }
+
     /* MVP Scene's player picker — the caster chooses who's MVP from the
        CURRENT live game's seat list (same /api/gamedata-proxy feed Hero
        Lineup/Final Team already read) instead of a separate MVP-designated
@@ -3321,14 +3371,33 @@
        server-side (/overlay/elims_map/selection); changing it also makes
        the server push a 'refresh' so a scene already on screen re-ranks
        and re-flips on its own. */
-    /* Player H2H — two player pickers (Grand Finals squads, grouped by team,
-       from /api/player-h2h/players). Changing either one saves the pair and
+    /* Headings of the head to head pickers (Community Gladiators), same as the Dynamic tab: every group plus each
+       finals tab ("Group BR Finals" -> "BR Finals"). live = the stat sheet tab being played; it comes first. */
+    function h2hSections(teams, live) {
+      var out = [], add = function (tab, label, list) {
+        var on = !!live && tab.toLowerCase() === live.toLowerCase();
+        out.push({ live: on, label: label + (on ? ' (current)' : ''), teams: list.sort(function (x, y) { return x.name.localeCompare(y.name); }) });
+      };
+      var uniq = function (a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); };
+      uniq(teams.map(function (t) { return t.group || ''; })).sort(function (x, y) { return (!x) - (!y) || x.localeCompare(y); }).forEach(function (g) {
+        add(g ? 'Group ' + g : '', g ? 'Group ' + g : 'Other', teams.filter(function (t) { return (t.group || '') === g; }));
+      });
+      uniq([].concat.apply([], teams.map(function (t) { return t.appearances || []; }))).forEach(function (n) {
+        if (!/^Group [A-Z]$/i.test(n)) add(n, n.replace(/^Group /i, ''), teams.filter(function (t) { return (t.appearances || []).indexOf(n) !== -1; }));
+      });
+      return out.sort(function (x, y) { return y.live - x.live; });
+    }
+
+    /* Player H2H — two player pickers. Community Gladiators: every team on the
+       stat sheet, the group / finals being played first. Other projects: Grand
+       Finals squads, grouped by team, from /api/player-h2h/players. Changing either one saves the pair and
        pushes a 'refresh' so a live scene swaps. */
     function buildH2HSelect() {
-      var wrap = el('div', 'mvp-select-row');
-      wrap.style.flexWrap = 'wrap';
+      var wrap = el('div', 'mvp-select-row playerh2h-picker');
+      wrap.style.cssText = 'display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 8px';
       var selA = document.createElement('select'), selB = document.createElement('select');
       selA.className = selB.className = 'edit-ctrl-input';
+      selA.style.cssText = selB.style.cssText = 'width:100%;min-width:0;text-align:left';
       wrap.appendChild(el('span', 'edit-ctrl-label', 'Player A'));
       wrap.appendChild(selA);
       wrap.appendChild(el('span', 'edit-ctrl-label', 'Player B'));
@@ -3342,18 +3411,37 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ a: pair(selA.value), b: pair(selB.value) }),
+        }).then(function () {
+          var pf = document.getElementById('preview-iframe');   /* the preview ignores live events */
+          try { if (pf && pf.contentWindow.refreshPlayerH2HL3) pf.contentWindow.refreshPlayerH2HL3(); } catch (e) {}
         }).catch(function () {});
       }
 
       Promise.all([
         fetch('/api/player-h2h/players', { cache: 'no-store' }).then(function (r) { return r.json(); }),
         fetch('/overlay/player_h2h/selection', { cache: 'no-store' }).then(function (r) { return r.json(); }),
+        cgProjectActive ? fetch('/api/tally-roster', { cache: 'no-store' }).then(function (r) { return r.json(); }) : null,
+        cgProjectActive ? fetch('/api/team-h2h/teams', { cache: 'no-store' }).then(function (r) { return r.json(); }) : null,
       ]).then(function (res) {
         var teams = res[0].teams || [], sel = res[1] || {};
+        if (res[2] && res[2].teams && res[2].teams.length) {
+          /* each team once, under the first heading it belongs to */
+          var done = {}; teams = [];
+          h2hSections(res[2].teams, (res[3] && res[3].tab) || '').forEach(function (sec) {
+            sec.teams.forEach(function (t) {
+              if (done[t.name]) return;
+              done[t.name] = 1;
+              teams.push({ team: t.name, label: sec.label + ' · ' + t.name, players: t.players.map(function (p) { return p.name; }) });
+            });
+          });
+        }
         [selA, selB].forEach(function (s) {
+          var none = document.createElement('option');
+          none.value = ''; none.textContent = '— pick a player —';
+          s.appendChild(none);
           teams.forEach(function (t) {
             var g = document.createElement('optgroup');
-            g.label = t.team;
+            g.label = t.label || t.team;
             t.players.forEach(function (p) {
               var o = document.createElement('option');
               o.value = t.team + '||' + p; o.textContent = p;
@@ -3362,12 +3450,13 @@
             s.appendChild(g);
           });
         });
-        var first = teams[0] && teams[0].players[0] ? teams[0].team + '||' + teams[0].players[0] : '';
-        var second = teams[1] && teams[1].players[0] ? teams[1].team + '||' + teams[1].players[0] : first;
-        selA.value = val(sel.a) || first;
-        selB.value = val(sel.b) || second;
-        if (!selA.value) selA.value = first;
-        if (!selB.value) selB.value = second;
+        /* A saved player who isn't on the sheet shows as "pick a player", never as someone who isn't really on air. */
+        var apply = function (p) {
+          selA.value = val(p.a); selB.value = val(p.b);
+          [selA, selB].forEach(function (s) { if (s.selectedIndex < 0) s.value = ''; });
+        };
+        apply(sel);
+        wrap._sync = function () { fetch('/overlay/player_h2h/selection', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(apply).catch(function () {}); };
       }).catch(function () {});
 
       selA.addEventListener('change', save);
@@ -3375,49 +3464,79 @@
       return wrap;
     }
 
-    /* Team H2H — two team pickers, limited to the squads on the CHOSEN tally
-       page (/api/team-h2h/teams). Changing either saves the pair and pushes
-       a 'refresh' so a live scene swaps. */
+    /* Team H2H — two team pickers. Community Gladiators: every team on the stat
+       sheet, grouped by group and finals (the one being played comes first). Other
+       projects: only the squads on the CHOSEN tally page (/api/team-h2h/teams).
+       Changing either saves the pair and pushes a 'refresh' so a live scene swaps. */
     function buildTeamH2HSelect() {
-      var wrap = el('div', 'mvp-select-row');
-      wrap.style.flexWrap = 'wrap';
+      var wrap = el('div', 'mvp-select-row teamh2h-picker');
+      wrap.style.cssText = 'display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 8px';
       var selA = document.createElement('select'), selB = document.createElement('select');
       selA.className = selB.className = 'edit-ctrl-input';
+      selA.style.cssText = selB.style.cssText = 'width:100%;min-width:0;text-align:left';   /* whole team name readable */
+      var swapBtn = el('button', 'btn', '⇄ Swap teams');
+      swapBtn.style.cssText = 'grid-column:2;background:#1c1f2e;color:#cfd6ea;border:1px solid #3a4060';
+      swapBtn.title = 'Swap the left and right team';
       wrap.appendChild(el('span', 'edit-ctrl-label', 'Team A'));
       wrap.appendChild(selA);
       wrap.appendChild(el('span', 'edit-ctrl-label', 'Team B'));
       wrap.appendChild(selB);
+      wrap.appendChild(swapBtn);
+      var prev = { a: '', b: '' };
 
       function save() {
+        prev = { a: selA.value, b: selB.value };
         if (!selA.value || !selB.value) return;
         fetch('/overlay/team_h2h/selection', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ a: selA.value, b: selB.value }),
+        }).then(function () {
+          /* The preview iframe ignores live events, so refresh it by hand (no-op unless the L3 is showing there). */
+          var pf = document.getElementById('preview-iframe');
+          try { if (pf && pf.contentWindow.refreshTeamH2HL3) pf.contentWindow.refreshTeamH2HL3(); } catch (e) {}
         }).catch(function () {});
       }
+      function addOpt(parent, value, text) {
+        var o = document.createElement('option');
+        o.value = value; o.textContent = text;
+        parent.appendChild(o);
+      }
+      function getJson(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }); }
 
       Promise.all([
-        fetch('/api/team-h2h/teams', { cache: 'no-store' }).then(function (r) { return r.json(); }),
-        fetch('/overlay/team_h2h/selection', { cache: 'no-store' }).then(function (r) { return r.json(); }),
+        getJson('/api/team-h2h/teams'),
+        getJson('/overlay/team_h2h/selection'),
+        cgProjectActive ? getJson('/api/tally-roster') : null,
       ]).then(function (res) {
         var teams = res[0].teams || [], sel = res[1] || {};
+        var all = (res[2] && res[2].teams) || [];
+        if (all.length) teams = all;
         var names = teams.map(function (t) { return t.name; });
         [selA, selB].forEach(function (s) {
-          teams.forEach(function (t) {
-            var o = document.createElement('option');
-            o.value = t.name; o.textContent = t.name;
-            s.appendChild(o);
+          addOpt(s, '', '— pick a team —');
+          if (!all.length) { teams.forEach(function (t) { addOpt(s, t.name, t.name); }); return; }
+          h2hSections(all, res[0].tab || '').forEach(function (g) {
+            var og = document.createElement('optgroup');
+            og.label = g.label;
+            g.teams.forEach(function (t) { addOpt(og, t.name, t.name); });
+            s.appendChild(og);
           });
         });
-        /* A saved pick from a different tally page isn't in the list — fall
-           back to the first two teams of the chosen page. */
-        selA.value = names.indexOf(sel.a) !== -1 ? sel.a : (names[0] || '');
-        selB.value = names.indexOf(sel.b) !== -1 ? sel.b : (names[1] || names[0] || '');
+        /* A saved pick that isn't in the list shows as "pick a team", never as a team that isn't really on air. */
+        var apply = function (p) {
+          selA.value = names.indexOf(p.a) !== -1 ? p.a : '';
+          selB.value = names.indexOf(p.b) !== -1 ? p.b : '';
+          prev = { a: selA.value, b: selB.value };
+        };
+        apply(sel);
+        wrap._sync = function () { getJson('/overlay/team_h2h/selection').then(apply).catch(function () {}); };
       }).catch(function () {});
 
-      selA.addEventListener('change', save);
-      selB.addEventListener('change', save);
+      /* Picking the team that is already on the other side swaps the two. */
+      selA.addEventListener('change', function () { if (selA.value && selA.value === selB.value) selB.value = prev.a; save(); });
+      selB.addEventListener('change', function () { if (selB.value && selB.value === selA.value) selA.value = prev.b; save(); });
+      swapBtn.addEventListener('click', function () { var a = selA.value; selA.value = selB.value; selB.value = a; save(); });
       return wrap;
     }
 
@@ -3673,7 +3792,7 @@
         tb.addEventListener('click', (function (f) { return function () { toggleFeature(f); }; })(ft.feature));
         toggleBtns[ft.feature] = tb;
         applyToggleBtn(ft.feature, featureStates[ft.feature] !== false);
-        if (ft.v2Feature) {
+        if (ft.v2Feature && !cgProjectActive) {   /* Gladiators has one design, no V2 */
           /* Enabled + V2 side by side. V2 defaults OFF, so "on" means an explicit true (never !== false). */
           var brow = el('div', 'feature-btns');
           brow.appendChild(tb);
@@ -3691,9 +3810,11 @@
         } else fr.appendChild(tb);
         if (ft.tests) {
           var tr = el('div', 'feature-btns');
-          ft.tests.forEach(function (t) {
-            var b = el('button', 'btn btn-preview-live', t.label);
+          var tests = cgProjectActive && ft.feature === 'killevents' ? [{ label: '◈ Preview RISING (3-4)', tier: 0.5 }, { label: '▶ On air RISING (3-4)', tier: 0.5, live: true }].concat(ft.tests) : ft.tests;
+          tests.forEach(function (t) {
+            var b = el('button', 'btn btn-preview-live', cgProjectActive ? t.label.replace('MERCENARY!', 'RAGING (5-9)').replace('ULTIMATE', 'SUPREME (10+)') : t.label);
             b.addEventListener('click', function () {
+              if (t.live && t.tier === 0.5) { fetch('/overlay/ingame_event/rising/test', { cache: 'no-store' }).then(function (r) { if (r.status === 404) window.alert('On air RISING needs a server restart first.'); }).catch(function () {}); return; }
               if (t.live) { fetch('/overlay/ingame_event/kill/test?tier=' + t.tier, { cache: 'no-store' }).catch(function () {}); return; }
               var iw = previewIframe && previewIframe.contentWindow;
               if (iw && typeof iw.keTest === 'function') iw.keTest(t.tier, null, ft.v2Feature ? featureStates[ft.v2Feature] === true : undefined);
@@ -3703,6 +3824,7 @@
           fr.appendChild(tr);
         }
         body.appendChild(fr);
+        if (cgProjectActive && ft.feature === 'killevents') body.appendChild(buildFirstBloodRow());
       });
     }
 
@@ -3718,6 +3840,42 @@
       body.appendChild(ph);
     }
 
+  }
+
+  /* Gladiators FIRST BLOOD: plays by itself from the sheet's first kill of the map; the picker is for choosing the player by hand. */
+  function buildFirstBloodRow() {
+    var row = el('div', 'feature-row'), btns = el('div', 'feature-btns'), sel = document.createElement('select');
+    row.appendChild(el('div', 'feature-name', 'First Blood (automatic, or pick a player)'));
+    sel.style.cssText = 'max-width:230px;padding:6px 8px;background:#1b1b1f;color:#eee;border:1px solid #3a3a42;border-radius:6px;font-size:12px;';
+    function load() {
+      fetch('/api/map-mvp-players', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var keep = sel.value;
+        sel.innerHTML = '';
+        sel.appendChild(new Option('Pick a player', ''));
+        if (!d.mp) (d.teams || []).forEach(function (t) {
+          var g = document.createElement('optgroup'); g.label = t.name;
+          t.players.forEach(function (p) { g.appendChild(new Option(p.name, JSON.stringify([t.name, p.name]))); });
+          sel.appendChild(g);
+        });
+        sel.value = keep; if (sel.selectedIndex < 0) sel.value = '';
+      }).catch(function () {});
+    }
+    load(); sel.addEventListener('focus', load);
+    var pv = el('button', 'btn btn-preview-live', '◈ Preview FIRST BLOOD'), air = el('button', 'btn btn-preview-live', '▶ On air FIRST BLOOD');
+    pv.addEventListener('click', function () {
+      var iw = previewIframe && previewIframe.contentWindow, p = sel.value ? JSON.parse(sel.value) : null;
+      if (iw && typeof iw.keTest === 'function') iw.keTest(3, p && { team: p[0], name: p[1] });
+    });
+    air.addEventListener('click', function () {
+      if (!sel.value) { window.alert('Pick the First Blood player first.'); return; }
+      var p = JSON.parse(sel.value);
+      fetch('/overlay/ingame_event/firstblood?team=' + encodeURIComponent(p[0]) + '&name=' + encodeURIComponent(p[1]), { cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) window.alert('On air FIRST BLOOD needs a server restart first.');
+        else if (!r.ok) window.alert('That player is not on the live sheet.');
+      }).catch(function () { window.alert('The server did not answer.'); });
+    });
+    btns.appendChild(sel); btns.appendChild(pv); btns.appendChild(air); row.appendChild(btns);
+    return row;
   }
 
   var ovItems = {}; // ov.id -> sidebar row element (built once; project filtering only toggles a class)
@@ -4307,6 +4465,8 @@
     '#cg-mp-t2-flag':  { left: 1157, top: 18,  width: 29,  height: 15 },
     '#cg-mp-t1-mini':  { left: 782,  top: 10,  width: 33,  height: 32 },
     '#cg-mp-t2-mini':  { left: 1107, top: 10,  width: 33,  height: 32 },
+    '#cg-mp-tag':      { left: 556,  top: 968, width: 808, height: 102 },
+    '#cg-pov':         { left: 1411, top: 676, width: 488, height: 118 },
     '#cg-br-mapbox':   { left: 11,   top: 881, width: 325, height: 46 },
   };
   var ARROW_MAP = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
@@ -4325,6 +4485,8 @@
     { group: 'CG 5v5 Team 2 Flag',  id: '#cg-mp-t2-flag',  name: '5v5 · Team 2 flag' },
     { group: 'CG 5v5 Team 1 Mini',  id: '#cg-mp-t1-mini',  name: '5v5 · Team 1 small logo' },
     { group: 'CG 5v5 Team 2 Mini',  id: '#cg-mp-t2-mini',  name: '5v5 · Team 2 small logo' },
+    { group: 'CG MP Event Tag',     id: '#cg-mp-tag',      name: 'MP · Event tag (bottom center)' },
+    { group: 'CG 1v1 Player Card',  id: '#cg-pov',         name: 'MP 1v1 · Player card' },
     { group: 'CG BR Map Box',       id: '#cg-br-mapbox',   name: 'BR · Map title bar' },
   ];
 
@@ -5506,6 +5668,36 @@
     '#ke-flash': { left: 540, top: 760, width: 838, height: 300 },
     '#ke-sparks': { left: 1010, top: 876 },
   };
+  /* Kill Events, Community Gladiators popup (cgk-*, js/overlay-killevents-cg.js) — replaces KE_* while that project is active. */
+  var CGK_DEFAULTS = {
+    '#cgk-box': { left: 612, top: 862, width: 886, height: 208 },
+    '#cgk-line': { left: 612, top: 856, width: 886, height: 8 },
+    '#cgk-emblem': { left: 640, top: 850, width: 220, height: 201 },
+    '#cgk-photo': { left: 574, top: 762, width: 308, height: 308 },
+    '#cgk-title': { left: 880, top: 864, width: 618, height: 104, fontSize: 84 },
+    '#cgk-name': { left: 880, top: 968, width: 448, height: 58, fontSize: 50 },
+    '#cgk-logo': { left: 880, top: 1026, width: 44, height: 44 },
+    '#cgk-team': { left: 924, top: 1026, width: 404, height: 44, fontSize: 28 },
+    '#cgk-kills': { left: 1328, top: 968, width: 170, height: 102, fontSize: 92 },
+    '#cgk-hero': { left: 935, top: 740, width: 240, height: 240 },
+    '#cgk-flash': { left: 760, top: 770, width: 760, height: 300 },
+    '#cgk-shards': { left: 1190, top: 916 },
+  };
+  var CGK_ELEMENTS = [
+    { group: 'CGK Frost Box', id: '#cgk-box', name: 'Frost Box' },
+    { group: 'CGK Top Line', id: '#cgk-line', name: 'Top Line' },
+    { group: 'CGK Emblem behind photo', id: '#cgk-emblem', name: 'Emblem behind photo' },
+    { group: 'CGK Player Photo', id: '#cgk-photo', name: 'Player Photo' },
+    { group: 'CGK Title', id: '#cgk-title', name: 'Title (RISING / RAGING / SUPREME GLADIATOR / FIRST BLOOD)' },
+    { group: 'CGK Player Name', id: '#cgk-name', name: 'Player Name' },
+    { group: 'CGK Team Logo', id: '#cgk-logo', name: 'Team Logo' },
+    { group: 'CGK Team Name', id: '#cgk-team', name: 'Team Name' },
+    { group: 'CGK Kill Count', id: '#cgk-kills', name: 'Kill Count' },
+    { group: 'CGK Ice Medallion', id: '#cgk-hero', name: 'Ice Medallion (RAGING / SUPREME)' },
+    { group: 'CGK Impact Flash', id: '#cgk-flash', name: 'Impact Flash' },
+    { group: 'CGK Ice Shards Origin', id: '#cgk-shards', name: 'Ice Shards Origin' },
+  ];
+
   /* Kill Events V2 (webm banners) — ke2-* selectors, 1920x1080 canvas. Banner content is 710px wide at x=698 (x0.67 of the first design); the strip is flush with the canvas bottom. */
   var KE2_DEFAULTS = {
     '#ke2-strip': { left: 698, top: 1018, width: 710, height: 62 },
@@ -5811,11 +6003,56 @@
     { group: 'TM Tag B', id: '#tm-tag-b', name: 'Country Code B' },
     { group: 'TM Row 1', id: '#tm-row-1', name: 'Stat Row 1 — Elims / Map' },
     { group: 'TM Row 2', id: '#tm-row-2', name: 'Stat Row 2 — Avg Placement' },
-    { group: 'TM Row 3', id: '#tm-row-3', name: 'Stat Row 3 — Win Rate' },
+    { group: 'TM Row 3', id: '#tm-row-3', name: 'Stat Row 3 — Total Points / Win Rate' },
     { group: 'TM Label', id: '.tm-label', name: 'Stat Label chip (all rows)' },
     { group: 'TM Bar', id: '.tm-bar', name: 'Stat Bar (all rows)' },
     { group: 'TM Left Val', id: '.tm-lval', name: 'Left Value (all rows)' },
     { group: 'TM Right Val', id: '.tm-rval', name: 'Right Value (all rows)' },
+  ];
+
+  /* Community Gladiators look of Player H2H L3 (#tm-cg-style in LowerThirds.html), applied over PL_* when that project is active. */
+  var PL_CG_DEFAULTS = {
+    '#pl-box': { left: 612, top: 846, width: 886, height: 224 },
+    '#pl-strip': { left: 612, top: 846, width: 886, height: 6 },
+    '#pl-title': { left: 875, top: 808, width: 360, height: 44, fontSize: 35 },
+    '#pl-photo-a': { left: 587, top: 750, width: 320, height: 320 },
+    '#pl-photo-b': { left: 1203, top: 750, width: 320, height: 320 },
+    '#pl-plate-a': { left: 622, top: 980, width: 250, height: 36 },
+    '#pl-plate-b': { left: 1238, top: 980, width: 250, height: 36 },
+    '#pl-logo-a': { left: 622, top: 968, width: 48, height: 48 },
+    '#pl-logo-b': { left: 1440, top: 968, width: 48, height: 48 },
+    '#pl-code-a': { left: 670, top: 980, width: 202, height: 36, fontSize: 26 },
+    '#pl-code-b': { left: 1238, top: 980, width: 202, height: 36, fontSize: 26 },
+    '#pl-name-a': { left: 622, top: 1016, width: 250, height: 46, fontSize: 36 },
+    '#pl-name-b': { left: 1238, top: 1016, width: 250, height: 46, fontSize: 36 },
+    '#pl-row-1': { left: 882, top: 860, width: 346, height: 62 },
+    '#pl-row-2': { left: 882, top: 930, width: 346, height: 62 },
+    '#pl-row-3': { left: 882, top: 1000, width: 346, height: 62 },
+    '.pl-label': { left: 76, top: 4, width: 194, height: 28, fontSize: 24 },
+    '.pl-bar': { left: 84, top: 35, width: 178, height: 18 },
+    '.pl-lval': { left: 1, top: 0, width: 82, height: 62, fontSize: 42 },
+    '.pl-rval': { left: 263, top: 0, width: 82, height: 62, fontSize: 42 },
+  };
+
+  /* Community Gladiators look of the same L3 (#tm-cg-style in LowerThirds.html): applied over TM_* when that project is active. */
+  var TM_CG_DEFAULTS = {
+    '#tm-box': { left: 612, top: 846, width: 886, height: 224 },
+    '#tm-strip': { left: 612, top: 846, width: 886, height: 6 },
+    '#tm-title': { left: 875, top: 808, width: 360, height: 44, fontSize: 37 },
+    '#tm-logo-a': { left: 668, top: 860, width: 138, height: 138 },
+    '#tm-logo-b': { left: 1304, top: 860, width: 138, height: 138 },
+    '#tm-tag-a': { left: 622, top: 1004, width: 230, height: 58, fontSize: 40 },
+    '#tm-tag-b': { left: 1258, top: 1004, width: 230, height: 58, fontSize: 40 },
+    '#tm-row-1': { left: 862, top: 860, width: 386, height: 62 },
+    '#tm-row-2': { left: 862, top: 930, width: 386, height: 62 },
+    '#tm-row-3': { left: 862, top: 1000, width: 386, height: 62 },
+    '.tm-label': { left: 92, top: 4, width: 202, height: 28, fontSize: 26 },
+    '.tm-bar': { left: 96, top: 35, width: 194, height: 18 },
+    '.tm-lval': { left: 2, top: 0, width: 92, height: 62, fontSize: 44 },
+    '.tm-rval': { left: 292, top: 0, width: 92, height: 62, fontSize: 44 },
+  };
+  var TM_CG_ELEMENTS = [
+    { group: 'TM Strip', id: '#tm-strip', name: 'Navy top line' },
   ];
 
   /* ── Player H2H (Fullscreen.html) — 2 players compared: photos, logos, names, stat rows (hh-* selectors). ── */

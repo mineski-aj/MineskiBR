@@ -5,185 +5,112 @@
 <script src="js/cache-bust.js"></script>
 <title>Dynamic Content</title>
 <style>
+  :root {
+    --bg: #0d0d12; --card: #14141c; --field: #1b1b25; --line: #272734; --line-2: #363648;
+    --text: #e6e6ee; --muted: #9a9aad; --blue: #3b63d6; --blue-2: #4c74ea; --focus: #6f92ff;
+    --green: #35d49a; --amber: #e8b44a; --red: #ff6b78;
+  }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
-  body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: #0d0d12;
-    color: #d0d0d8;
-    display: flex;
-    flex-direction: column;
-    padding: 20px 24px;
-    gap: 16px;
-    overflow-y: auto;
-  }
+  html { color-scheme: dark; background: var(--bg); }
+  body { font: 14px/1.5 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px 24px 32px; overflow-y: auto;
+         scrollbar-color: #3a3a4c transparent; }
+  .page-title { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 16px; }
 
-  /* ── Header ── */
-  .page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 14px;
-    border-bottom: 1px solid #222232;
-    flex-shrink: 0;
-  }
-  .page-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  /* ── Per-panel save controls ── */
-  .panel-save-status {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #333;
-    transition: color 0.3s;
-  }
-  .panel-save-status.saving { color: #5577cc; }
-  .panel-save-status.saved  { color: #00cc88; }
-  .panel-save-status.error  { color: #ff4455; }
-  .panel-save-status.dirty  { color: #ddaa33; }
+  /* ── Layout: rows of cards. A card that is switched off (style="display:none") leaves its space to the one beside it. ── */
+  .row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+  .row > .panel, .row > .stack { flex: 1 1 560px; min-width: 0; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .stack > .panel:last-child { flex: 1; }
+  .row > .panel.short { align-self: flex-start; }
 
-  .panel-save-btn {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #ddd;
-    background: #2a2a3e;
-    border: 1px solid #3a3a52;
-    border-radius: 5px;
-    padding: 4px 10px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .panel-save-btn:hover { background: #34344a; }
-  .panel-save-btn:disabled { opacity: 0.4; cursor: default; }
+  /* ── Card ── */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .panel-header { display: flex; align-items: flex-start; gap: 8px; }
+  .panel-heading { flex: 1; min-width: 0; }
+  .panel-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: #fff; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .panel-label-sub { display: block; font-size: 12px; color: var(--muted); }
+  .mvp-mode { font-size: 11px; font-weight: 600; line-height: 1.5; color: var(--green); border: 1px solid #24523f; border-radius: 4px; padding: 0 7px; }
 
-  /* ── Panel row (PH only — EN/Universal removed) ── */
-  .split-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    flex-shrink: 0;
-  }
+  /* ── Save state: only shown when there is something to say (the script adds one of these four classes) ── */
+  .panel-save-status { display: none; align-self: center; margin-right: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .panel-save-status.saving { display: inline; color: var(--focus); }
+  .panel-save-status.saved  { display: inline; color: var(--green); }
+  .panel-save-status.error  { display: inline; color: var(--red); }
+  .panel-save-status.dirty  { display: inline; color: var(--amber); }
 
-  /* ── Panel card ── */
-  .panel {
-    background: #13131c;
-    border: 1px solid #1e1e2c;
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .panel-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #1a1a28;
-  }
-  .panel-badge {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 4px;
-  }
-  .badge-ph { background: #1a2a4a; color: #4a8fff; border: 1px solid #2a3a6a; }
-  .panel-label-sub {
-    font-size: 11px;
-    color: #444;
-    letter-spacing: 0.04em;
-  }
+  /* ── Buttons (the Show / On air buttons are styled by id: the script rewrites their class) ── */
+  .panel-save-btn { font: inherit; font-size: 13px; font-weight: 600; line-height: 18px; min-width: 72px; padding: 6px 14px; color: var(--text); background: transparent; border: 1px solid var(--line-2);
+                    border-radius: 6px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+  .panel-save-btn:hover { background: #22222e; border-color: #4a4a60; }
+  .panel-save-btn.primary { color: #fff; background: var(--blue); border-color: var(--blue); }
+  .panel-save-btn.primary:hover { background: var(--blue-2); border-color: var(--blue-2); }
+  #h2h-air-btn, #p2p-air-btn { color: var(--green); border-color: #24523f; }
+  #h2h-air-btn:hover, #p2p-air-btn:hover { background: #12291f; }
+  #h2h-air-btn.air, #p2p-air-btn.air { color: #06210f; background: var(--green); border-color: var(--green); }
+  .panel-save-btn:disabled, #h2h-air-btn:disabled, #p2p-air-btn:disabled { opacity: .4; cursor: default; }
 
-  /* ── Field group ── */
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .field-label {
-    font-size: 10px;
-    font-weight: 700;
-    color: #555;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid #252535;
-    border-radius: 6px;
-    color: #ddd;
-    padding: 8px 10px;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    font-size: 13px;
-    line-height: 1.5;
-    outline: none;
-    resize: vertical;
-    min-height: 56px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  textarea:focus {
-    border-color: #4455aa;
-    background: rgba(255,255,255,0.07);
-  }
-  textarea::placeholder { color: #333; }
+  /* ── Fields ── */
+  .fields-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  textarea, select, .soc-input { width: 100%; font: inherit; color: var(--text); background-color: var(--field); border: 1px solid var(--line); border-radius: 6px; outline: none; transition: border-color .15s; }
+  textarea { padding: 9px 12px; resize: vertical; min-height: 62px; }
+  #ph-ticker { min-height: 150px; }
+  select, .soc-input { height: 38px; padding: 0 12px; }
+  select { color-scheme: dark; text-overflow: ellipsis; }
+  select option, select optgroup { background: var(--field); color: var(--text); }
+  textarea:hover, select:hover, .soc-input:hover { border-color: var(--line-2); }
+  textarea:focus, select:focus, .soc-input:focus { border-color: var(--focus); }
+  textarea::placeholder, .soc-input::placeholder { color: #6d6d80; }
+  select:disabled, .soc-input:disabled { opacity: .5; }
+  button:focus-visible, input[type=checkbox]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  input[type=checkbox] { accent-color: var(--blue-2); width: 15px; height: 15px; }
 
-  /* ── Map MVP picker ── */
-  .badge-mvp { background: #3a3410; color: #ffe800; border: 1px solid #5a4f10; }
-  select {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid #252535;
-    border-radius: 6px;
-    color: #ddd;
-    padding: 8px 10px;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-  }
-  select:focus { border-color: #4455aa; }
-  select option, select optgroup { background: #13131c; color: #ddd; }
-  .soc-input { width: 100%; box-sizing: border-box; background: #1a1a22; border: 1px solid #2a2a35; border-radius: 6px; color: #fff; font: inherit; font-size: 13px; padding: 10px; }
-  .soc-input:focus { outline: none; border-color: #4a6fd0; }
-  .soc-input:disabled { opacity: .45; }
-  .mvp-mode { font-size: 11px; font-weight: 700; color: #00cc88; background: #0f2a20; border: 1px solid #1c4a38; border-radius: 4px; padding: 3px 9px; }
-  .mvp-row { display: flex; align-items: center; gap: 8px; }
-  .mvp-current { font-size: 12px; color: #888; }
-  .mvp-current b { color: #ffe800; font-weight: 700; }
+  /* ── Notes under a picker ── */
+  .mvp-current, .chm-note, .h2h-note { font-size: 13px; color: var(--muted); }
+  .mvp-current b, .chm-note b { color: #fff; font-weight: 600; }
 
   /* ── Champion picker ── */
-  .badge-chm { background: #3a2a08; color: #ffb52e; border: 1px solid #6a4a10; }
-  .chm-modes { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chm-modes button { font: inherit; font-size: 12px; font-weight: 600; color: #b8b8c8; background: #1b1b28; border: 1px solid #2c2c40; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
-  .chm-modes button.on { background: #33415f; border-color: #5577cc; color: #fff; }
-  .chm-modes button .live { color: #00cc88; font-size: 11px; margin-left: 6px; }
-  .chm-photos { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chm-photos label { width: 104px; border: 1px solid #252535; border-radius: 8px; padding: 6px; font-size: 11px; color: #bbb; cursor: pointer; text-align: center; }
-  .chm-photos label.off { opacity: .4; }
-  .chm-photos img { display: block; width: 90px; height: 90px; object-fit: contain; background: #24334a; border-radius: 5px; margin-bottom: 5px; }
-  .chm-photos span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
-  .chm-note { font-size: 12px; color: #888; line-height: 1.5; }
-  .chm-note b { color: #ffb52e; }
-  .chm-check { font-size: 12px; color: #bbb; display: flex; align-items: center; gap: 7px; }
+  .chm-modes { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  .chm-modes button { flex: 1 1 auto; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .chm-modes button:hover { color: #fff; }
+  .chm-modes button.on { background: #2a2a3a; color: #fff; }
+  .chm-modes button .live { color: var(--green); font-size: 11px; margin-left: 6px; }
+  .chm-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+  .chm-photos:empty { display: none; }
+  .chm-photos label { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 6px; font-size: 12px; cursor: pointer; text-align: center; }
+  .chm-photos label:hover { border-color: var(--line-2); }
+  .chm-photos label.off { opacity: .45; }
+  .chm-photos img { display: block; width: 100%; height: 92px; object-fit: contain; background: #24334a; border-radius: 5px; margin-bottom: 6px; }
+  .chm-photos span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chm-check { font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+  /* ── Head to head pickers ── */
+  .h2h-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; }
+  .h2h-pick > .panel-save-btn { height: 38px; }
+  .h2h-card { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .h2h-card img { width: 84px; height: 84px; object-fit: contain; background: #24334a; border-radius: 6px; }
+  .h2h-card table { width: 100%; max-width: 520px; margin: 0 auto; border-collapse: collapse; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+  .h2h-card td { padding: 3px 6px; width: 30%; color: var(--muted); }
+  .h2h-card td:nth-child(2) { width: 40%; font-size: 12px; }
+  .h2h-card td.best { color: #fff; font-weight: 700; }
+
+  .h2h-auto { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .h2h-auto-pick { flex: 1 1 300px; }
+  .h2h-auto-row { display: flex; gap: 6px; }
+  .h2h-auto-row select { min-width: 0; }
+  .h2h-auto-row .panel-save-btn { height: 38px; min-width: 40px; padding: 6px 10px; }
+  .h2h-auto > .field:not(.h2h-auto-pick) select { width: 92px; padding: 0 8px; }
+  .h2h-auto-row .h2h-auto-btn { min-width: 58px; }
+  .h2h-auto-btn.on { color: #06210f; background: var(--green); border-color: var(--green); }
+  .h2h-auto-btn.on:hover { background: var(--green); }
 
   /* ── Comment picker ── */
-  .badge-cmt { background: #1a3a2a; color: #3ddc97; border: 1px solid #2a5a40; }
-  .cmt-preview { font-size: 13px; line-height: 1.5; color: #ccc; background: rgba(255,255,255,0.03);
-                 border: 1px solid #1e1e2c; border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; min-height: 40px; }
-  .cmt-preview .cmt-meta { font-size: 11px; color: #888; margin-bottom: 4px; }
-  .cmt-preview .cmt-meta b { color: #3ddc97; }
-  .cmt-platform { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 10px; font-size: 11px;
-                  font-weight: 700; color: #fff; background: #555; }
+  .cmt-preview { font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 46px; }
+  .cmt-preview .cmt-meta { font-size: 12px; margin-bottom: 4px; }
+  .cmt-preview .cmt-meta b { color: #fff; font-weight: 600; }
+  .cmt-platform { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #fff; background: #555; }
   .cmt-platform.facebook  { background: #1f4fa8; }
   .cmt-platform.youtube   { background: #a82219; }
   .cmt-platform.tiktok    { background: #111; border: 1px solid #444; }
@@ -191,32 +118,28 @@
   .cmt-platform.twitch    { background: #6a3fc4; }
   .cmt-platform.x, .cmt-platform.twitter { background: #222; border: 1px solid #444; }
 
-  /* Dropdown popups: force dark scheme + explicit option colours so the list never renders
-     light-on-light in browsers that ignore the select's own styling. */
-  select { color-scheme: dark; }
-  select option, select optgroup { background: #13131c; color: #ddd; }
+  @media (max-width: 620px) { .fields-2 { grid-template-columns: minmax(0, 1fr); } .panel-header { flex-wrap: wrap; } .panel-heading { flex-basis: 100%; } }
 </style>
 </head>
 <body>
 
-<div class="page-header">
-  <span class="page-title">Dynamic Content</span>
-</div>
+<h1 class="page-title">Dynamic Content</h1>
 
-<!-- PH only — EN and Universal panels removed by request -->
-<div class="split-row">
+<div class="row">
 
-  <!-- PH Panel -->
+  <!-- Ticker / headline (PH only: EN and Universal were removed by request) -->
   <div class="panel">
     <div class="panel-header">
-      <span class="panel-badge badge-ph">PH</span>
-      <button id="ph-save-btn" class="panel-save-btn" onclick="savePanel('ph')">Save</button>
+      <div class="panel-heading">
+        <h2 class="panel-title">Ticker and Headline</h2>
+        <span class="panel-label-sub">Filipino content</span>
+      </div>
       <span id="ph-status" class="panel-save-status">—</span>
-      <span class="panel-label-sub">Filipino Content</span>
+      <button id="ph-save-btn" class="panel-save-btn primary" onclick="savePanel('ph')">Save</button>
     </div>
     <div class="field">
       <label class="field-label" for="ph-ticker">Ticker</label>
-      <textarea id="ph-ticker" name="ph_ticker" rows="2" placeholder="Enter PH ticker text…"></textarea>
+      <textarea id="ph-ticker" name="ph_ticker" rows="4" placeholder="Enter PH ticker text…"></textarea>
     </div>
     <div class="field">
       <label class="field-label" for="ph-headline">Headline</label>
@@ -232,48 +155,160 @@
     </div>
   </div>
 
-  <!-- Caster handles — the @ line under each name in the Casters + Headliner scene. Community Gladiators only. -->
-  <div class="panel" id="soc-panel" style="display:none">
-    <div class="panel-header">
-      <span class="panel-badge badge-ph">CASTER SOCIALS</span>
-      <button id="soc-save-btn" class="panel-save-btn" onclick="saveSocials()">Save</button>
-      <span id="soc-status" class="panel-save-status">—</span>
-      <span class="panel-label-sub">Remembered per caster. Leave empty to use @ + the caster's name.</span>
+  <div class="stack">
+    <!-- Caster handles: the @ line under each name in the Casters + Headliner scene. Community Gladiators only. -->
+    <div class="panel" id="soc-panel" style="display:none">
+      <div class="panel-header">
+        <div class="panel-heading">
+          <h2 class="panel-title">Caster Socials</h2>
+          <span class="panel-label-sub">Remembered per caster. Leave empty to use @ + the caster's name.</span>
+        </div>
+        <span id="soc-status" class="panel-save-status">—</span>
+        <button id="soc-save-btn" class="panel-save-btn primary" onclick="saveSocials()">Save</button>
+      </div>
+      <div class="fields-2">
+        <div class="field">
+          <label class="field-label" for="soc-0" id="soc-label-0">Left caster</label>
+          <input type="text" id="soc-0" class="soc-input" maxlength="60" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label class="field-label" for="soc-1" id="soc-label-1">Right caster</label>
+          <input type="text" id="soc-1" class="soc-input" maxlength="60" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
     </div>
-    <div class="field">
-      <label class="field-label" for="soc-0" id="soc-label-0">Left caster</label>
-      <input type="text" id="soc-0" class="soc-input" maxlength="60" autocomplete="off" spellcheck="false">
-    </div>
-    <div class="field">
-      <label class="field-label" for="soc-1" id="soc-label-1">Right caster</label>
-      <input type="text" id="soc-1" class="soc-input" maxlength="60" autocomplete="off" spellcheck="false">
+
+    <!-- Map MVP: who the Map MVP scene (Fullscreen) features -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-heading">
+          <h2 class="panel-title">Map MVP <span class="mvp-mode" id="mvp-mode" style="display:none" title="Follows the Match Board's game mode. Each mode keeps its own pick."></span></h2>
+          <span class="panel-label-sub" id="mvp-map-label">Loading map…</span>
+        </div>
+        <span id="mvp-status" class="panel-save-status">—</span>
+        <button class="panel-save-btn" onclick="clearMvp()">Clear</button>
+        <button id="mvp-apply-btn" class="panel-save-btn primary" onclick="applyMvp()">Apply</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="mvp-select">Player (current map, from the tally sheet)</label>
+        <select id="mvp-select"></select>
+      </div>
+      <div class="mvp-current" id="mvp-current">—</div>
     </div>
   </div>
 
-  <!-- Map MVP Panel — who the Map MVP scene (Fullscreen) features -->
-  <div class="panel">
+</div>
+
+<div class="row">
+
+  <!-- Team Head to Head L3 (LowerThirds.html): the two teams, their stats, and Show/Hide. Community Gladiators only. -->
+  <div class="panel" id="h2h-panel" style="display:none">
     <div class="panel-header">
-      <span class="panel-badge badge-mvp">MAP MVP</span>
-      <span class="mvp-mode" id="mvp-mode" style="display:none" title="Follows the Match Board's game mode. Each mode keeps its own pick."></span>
-      <button id="mvp-apply-btn" class="panel-save-btn" onclick="applyMvp()">Apply</button>
-      <button class="panel-save-btn" onclick="clearMvp()">Clear</button>
-      <span id="mvp-status" class="panel-save-status">—</span>
-      <span class="panel-label-sub" id="mvp-map-label">Loading map…</span>
+      <div class="panel-heading">
+        <h2 class="panel-title">Team Head to Head</h2>
+        <span class="panel-label-sub">Lower third. Stats come from the BR stat sheet.</span>
+      </div>
+      <span id="h2h-status" class="panel-save-status">—</span>
+      <button id="h2h-air-btn" class="panel-save-btn" onclick="toggleH2H()">Show</button>
+      <button id="h2h-apply-btn" class="panel-save-btn primary" onclick="applyH2H()">Apply</button>
     </div>
-    <div class="field">
-      <label class="field-label" for="mvp-select">Player (current map, from the tally sheet)</label>
-      <select id="mvp-select"></select>
+    <div class="h2h-auto">
+      <div class="field h2h-auto-pick">
+        <label class="field-label" for="h2h-auto-sel">Auto matchup, by total points</label>
+        <div class="h2h-auto-row">
+          <button id="h2h-auto-prev" class="panel-save-btn" title="Previous matchup" aria-label="Previous matchup">◀</button>
+          <select id="h2h-auto-sel"></select>
+          <button id="h2h-auto-next" class="panel-save-btn" title="Next matchup" aria-label="Next matchup">▶</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="h2h-auto-top">Auto play</label>
+        <div class="h2h-auto-row">
+          <select id="h2h-auto-top" aria-label="Matchups to play"><option value="3">First 3</option><option value="5">First 5</option><option value="10">First 10</option><option value="99">All</option></select>
+          <select id="h2h-auto-sec" aria-label="Seconds per matchup"><option value="10">10 sec</option><option value="15">15 sec</option><option value="20">20 sec</option><option value="30">30 sec</option></select>
+          <button id="h2h-auto-btn" class="panel-save-btn h2h-auto-btn">Off</button>
+        </div>
+      </div>
     </div>
-    <div class="mvp-current" id="mvp-current">—</div>
+    <div class="h2h-pick">
+      <div class="field">
+        <label class="field-label" for="h2h-a">Left team</label>
+        <select id="h2h-a"></select>
+      </div>
+      <button class="panel-save-btn" onclick="swapH2H()">⇄ Swap</button>
+      <div class="field">
+        <label class="field-label" for="h2h-b">Right team</label>
+        <select id="h2h-b"></select>
+      </div>
+    </div>
+    <div class="h2h-card" id="h2h-card" style="display:none">
+      <img id="h2h-logo-a" alt=""><table id="h2h-table"></table><img id="h2h-logo-b" alt="">
+    </div>
+    <div class="h2h-note" id="h2h-note">—</div>
   </div>
 
-  <!-- Champion Panel — who the Champion scene (Fullscreen) features, one pick per game mode. Community Gladiators only. -->
+  <!-- Player Head to Head L3 (LowerThirds.html): team then player on each side, their stats, and Show/Hide. Community Gladiators only. -->
+  <div class="panel" id="p2p-panel" style="display:none">
+    <div class="panel-header">
+      <div class="panel-heading">
+        <h2 class="panel-title">Player Head to Head</h2>
+        <span class="panel-label-sub">Lower third. Stats come from the BR stat sheet.</span>
+      </div>
+      <span id="p2p-status" class="panel-save-status">—</span>
+      <button id="p2p-air-btn" class="panel-save-btn">Show</button>
+      <button id="p2p-apply-btn" class="panel-save-btn primary">Apply</button>
+    </div>
+    <div class="h2h-auto">
+      <div class="field h2h-auto-pick">
+        <label class="field-label" for="p2p-auto-sel">Auto matchup, by kills</label>
+        <div class="h2h-auto-row">
+          <button id="p2p-auto-prev" class="panel-save-btn" title="Previous matchup" aria-label="Previous matchup">◀</button>
+          <select id="p2p-auto-sel"></select>
+          <button id="p2p-auto-next" class="panel-save-btn" title="Next matchup" aria-label="Next matchup">▶</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="p2p-auto-top">Auto play</label>
+        <div class="h2h-auto-row">
+          <select id="p2p-auto-top" aria-label="Matchups to play"><option value="3">First 3</option><option value="5">First 5</option><option value="10">First 10</option><option value="99">All</option></select>
+          <select id="p2p-auto-sec" aria-label="Seconds per matchup"><option value="10">10 sec</option><option value="15">15 sec</option><option value="20">20 sec</option><option value="30">30 sec</option></select>
+          <button id="p2p-auto-btn" class="panel-save-btn h2h-auto-btn">Off</button>
+        </div>
+      </div>
+    </div>
+    <div class="h2h-pick">
+      <div class="field">
+        <label class="field-label" for="p2p-ta">Left player</label>
+        <select id="p2p-ta" aria-label="Left player's team"></select>
+        <select id="p2p-pa"></select>
+      </div>
+      <button id="p2p-swap" class="panel-save-btn">⇄ Swap</button>
+      <div class="field">
+        <label class="field-label" for="p2p-tb">Right player</label>
+        <select id="p2p-tb" aria-label="Right player's team"></select>
+        <select id="p2p-pb"></select>
+      </div>
+    </div>
+    <div class="h2h-card" id="p2p-card" style="display:none">
+      <img id="p2p-img-a" alt=""><table id="p2p-table"></table><img id="p2p-img-b" alt="">
+    </div>
+    <div class="h2h-note" id="p2p-note">—</div>
+  </div>
+
+</div>
+
+<div class="row">
+
+  <!-- Champion: who the Champion scene (Fullscreen) features, one pick per game mode. Community Gladiators only. -->
   <div class="panel" id="chm-panel" style="display:none">
     <div class="panel-header">
-      <span class="panel-badge badge-chm">CHAMPION</span>
-      <button id="chm-apply-btn" class="panel-save-btn" onclick="applyChampion()">Apply</button>
-      <button class="panel-save-btn" onclick="clearChampion()">Clear</button>
+      <div class="panel-heading">
+        <h2 class="panel-title">Champion</h2>
+        <span class="panel-label-sub">One saved pick for each game mode.</span>
+      </div>
       <span id="chm-status" class="panel-save-status">—</span>
+      <button class="panel-save-btn" onclick="clearChampion()">Clear</button>
+      <button id="chm-apply-btn" class="panel-save-btn primary" onclick="applyChampion()">Apply</button>
     </div>
     <div class="chm-modes" id="chm-modes"></div>
     <div class="field">
@@ -285,14 +320,16 @@
     <div class="chm-note" id="chm-note">—</div>
   </div>
 
-  <!-- Comment Panel — pick from the tally sheet's "Dynamic Comments" tab -->
-  <div class="panel">
+  <!-- Comment: pick from the tally sheet's "Dynamic Comments" tab -->
+  <div class="panel short">
     <div class="panel-header">
-      <span class="panel-badge badge-cmt">COMMENT</span>
-      <button id="cmt-apply-btn" class="panel-save-btn" onclick="applyComment()">Apply</button>
-      <button class="panel-save-btn" onclick="clearComment()">Clear</button>
+      <div class="panel-heading">
+        <h2 class="panel-title">Comment</h2>
+        <span class="panel-label-sub" id="cmt-count">Loading comments…</span>
+      </div>
       <span id="cmt-status" class="panel-save-status">—</span>
-      <span class="panel-label-sub" id="cmt-count">Loading comments…</span>
+      <button class="panel-save-btn" onclick="clearComment()">Clear</button>
+      <button id="cmt-apply-btn" class="panel-save-btn primary" onclick="applyComment()">Apply</button>
     </div>
     <div class="field">
       <label class="field-label" for="cmt-select">Comment (from the tally sheet's Dynamic Comments tab)</label>
@@ -598,6 +635,328 @@
   });
   refreshComments();
   setInterval(refreshComments, 5000);
+
+  /* ── Team Head to Head picker ──
+     Same saved pair as the Control tab (/overlay/team_h2h/selection). Refreshes every 5s without
+     clobbering a choice that is not applied yet. Apply while it is on air swaps the teams live. */
+  const h2hA = document.getElementById('h2h-a'), h2hB = document.getElementById('h2h-b');
+  let h2hSaved = { a: '', b: '' }, h2hPrev = { a: '', b: '' }, h2hTouched = false, h2hOnAir = false, h2hListKey = '', h2hReq = 0, h2hPoints = {}, h2hTeams = [], h2hLive = '', h2hAuto = null;
+  const getJ = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+
+  function setH2HStatus(s, text) {
+    const el = document.getElementById('h2h-status');
+    el.className = 'panel-save-status ' + s; el.textContent = text || '—';
+  }
+  /* Headings of the head to head lists: every group, plus each finals tab ("Group BR Finals" -> "BR Finals").
+     live = the stat sheet tab being played (Match Board stage); its heading comes first. */
+  function h2hSections(teams, live) {
+    const isGroup = n => /^Group [A-Z]$/i.test(n), out = [];
+    [...new Set(teams.map(t => t.group || ''))].sort((x, y) => !x - !y || x.localeCompare(y)).forEach(g =>
+      out.push({ tab: g ? 'Group ' + g : '', label: g ? 'Group ' + g : 'Other', teams: teams.filter(t => (t.group || '') === g) }));
+    [...new Set(teams.flatMap(t => t.appearances || []))].filter(n => !isGroup(n)).forEach(n =>
+      out.push({ tab: n, label: n.replace(/^Group /i, ''), teams: teams.filter(t => (t.appearances || []).includes(n)) }));
+    out.forEach(s => { s.live = !!live && s.tab.toLowerCase() === live.toLowerCase(); if (s.live) s.label += ' (current)'; s.teams.sort((x, y) => x.name.localeCompare(y.name)); });
+    return out.sort((x, y) => y.live - x.live);
+  }
+  /* ── Auto matchups (both head to head panels) ──
+     pairs come from the live ranking of the group / finals being played. Choosing one only fills the pickers (Apply or
+     Show still puts it on air). Auto play: while the lower third is on air, apply the next matchup every N seconds.
+     It runs in this page, always starts Off, and any hand-made pick turns it off.
+     p = { id, pairs(): [{key, label, a, b}], cur(): key, set(pair), apply(): Promise<bool>, refresh(): Promise, onAir() } */
+  const pairKey = (a, b) => JSON.stringify([a, b].sort());
+  function h2hPool(teams, live) { const s = h2hSections(teams, live).find(x => x.live); return s ? s.teams.slice() : teams.slice(); }
+  /* Teams: neighbours in the ranking, #1 vs #2, #2 vs #3 ... Same tie-breaks as the ranking scenes. */
+  function teamPairs(teams, live) {
+    const t = h2hPool(teams, live).filter(x => x.totalScore > 0).sort((x, y) => y.totalScore - x.totalScore || (y.wins || 0) - (x.wins || 0) || y.killPoints - x.killPoints || x.name.localeCompare(y.name));
+    return t.slice(1).map((b, i) => ({ key: pairKey(t[i].name, b.name), a: t[i].name, b: b.name,
+      label: '#' + (i + 1) + ' ' + t[i].name + '  vs  #' + (i + 2) + ' ' + b.name + '  (' + t[i].totalScore + ' - ' + b.totalScore + ' pts)' }));
+  }
+  /* Players: each one meets the next highest killer from another team; nobody appears twice. */
+  function playerPairs(teams, live) {
+    const all = h2hPool(teams, live).flatMap(t => (t.players || []).map(p => ({ team: t.name, name: p.name, kills: p.kills, pts: t.totalScore })))
+      .filter(p => p.kills > 0).sort((x, y) => y.kills - x.kills || y.pts - x.pts || x.name.localeCompare(y.name));
+    all.forEach((p, i) => { p.rank = i + 1; });
+    const left = all.slice(), out = [];
+    while (left.length > 1 && out.length < 20) {
+      const a = left.shift(), j = left.findIndex(p => p.team !== a.team);
+      if (j < 0) break;
+      const b = left.splice(j, 1)[0];
+      out.push({ key: pairKey(a.team + '|' + a.name, b.team + '|' + b.name), a: { team: a.team, name: a.name }, b: { team: b.team, name: b.name },
+        label: '#' + a.rank + ' ' + a.name + '  vs  #' + b.rank + ' ' + b.name + '  (' + a.kills + ' - ' + b.kills + ' kills)' });
+    }
+    return out;
+  }
+  function makeAuto(p) {
+    const $ = x => document.getElementById(p.id + '-auto-' + x), sel = $('sel'), btn = $('btn'), store = 'dyn_auto_' + p.id;
+    let shown = [], shownKey = '', on = false, due = 0, busy = false, last = '';
+    try { const o = JSON.parse(localStorage.getItem(store)) || {}; $('top').value = o.top || '5'; $('sec').value = o.sec || '15'; } catch (e) {}
+    if ($('top').selectedIndex < 0) $('top').value = '5';
+    if ($('sec').selectedIndex < 0) $('sec').value = '15';
+    const restart = () => { due = Date.now() + $('sec').value * 1000; };
+    const playlist = () => p.pairs().slice(0, +$('top').value);
+    const here = list => { let i = list.findIndex(x => x.key === p.cur()); if (i < 0 && last) i = list.findIndex(x => x.key === last); return i; };
+    function sync() {
+      const list = p.pairs(), key = JSON.stringify(list.map(x => x.label));
+      if (key !== shownKey && document.activeElement !== sel) {   /* never rebuild a list somebody is reading */
+        shownKey = key; shown = list; sel.innerHTML = '';
+        sel.appendChild(new Option(list.length ? '— Choose by ranking —' : 'No scores yet', ''));
+        list.forEach((x, i) => sel.appendChild(new Option(x.label, i)));
+      }
+      const i = shown.findIndex(x => x.key === p.cur());
+      if (document.activeElement !== sel) sel.value = i < 0 ? '' : i;
+      sel.disabled = !shown.length; $('prev').disabled = $('next').disabled = !shown.length;
+      btn.disabled = !on && list.length < 2;
+      btn.className = 'panel-save-btn h2h-auto-btn' + (on ? ' on' : '');
+      btn.textContent = on ? (p.onAir() ? 'On · ' + Math.max(0, Math.ceil((due - Date.now()) / 1000)) + 's' : 'On') : 'Off';
+      btn.title = on ? (p.onAir() ? 'Playing. Click to stop on this matchup.' : 'Ready. It starts when you press Show.') : 'Change to the next matchup by itself while on air';
+    }
+    async function use(x) {   /* a matchup from the list: straight to air only when auto play is already running */
+      if (!x || busy) return;
+      last = x.key; p.set(x);
+      if (on && p.onAir()) { busy = true; try { await p.apply(); } finally { busy = false; restart(); } }
+      sync();
+    }
+    function step(d) { const list = p.pairs(), i = here(list); if (list.length) use(list[i < 0 ? 0 : (i + d + list.length) % list.length]); }
+    async function tick() {
+      if (on && !p.onAir()) restart();
+      if (on && !busy && p.onAir() && Date.now() >= due) {
+        busy = true;
+        try {
+          await p.refresh();   /* newest ranking, and still on air? */
+          const list = playlist(), next = list[(here(list) + 1) % list.length];
+          if (on && p.onAir() && next && next.key !== p.cur()) { last = next.key; p.set(next); await p.apply(); }
+        } finally { busy = false; restart(); }
+      }
+      sync();
+    }
+    sel.addEventListener('change', () => { const x = shown[sel.value]; sel.blur(); if (x) use(x); else sync(); });
+    $('prev').addEventListener('click', () => step(-1));
+    $('next').addEventListener('click', () => step(1));
+    ['top', 'sec'].forEach(k => $(k).addEventListener('change', () => { restart(); try { localStorage.setItem(store, JSON.stringify({ top: $('top').value, sec: $('sec').value })); } catch (e) {} }));
+    btn.addEventListener('click', () => {
+      on = !on; restart();
+      if (on && !p.onAir()) { const list = playlist(); if (!list.some(x => x.key === p.cur())) use(list[0]); }   /* start from the top */
+      sync();
+    });
+    setInterval(tick, 1000);
+    return { sync, stop() { on = false; last = ''; sync(); } };
+  }
+
+  function fillH2HLists(teams, live) {
+    const key = JSON.stringify([teams.map(t => [t.name, t.group, t.appearances]), live]);
+    if (key === h2hListKey) return;   /* nothing new: leave an open dropdown alone */
+    h2hListKey = key;
+    const sections = h2hSections(teams, live);
+    [h2hA, h2hB].forEach(sel => {
+      const keep = sel.value;
+      sel.innerHTML = '';
+      sel.appendChild(new Option('— Select a team —', ''));
+      sections.forEach(g => {
+        const og = document.createElement('optgroup');
+        og.label = g.label;
+        g.teams.forEach(t => og.appendChild(new Option(t.name, t.name)));
+        sel.appendChild(og);
+      });
+      sel.value = keep;
+      if (sel.selectedIndex < 0) sel.value = '';
+    });
+  }
+  async function drawH2H() {
+    const a = h2hA.value, b = h2hB.value, both = !!(a && b), req = ++h2hReq;
+    document.getElementById('h2h-apply-btn').disabled = !both;
+    const air = document.getElementById('h2h-air-btn');
+    air.disabled = !both && !h2hOnAir;
+    air.className = 'panel-save-btn' + (h2hOnAir ? ' air' : '');
+    air.textContent = h2hOnAir ? '● On air — Hide' : 'Show';
+    document.getElementById('h2h-note').textContent = !both ? 'Pick both teams first.'
+      : h2hTouched ? (h2hOnAir ? 'Press Apply to swap to these teams on air.' : 'Press Apply to save, or Show to save and put it on air.')
+      : h2hOnAir ? 'These teams are on air now.' : 'Saved. Press Show to put it on air.';
+    const card = document.getElementById('h2h-card');
+    if (!both) { card.style.display = 'none'; return; }
+    try {
+      const d = await getJ('/api/team-h2h?a=' + encodeURIComponent(a) + '&b=' + encodeURIComponent(b));
+      if (req !== h2hReq) return;
+      [d.a, d.b].forEach(t => { if (t) t.points = h2hPoints[t.name]; });
+      const val = (t, k, f) => t && t.maps ? f(t[k]) : '-';
+      const rows = [['Elims / Map', 'perMap', v => v.toFixed(1)], ['Avg Placement', 'avgPlace', v => v.toFixed(1), true], ['Total Points', 'points', v => v == null ? '-' : String(v)], ['Maps played', 'maps', v => String(v), null]];
+      document.getElementById('h2h-table').innerHTML = rows.map(([label, k, f, low]) => {
+        const x = val(d.a, k, f), y = val(d.b, k, f), cmp = low === null || x === y || x === '-' || y === '-' ? 0 : (d.a[k] > d.b[k]) === !low ? 1 : 2;
+        return '<tr><td' + (cmp === 1 ? ' class="best"' : '') + '>' + x + '</td><td>' + label + '</td><td' + (cmp === 2 ? ' class="best"' : '') + '>' + y + '</td></tr>';
+      }).join('');
+      [['a', a], ['b', b]].forEach(([s, n]) => {
+        const im = document.getElementById('h2h-logo-' + s), src = '/logos/' + encodeURIComponent(n.replace(/[<>:"|?*]/g, '')) + '.png';
+        if (im.getAttribute('src') !== src) im.src = src;
+      });
+      card.style.display = '';
+    } catch (e) { if (req === h2hReq) card.style.display = 'none'; }
+  }
+  async function refreshH2H() {
+    try {
+      const p = await getJ('/api/projects');
+      const on = p.active === 'community-gladiators';
+      document.getElementById('h2h-panel').style.display = on ? '' : 'none';
+      if (!on) return;
+      const [roster, tab, sel, chk] = await Promise.all([getJ('/api/tally-roster'), getJ('/api/team-h2h/teams'), getJ('/overlay/team_h2h/selection'), getJ('/overlay/check-overlays')]);
+      h2hTeams = roster.teams || []; h2hLive = tab.tab || '';
+      fillH2HLists(h2hTeams, h2hLive);
+      h2hPoints = Object.fromEntries((roster.teams || []).map(t => [t.name, t.totalScore]));
+      h2hSaved = { a: sel.a || '', b: sel.b || '' };
+      h2hOnAir = !!chk.lowerthird_team_h2h;
+      if (!h2hTouched) {
+        h2hA.value = h2hSaved.a; h2hB.value = h2hSaved.b;
+        [h2hA, h2hB].forEach(s => { if (s.selectedIndex < 0) s.value = ''; });   /* saved team is not on this sheet */
+        h2hPrev = { a: h2hA.value, b: h2hB.value };
+      }
+      drawH2H(); h2hAuto.sync();
+    } catch (e) {}
+  }
+  async function applyH2H() {
+    if (!h2hA.value || !h2hB.value) return false;
+    setH2HStatus('saving', 'Saving…');
+    try {
+      const r = await fetch('/overlay/team_h2h/selection', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: h2hA.value, b: h2hB.value }) });
+      if (!r.ok) throw new Error();
+      h2hTouched = false; setH2HStatus('saved', 'Saved');
+      setTimeout(() => { if (!h2hTouched) setH2HStatus(''); }, 2000);
+      await refreshH2H();
+      return true;
+    } catch (e) { setH2HStatus('error', 'Error'); return false; }
+  }
+  async function toggleH2H() {
+    const btn = document.getElementById('h2h-air-btn'), show = !h2hOnAir;
+    btn.disabled = true;
+    try {
+      if (show && !(await applyH2H())) return;
+      await getJ('/overlay/lowerthird/team_h2h/' + (show ? 'show' : 'hide'));
+    } catch (e) { setH2HStatus('error', 'Error'); }
+    finally { btn.disabled = false; await refreshH2H(); }
+  }
+  function touchH2H(auto) { if (auto !== true) h2hAuto.stop(); h2hTouched = true; h2hPrev = { a: h2hA.value, b: h2hB.value }; setH2HStatus('dirty', 'Not applied'); drawH2H(); h2hAuto.sync(); }
+  function swapH2H() { const a = h2hA.value; h2hA.value = h2hB.value; h2hB.value = a; touchH2H(); }
+  /* Picking the team that is already on the other side swaps the two. */
+  h2hA.addEventListener('change', () => { if (h2hA.value && h2hA.value === h2hB.value) h2hB.value = h2hPrev.a; touchH2H(); });
+  h2hB.addEventListener('change', () => { if (h2hB.value && h2hB.value === h2hA.value) h2hA.value = h2hPrev.b; touchH2H(); });
+  h2hAuto = makeAuto({ id: 'h2h', pairs: () => teamPairs(h2hTeams, h2hLive), cur: () => pairKey(h2hA.value, h2hB.value),
+    set: x => { h2hA.value = x.a; h2hB.value = x.b; touchH2H(true); }, apply: applyH2H, refresh: refreshH2H, onAir: () => h2hOnAir });
+  refreshH2H();
+  setInterval(refreshH2H, 5000);
+
+  /* ── Player Head to Head picker ──
+     Same saved pair as the Control tab (/overlay/player_h2h/selection). Works like the Team panel above:
+     nothing changes on air until Apply (or Show). */
+  (function () {
+    const $ = id => document.getElementById('p2p-' + id), S = ['a', 'b'];
+    let teams = [], listKey = '', touched = false, onAir = false, req = 0, rank = [], live = '', auto = null;
+    const cur = s => ({ team: $('t' + s).value, name: $('p' + s).value });
+    const ready = () => S.every(s => cur(s).name);
+    const file = n => encodeURIComponent(String(n).replace(/[<>:"|?*]/g, ''));
+    function status(c, t) { const el = $('status'); el.className = 'panel-save-status ' + c; el.textContent = t || '—'; }
+    function fillPlayers(s, name) {
+      const t = teams.find(x => x.name === $('t' + s).value), sel = $('p' + s);
+      sel.innerHTML = '';
+      sel.appendChild(new Option(t ? '— Select a player —' : '— Pick a team first —', ''));
+      ((t && t.players) || []).forEach(p => sel.appendChild(new Option(p.name + ' (' + p.kills + ' elims)', p.name)));
+      sel.value = name || '';
+      if (sel.selectedIndex < 0) sel.value = '';
+      sel.disabled = !t;
+    }
+    function setSide(s, p) { $('t' + s).value = (p && p.team) || ''; if ($('t' + s).selectedIndex < 0) $('t' + s).value = ''; fillPlayers(s, p && p.name); }
+    function fillTeams(list, live) {
+      const key = JSON.stringify([list.map(t => [t.name, t.group, t.appearances, t.players]), live]);
+      if (key === listKey) return;   /* nothing new: leave an open dropdown alone */
+      listKey = key; teams = list;
+      const sections = h2hSections(list, live);
+      S.forEach(s => {
+        const keep = cur(s), sel = $('t' + s);
+        sel.innerHTML = '';
+        sel.appendChild(new Option('— Select a team —', ''));
+        sections.forEach(g => {
+          const og = document.createElement('optgroup');
+          og.label = g.label;
+          g.teams.forEach(t => og.appendChild(new Option(t.name, t.name)));
+          sel.appendChild(og);
+        });
+        setSide(s, keep);
+      });
+    }
+    async function draw() {
+      const ok = ready(), my = ++req, air = $('air-btn');
+      $('apply-btn').disabled = !ok;
+      air.disabled = !ok && !onAir;
+      air.className = 'panel-save-btn' + (onAir ? ' air' : '');
+      air.textContent = onAir ? '● On air — Hide' : 'Show';
+      $('note').textContent = !ok ? 'Pick both players first.'
+        : touched ? (onAir ? 'Press Apply to swap to these players on air.' : 'Press Apply to save, or Show to save and put it on air.')
+        : onAir ? 'These players are on air now.' : 'Saved. Press Show to put it on air.';
+      if (!ok) { $('card').style.display = 'none'; return; }
+      const a = cur('a'), b = cur('b');
+      try {
+        const d = await getJ('/api/player-h2h?' + new URLSearchParams({ aTeam: a.team, a: a.name, bTeam: b.team, b: b.name }));
+        if (my !== req) return;
+        const rows = [['Elims / Map', 'perMap', v => v.toFixed(1)], ['Team Kill Share', 'share', v => Math.round(v) + '%'], ['Best Map Elims', 'best', String], ['Total Elims', 'kills', String]];
+        $('table').innerHTML = rows.map(([label, k, f]) => {
+          const [x, y] = [d.a, d.b].map(p => p && p.maps ? f(p[k]) : '-'), c = x === y || x === '-' || y === '-' ? 0 : d.a[k] > d.b[k] ? 1 : 2;
+          return '<tr><td' + (c === 1 ? ' class="best"' : '') + '>' + x + '</td><td>' + label + '</td><td' + (c === 2 ? ' class="best"' : '') + '>' + y + '</td></tr>';
+        }).join('');
+        [['a', a], ['b', b]].forEach(([s, p]) => {
+          const im = $('img-' + s), src = '/photos/FRONT/' + file(p.team) + '/' + file(p.name) + '.png';
+          if (im.dataset.src === src) return;
+          im.dataset.src = src;
+          im.onerror = () => { im.onerror = null; im.src = '/photos/placeholder.png'; if (ready()) $('note').textContent += ' ' + p.name + ' has no photo yet, so a grey silhouette will show.'; };
+          im.src = src;
+        });
+        $('card').style.display = '';
+      } catch (e) { if (my === req) $('card').style.display = 'none'; }
+    }
+    async function refresh() {
+      try {
+        const on = (await getJ('/api/projects')).active === 'community-gladiators';
+        $('panel').style.display = on ? '' : 'none';
+        if (!on) return;
+        const [roster, tab, sel, chk] = await Promise.all([getJ('/api/tally-roster'), getJ('/api/team-h2h/teams'), getJ('/overlay/player_h2h/selection'), getJ('/overlay/check-overlays')]);
+        rank = roster.teams || []; live = tab.tab || '';
+        fillTeams(rank, live);
+
+        onAir = !!chk.lowerthird_player_h2h;
+        if (!touched && S.some(s => cur(s).team !== sel[s].team || cur(s).name !== sel[s].name)) S.forEach(s => setSide(s, sel[s]));
+        draw(); auto.sync();
+      } catch (e) {}
+    }
+    async function apply() {
+      if (!ready()) return false;
+      status('saving', 'Saving…');
+      try {
+        const r = await fetch('/overlay/player_h2h/selection', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: cur('a'), b: cur('b') }) });
+        if (!r.ok) throw new Error();
+        touched = false; status('saved', 'Saved');
+        setTimeout(() => { if (!touched) status(''); }, 2000);
+        await refresh();
+        return true;
+      } catch (e) { status('error', 'Error'); return false; }
+    }
+    async function toggle() {
+      const show = !onAir;
+      $('air-btn').disabled = true;
+      try {
+        if (show && !(await apply())) return;
+        await getJ('/overlay/lowerthird/player_h2h/' + (show ? 'show' : 'hide'));
+      } catch (e) { status('error', 'Error'); }
+      finally { await refresh(); }
+    }
+    function touch(byAuto) { if (byAuto !== true) auto.stop(); touched = true; status('dirty', 'Not applied'); draw(); auto.sync(); }
+    S.forEach(s => {
+      $('t' + s).addEventListener('change', () => { fillPlayers(s, ''); touch(); });
+      $('p' + s).addEventListener('change', touch);
+    });
+    $('apply-btn').addEventListener('click', apply);
+    $('air-btn').addEventListener('click', toggle);
+    $('swap').addEventListener('click', () => { const a = cur('a'), b = cur('b'); setSide('a', b); setSide('b', a); touch(); });
+    const id = s => cur(s).team + '|' + cur(s).name;
+    auto = makeAuto({ id: 'p2p', pairs: () => playerPairs(rank, live), cur: () => pairKey(id('a'), id('b')),
+      set: x => { S.forEach(s => setSide(s, x[s])); touch(true); }, apply, refresh, onAir: () => onAir });
+    refresh();
+    setInterval(refresh, 5000);
+  })();
 
   /* ── Champion picker ──
      One saved pick per game mode (/api/champion-options + /api/champion-selection). The scene shows the pick of the

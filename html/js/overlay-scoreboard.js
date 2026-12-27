@@ -567,7 +567,8 @@ function sbRenderScoreboard() {
   var back = document.getElementById('sb-scoreboard-back');
   if (!back) return;
   back.classList.toggle('sb-no-country', sbIsShowmatch()); /* Showmatch: no country tag */
-  var teams = _sbTeams.slice(0, SB_SCORE_MAX_ROWS);
+  var teams = _sbTeams.slice(0, document.body.classList.contains('proj-cg') ? 25 : SB_SCORE_MAX_ROWS); /* Gladiators finals: 25 squads */
+  back.classList.toggle('sb-tight', teams.length > 20);
   var n = teams.length;
   var qualifiers = sbIsQualifiers();
   var rowH = n ? (SB_SCORE_PLATE_H - SB_SCORE_ROW_TOP) / n : 0;
@@ -650,6 +651,7 @@ function sbPollTeamScores() {
         _sbTeams = _sbTeams.map(function(t, i) { return { t: t, i: i }; })
           .sort(function(a, b) {
             return (b.t.overallScore - a.t.overallScore) ||
+                   ((b.t.overallWins || 0) - (a.t.overallWins || 0)) ||
                    (b.t.overallKillPoints - a.t.overallKillPoints) || (a.i - b.i);
           }).map(function(x) { return x.t; });
       }
@@ -897,11 +899,17 @@ try {
   box.id = 'cg-br-mapbox';
   box.innerHTML = '<div id="cg-br-mapname"><span></span></div><div id="cg-br-maptag"><span></span></div>';
   scene.appendChild(box);
+
+  var tag = document.createElement('div');   /* MP bottom-centre event tag */
+  tag.id = 'cg-mp-tag';
+  tag.innerHTML = '<div id="cg-mp-tag-logo"><img src="/projects/community-gladiators/assets/MapSplit/logo.png" alt=""></div><div id="cg-mp-tag-text"><span></span></div>';
+  scene.appendChild(tag);
   window.sbCgSlide = function(v) {
     shown = !!v;
     if (!on) return;
     mp.classList.toggle('sb-slide-in', shown);
     box.classList.toggle('sb-slide-in', shown);
+    tag.classList.toggle('sb-slide-in', shown);
   };
 
   function setT(id, text, w, max) {
@@ -928,7 +936,7 @@ try {
       var row = (ms.todayMaps || [])[(ms.match || 1) - 1] || {};
       var mapName = String(row.mapName || '').trim();
       var st = /^groupstage\s*-\s*([a-d])$/i.exec(ms.stage || '');   /* the chosen tally sheet's group, same as the headers */
-      var gm = st ? st[1].toUpperCase() : String(row.groupMatch || '').trim().replace(/\s*\+\s*/g, '+');
+      var gm = st ? st[1].toUpperCase() : /^grand finals/i.test(ms.stage || '') ? '' : String(row.groupMatch || '').trim().replace(/\s*\+\s*/g, '+');
       var label = (/playoffs/i.test(ms.stage || '') && row.label) ? row.label : (ms.match || 1);
       setT('cg-br-mapname', mapName, 126, 29.4);
       setT('cg-br-maptag', 'Map ' + label + (gm ? ' | Group ' + gm : ''), 170, 25);
@@ -950,6 +958,7 @@ try {
         fl.onerror = function () { if (fl.dataset.src === fsrc) { fl.style.display = 'none'; setT(p[1], cd, 40, 20); } };
         if (fl.dataset.applied !== fsrc) { fl.dataset.applied = fsrc; fl.src = fsrc; } else if (fl.complete && fl.naturalWidth) fl.style.display = '';
       });
+      setT('cg-mp-tag-text', String(ms.stage || '').toUpperCase(), (document.getElementById('cg-mp-tag-text').clientWidth || 517) - 50, 72);
       setT('cg-mp-t1-score', String(h.score || 0), 66, 84);
       setT('cg-mp-t2-score', String(a.score || 0), 66, 84);
       [['cg-mp-t1-logo', h, 'cg-mp-t1-mini'], ['cg-mp-t2-logo', a, 'cg-mp-t2-mini']].forEach(function (p) {
