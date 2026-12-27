@@ -113,7 +113,7 @@ app.get('/sponsors/:filename', function (req, res, next) {
 
 // Windows can't have ':' (or other reserved characters) in a file name, so logo files are stored with those characters
 // removed — e.g. the roster's "NRX 4:13" lives at logos/NRX 413.png. Overlays still ask for /logos/<exact team name>.png.
-app.use('/logos', function (req, res, next) {
+app.use(['/logos', '/photos'], function (req, res, next) { // photos too: photos/FRONT/NRX 413/, APOC SAPUL.png
   try {
     var decoded = decodeURIComponent(req.url.split('?')[0]);
     var safe = decoded.replace(/[<>:"|?*]/g, '');
