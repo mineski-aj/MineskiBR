@@ -151,9 +151,9 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 1,
+  "match": 4,
   "countdownLabelAuto": true,
   "timer": {
     "running": false,
@@ -166,7 +166,7 @@
     "Naisou",
     "Wolf"
   ],
-  "stage": "Groupstage - A",
+  "stage": "Groupstage - B",
   "todayMapsCount": 12,
   "todayMaps": [
     {

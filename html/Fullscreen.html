@@ -662,6 +662,14 @@
       border: 2px solid #071838; background: #fff;
     }
     #waiting-screen-page.wtvc-cg .wtvc-dot.on { background: #071838; }
+    /* group stage: one whole group (15 squads) per page, group named in the TEAM header; dots move below the taller list */
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups #wtvc-rows { height: 540px; }
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups .wtvc-row { height: 36px; }
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups .wtvc-row > * { height: 36px; font-size: 27px; }
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups .wtvc-row-logo,
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups .wtvc-row-logo.mrr-logo-backed img { width: 36px; height: 36px; }
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups .wtvc-row-logo { left: 83px; }
+    #waiting-screen-page.wtvc-cg.wtvc-cg-groups .wtvc-dot { top: 986px; }
 
     /* ── PAGE 3/4 — today's maps (up to 5 per page, 6-8 maps spill to a
        2nd map page) — same per-item cascade animation as the scoreboard
@@ -4870,6 +4878,15 @@
     body.proj-cg .ovr-row .ovr-rc-chg.up   { color: #0f9a47; }
     body.proj-cg .ovr-row .ovr-rc-chg.down { color: #d81f26; }
     body.proj-cg .ovr-row .ovr-rc-chg.same { color: #5b6b85; }
+    /* Overall Ranking (CG): 15 rows per column, so shorter header/rows than Map/Group Ranking */
+    body.proj-cg .ovr-col-header, body.proj-cg .ovr-col-header-cell { height: 48px; }
+    body.proj-cg .ovr-col-header-cell { font-size: 36px; }
+    body.proj-cg .ovr-col-rows { height: 705px; }
+    body.proj-cg .ovr-row, body.proj-cg .ovr-row-cell, body.proj-cg .ovr-col .rnk-logo-cell { height: 47px; }
+    body.proj-cg .ovr-row-cell { font-size: 36px; }
+    body.proj-cg .ovr-col .rnk-logo-img { width: 40px; height: 40px; }
+    /* top 25 overall qualify */
+    body.proj-cg .ovr-col-rows > .ovr-row.ovr-qual:nth-child(n) { background: linear-gradient(90deg, #ffd23f, #ffe58a); box-shadow: inset 0 -2px 0 rgba(10,26,69,.35); }
     /* grk table */
     body.proj-cg .grk-col { top: 283px; transform: scale(.9375, .915); transform-origin: 0 0; }
     body.proj-cg #grk-col-left  { left: 62px; }
@@ -10270,6 +10287,9 @@
       wtvcUpdateDots();
     }
     function wtvcUpdateDots() {
+      /* called on every page change, so the header's group name follows the page */
+      const slide = wtvcSlides[wtvcCurrentPage], group = slide && slide.dataset.group;
+      document.getElementById('wtvc-label-team').textContent = group ? 'GROUP ' + group : 'TEAM';
       [...document.getElementById('wtvc-dots').children].forEach((dot, i) => {
         if (wtvcCg) { dot.classList.toggle('on', i === wtvcCurrentPage); dot.style.background = ''; return; }
         dot.style.background = i === wtvcCurrentPage ? '#000' : '#bdbdbd';
@@ -10286,6 +10306,20 @@
     function wtvcRenderScorePages() {
       const root = document.getElementById('wtvc-rows');
       root.innerHTML = '';
+      const byGroup = wtvcCg && wtvcCgMode !== '5v5' && !!wtvcStandings && wtvcStandings.mode === 'groupstage';
+      wsPage.classList.toggle('wtvc-cg-groups', byGroup);
+      if (byGroup) { /* one page per group, ranked 1..N inside the group */
+        const all = wtvcStandings.teams || [];
+        ['A', 'B', 'C', 'D'].forEach(g => {
+          const teams = all.filter(t => t.group === g);
+          if (!teams.length) return;
+          const page = wtvcBuildPage(teams, 1);
+          page.dataset.group = g;
+          root.appendChild(page);
+        });
+        if (!root.children.length) root.appendChild(wtvcBuildPage([], 1));
+        return;
+      }
       if (wtvcCg && wtvcCgMode === '5v5') {
         const ms = (wtvcMs && wtvcMs.todayMatches) || [];
         const PER = 4;
@@ -11730,7 +11764,7 @@
     }
     function ovrBuildRow(q) {
       const row = document.createElement('div');
-      row.className = 'ovr-row rnk-anim-item' + (q.inZone && q.won ? ' ovr-won' : '');
+      row.className = 'ovr-row rnk-anim-item' + (q.inZone && q.won ? ' ovr-won' : '') + (q.qualifies ? ' ovr-qual' : '');
       /* In The Zone (Grand Finals only, flagged in the IN THE ZONE tab) forces
          the yellow container + the black Z! box. */
       const bgSrc = q.inZone ? (q.won ? '/assets/Overall%20Ranking/teamscoreboard_rank1_red.png' : '/assets/Overall%20Ranking/teamscoreboard_rank1.png') : (q.gf ? '/assets/Overall%20Ranking/teamscoreboard.png' : rnkRowBgSrc(q.rank, q.totalScore, q.yellowMax));
@@ -11757,9 +11791,9 @@
       container.innerHTML = '';
       items.forEach((q, i) => {
         const row = ovrBuildRow(q);
-        row.style.top = (42 + i * 63) + 'px';
+        row.style.top = (CG_ON() ? 33 + i * 47 : 42 + i * 63) + 'px';
         container.appendChild(row);
-        ovrFitText(row.querySelector('.ovr-rc-name'), CG_ON() ? 41 : 34.79, 17);
+        ovrFitText(row.querySelector('.ovr-rc-name'), CG_ON() ? 36 : 34.79, 17);
       });
       rnkAnimateRows(container);
     }
@@ -11770,10 +11804,12 @@
            grkFetchAll is defined below (function-scope hoisting makes this
            safe — it's only ever called after the page has loaded). */
         const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-        /* Gladiators: only the chosen tally's group ("Groupstage - A" = Group A teams). */
-        const cgGroup = CG_ON() && /^groupstage\s*-\s*([a-d])$/i.exec((ms && ms.stage) || '');
-        if (cgGroup) return await grkFetchGroup(cgGroup[1].toUpperCase());
-        if (/groupstage/i.test((ms && ms.stage) || '')) return await grkFetchAll();
+        if (/groupstage/i.test((ms && ms.stage) || '')) {
+          const all = await grkFetchAll();
+          /* Gladiators: the top 25 across all groups qualify (needs a score — an all-zero board stays plain). */
+          if (CG_ON()) all.forEach(t => { t.qualifies = t.rank <= 25 && Number(t.totalScore) > 0; });
+          return all;
+        }
         const res = await fetch(buildUrl('/api/live-sheet-overall-standings'), { cache: 'no-store' });
         const data = res.ok ? await res.json() : null;
         const teams = (data && data.teams) || [];
@@ -11800,21 +11836,25 @@
       } catch (e) { return []; }
     }
 
-    /* Page 1 = teams 1-20, page 2 = teams 21-40 (same scene/header; each
-       page is its own activeFeature: 'overallranking' / 'overallranking2'). */
-    function ovrRenderPage(teams, offset) {
+    /* Page 1 = teams 1-20, page 2 = teams 21-40 (Gladiators: 15 rows per column,
+       so 1-30 and 31-60). Same scene/header; each page is its own activeFeature:
+       'overallranking' / 'overallranking2'. */
+    function ovrRenderPage(teams, page) {
+      const rows = CG_ON() ? 15 : 10;
+      const size = rows * 2;
+      const offset = page * size;
       document.getElementById('overall-ranking-page').classList.toggle('ovr-gf', teams.some(t => t.gf));
-      document.getElementById('overall-ranking-page').classList.toggle('ovr-has-zone', teams.slice(offset, offset + 20).some(t => t.inZone));
-      document.getElementById('overall-ranking-page').classList.toggle('ovr-has-won', teams.slice(offset, offset + 20).some(t => t.inZone && t.won));
-      const pageTeams = teams.slice(offset, offset + 20);
-      const ovrSolo = pageTeams.length <= 10;
+      document.getElementById('overall-ranking-page').classList.toggle('ovr-has-zone', teams.slice(offset, offset + size).some(t => t.inZone));
+      document.getElementById('overall-ranking-page').classList.toggle('ovr-has-won', teams.slice(offset, offset + size).some(t => t.inZone && t.won));
+      const pageTeams = teams.slice(offset, offset + size);
+      const ovrSolo = pageTeams.length <= rows;
       document.getElementById('ovr-col-left').classList.toggle('rnk-col-solo', ovrSolo);
       document.getElementById('ovr-col-right').classList.toggle('rnk-col-right-hidden', ovrSolo);
-      ovrFillColumn(document.querySelector('#ovr-col-left .ovr-col-rows'), pageTeams.slice(0, 10));
-      ovrFillColumn(document.querySelector('#ovr-col-right .ovr-col-rows'), pageTeams.slice(10, 20));
+      ovrFillColumn(document.querySelector('#ovr-col-left .ovr-col-rows'), pageTeams.slice(0, rows));
+      ovrFillColumn(document.querySelector('#ovr-col-right .ovr-col-rows'), pageTeams.slice(rows, size));
     }
     function ovrRenderTeams(teams) { ovrRenderPage(teams, 0); }
-    function ovrRenderTeams2(teams) { ovrRenderPage(teams, 20); }
+    function ovrRenderTeams2(teams) { ovrRenderPage(teams, 1); }
     const ovrLivePoll = rnkMakeLivePoll(ovrFetchScoreboard, ovrRenderTeams, 'overallranking');
     const ovrLivePoll2 = rnkMakeLivePoll(ovrFetchScoreboard, ovrRenderTeams2, 'overallranking2');
 
@@ -11829,6 +11869,7 @@
       await transitionTo(feature);
       if (activeFeature !== feature) return; /* superseded mid-await */
       rnkShowHeader('Overall Ranking');
+      if (CG_ON()) rnkHeaderEl.classList.add('cg-noinfo'); /* all groups, so no stage / day / map line */
       rnkShowBgVideo();
       ovrPage.classList.add('ovr-on');
       void ovrPage.offsetWidth; /* force reflow so the opacity transition runs */
@@ -12254,6 +12295,7 @@
       if (activeFeature !== feature) return; /* superseded mid-await */
       grkActiveLetter = letter;
       rnkShowHeader('Group ' + letter);
+      if (CG_ON()) rnkHeaderEl.classList.add('cg-noinfo'); /* no stage / day / map line */
       rnkShowBgVideo();
       grkPage.classList.add('grk-on');
       void grkPage.offsetWidth; /* force reflow so the opacity transition runs */
@@ -15868,7 +15910,7 @@
         }
         const teams = (cm && cm.teams) || [];
         let top = teams.find(t => t.wins === 1) || null;
-        if (!top && teams.length) {
+        if (!top && teams.length && !(CG_ON() && ms && /^BR(SOLO)?$/.test(ms.mode || ''))) { /* Gladiators BR: a real 1st place only */
           top = teams.slice().sort((a, b) => b.placementPoints - a.placementPoints || b.totalScore - a.totalScore)[0];
           if (!(top.placementPoints > 0)) top = null;
         }
@@ -15880,6 +15922,9 @@
         if (winner && /^show\s*match$/i.test(String((ms && ms.stage) || '').trim())
             && !teams.some(t => String(t.name).toLowerCase() === winner.name.toLowerCase())) winner = null;
         if (!winner && top) winner = { name: top.name, region: top.region || '' };
+        /* Gladiators BR: the winner is ALWAYS the map tally's #1. The Match Board pick is never used here;
+           no #1 on the sheet yet = no winner shown. */
+        if (CG_ON() && ms && /^BR(SOLO)?$/.test(ms.mode || '')) winner = top ? { name: top.name, region: top.region || '' } : null;
         /* Gladiators BR Solo: the winner is one player, photo in photos/FRONT/SOLO */
         if (winner && CG_ON() && ms && ms.mode === 'BRSOLO') { winner.players = [winner.name]; winner.photoTeam = 'SOLO'; }
         else if (winner) winner.players = await mwnFetchPlayers(winner.name);
@@ -18488,7 +18533,7 @@
         const cm = res.ok ? await res.json() : null;
         const teams = (cm && cm.teams) || [];
         let top = teams.find(t => t.wins === 1) || null;
-        if (!top && teams.length) {
+        if (!top && teams.length && !CG_ON()) { /* Gladiators (BR here, 5v5 returned above): a real 1st place only */
           top = teams.slice().sort((a, b) => b.placementPoints - a.placementPoints || b.totalScore - a.totalScore)[0];
           if (!(top.placementPoints > 0)) top = null;
         }
