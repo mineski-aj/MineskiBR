@@ -153,14 +153,14 @@
   ],
   "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 2,
+  "match": 3,
   "countdownLabelAuto": true,
   "timer": {
     "running": false,
     "endAt": null,
     "remaining": 600
   },
-  "map": "Blackout",
+  "map": "Krai",
   "enCasters": [
     "Leo",
     "Naisou",
@@ -172,21 +172,21 @@
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "UNBOTHERED RAKUZA CC",
+      "winner": "NRX 4:13",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
       "groupMatch": "A",
-      "winner": "YKBM ZENITH LN",
+      "winner": "",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "SE NEKO MT PHR",
+      "winner": "",
       "mapName": "Krai",
       "done": false
     },
@@ -194,13 +194,13 @@
       "time": "",
       "mapName": "Alcatraz",
       "groupMatch": "B",
-      "winner": "UNBOTHERED TYRANT"
+      "winner": ""
     },
     {
       "time": "",
       "mapName": "Rebirth Island",
       "groupMatch": "B",
-      "winner": "NG AMETHYST LN"
+      "winner": ""
     },
     {
       "time": "",
@@ -559,5 +559,5 @@
       }
     ]
   },
-  "casterCenter": 0
+  "casterCenter": 2
 }
