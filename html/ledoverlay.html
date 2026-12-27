@@ -818,7 +818,7 @@ function liApply(t) {
       /* SIGNATURE pose first; squads without one fall back to FRONT, then the placeholder. */
       /* ?v= busts Chrome's 1-day image cache (images set from JS aren't revalidated by a hard refresh) —
          bump LI_PHOTO_V whenever the photo files are re-cut. */
-      const liPh = encodeURIComponent(t.name) + '/' + encodeURIComponent(t.players[i]) + '.png?v=' + LI_PHOTO_V;
+      const liPh = photoPart(t.name) + '/' + photoPart(t.players[i]) + '.png?v=' + LI_PHOTO_V;
       const liImg = $('li-photo-' + (i + 1)).querySelector('img');
       liImg.style.display = '';
       liImg.classList.add('li-sig');
@@ -895,6 +895,8 @@ async function liOut(token) {
   liCurrent = null;
   return true;
 }
+/* one part of a /photos/ link: photo folders and files are stored without the characters Windows does not allow (NRX 4:13 -> NRX 413) */
+function photoPart(n) { return encodeURIComponent(String(n == null ? '' : n).replace(/[<>:"|?*]/g, '')); }
 async function showLedIntro(name) {
   const token = ++liToken;
   if (lcPage.classList.contains('lc-on')) lcForceOff();
@@ -1031,7 +1033,7 @@ function lcApply(t) {
     const e = $('lc-photo-' + (i + 1)), has = i < n;
     e.style.display = has ? '' : 'none'; e.style.marginLeft = shift ? shift + 'px' : '';
     if (!has) continue;
-    const ph = encodeURIComponent(t.name) + '/' + encodeURIComponent(t.players[i]) + '.png?v=' + LI_PHOTO_V;
+    const ph = photoPart(t.name) + '/' + photoPart(t.players[i]) + '.png?v=' + LI_PHOTO_V;
     const img = e.querySelector('img');
     img.style.display = ''; img.classList.add('lc-sig');
     let tries = 0;
@@ -1239,7 +1241,7 @@ async function fmBuildNameMq(player) {
 function fmApply(t) {   /* t = { team, player } */
   const $ = id => document.getElementById(id);
   const img = $('fm-photo').querySelector('img');
-  const ph = encodeURIComponent(t.team) + '/' + encodeURIComponent(t.player) + '.png?v=' + LI_PHOTO_V;
+  const ph = photoPart(t.team) + '/' + photoPart(t.player) + '.png?v=' + LI_PHOTO_V;
   img.style.display = ''; img.classList.add('fm-sig');
   let tries = 0;
   img.onerror = () => {   /* SIGNATURE -> FRONT -> placeholder */

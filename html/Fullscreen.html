@@ -10792,7 +10792,8 @@
           cgBuildNavyLogo(document.getElementById('pms-logo'), 1260, 105, 580, 545);
           cgBuildNavyLogo(document.getElementById('mhl-cg-logo'), 1260, 105, 580, 545);
           document.querySelectorAll('.ovr-hc-kp, .grk-hc-kp').forEach(e => { e.textContent = 'KP'; });
-          document.querySelectorAll('.ovr-hc-rp, .grk-hc-rp').forEach(e => { e.textContent = 'RP'; });
+          document.querySelectorAll('.ovr-hc-rp, .grk-hc-rp').forEach(e => { e.textContent = 'PS'; }); /* PS = placing points; Map Ranking: mrkFillHeader */
+          document.querySelector('#mwn-stats-rp-label .mwn-fit').textContent = 'PLACING POINTS';
           /* the project's `asset` override fills #wtvc-cg-card-tpl's src (see overlay_styles); rows use it as a CSS background */
           wtvcCgSetCard(); setTimeout(wtvcCgSetCard, 1500);
         })
@@ -11416,6 +11417,7 @@
     function cgCenterSub() {
       const sd = document.getElementById('rnk-header-stageday'), mp = document.getElementById('rnk-header-mapname');
       if (!sd || !mp) return;
+      sd.style.width = mp.style.width = ''; /* a width left from the last run would keep scrollWidth from ever shrinking */
       const w1 = sd.scrollWidth, w2 = mp.scrollWidth, gap = 14, left = 960 - (w1 + gap + w2) / 2;
       sd.style.left = left + 'px'; sd.style.width = (w1 + 2) + 'px';
       mp.style.left = (left + w1 + gap) + 'px'; mp.style.width = (w2 + 2) + 'px';
@@ -11453,6 +11455,15 @@
     const CG_RANK_BG = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
     function cgUseKvBg() { if (CG_ON() && !rnkBgVideoEl.src.endsWith(CG_KV_BG)) { rnkBgVideoEl.src = CG_KV_BG; rnkBgVideoEl.play().catch(() => {}); } }
     function cgRestoreRankBg() { if (CG_ON() && !duringRankTransition) rnkBgVideoEl.src = CG_RANK_BG; }
+    /* Gladiators group stage: Today's Maps numbers the maps straight through all groups (A = 1-3, B = 4-6...), the header
+       shows the map inside its own group: '2/3'. Same rule as getSheetMapNumber() in lib/tallyRoster.js. '' = not applicable. */
+    function cgGroupMap() {
+      if (!CG_ON() || !/^groupstage/i.test(_rnkStage)) return '';
+      const letter = r => String((r && r.groupMatch) || '').trim().toUpperCase();
+      const i = (parseInt(_rnkMatch, 10) || 1) - 1, g = letter(_rnkTodayMaps[i]);
+      if (!g) return '';
+      return _rnkTodayMaps.slice(0, i + 1).filter(r => letter(r) === g).length + '/' + _rnkTodayMaps.filter(r => letter(r) === g).length;
+    }
     function rnkApplyMapStage() {
       const mapEl = document.getElementById('rnk-header-mapname');
       const stageEl = document.querySelector('#rnk-header-stageday .rnk-stage');
@@ -11473,7 +11484,7 @@
           const poRow = /playoffs/i.test(_rnkStage) ? _rnkTodayMaps[_rnkMatch - 1] : null;
           mapEl.textContent = (poRow && poRow.label)
             ? 'Map ' + poRow.label + '/' + brMapRows({ stage: _rnkStage, todayMaps: _rnkTodayMaps, todayMapsCount: _rnkTodayMapsCount }).filter(m => m.lobby !== 'B').length
-            : 'Map ' + _rnkMatch + '/' + _rnkTodayMapsCount;
+            : 'Map ' + (cgGroupMap() || _rnkMatch + '/' + _rnkTodayMapsCount);
           /* Groupstage only: "| GROUP A + B" in bold, the live tally tab's
              own name (same source Waiting TVC's header and the in-game
              scoreboard use). Wrapped in one span — #rnk-header-mapname is a
@@ -11537,6 +11548,8 @@
 
     const RNK_LABEL_SWAP_MS = 220;
     function rnkShowHeader(label) {
+      /* Gladiators: coming straight from Map Winner / Map MVP, take their character loop out again */
+      if (CG_ON() && activeFeature !== 'mapwinner' && activeFeature !== 'mapmvp' && rnkBgVideoEl.src.endsWith(CG_KV_BG)) { rnkBgVideoEl.src = CG_RANK_BG; rnkBgVideoEl.play().catch(() => {}); }
       const rankingEl = document.getElementById('rnk-header-ranking');
       const wasOn = rnkHeaderEl.classList.contains('rnk-on');
       const labelChanged = wasOn && rankingEl.textContent !== label;
@@ -11959,7 +11972,7 @@
         cell.className = 'mrk-col-header-cell' + (c.black ? ' mrk-hc-black' : '');
         cell.style.left = c.left + 'px';
         cell.style.width = c.width + 'px';
-        cell.textContent = CG_ON() ? ({ EP: 'KP', PP: 'RP' }[c.label] || c.label) : c.label;
+        cell.textContent = CG_ON() ? ({ EP: 'KP', PP: 'PS' }[c.label] || c.label) : c.label;
         headerEl.appendChild(cell);
       });
     }
@@ -12406,7 +12419,7 @@
         img.className = 'tl-photo';
         img.alt = '';
         img.onerror = function () { this.onerror = null; this.src = '/photos/placeholder.png'; };
-        img.src = '/photos/FRONT/' + encodeURIComponent(team.name) + '/' + encodeURIComponent(name) + '.png';
+        img.src = '/photos/FRONT/' + photoPart(team.name) + '/' + photoPart(name) + '.png';
         const nm = document.createElement('div');
         nm.className = 'tl-name';
         nm.textContent = name;
@@ -12928,7 +12941,7 @@
         const p = players[i];
         card.classList.toggle('ek-empty', !p);
         if (!p) continue;
-        ekSetImg(card.querySelector('.ek-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
+        ekSetImg(card.querySelector('.ek-photo'), '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/photos/placeholder.png');
         ekSetImg(card.querySelector('.ek-teamlogo img'), '/logos/' + encodeURIComponent(p.team) + '.png');
         setFlagCode(card.querySelector('.ek-flag'), p.country, 21.8);
         card.querySelector('.ek-name span').textContent = p.name;
@@ -13038,7 +13051,7 @@
         const p = players[i];
         card.classList.toggle('tel-empty', !p);
         if (!p) continue;
-        telSetImg(card.querySelector('.tel-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
+        telSetImg(card.querySelector('.tel-photo'), '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/photos/placeholder.png');
         telSetImg(card.querySelector('.tel-teamlogo img'), '/logos/' + encodeURIComponent(p.team) + '.png');
         setFlagCode(card.querySelector('.tel-flag'), p.country, 24);
         card.querySelector('.tel-name span').textContent = p.name;
@@ -13131,7 +13144,7 @@
         const p = players[i];
         card.classList.toggle('gel-empty', !p);
         if (!p) continue;
-        gelSetImg(card.querySelector('.gel-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
+        gelSetImg(card.querySelector('.gel-photo'), '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/photos/placeholder.png');
         gelSetImg(card.querySelector('.gel-teamlogo img'), '/logos/' + encodeURIComponent(p.team) + '.png');
         setFlagCode(card.querySelector('.gel-flag'), p.country, 24);
         card.querySelector('.gel-name span').textContent = p.name;
@@ -13227,7 +13240,7 @@
         const p = players[i];
         card.classList.toggle('pel-empty', !p);
         if (!p) continue;
-        pelSetImg(card.querySelector('.pel-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
+        pelSetImg(card.querySelector('.pel-photo'), '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/photos/placeholder.png');
         pelSetImg(card.querySelector('.pel-teamlogo img'), '/logos/' + encodeURIComponent(p.team) + '.png');
         setFlagCode(card.querySelector('.pel-flag'), p.country, 24);
         card.querySelector('.pel-name span').textContent = p.name;
@@ -13787,7 +13800,7 @@
     function hhApply(data) {
       const a = data && data.a, b = data && data.b;
       [['a', a], ['b', b]].forEach(([side, p]) => {
-        hhSetImg(document.getElementById('hh-photo-' + side), p ? '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png' : '', '/photos/placeholder.png');
+        hhSetImg(document.getElementById('hh-photo-' + side), p ? '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png' : '', '/photos/placeholder.png');
         hhSetImg(document.getElementById('hh-logo-' + side), p ? '/logos/' + encodeURIComponent(p.team) + '.png' : '');
         const nameEl = document.getElementById('hh-name-' + side);
         nameEl.querySelector('span').textContent = p ? p.name : '';
@@ -14157,7 +14170,7 @@
         /* Number inside a bar segment only when the segment is wide enough to hold it. */
         row.querySelector('.pcp-elimval').style.display = (pct / 100 * PCP_BAR_W) < 40 ? 'none' : '';
         row.querySelector('.pcp-placeval').style.display = (restPct / 100 * PCP_BAR_W) < 40 ? 'none' : '';
-        pcpSetImg(row.querySelector('.pcp-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
+        pcpSetImg(row.querySelector('.pcp-photo'), '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/photos/placeholder.png');
         pcpSetImg(row.querySelector('.pcp-teamlogo'), '/logos/' + encodeURIComponent(p.team) + '.png');
         ovrFitText(row.querySelector('.pcp-name'), 30, 14);
         /* Same --ep clamp as Team Point Percent: the % label always reveals at
@@ -14259,7 +14272,7 @@
         const p = players[i];
         card.classList.toggle('qel-empty', !p);
         if (!p) continue;
-        qelSetImg(card.querySelector('.qel-photo'), '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png', '/photos/placeholder.png');
+        qelSetImg(card.querySelector('.qel-photo'), '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/photos/placeholder.png');
         qelSetImg(card.querySelector('.qel-teamlogo img'), '/logos/' + encodeURIComponent(p.team) + '.png');
         setFlagCode(card.querySelector('.qel-flag'), p.country, 24);
         card.querySelector('.qel-name span').textContent = p.name;
@@ -15148,20 +15161,45 @@
       chFit(document.getElementById('ch-headline'), 104.8, 50);
       chFit(document.getElementById('ch-mode'), 40, 18);
     }
+    /* Seamless loop for any text length. One long strip (text x2) gets wider than a GPU texture (16384px) and stutters /
+       drops out near the end, so the text is cut into short pieces. Each piece runs its own endless loop: it leaves on the
+       left and re-enters on the right behind the last piece, always while it is outside the window. */
     function chStartTicker(trackId = 'ch-ticker-track') {
       const track = document.getElementById(trackId);
       if (chTickerAnim) { chTickerAnim.cancel(); chTickerAnim = null; }
       track.innerHTML = '';
       if (!chTickerText) return;
-      const probe = document.createElement('span'); probe.textContent = chTickerText; track.appendChild(probe);
-      const unit = probe.offsetWidth; /* text width + 120px gap (padding-right) */
-      if (!unit) return;
-      const copies = Math.max(2, Math.ceil(1773 / unit) + 1);
-      for (let i = 1; i < copies; i++) { const s = document.createElement('span'); s.textContent = chTickerText; track.appendChild(s); }
-      chTickerAnim = track.animate(
-        [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-unit) + 'px)' }],
-        { duration: unit / 110 * 1000, iterations: Infinity, easing: 'linear' }
-      );
+      const SPEED = 110, GAP = 120, view = track.parentElement.clientWidth || 1773; /* px/s, px between repeats */
+      const pieces = [];
+      chTickerText.split(' ').forEach(w => {
+        const last = pieces.length - 1;
+        if (last >= 0 && pieces[last].length + w.length < 40) pieces[last] += w + ' '; else pieces.push(w + ' ');
+      });
+      const add = (text, i) => {
+        const el = document.createElement('span');
+        el.textContent = text;
+        el.style.cssText = 'position:absolute;left:0;white-space:pre;will-change:transform;padding-right:' + (i === pieces.length - 1 ? GAP : 0) + 'px';
+        track.appendChild(el);
+        return el;
+      };
+      let els = pieces.map(add);
+      const widths = els.map(el => el.getBoundingClientRect().width), unit = widths.reduce((x, y) => x + y, 0);
+      if (!unit) { track.innerHTML = ''; return; }
+      const copies = Math.ceil((view + Math.max(...widths)) / unit); /* short text: repeat until a piece can wrap unseen */
+      for (let c = 1; c < copies; c++) els = els.concat(pieces.map(add));
+      const total = unit * copies, y = ' translateY(.06em)';
+      let x = 0;
+      const anims = els.map((el, i) => {
+        const start = (((view - x) / total) % 1 + 1) % 1; /* where in the loop this piece begins: text starts at the left edge */
+        x += widths[i % widths.length];
+        return el.animate(
+          [{ transform: 'translateX(' + view + 'px)' + y }, { transform: 'translateX(' + (view - total) + 'px)' + y }],
+          { duration: total / SPEED * 1000, iterations: Infinity, iterationStart: start, easing: 'linear' }
+        );
+      });
+      const t0 = document.timeline.currentTime;
+      anims.forEach(an => { an.startTime = t0; }); /* one clock, so the pieces never drift apart */
+      chTickerAnim = { anims, cancel() { anims.forEach(an => an.cancel()); track.innerHTML = ''; } };
     }
     async function showCasterHeadlinerScene() {
       const dataPromise = chLoad();
@@ -15865,6 +15903,20 @@
     /* Winner team's player names, in sheet order (/api/tally-roster) — the
        roster is large, so it's fetched once per team name, not every poll. */
     let mwnPlayersFor = null, mwnPlayers = [];
+    /* Gladiators: the same photos as the Champion banner. Roster players that have a photo come first, then the team's other
+       photos fill the empty spots up to 5 (names can differ from the sheet: substitutes, old IGNs). */
+    async function mwnFillFromFolder(teamName, roster) {
+      try {
+        const res = await fetch(buildUrl('/api/champion-options?mode=BR'), { cache: 'no-store' });
+        const d = res.ok ? await res.json() : null;
+        const key = n => String(n || '').replace(/[<>:"|?*]/g, '').normalize('NFC').trim().toLowerCase();
+        const team = ((d && d.entries) || []).find(e => key(e.name) === key(teamName));
+        const files = ((team && team.photos) || []).map(p => p.name);
+        const has = n => files.some(x => key(x) === key(n));
+        const extra = files.filter(x => !roster.some(n => key(n) === key(x)));
+        return roster.filter(has).concat(extra, roster.filter(n => !has(n))).slice(0, 5);
+      } catch (e) { return roster; }
+    }
     async function mwnFetchPlayers(teamName) {
       if (mwnPlayersFor === teamName) return mwnPlayers;
       try {
@@ -15872,6 +15924,7 @@
         const data = res.ok ? await res.json() : null;
         const t = ((data && data.teams) || []).find(x => String(x.name).toLowerCase() === teamName.toLowerCase());
         mwnPlayers = t ? (t.players || []).map(p => p.name) : [];
+        if (CG_ON()) mwnPlayers = await mwnFillFromFolder(teamName, mwnPlayers);
         mwnPlayersFor = teamName;
       } catch (e) { /* keep last-known */ }
       return mwnPlayers;
@@ -16085,9 +16138,11 @@
       }
     }
 
+    /* one part of a /photos/ link: photo folders and files are stored without the characters Windows does not allow (NRX 4:13 -> NRX 413) */
+    function photoPart(n) { return encodeURIComponent(String(n == null ? '' : n).replace(/[<>:"|?*]/g, '')); }
     /* /photos/VICTORY/<team name>/<player name>.png (falls back to FRONT if a team has no VICTORY pose) */
     function mwnPhotoUrl(team, name, pose) {
-      return '/photos/' + (pose || 'VICTORY') + '/' + encodeURIComponent(team) + '/' + encodeURIComponent(name) + '.png?v=20261106c'; /* ?v= busts the 1-day image cache; bump when photos are re-cut */
+      return '/photos/' + (pose || 'VICTORY') + '/' + photoPart(team) + '/' + photoPart(name) + '.png?v=20261227b'; /* ?v= busts the 1-day image cache; bump when photos are re-cut */
     }
 
     let mwnPhotoSeq = 0; /* newest render wins if the live poll re-renders mid-load */
@@ -16183,6 +16238,7 @@
     const mwnLivePoll = rnkMakeLivePoll(mwnFetchData, mwnRender, 'mapwinner');
 
     async function showMapWinnerScene() {
+      mwnPlayersFor = null; /* look the photos up again on every show */
       const dataPromise = mwnFetchData();
       await transitionTo('mapwinner');
       if (activeFeature !== 'mapwinner') return; /* superseded mid-await */
@@ -16409,7 +16465,7 @@
           if (!CG_ON() && !img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
           img.style.display = 'none'; resolve();
         };
-        img.src = '/photos/FRONT/' + encodeURIComponent(team) + '/' + encodeURIComponent(name) + '.png';
+        img.src = mwnPhotoUrl(team, name, 'FRONT');
       });
     }
 

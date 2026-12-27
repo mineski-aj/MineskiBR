@@ -10,8 +10,12 @@
     "showName": true
   },
   "BR": {
-    "name": "ICF VIELA JA",
-    "hidden": [],
+    "name": "UNBOTHERED TYRANT",
+    "hidden": [
+      "IVY",
+      "nat",
+      "Sora"
+    ],
     "showName": true
   },
   "BRSOLO": {

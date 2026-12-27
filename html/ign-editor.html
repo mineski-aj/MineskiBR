@@ -13,7 +13,11 @@
   .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
   .seg button { background: var(--panel); border: 1px solid var(--line); padding: 7px 14px; }
-  .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; } .seg button + button { border-left: 0; }
+  #find { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; width: 220px; }
+  .todo { border: 1px solid var(--warn); border-radius: 6px; padding: 10px 12px; margin: 0 0 10px; line-height: 1.5; overflow-wrap: anywhere; }
+  .todo b { color: var(--warn); } .todo .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .todo a { text-decoration: none; color: inherit; }
   .seg button.sel { background: #22305a; border-color: var(--accent); }
   #status { margin-left: auto; font-size: 13px; color: var(--dim); max-width: 620px; }
   #status.ok { color: var(--win); } #status.err { color: #ff7b7b; }
@@ -39,28 +43,34 @@
 </style>
 </head>
 <body>
-<div class="top"><h1>Edit IGN</h1><div class="seg" id="modes"><button data-m="5v5">MP 5v5</button><button data-m="MP1V1">MP 1v1</button></div><span id="status" role="status"></span></div>
+<div class="top"><h1>Edit IGN</h1><div class="seg" id="modes"><button data-m="5v5">MP 5v5</button><button data-m="MP1V1">MP 1v1</button><button data-m="BR">BR</button></div><input id="find" type="search" placeholder="Find squad or IGN" aria-label="Find squad or IGN" hidden><span id="status" role="status"></span></div>
 <div id="none">Loading…</div>
 <div class="wrap" id="main" hidden>
-  <p class="help">Saving changes the IGN right away on the Match Board, lineups, Map MVP, MVP Stats, Champion, bracket and photo. The Google Sheet is not changed.</p>
+  <p class="help" id="help">Saving changes the IGN right away on the Match Board, lineups, Map MVP, MVP Stats, Champion, bracket and photo. The Google Sheet is not changed.</p>
   <div id="groups"></div>
 </div>
 <script>
   const $ = id => document.getElementById(id);
   /* the main server when it has this feature, else the small helper on this computer (Tools/ign-editor-server.js) */
-  const BASES = ['', 'http://127.0.0.1:3001'];
+  const BASES = ['', 'http://' + location.hostname + ':3001', 'http://127.0.0.1:3001'];
   let base = null, view = null, mode = null, boardMode = null, edit = null, busy = false, built = '';
+  const HELP = $('help').textContent;
+  const HELP_BR = 'BR names come from the Google Sheet. Press Edit, type the new IGN and Save, then change the cell it shows on the sheet. The scenes, the photo and the saved Map MVP and Champion follow by themselves a few seconds later.';
+  let q = '';
+  const shown = new Set();
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
   function status(t, cls, clear) { $('status').textContent = t || ''; $('status').className = cls || ''; clearTimeout(status.t); if (clear) status.t = setTimeout(() => status(''), clear); }
 
   async function load() {
+    let first = null;
     for (const b of BASES) {
       try {
         const r = await fetch(b + '/api/ign', { cache: 'no-store' });
         const j = await r.json();
-        if (r.ok && 'enabled' in j) { base = b; return j; }
+        if (r.ok && 'enabled' in j) { if (j.br || !j.enabled) { base = b; return j; } first = first || [b, j]; } /* a main server started before BR was added: the helper has it */
       } catch (e) {}
     }
+    if (first) { base = first[0]; return first[1]; }
     throw new Error();
   }
   function render() {
@@ -69,8 +79,11 @@
     if (!ok) { built = ''; $('none').textContent = view ? 'Edit IGN is for the Community Gladiators project only.' : 'Could not load the players. Edit IGN starts working after the next server restart.'; return; }
     if (!mode) mode = (view.groups.find(g => g.live) || { mode: '5v5' }).mode;
     document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('sel', b.dataset.m === mode));
-    const groups = view.groups.filter(g => g.mode === mode).sort((a, b) => b.live - a.live);
-    const sig = JSON.stringify([groups, edit && [edit.team, edit.ign]]);
+    const br = mode === 'BR', hit = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(q), rank = g => (g.pending && g.pending.length ? 2 : 0) + (g.live ? 1 : 0);
+    $('help').textContent = !br ? HELP : view.br ? HELP_BR : 'BR needs the Edit IGN helper, which runs on the server computer. Open the dashboard there.';
+    $('find').hidden = !br;
+    const groups = view.groups.filter(g => g.mode === mode && (!br || !q || hit(g.team) || g.players.some(p => hit(p.ign)) || (edit && edit.team === g.team))).sort((a, b) => rank(b) - rank(a));
+    const sig = JSON.stringify([mode, groups, edit && [edit.team, edit.ign]]);
     if (sig === built) return; /* nothing new to draw: typing is never interrupted */
     built = sig;
     const box = $('groups'); box.innerHTML = '';
@@ -78,12 +91,43 @@
       const c = el('div', 'card' + (g.live ? ' live' : '')), h = el('h2', '', g.team || 'MP 1v1 players');
       if (g.live) h.append(el('span', '', g.team ? 'Playing now' : ''));
       c.append(h);
+      (g.pending || []).forEach(p => c.append(todo(g, p)));
       if (!g.players.length) c.append(el('div', 'p', 'No players listed.'));
       g.players.forEach(p => c.append(row(g, p)));
       box.append(c);
     });
     const i = box.querySelector('input');
     if (i) { i.focus(); if (edit.fresh) { i.select(); edit.fresh = false; } else i.setSelectionRange(edit.pos || 0, edit.pos || 0); }
+  }
+  /* a BR change waiting for the sheet */
+  function todo(g, p) {
+    const d = el('div', 'todo'), cells = p.cells.length ? p.cells : [];
+    if (p.error) d.append(el('b', '', p.error));
+    else if (cells.length) {
+      d.append('On the sheet, change ', el('b', '', cells.join(' and ')), ' from ' + p.from + ' to ', el('b', '', p.to));
+      if (p.solo.length) d.append(el('div', '', 'Same player on the BR Solo list: change ' + p.solo.join(' and ') + ' too.'));
+    } else d.append('The sheet no longer shows ' + p.from + ', but not ', el('b', '', p.to), ' yet. Check the spelling in ' + p.was.join(' and ') + '.');
+    const acts = el('div', 'acts'), cp = el('button', 'btn primary', 'Copy new IGN'), x = el('button', 'btn', 'Cancel');
+    cp.onclick = () => copy(p.to);
+    x.onclick = () => post({ mode: 'BR', team: g.team, from: p.from, cancel: true }).then(() => status('Cancelled.', '', 5000), e => status(e.message, 'err')).then(refresh);
+    acts.append(cp);
+    if (/^https:\/\/docs\.google\.com\//.test(view.sheetUrl)) { const a = el('a', 'btn', 'Open the sheet'); a.href = view.sheetUrl; a.target = '_blank'; a.rel = 'noopener'; acts.append(a); }
+    acts.append(x);
+    d.append(acts);
+    return d;
+  }
+  /* the dashboard is opened over plain http, where navigator.clipboard is missing */
+  function copy(t) {
+    const a = el('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
+    const ok = document.execCommand('copy'); a.remove();
+    status(ok ? 'Copied ' + t : 'Could not copy. Type it by hand.', ok ? 'ok' : 'err', 5000);
+  }
+  async function post(body) {
+    const r = await fetch(base + '/api/ign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Could not save.');
+    if (j.view) view = j.view;
+    return j;
   }
   function row(g, p) {
     const r = el('div', 'p');
@@ -101,7 +145,8 @@
       if (p.was) n.append(el('small', '', 'On the sheet: ' + p.was));
       const b = el('button', 'btn', 'Edit');
       b.onclick = () => { if (busy) return; edit = { mode: g.mode, team: g.team, ign: p.ign, value: p.ign, fresh: true }; status(''); render(); };
-      r.append(n, b);
+      r.append(n);
+      if (!(g.pending || []).some(x => x.from === p.ign)) r.append(b);
     }
     return r;
   }
@@ -122,7 +167,8 @@
       if (j.view) view = j.view;
       edit = null;
       const d = j.result;
-      status(d.from + ' is now ' + d.to + '.' + (d.onBoard ? ' The current match is updated too.' : '') +
+      if (d.pending) status('Now change ' + d.from + ' on the sheet. The squad is at the top of the list.', 'ok', 12000);
+      else status(d.from + ' is now ' + d.to + '.' + (d.onBoard ? ' The current match is updated too.' : '') +
         (d.photoKept ? ' A photo named ' + d.to + ' already existed, so that one is used.' : !d.hasPhoto ? ' There is no photo for this player yet.' : ''), 'ok', 12000);
     } catch (e) { status(e.message, 'err'); }
     busy = false; built = ''; render();
@@ -135,13 +181,19 @@
       const [v, ms] = await Promise.all([load(), fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null)]);
       if (busy) return;
       view = v;
+      (v.done || []).forEach(d => {
+        if (shown.has(d.at)) return;
+        shown.add(d.at);
+        status(d.from + ' is now ' + d.to + '.' + (d.solo.length ? ' BR Solo still has the old name: change ' + d.solo.join(' and ') + '.' : '') + (d.photoKept ? ' A photo named ' + d.to + ' already existed, so that one is used.' : !d.hasPhoto ? ' There is no photo for this player yet.' : ''), 'ok', 20000);
+      });
       /* follow the game mode when it is switched on the dashboard; a list picked by hand stays until then, and an open edit is never closed */
       const m = ms && String(ms.mode || '5v5').toUpperCase();
-      if (m && m !== boardMode && !edit) { boardMode = m; if (m === 'MP1V1') mode = 'MP1V1'; else if (m === '5V5') mode = '5v5'; }
+      if (m && m !== boardMode && !edit) { boardMode = m; if (m === 'MP1V1') mode = 'MP1V1'; else if (m === '5V5') mode = '5v5'; else if (m === 'BR' || m === 'BRSOLO') mode = 'BR'; }
     }
     catch (e) { if (view) { status('Connection lost. Retrying…', 'err', 6000); return; } }
     render();
   }
+  $('find').oninput = e => { q = e.target.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); render(); };
   refresh(); setInterval(refresh, 5000);
 </script>
 </body>

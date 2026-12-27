@@ -1419,10 +1419,10 @@
     var f = document.getElementById('mvpstats-iframe');
     if (f.getAttribute('src') === 'about:blank') f.src = '/html/mvp-stats.html';
   });
-  /* Edit IGN tab: same rule as MVP Stats. */
+  /* Edit IGN tab: every Community Gladiators mode, BR included. */
   var ignTabBtn = document.querySelector('.tab-btn[data-page="igneditor"]');
-  function applyIgnTab() {
-    var on = mvpStatsTabBtn.style.display !== 'none';
+  function applyIgnTab(mode) {
+    var on = mvpStatsTabBtn.style.display !== 'none' || /^BR/i.test(String(mode || ''));
     if (!on && ignTabBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
     ignTabBtn.style.display = on ? '' : 'none';
   }
@@ -1432,7 +1432,7 @@
   });
   function pollStageForTab() {
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { applyPlayoffsTabStage(d && d.stage); applyBracketTab(d && d.mode); applyMvpStatsTab(d && d.mode); applyIgnTab(); }).catch(function () {});
+      .then(function (d) { applyPlayoffsTabStage(d && d.stage); applyBracketTab(d && d.mode); applyMvpStatsTab(d && d.mode); applyIgnTab(d && d.mode); }).catch(function () {});
   }
   pollStageForTab();
   setInterval(pollStageForTab, 3000);
@@ -1974,22 +1974,15 @@
       casterCenterSlot = slot;
     });
   }
-  /* Copy links: from this server when it has the scene's own routes (routes/casterCenter.js), else from the helper on this computer. */
-  var casterCenterLinkBase = null;
-  ['', 'http://127.0.0.1:3001'].reduce(function (p, b) {
-    return p.then(function (found) {
-      return found || fetch(b + '/api/caster-center', { cache: 'no-store' }).then(function (r) { return r.ok ? { base: b } : null; }).catch(function () { return null; });
-    });
-  }, Promise.resolve(null)).then(function (f) { if (f) casterCenterLinkBase = f.base; });
+  /* Copy links are the one-word ones in routes/casterCenter.js: they work on this server's own port. */
   function buildCasterCenterCopyBtn(action) {
     var b = document.createElement('button');
     b.className = 'btn btn-copy';
     b.innerHTML = '<span class="copy-icon">⧉</span> ' + action;
     b.addEventListener('click', function () {
-      if (casterCenterLinkBase === null) { alert('The link is not ready. Open the "Edit IGN helper" terminal, then refresh this page.'); return; }
       var show = action === 'show', name = casterNames[casterCenterPick - 1];
       if (show && !name) { alert('Pick a caster on the Match Board first.'); return; }
-      copyRoute(casterCenterLinkBase + '/overlay/caster_center/' + action + (show ? '?caster=' + casterCenterPick : ''), 'Caster Center ' + (show ? name + ' ' : '') + action + ' route', b);
+      copyRoute('/overlay/caster_center_' + (show ? casterCenterPick : 'hide'), 'Caster Center ' + (show ? name + ' ' : '') + action + ' route', b);
     });
     return b;
   }
@@ -2408,7 +2401,7 @@
         { name: 'End Slate', show: '/overlay/end_slate/show', hide: '/overlay/end_slate/hide' },
         /* Today's Map is off the list: Map Rotation shows it in 5v5/1v1 mode. Scene + routes are kept.
         { name: "Today's Map", show: '/overlay/todays_map/show', hide: '/overlay/todays_map/hide' }, */
-        { name: 'Caster Scene Duo', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide', casterDuoNames: true },
+        { name: 'Caster Scene Duo', show: '/overlay/caster_headliner/show', hide: '/overlay/caster_headliner/hide', copyShow: '/overlay/caster_duo', casterDuoNames: true },
         /* one caster in the middle. Not real routes: see CASTER CENTER below (it goes through caster_headliner) */
         { name: 'Caster Center', show: '/overlay/caster_center/show', hide: '/overlay/caster_center/hide', cgOnly: true, noCopy: true, casterCenterSelect: true },
         { name: 'Replay', show: '/overlay/replay/show', hide: '/overlay/replay/hide' },
@@ -2518,7 +2511,7 @@
   /* ── DOM helpers ──────────────────────────────────────────── */
   var _copyTipTimer = null;
   function copyRoute(path, label, triggerEl) {
-    var url = /^https?:/.test(path) ? path : window.location.origin + path;
+    var url = window.location.origin + path;
     function showTip() {
       var tip = document.getElementById('copy-tooltip');
       tip.textContent = label + ' copied!';
@@ -3586,7 +3579,7 @@
         csb.innerHTML = '<span class="copy-icon">⧉</span> show';
         (function (path, name, b) {
           b.addEventListener('click', function () { copyRoute(path, name + ' show route', b); });
-        })(feat.show, feat.name, csb);
+        })(feat.copyShow || feat.show, feat.name, csb);
         fb.appendChild(csb);
       }
       if (feat.hide && !feat.noCopy) {

@@ -705,18 +705,19 @@ body.proj-cg.cg-br .ssr-rank, body.proj-cg.cg-br .ssr-pts, body.proj-cg.cg-br .s
 body.proj-cg.cg-br .ssr-team-name {
   font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; font-size: 29.4px; color: #071838;
 }
-body.proj-cg.cg-br .ssr-rank { left: 24px; width: 40px; color: #071838; }
-body.proj-cg.cg-br .ssr-team { left: 90px; width: 180px; }
-body.proj-cg.cg-br .ssr-pts  { left: 261px; width: 40px; }
-body.proj-cg.cg-br .ssr-elim { left: 343px; width: 40px; font-weight: 900; }
+body.proj-cg.cg-br .ssr-rank { left: 18px; width: 40px; color: #071838; }
+body.proj-cg.cg-br .ssr-team { left: 78px; width: 198px; }
+body.proj-cg.cg-br .ssr-team-name { transform-origin: left center; }
+body.proj-cg.cg-br .ssr-pts  { left: 293px; width: 40px; }
+body.proj-cg.cg-br .ssr-elim { left: 351px; width: 40px; font-weight: 900; }
 body.proj-cg.cg-br .ssr-elim-solo { left: 300px; width: 80px; }
 body.proj-cg.cg-br #sb-score-header > div {
   font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 700; font-size: 29.4px; color: #fff; height: 40px;
 }
-body.proj-cg.cg-br .ssh-rank { left: 22px; width: 40px; }
-body.proj-cg.cg-br .ssh-team { left: 88px; width: 180px; }
-body.proj-cg.cg-br .ssh-pts  { left: 259px; width: 40px; }
-body.proj-cg.cg-br .ssh-elim { left: 341px; width: 40px; }
+body.proj-cg.cg-br .ssh-rank { left: 18px; width: 40px; }
+body.proj-cg.cg-br .ssh-team { left: 78px; width: 198px; }
+body.proj-cg.cg-br .ssh-pts  { left: 293px; width: 40px; }
+body.proj-cg.cg-br .ssh-elim { left: 351px; width: 40px; }
 body.proj-cg.cg-br .ssh-elim-solo { left: 300px; width: 80px; }
 
 /* ── BR: lower-left bug (frost plate + Winter Cup lockup) + map title bar ── */

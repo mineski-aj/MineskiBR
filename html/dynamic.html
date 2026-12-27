@@ -707,7 +707,30 @@
   }
   function applyChampion() { if (chmDraft) saveChampion(chmDraft); }
   function clearChampion() { saveChampion({ name: '', hidden: [], showName: true }); }
-  chmSel.addEventListener('change', () => { chmDraft = { name: chmSel.value, hidden: [], showName: chmDraft.showName }; chmTouch(); });
+  /* A team folder can hold more than this mode's roster (another mode's squad, old photos of the same player). When the
+     roster itself fills a squad of 5, the others start un-ticked; they stay in the list and can be ticked back on. */
+  async function chmExtras(name, mode) {
+    try {
+      const key = s => String(s == null ? '' : s).replace(/[<>:"|?*]/g, '').normalize('NFC').trim().toLowerCase();
+      const team = ((chmData && chmData.entries) || []).find(t => t.name === name);
+      const table = { '5v5': /^mp\s*5\s*v\s*5/i, BR: /^br\s*squad/i }[mode];
+      if (!team || !table) return [];
+      const rows = (await (await fetch('/tally/external', { cache: 'no-store' })).json()).rosterRows || [];
+      const hdr = (rows[0] || []).map(h => String(h == null ? '' : h).trim()), col = hdr.findIndex(h => table.test(h));
+      const row = col < 0 ? null : rows.slice(1).find(r => key(r[col]) === key(name));
+      if (!row) return [];
+      const roster = [];
+      for (let k = col + 1; k < hdr.length && hdr[k] && hdr[k] !== '#'; k++) if (/^(player\s*\d+|substitute)$/i.test(hdr[k]) && key(row[k])) roster.push(key(row[k]));
+      const extra = team.photos.map(p => p.name).filter(n => !roster.includes(key(n)));
+      return team.photos.length - extra.length >= 5 ? extra : [];
+    } catch (e) { return []; }
+  }
+  chmSel.addEventListener('change', async () => {
+    const name = chmSel.value, mode = chmMode;
+    chmDraft = { name, hidden: [], showName: chmDraft.showName }; chmTouch();
+    const extra = await chmExtras(name, mode);
+    if (extra.length && chmMode === mode && chmDraft.name === name && !chmDraft.hidden.length) { chmDraft = { name, hidden: extra, showName: chmDraft.showName }; chmTouch(); }
+  });
   chmName.addEventListener('change', () => { chmDraft.showName = chmName.checked; chmTouch(); });
   loadChampion();
   setInterval(() => loadChampion(chmMode), 5000);

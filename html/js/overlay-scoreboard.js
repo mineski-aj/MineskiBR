@@ -287,6 +287,8 @@ var SB_SCORE_MAX_ROWS = 20;
 var SB_SCORE_TEAM_WIDTH = 165; /* .ssr-team's 173px width, minus a little breathing room */
 var SB_SCORE_LOGO_SPACE = 32;  /* .ssr-team-logo's 26px width + its 6px margin-right */
 
+var SB_CG_NAME_PX = 25;        /* Community Gladiators BR: the one font size of every team name */
+
 var _sbTeams = [];
 var _sbStage = '';
 
@@ -313,10 +315,19 @@ function sbFitTeamName(row) {
   /* Showmatch drops the country tag, so the name box is wider (see .sb-no-country in ingame.css). */
   var maxWidth = SB_SCORE_TEAM_WIDTH + (sbIsShowmatch() ? 34 : 0) - (hasLogo ? SB_SCORE_LOGO_SPACE : 0);
   var teamBox = nameEl.parentNode;
+  nameEl.style.transform = '';
   nameEl.style.whiteSpace = 'nowrap';
   nameEl.style.maxWidth = '';
   nameEl.style.lineHeight = '';
   if (teamBox) teamBox.style.height = '';
+  /* Community Gladiators BR: always ONE line at ONE size for every team (so the column lines up);
+     a name too long for the box is only squeezed sideways, never wrapped or made shorter. */
+  if (document.body.classList.contains('proj-cg') && document.body.classList.contains('cg-br')) {
+    nameEl.style.fontSize = SB_CG_NAME_PX + 'px';
+    var natural = nameEl.scrollWidth, room = teamBox ? teamBox.clientWidth : 0;
+    if (room && natural > room) nameEl.style.transform = 'scaleX(' + (room / natural).toFixed(4) + ')';
+    return;
+  }
   sbFitText(nameEl, maxWidth, 27.42);
   /* Doesn't fit one row at full size -> use the biggest size at which
      the name fits in two rows (longest word must fit the width, 2 lines in 60px). */

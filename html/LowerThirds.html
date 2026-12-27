@@ -440,6 +440,8 @@ async function plFetch() {
   try { const r = await fetch('/api/player-h2h', { cache: 'no-store' }); return r.ok ? await r.json() : null; }
   catch (e) { return null; }
 }
+/* one part of a /photos/ link: photo folders and files are stored without the characters Windows does not allow (NRX 4:13 -> NRX 413) */
+function photoPart(n) { return encodeURIComponent(String(n == null ? '' : n).replace(/[<>:"|?*]/g, '')); }
 function plSetImg(img, src, fallback) {
   img.style.display = '';
   img.onerror = () => { if (fallback && img.getAttribute('src') !== fallback) { img.src = fallback; return; } img.style.display = 'none'; };
@@ -450,7 +452,7 @@ function plSet(id, text) { const el = document.getElementById(id); el.querySelec
 function plApply(data) {
   const a = data && data.a, b = data && data.b;
   [['a', a], ['b', b]].forEach(([side, p]) => {
-    plSetImg(document.getElementById('pl-photo-' + side), p ? '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png' : '', '/photos/placeholder.png');
+    plSetImg(document.getElementById('pl-photo-' + side), p ? '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png' : '', '/photos/placeholder.png');
     plSetImg(document.getElementById('pl-logo-' + side), p ? '/logos/' + encodeURIComponent(p.team) + '.png' : '');
     const code = plSet('pl-code-' + side, p ? (p.country || '') : '');
     const name = plSet('pl-name-' + side, p ? p.name : '');

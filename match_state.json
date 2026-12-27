@@ -64,7 +64,7 @@
   "casters": [
     "PICA",
     "BLACKENBLUE",
-    "Santie"
+    "PICA"
   ],
   "todayMatches": [
     {
@@ -153,96 +153,96 @@
   ],
   "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 3,
+  "match": 12,
   "countdownLabelAuto": true,
   "timer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 600
+    "running": true,
+    "endAt": 1798385626092,
+    "remaining": 180
   },
-  "map": "Krai",
+  "map": "Isolated",
   "enCasters": [
     "Leo",
     "Naisou",
     "Wolf"
   ],
-  "stage": "Groupstage - C",
+  "stage": "Groupstage - D",
   "todayMapsCount": 12,
   "todayMaps": [
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "NRX 4:13",
+      "winner": "YKBM IMPERIUM",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
       "groupMatch": "A",
-      "winner": "",
+      "winner": "AVX DELTA FOC",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "",
-      "mapName": "Krai",
+      "winner": "UNBOTHERED RAKUZA CC",
+      "mapName": "Isolated",
       "done": false
     },
     {
       "time": "",
-      "mapName": "Alcatraz",
+      "mapName": "Isolated",
       "groupMatch": "B",
-      "winner": ""
+      "winner": "YKBM MAIN"
     },
     {
       "time": "",
-      "mapName": "Rebirth Island",
+      "mapName": "Blackout",
       "groupMatch": "B",
-      "winner": ""
+      "winner": "LXV MAIN"
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "B",
-      "winner": ""
+      "winner": "YOKOBOMU SHOGUN JA"
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "C",
-      "winner": ""
+      "winner": "ADAMANTEM ESPORTS"
+    },
+    {
+      "time": "",
+      "mapName": "Blackout",
+      "groupMatch": "C",
+      "winner": "4KINGS"
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "C",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "C",
-      "winner": ""
+      "winner": "DVO SEIREN CC"
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "D",
-      "winner": ""
+      "winner": "CKG ALEISTER WD"
+    },
+    {
+      "time": "",
+      "mapName": "Blackout",
+      "groupMatch": "D",
+      "winner": "LEAP UNBOUND"
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "D",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "D",
-      "winner": ""
+      "winner": "LEAP UNBOUND"
     }
   ],
   "tomorrowMapsCount": 6,
@@ -559,5 +559,5 @@
       }
     ]
   },
-  "casterCenter": 2
+  "casterCenter": 0
 }

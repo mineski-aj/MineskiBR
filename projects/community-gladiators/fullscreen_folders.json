@@ -73,6 +73,31 @@
       ]
     }
   ],
-  "favorites": [],
-  "favoritesOpen": false
+  "favorites": [
+    "map_winner",
+    "map_mvp",
+    "map_ranking",
+    "map_rotation",
+    "waiting_tvc",
+    "prize_pool",
+    "tournament_schedule",
+    "overall_ranking",
+    "overall_ranking_2",
+    "group_a",
+    "group_b",
+    "group_c",
+    "group_d",
+    "map_highlights",
+    "caster_headliner",
+    "caster_center",
+    "replay",
+    "map_split",
+    "tournament_format",
+    "bracket",
+    "champion",
+    "v5_winner_l",
+    "v5_winner_r",
+    "post_map_scene"
+  ],
+  "favoritesOpen": true
 }

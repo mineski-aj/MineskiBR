@@ -71,13 +71,15 @@
     while (sp.scrollWidth > box.clientWidth - 4 && size > min) box.style.fontSize = (--size) + 'px';
   }
 
+  /* one part of a /photos/ link: photo folders and files are stored without the characters Windows does not allow (NRX 4:13 -> NRX 413) */
+  function photoPart(n) { return encodeURIComponent(String(n == null ? '' : n).replace(/[<>:"|?*]/g, '')); }
   /* Probe the player's photo first. No photo file (or no team) = .ke-nophoto, which slides the
      title/name/team into the space the photo would have taken (see ingame.css) instead of
      showing a placeholder silhouette. cb(hasPhoto) */
   function photoFor(p, cb, imgId) {
     var img = $(imgId || 'ke-photo');
     if (!p.team || !p.name) { img.style.display = 'none'; return cb(false); }
-    var url = '/photos/FRONT/' + encodeURIComponent(p.team) + '/' + encodeURIComponent(p.name) + '.png';
+    var url = '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png?v=20261227b'; // bump when photos are re-cut (1-day image cache)
     var probe = new Image(), done = false;
     function end(ok) {
       if (done) return; done = true;
