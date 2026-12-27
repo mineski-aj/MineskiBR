@@ -1212,7 +1212,7 @@
     });
     return out;
   }
-  /* Gladiators: Winner list = the squads on the live tally sheet; Group Match = A-D, shown only in the group stage. */
+  /* Gladiators: Winner list = the row's group (else the live tally sheet); Group Match = A-D, shown only in the group stage. */
   var allSheetTeams = {};  /* lower-case sheet name -> [squads] */
   function cgLiveTeams() { return (cgLiveTab && allSheetTeams[String(cgLiveTab).trim().toLowerCase()]) || []; }
   function cgApplyGroupVis() {
@@ -1271,7 +1271,9 @@
     if (po && po.on) {
       teams = (po.teams || playoffsTeamsFor(po.lobby)).slice();
     } else if (isCGProject) {
-      teams = cgLiveTeams().slice();
+      /* Group stage: the row's own group tab; otherwise the live tab. */
+      var gs = /^groupstage/i.test(localState.stage || '') && /^[A-D]$/i.test(group || '');
+      teams = (gs ? (allSheetTeams['group ' + group.toLowerCase()] || []) : cgLiveTeams()).slice();
     } else {
       var g = groupSheets.filter(function (x) { return x.name === group; })[0];
       teams = g ? g.teams.slice() : [];

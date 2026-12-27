@@ -4802,7 +4802,10 @@
     /* white Garena + CODM footer plate (same art as End Slate / Map Highlights) */
     #mwn-footer, #mmvp-footer { display: none; }
     body.proj-cg #mwn-footer, body.proj-cg #mmvp-footer { display: block; position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
-    body.proj-cg #mwn-photos-back { display: none !important; }
+    body.proj-cg #mwn-photos-back { left: -35px; top: 282px; background: none; }
+    /* Gladiators: never show the silhouette placeholder, in any scene */
+    body.proj-cg img[src*="/photos/placeholder.png"] { visibility: hidden !important; }
+    body.proj-cg .mwn-photo { -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); }
     #ovr-footer, #mrk-footer { display: none; }
     body.proj-cg #ovr-footer, body.proj-cg #mrk-footer { display: block; position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
     body.proj-cg #mwn-logo-box, body.proj-cg #mwn-flag { display: none !important; }
@@ -5078,8 +5081,9 @@
        no photo / logo / flag — just the player name tag + ELIMINATION / KP rows. KV loop background, no shared header. ── */
     #mmvp-cg-title-a, #mmvp-cg-title-b { display: none; }
     body.proj-cg #rnk-header.cg-nohead { display: none !important; }
-    body.proj-cg #mmvp-photo, body.proj-cg #mmvp-logo-box, body.proj-cg #mmvp-namebar, body.proj-cg #mmvp-flag { display: none !important; }
+    body.proj-cg #mmvp-logo-box, body.proj-cg #mmvp-namebar, body.proj-cg #mmvp-flag { display: none !important; }
     /* team logo above the name (only when /logos/<team>.png exists; otherwise the name sits alone as before) */
+    body.proj-cg #mmvp-photo { left: 224px; top: 130px; width: 860px; height: 620px; object-fit: contain; object-position: center bottom; }
     body.proj-cg #map-mvp-page.cg-has-logo #mmvp-logo-box { display: flex !important; left: 138px; top: 756px; width: 160px; height: 160px; background: transparent; z-index: 2; }
     body.proj-cg #map-mvp-page.cg-has-logo #mmvp-name { padding-left: 200px; }
     body.proj-cg #mmvp-cg-title-a, body.proj-cg #mmvp-cg-title-b {
@@ -11766,6 +11770,9 @@
            grkFetchAll is defined below (function-scope hoisting makes this
            safe — it's only ever called after the page has loaded). */
         const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        /* Gladiators: only the chosen tally's group ("Groupstage - A" = Group A teams). */
+        const cgGroup = CG_ON() && /^groupstage\s*-\s*([a-d])$/i.exec((ms && ms.stage) || '');
+        if (cgGroup) return await grkFetchGroup(cgGroup[1].toUpperCase());
         if (/groupstage/i.test((ms && ms.stage) || '')) return await grkFetchAll();
         const res = await fetch(buildUrl('/api/live-sheet-overall-standings'), { cache: 'no-store' });
         const data = res.ok ? await res.json() : null;
@@ -12742,7 +12749,8 @@
       const ms = mrrLastMs || {};
       const cur = maps.find(m => String(m.label) === String(ms.match)) || maps[Math.min(Math.max(parseInt(ms.match, 10) || 1, 1), maps.length) - 1] || {};
       const num = cur.label || Math.min(Math.max(parseInt(ms.match, 10) || 1, 1), maps.length || 1);
-      const gm = String(cur.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
+      const st = /^groupstage\s*-\s*([a-d])$/i.exec(ms.stage || ''); /* the chosen tally sheet's group, same as the header */
+      const gm = st ? st[1].toUpperCase() : String(cur.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
       const l = document.querySelector('#mrr-cg-tag-l span'), r = document.querySelector('#mrr-cg-tag-r span');
       const total = Math.max(maps.length, ...maps.map(m => parseInt(m.label, 10) || 0));
       l.textContent = ('MAP ' + num + '/' + total + (gm ? ' | GROUP ' + gm : '')).toUpperCase();
@@ -15418,7 +15426,8 @@
         const stage = String(ms.stage || '').split(/\s+-\s+/)[0].trim().toUpperCase();
         const idx = Math.max(1, parseInt(ms.match, 10) || 1) - 1;
         const total = parseInt(ms.todayMapsCount, 10) || (ms.todayMaps || []).length || 0;
-        const g = String(((ms.todayMaps || [])[idx] || {}).groupMatch || '').trim().toUpperCase();
+        const st = /^groupstage\s*-\s*([a-d])$/i.exec(ms.stage || ''); /* the chosen tally sheet's group, same as the header */
+        const g = st ? st[1].toUpperCase() : String(((ms.todayMaps || [])[idx] || {}).groupMatch || '').trim().toUpperCase();
         let t = stage + '  MAP ' + (idx + 1) + (total ? '/' + total : '');
         if (g) t += '  |  ' + (/^[A-D]/.test(g) ? 'GROUP ' : '') + g;
         return t;
@@ -15871,7 +15880,9 @@
         if (winner && /^show\s*match$/i.test(String((ms && ms.stage) || '').trim())
             && !teams.some(t => String(t.name).toLowerCase() === winner.name.toLowerCase())) winner = null;
         if (!winner && top) winner = { name: top.name, region: top.region || '' };
-        if (winner) winner.players = await mwnFetchPlayers(winner.name);
+        /* Gladiators BR Solo: the winner is one player, photo in photos/FRONT/SOLO */
+        if (winner && CG_ON() && ms && ms.mode === 'BRSOLO') { winner.players = [winner.name]; winner.photoTeam = 'SOLO'; }
+        else if (winner) winner.players = await mwnFetchPlayers(winner.name);
         return { winner: winner, stats: stats, showmatch: /^show\s*match$/i.test(String((ms && ms.stage) || '').trim()) };
       } catch (e) { return { winner: null, stats: null }; }
     }
@@ -16050,7 +16061,8 @@
           img.onload = () => { img.style.display = 'block'; resolve(true); };
           img.onerror = () => {
             if (!img.src.includes('/photos/FRONT/') && !img.src.includes('/photos/placeholder.png')) { img.src = mwnPhotoUrl(teamName, name, 'FRONT'); return; }
-            if (!img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
+            /* Gladiators: a player without a photo is left out, no placeholder */
+            if (!CG_ON() && !img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
             img.style.display = 'none'; resolve(false);
           };
           img.src = mwnPhotoUrl(teamName, name);
@@ -16075,8 +16087,8 @@
       const d = data && data.winner;
       const sm = !!(data && data.showmatch);
       /* Showmatch has no player photos: hide the photo panel, centre the plate */
-      const cg = document.body.classList.contains('proj-cg'); /* Gladiators: no photos, plate stays put */
-      mwnRenderPhotos(d && !sm && !cg ? d.players : null, d ? d.name : '', animate);
+      const cg = document.body.classList.contains('proj-cg');
+      mwnRenderPhotos(d && !sm ? d.players : null, d ? (d.photoTeam || d.name) : '', animate);
       mwnCard.classList.toggle('mwn-showmatch', sm && !cg);
       if (!d) { mwnCard.style.display = 'none'; return; }
       if (cg) { /* name, plus the team logo when one exists */
@@ -16349,7 +16361,7 @@
       return new Promise(resolve => {
         img.onload = () => { img.style.display = 'block'; resolve(); };
         img.onerror = () => {
-          if (!img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
+          if (!CG_ON() && !img.src.includes('/photos/placeholder.png')) { img.src = '/photos/placeholder.png'; return; }
           img.style.display = 'none'; resolve();
         };
         img.src = '/photos/FRONT/' + encodeURIComponent(team) + '/' + encodeURIComponent(name) + '.png';
@@ -16399,10 +16411,7 @@
         photo.dataset.key = photoKey;
         photo.style.visibility = 'hidden';
         photo.onload = () => { photo.style.visibility = ''; resolve(); };
-        photo.onerror = () => {
-          if (!photo.src.includes('/photos/placeholder.png')) { photo.src = '/photos/placeholder.png'; return; }
-          resolve();
-        };
+        photo.onerror = () => { photo.style.visibility = 'hidden'; resolve(); }; /* no photo: show none */
         photo.src = mwnPhotoUrl(p.photoFolder, p.name, 'FRONT');
       });
       /* 1v1 players have no team logo (solo modes hide logos everywhere) */
@@ -16434,9 +16443,9 @@
       const flagCode = String(p.region || '').toUpperCase();
       const hasFlag = !!flagCode;
       const logoUrl = '/logos/' + encodeURIComponent(p.team) + '.png';
-      const [hasLogo] = CG_ON() ? [await mwnProbe(logoUrl)] /* Gladiators: no photo, logo only if the team has one */ : await Promise.all([
+      const [hasLogo] = await Promise.all([
         mwnProbe(logoUrl),
-        mmvpLoadPhoto(p.team, p.name),
+        mmvpLoadPhoto(CG_ON() && p.solo ? 'SOLO' : p.team, p.name), /* BR Solo photos live in photos/FRONT/SOLO */
       ]);
       if (activeFeature !== 'mapmvp') return; /* superseded mid-await */
       const logo = mmvpEl('mmvp-logo-img'), flag = mmvpEl('mmvp-flag');

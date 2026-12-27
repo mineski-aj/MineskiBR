@@ -22,6 +22,8 @@ const fs         = require('fs');
 const matchState = require('./lib/matchState');
 const teamLineups = require('./lib/teamLineups');
 const projects   = require('./lib/projects');
+const stageSync  = require('./lib/cgStageSync');
+stageSync.stageFollowsTab(); // at startup: the chosen tally sheet decides the Stage
 
 function getMatchPassword() {
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).dashboard_password || ''; }
@@ -54,7 +56,9 @@ app.post('/match/state', function (req, res) {
   var token = body.token;
   if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   delete body.token;
+  const previous = stageSync.snapshot();
   matchState.set(body);
+  stageSync.afterMatchSave(previous);
   res.json({ ok: true, state: matchState.get() });
 });
 

@@ -31,7 +31,7 @@ router.post('/tally/action', function (req, res) {
     case 'renameGroup':         tallyState.renameGroup(body.groupId, body.name); break;
     case 'promoteTopTeams':     createdId = tallyState.promoteTopTeams(body.fromGroupId, body.count, body.newGroupName); break;
     case 'setLive':              tallyState.setLive(body.groupId, body.matchId); break;
-    case 'setLiveTallyTab':      tallyState.setLiveTallyTab(body.tabName); break;
+    case 'setLiveTallyTab':      tallyState.setLiveTallyTab(body.tabName); require('../lib/cgStageSync').stageFollowsTab(); break;
     case 'addTeam':              tallyState.addTeam(body.groupId, body.name); break;
     case 'removeTeam':          tallyState.removeTeam(body.groupId, body.teamId); break;
     case 'updatePlayerName':    tallyState.updatePlayerName(body.groupId, body.teamId, body.playerId, body.name); break;

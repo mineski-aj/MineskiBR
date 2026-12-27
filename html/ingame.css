@@ -719,7 +719,7 @@ body.proj-cg.cg-br .ssh-pts  { left: 259px; width: 40px; }
 body.proj-cg.cg-br .ssh-elim { left: 341px; width: 40px; }
 body.proj-cg.cg-br .ssh-elim-solo { left: 300px; width: 80px; }
 
-/* ── BR: lower-left bug (frost plate + Winter Cup lockup) + map box ── */
+/* ── BR: lower-left bug (frost plate + Winter Cup lockup) + map title bar ── */
 body.proj-cg:not(.sponsorboxes-off) #sb-mainheader1, body.proj-cg #sb-mainheader1 {
   top: 927px; width: 556px; height: 153px;
   background-image: url('/projects/community-gladiators/assets/Ingame/br_plate.png?v=2');
@@ -728,12 +728,11 @@ body.proj-cg:not(.sponsorboxes-off) #sb-mainheader1, body.proj-cg #sb-mainheader
 body.proj-cg #sb-mh1-logo, body.proj-cg .sb-mh1-name, body.proj-cg .sb-mh1-tally { display: none !important; }
 body.proj-cg.cg-mp #sb-mainheader1, body.proj-cg.cg-mp #sb-scoreboard-back { display: none !important; }
 body.proj-cg.cg-br #cg-br-mapbox {
-  display: block; position: absolute; left: 11px; top: 561px; width: 325px; height: 366px; z-index: 28;
+  display: block; position: absolute; left: 11px; top: 881px; width: 325px; height: 46px; z-index: 28;
   background: #071838; box-sizing: border-box; overflow: hidden;
   transform: translateX(-120%); transition: transform .6s cubic-bezier(0,0,.2,1);
 }
 body.proj-cg.cg-br #cg-br-mapbox.sb-slide-in { transform: translateX(0); }
-body.proj-cg.cg-br #cg-br-mapbox.nopic { height: 46px; }
 #cg-br-mapname, #cg-br-maptag {
   position: absolute; top: 0; height: 46px; display: flex; align-items: center; white-space: nowrap; overflow: hidden;
   color: #fff; line-height: 1; font-family: 'Refrigerator Deluxe', sans-serif; text-transform: uppercase;
@@ -741,7 +740,6 @@ body.proj-cg.cg-br #cg-br-mapbox.nopic { height: 46px; }
 #cg-br-mapname { left: 21px; width: 126px; font-weight: 900; font-size: 29.4px; }
 #cg-br-maptag  { left: 148px; width: 170px; font-weight: 500; font-size: 25px; justify-content: flex-end; }
 #cg-br-mapname span, #cg-br-maptag span { display: block; transform: translateY(.06em); }
-#cg-br-mappic { position: absolute; left: 3px; top: 46px; width: 319px; height: 317px; object-fit: cover; }
 
 /* ── 5v5: top score plate + player cam frame ── */
 body.proj-cg.cg-mp #sb-cg-mp {
