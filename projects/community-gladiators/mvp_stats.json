@@ -246,5 +246,28 @@
         "captures": ""
       }
     }
+  },
+  "MP1V1": {
+    "active": {
+      "match": "ASTRO Seav | eyekinsiKB.NMR",
+      "n": 1
+    },
+    "games": {
+      "ASTRO Seav | eyekinsiKB.NMR#1": {
+        "team": "ASTRO Seav",
+        "player": "ASTRO Seav",
+        "gameMode": "Search & Destroy",
+        "map": "Tunisia",
+        "score": "1",
+        "k": "2",
+        "d": "",
+        "a": "3",
+        "time": "",
+        "impact": "",
+        "plants": "",
+        "defuses": "",
+        "captures": ""
+      }
+    }
   }
 }

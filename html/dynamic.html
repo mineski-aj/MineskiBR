@@ -110,6 +110,7 @@
   .cmt-preview { font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 46px; }
   .cmt-preview .cmt-meta { font-size: 12px; margin-bottom: 4px; }
   .cmt-preview .cmt-meta b { color: #fff; font-weight: 600; }
+  .cmt-from { display: flex; flex-wrap: wrap; gap: 8px; }
   .cmt-platform { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #fff; background: #555; }
   .cmt-platform.facebook  { background: #1f4fa8; }
   .cmt-platform.youtube   { background: #a82219; }
@@ -334,6 +335,15 @@
     <div class="field">
       <label class="field-label" for="cmt-select">Comment (from the tally sheet's Dynamic Comments tab)</label>
       <select id="cmt-select"></select>
+    </div>
+    <div class="field">
+      <span class="field-label">Animation: comes in from</span>
+      <div class="cmt-from" id="cmt-from">
+        <button class="h2h-auto-btn panel-save-btn" data-from="right">← Right side</button>
+        <button class="h2h-auto-btn panel-save-btn" data-from="left">Left side →</button>
+        <button class="h2h-auto-btn panel-save-btn" data-from="bottom">↑ Bottom</button>
+        <button class="h2h-auto-btn panel-save-btn" data-from="top">↓ Top</button>
+      </div>
     </div>
     <div class="cmt-preview" id="cmt-preview">—</div>
   </div>
@@ -635,6 +645,30 @@
   });
   refreshComments();
   setInterval(refreshComments, 5000);
+
+  /* Comment animation: saved at once, used from the next Show. */
+  const cmtFromBtns = Array.from(document.querySelectorAll('#cmt-from button'));
+  let cmtFromBusy = false;
+  function paintCmtFrom(v) { cmtFromBtns.forEach(b => { const on = b.dataset.from === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+  async function refreshCmtFrom() {
+    if (cmtFromBusy) return;
+    try {
+      const s = await fetch('/api/overlay-styles?file=comment_anim', { cache: 'no-store' }).then(r => r.json()), v = s.comment && s.comment.from;
+      if (!cmtFromBusy) paintCmtFrom(cmtFromBtns.some(b => b.dataset.from === v) ? v : 'right');
+    } catch (e) {}
+  }
+  cmtFromBtns.forEach(b => b.addEventListener('click', async () => {
+    cmtFromBusy = true; paintCmtFrom(b.dataset.from); setCmtStatus('saving');
+    try {
+      const r = await fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ file: 'comment_anim', selector: 'comment', props: { from: b.dataset.from } }) });
+      if (!r.ok) throw new Error();
+      setCmtStatus('saved'); setTimeout(() => setCmtStatus(cmtTouched ? 'dirty' : ''), 2000);
+      cmtFromBusy = false;
+    } catch (e) { setCmtStatus('error'); cmtFromBusy = false; refreshCmtFrom(); }
+  }));
+  refreshCmtFrom();
+  setInterval(refreshCmtFrom, 5000);
 
   /* ── Team Head to Head picker ──
      Same saved pair as the Control tab (/overlay/team_h2h/selection). Refreshes every 5s without

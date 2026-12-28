@@ -883,6 +883,7 @@ try {
   mp.id = 'sb-cg-mp';
   mp.innerHTML =
     '<div id="cg-mp-bar"></div><div id="cg-mp-t1-splate"></div><div id="cg-mp-t2-splate"></div>' +
+    '<div id="cg-mp-t1-photo"><img alt=""></div><div id="cg-mp-t2-photo"><img alt=""></div>' +
     '<div id="cg-mp-t1-plate"></div><div id="cg-mp-t2-plate"></div>' +
     '<img id="cg-mp-t1-logo" alt=""><img id="cg-mp-t2-logo" alt="">' +
     '<img id="cg-mp-t1-flag" alt=""><img id="cg-mp-t2-flag" alt="">' +
@@ -926,6 +927,65 @@ try {
     sp.style.width = w + 'px'; sp.style.fontSize = s + 'px';
     while ((sp.scrollWidth > w + 1 || sp.offsetHeight > hMax) && s > 9) { s -= 0.5; sp.style.fontSize = s + 'px'; }
   }
+  /* Match text of the top bar and the bottom banner: typed in the L3 tab (one per mode, saved as ingame_text), else the
+     Match Board stage. A long one goes on two lines when that lets it be bigger. */
+  var typed = {};
+  function loadText() {
+    fetch('/api/overlay-styles?file=ingame_text', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { typed = d || {}; update(); }).catch(function () {});
+  }
+  function matchText(ms) {
+    var t = typed['mode:' + String(ms.mode || '5v5').toUpperCase()];
+    return String((t && t.text) || ms.stage || '').trim().toUpperCase();
+  }
+  function setLabel(id, text, w, max, hMax, min) {
+    var sp = document.querySelector('#' + id + ' span');
+    sp.classList.remove('two'); sp.style.width = '';
+    setT(id, text, w, max);
+    var one = parseFloat(sp.style.fontSize) || max;
+    if (one > max * min || text.indexOf(' ') < 0) return;
+    sp.classList.add('two'); sp.style.width = w + 'px';
+    var s = max;
+    sp.style.fontSize = s + 'px';
+    while ((sp.scrollWidth > w + 1 || sp.offsetHeight > hMax) && s > one) { s -= 0.5; sp.style.fontSize = s + 'px'; }
+    if (s <= one) { sp.classList.remove('two'); sp.style.width = ''; sp.style.fontSize = one + 'px'; }
+  }
+  /* MP 1v1: photo of each player. The list with every solo photo comes from /api/champion-options; asked again when a
+     player changes. No photo = the grey placeholder. */
+  var soloKey = '';
+  function soloPhotos(h, a) {
+    var names = [h, a].map(function (p) { return String(p.name || p.teamId || '').trim(); }), key = JSON.stringify(names);
+    if (key === soloKey) return;
+    soloKey = key;
+    fetch('/api/champion-options?mode=MP1V1', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (d) {
+      if (key !== soloKey) return;
+      names.forEach(function (n, i) {
+        var im = document.querySelector('#cg-mp-t' + (i + 1) + '-photo img');
+        var e = (d.entries || []).filter(function (x) { return String(x.name).trim().toLowerCase() === n.toLowerCase(); })[0];
+        var src = e && e.photos && e.photos[0] ? e.photos[0].url : n ? '/photos/FRONT/SOLO/' + encodeURIComponent(n) + '.png' : '/photos/placeholder.png';
+        im.onerror = function () { im.onerror = null; im.src = '/photos/placeholder.png'; };
+        im.onload = function () { headFit(im); };
+        im.src = src;
+      });
+    });
+  }
+  /* same head position for everybody: the photos have different empty space above and beside the head */
+  function headFit(im) {
+    var H = 184, top = 0, mid = .5;
+    try {
+      var c = document.createElement('canvas'), n = 200; c.width = c.height = n;
+      var x = c.getContext('2d'); x.drawImage(im, 0, 0, n, n);
+      var d = x.getImageData(0, 0, n, n).data, y0 = -1, a = n, b = -1;
+      for (var y = 0; y < n && (y0 < 0 || y < y0 + 36); y++) for (var i = 0; i < n; i++) if (d[(y * n + i) * 4 + 3] > 60) {
+        if (y0 < 0) y0 = y; if (i < a) a = i; if (i > b) b = i;
+      }
+      if (b >= 0) { top = Math.min(y0 / n, .3); mid = Math.min(Math.max((a + b + 1) / 2 / n, .35), .65); }
+    } catch (e) {}
+    im.style.height = im.style.width = H + 'px';
+    im.style.top = Math.round(7 - top * H) + 'px';
+    im.style.left = Math.round(58 - mid * H) + 'px';
+    im.style.transform = 'none';
+  }
   function update() {
     var ms = window._sbMs;
     if (!on || !ms) return;
@@ -944,9 +1004,15 @@ try {
       var h = ms.home || {}, a = ms.away || {};
       var solo = /^(BRSOLO|MP1V1)$/i.test(String(ms.mode || ''));   /* players, not teams: no logos */
       mp.classList.toggle('solo', solo);
-      setName('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), solo ? 150 : 92, solo ? 28 : 24);
-      setName('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), solo ? 150 : 92, solo ? 28 : 24);
-      setT('cg-mp-stage', String(ms.stage || '').toUpperCase(), solo ? 130 : 90, solo ? 20 : 16);
+      document.getElementById('cg-mp-tag').classList.toggle('solo', solo);   /* MP 1v1: lower and narrower, see ingame.css */
+      setName('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), solo ? 144 : 92, solo ? 29 : 24);
+      setName('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), solo ? 144 : 92, solo ? 29 : 24);
+      if (solo) {   /* both IGNs in the size of the longer one, so they line up */
+        var n1 = document.querySelector('#cg-mp-t1-name span'), n2 = document.querySelector('#cg-mp-t2-name span');
+        n1.style.fontSize = n2.style.fontSize = Math.min(parseFloat(n1.style.fontSize), parseFloat(n2.style.fontSize)) + 'px';
+        soloPhotos(h, a);
+      }
+      setLabel('cg-mp-stage', matchText(ms), solo ? 121 : 90, solo ? 20 : 16, 36, .7);
       /* country flag of each side's team (Match Board region); the code text is only the fallback when no flag file exists */
       [['cg-mp-t1-flag', 'cg-mp-t1-code', h], ['cg-mp-t2-flag', 'cg-mp-t2-code', a]].forEach(function (p) {
         var fl = document.getElementById(p[0]), cd = String(p[2].region || '').toUpperCase().replace(/[^A-Z]/g, '');
@@ -958,7 +1024,7 @@ try {
         fl.onerror = function () { if (fl.dataset.src === fsrc) { fl.style.display = 'none'; setT(p[1], cd, 40, 20); } };
         if (fl.dataset.applied !== fsrc) { fl.dataset.applied = fsrc; fl.src = fsrc; } else if (fl.complete && fl.naturalWidth) fl.style.display = '';
       });
-      setT('cg-mp-tag-text', String(ms.stage || '').toUpperCase(), (document.getElementById('cg-mp-tag-text').clientWidth || 517) - 50, 72);
+      setLabel('cg-mp-tag-text', matchText(ms), (document.getElementById('cg-mp-tag-text').clientWidth || 607) - 50, 88, (document.getElementById('cg-mp-tag-text').clientHeight || 119) - 14, .6);
       setT('cg-mp-t1-score', String(h.score || 0), 66, 84);
       setT('cg-mp-t2-score', String(a.score || 0), 66, 84);
       [['cg-mp-t1-logo', h, 'cg-mp-t1-mini'], ['cg-mp-t2-logo', a, 'cg-mp-t2-mini']].forEach(function (p) {
@@ -998,6 +1064,8 @@ try {
       on = true; document.body.classList.add('proj-cg');
       if (shown) window.sbCgSlide(true);
       update(); setInterval(update, 1000);
+      loadText(); setInterval(loadText, 5000);
+      createOverlaySSE().addEventListener('stylepatch', function (e) { try { if (JSON.parse(e.data).file === 'ingame_text') loadText(); } catch (x) {} });
     }
   }).catch(function() {});
 })();

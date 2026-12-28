@@ -111,5 +111,118 @@
         }
       }
     ]
+  },
+  "MP1V1": {
+    "title": "MP 1V1",
+    "labels": [
+      "QUARTER FINALS (BO3)",
+      "SEMI-FINALS (BO5)",
+      "FINALS (BO5)",
+      "OFFSTREAM BATTLE FOR 3RD (BO3)"
+    ],
+    "r1": [
+      {
+        "a": {
+          "team": "ASTRO Seav",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "eyekinsiKB.NMR",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "XELA Kervs.XE",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "Suitchy",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "PrimFL",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "ELN.Bxdman",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "FTSM.Yagami",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "ZOL.V DREI",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ],
+    "sf": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ],
+    "f": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ],
+    "third": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": 2
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": 0
+        }
+      }
+    ]
   }
 }

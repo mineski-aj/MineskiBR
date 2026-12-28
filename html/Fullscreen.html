@@ -5,6 +5,7 @@
   <base href="/">
   <script src="html/js/cache-bust.js"></script>
   <script src="html/js/overlay-sse-shim.js"></script>
+  <script src="html/js/bracket-1v1.js"></script>
   <title>Fullscreen</title>
   <style>
     @font-face {
@@ -656,6 +657,17 @@
     .wtvc-cg-match.wtvc-cg-team .wtvc-cg-mname.r { left: 256px; }
     .wtvc-cg-match.wtvc-cg-team .wtvc-cg-mvs { left: 210px; top: 30px; width: 46px; height: 68px; letter-spacing: 0; padding-top: 0; }
     .wtvc-cg-match.wtvc-cg-team .wtvc-cg-mres { font-size: 27px; }
+    /* MP 1v1 cards: photo | name | VS | name | photo — mirrored around x 233, names and VS centred on y 64 like the team cards.
+       The photo stands on the card's bottom edge; names share one size (cgLayoutTeamCards). */
+    .wtvc-cg-mphoto { top: 0; width: 98px; height: 106px; overflow: hidden; }
+    .wtvc-cg-mphoto.l { left: 0; }
+    .wtvc-cg-mphoto.r { left: 368px; }
+    .wtvc-cg-mphoto img { position: absolute; display: block; visibility: hidden; }
+    .wtvc-cg-match.wtvc-cg-duel .wtvc-cg-mname { top: 30px; height: 68px; width: 112px; justify-content: center; text-align: center; line-height: .96; }
+    .wtvc-cg-match.wtvc-cg-duel .wtvc-cg-mname.l { left: 98px; }
+    .wtvc-cg-match.wtvc-cg-duel .wtvc-cg-mname.r { left: 256px; }
+    .wtvc-cg-match.wtvc-cg-duel .wtvc-cg-mvs { left: 210px; top: 30px; width: 46px; height: 68px; letter-spacing: 0; padding-top: 0; }
+    .wtvc-cg-match.wtvc-cg-duel .wtvc-cg-mres { font-size: 27px; }
     /* pagination dots — right-aligned to the left column's edge (x 541) */
     #waiting-screen-page.wtvc-cg .wtvc-dot {
       top: 872px; width: 24px; height: 25px; border-radius: 50%; box-sizing: border-box;
@@ -3348,6 +3360,56 @@
     }
     #ms-label span { display: block; transform: translateY(.06em); }
 
+    /* ── POST MATCH MP 1v1 (Community Gladiators) — both players, series score and one card per game, all from the Match Board.
+       Left player = blue, right player = yellow, same as the game and the 1v1 player card. ── */
+    #post-match-1v1-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      --l: #1c5fc2; --r: #f4c22e;
+    }
+    #post-match-1v1-page.pm1-on { display: block; }
+    #post-match-1v1-page.pm1-visible { opacity: 1; }
+    #post-match-1v1-page > * { position: absolute; box-sizing: border-box; }
+    .pm1-t { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; line-height: 1;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase; color: #0a1a45; }
+    .pm1-t span { display: block; line-height: .92; transform: translateY(.03em); }
+    /* the sky colours stand in until the loop's first frame is there, so nothing underneath ever shows through */
+    #pm1-bg     { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; background: linear-gradient(#9cc6de, #dfeaf3 55%, #b9cbdf); }
+    #pm1-logo   { left: 797px; top: 34px; width: 326px; height: 90px; object-fit: contain; }
+    #pm1-title  { left: 560px; top: 134px; width: 800px; height: 96px; font-size: 100px; text-shadow: 0 0 12px rgba(255,255,255,.8); }
+    #pm1-stage  { left: 740px; top: 240px; width: 440px; height: 46px; font-size: 34px; background: #0a1a45; color: #fff; padding: 0 16px; }
+    #pm1-photo-l { left: 60px;   top: 120px; width: 680px; height: 600px; overflow: hidden; }
+    #pm1-photo-r { left: 1180px; top: 120px; width: 680px; height: 600px; overflow: hidden; }
+    #pm1-photo-l img, #pm1-photo-r img { position: absolute; display: block; width: 680px; height: 680px; left: 0; top: 0; filter: drop-shadow(0 0 16px rgba(255,255,255,.55)); }
+    #pm1-name-l { left: 60px;   top: 630px; width: 680px; height: 90px; font-size: 76px; background: #0a1a45; color: #fff; padding: 0 24px; }
+    #pm1-name-r { left: 1180px; top: 630px; width: 680px; height: 90px; font-size: 76px; background: #0a1a45; color: #fff; padding: 0 24px; }
+    #pm1-win-l  { left: 60px;   top: 580px; width: 230px; height: 50px; font-size: 40px; background: var(--l); color: #fff; }
+    #pm1-win-r  { left: 1630px; top: 580px; width: 230px; height: 50px; font-size: 40px; background: var(--r); color: #071838; }
+    #pm1-score-l { left: 760px; top: 340px; width: 170px; height: 220px; font-size: 260px; }
+    #pm1-score-r { left: 990px; top: 340px; width: 170px; height: 220px; font-size: 260px; }
+    #pm1-dash    { left: 935px; top: 440px; width: 50px;  height: 18px; background: #0a1a45; }
+    #pm1-score-l, #pm1-score-r { color: #0a1a45; text-shadow: 0 0 14px rgba(255,255,255,.85); }
+    #pm1-result { left: 755px; top: 590px; width: 410px; height: 60px; font-size: 44px; text-shadow: 0 0 12px rgba(255,255,255,.9); }
+    #pm1-games  { left: 60px; top: 758px; width: 1800px; height: 206px; display: flex; justify-content: center; }
+    #pm1-footer { left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
+    .pm1-card { position: relative; flex: 0 0 auto; height: 206px; overflow: hidden; background: #0a1a45; }
+    .pm1-card + .pm1-card { margin-left: 16px; }
+    .pm1-card > * { position: absolute; left: 0; width: 100%; box-sizing: border-box; }
+    .pm1-pic  { top: 0; height: 160px; background-size: cover; background-position: center; }
+    .pm1-pic::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(7,24,56,.5); }
+    .pm1-no   { top: 10px; height: 32px; font-size: 27px; color: #cfe0f5; }
+    .pm1-map  { top: 40px; height: 68px; font-size: 58px; color: #fff; padding: 0 14px; }
+    .pm1-mode { top: 106px; height: 42px; font-size: 32px; color: #fff; padding: 0 14px; }
+    .pm1-by   { top: 160px; height: 46px; font-size: 34px; padding: 0 12px; background: #0a1a45; color: #a9bfd9; }
+    .pm1-by.l { background: var(--l); color: #fff; }
+    .pm1-by.r { background: var(--r); color: #071838; }
+    .pm1-by.next { background: #eef4fb; color: #0a1a45; }
+    /* the losing player steps back a little once the series is decided */
+    #post-match-1v1-page.pm1-won-l #pm1-photo-r img, #post-match-1v1-page.pm1-won-r #pm1-photo-l img { filter: saturate(.35) brightness(.82); }
+    #post-match-1v1-page.pm1-won-l #pm1-score-r, #post-match-1v1-page.pm1-won-r #pm1-score-l { opacity: .45; }
+    #post-match-1v1-page:not(.pm1-won-l) #pm1-win-l, #post-match-1v1-page:not(.pm1-won-r) #pm1-win-r { display: none; }
+
     /* ── CHAMPION (Community Gladiators) — "br squad / mp 5v5 / mp 1v1 / br solo" PSDs. chm-team = all the squad's photos
        behind a name plate; chm-solo = one player over the gold CHAMPION. Data: /api/champion (picked in the Dynamic tab) ── */
     #champion-page {
@@ -3422,6 +3484,100 @@
     /* 1v1: IGN only, no logos — the name takes the whole card */
     #bracket-page.bk-solo .bk-logo { display: none; }
     #bracket-page.bk-solo .bk-name { margin-left: -77px; min-width: 253px; }
+    /* MP 1v1 bracket: its own pieces (bk1-*, built around player photos); .bk-solo swaps the 5v5 pieces out for these */
+    #bracket-page:not(.bk-solo) > .bk1, #bracket-page.bk-solo > *:not(.bk1) { display: none; }
+    #bracket-page .bk1-t { display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; white-space: nowrap; overflow: hidden; }
+    #bracket-page.bk-solo:not(.x) > .bk1-t.bk1-name { overflow: visible; }
+    #bracket-page .bk1-t span { display: block; transform: translateY(.04em); }
+    #bracket-page .bk1-label, #bracket-page .bk1-box { background: #071838; color: #fff; }
+    #bracket-page .bk1-card { background: #b9d1e6 url('/projects/community-gladiators/assets/Waiting%20TVC/card.png') -34px -34px / calc(100% + 68px) calc(100% + 68px) no-repeat; box-shadow: 0 6px 16px rgba(7,24,56,.28); }
+    #bracket-page .bk1-photo { overflow: hidden; }
+    #bracket-page .bk1-photo img { position: absolute; display: block; visibility: hidden; }
+    #bk1-lines { pointer-events: none; }
+    #bk1-lines i { position: absolute; display: block; background: #071838; }
+    /* winner: blue score box. loser: faded card. not decided yet: small "WINNER M1" text */
+    #bracket-page .bk1-score.bk1-win { background: #1c5fc2; }
+    #bracket-page .bk1-photo.bk1-lose { filter: grayscale(1); opacity: .5; }
+    #bracket-page .bk1-name.bk1-lose { opacity: .5; }
+    #bracket-page .bk1-name.bk1-tbd { opacity: .55; transform: translateX(-46px); }   /* no photo yet: centred on the whole card */
+    #bracket-page [id^="bk1-f-"].bk1-tbd { transform: translateX(-62px); }
+    #bracket-page [id^="bk1-third-"].bk1-tbd { transform: translateX(-41px); }
+    #bk1-title { left: 460px; top: 20px; width: 1000px; height: 140px; font-size: 132px; }
+    #bk1-emblem { left: 1700px; top: 22px; width: 136px; height: 127px; }
+    #bk1-footer { left: 1573px; top: 984px; width: 347px; height: 96px; }
+    #bk1-lines { left: 0px; top: 0px; width: 1920px; height: 1080px; }
+    #bk1-label-1 { left: 84px; top: 172px; width: 512px; height: 44px; font-size: 34px; }
+    #bk1-label-2 { left: 720px; top: 262px; width: 480px; height: 44px; font-size: 34px; }
+    #bk1-label-3 { left: 1324px; top: 422px; width: 512px; height: 44px; font-size: 34px; }
+    #bk1-label-4 { left: 1324px; top: 752px; width: 512px; height: 44px; font-size: 34px; }
+    #bk1-match-1 { left: 84px; top: 232px; width: 52px; height: 164px; font-size: 38px; }
+    #bk1-r1-1a-card { left: 140px; top: 232px; width: 376px; height: 80px; }
+    #bk1-r1-1a-photo { left: 140px; top: 232px; width: 91px; height: 80px; }
+    #bk1-r1-1a-name { left: 235px; top: 232px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-1a-score { left: 520px; top: 232px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-r1-1b-card { left: 140px; top: 316px; width: 376px; height: 80px; }
+    #bk1-r1-1b-photo { left: 140px; top: 316px; width: 91px; height: 80px; }
+    #bk1-r1-1b-name { left: 235px; top: 316px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-1b-score { left: 520px; top: 316px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-match-2 { left: 84px; top: 420px; width: 52px; height: 164px; font-size: 38px; }
+    #bk1-r1-2a-card { left: 140px; top: 420px; width: 376px; height: 80px; }
+    #bk1-r1-2a-photo { left: 140px; top: 420px; width: 91px; height: 80px; }
+    #bk1-r1-2a-name { left: 235px; top: 420px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-2a-score { left: 520px; top: 420px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-r1-2b-card { left: 140px; top: 504px; width: 376px; height: 80px; }
+    #bk1-r1-2b-photo { left: 140px; top: 504px; width: 91px; height: 80px; }
+    #bk1-r1-2b-name { left: 235px; top: 504px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-2b-score { left: 520px; top: 504px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-match-3 { left: 84px; top: 608px; width: 52px; height: 164px; font-size: 38px; }
+    #bk1-r1-3a-card { left: 140px; top: 608px; width: 376px; height: 80px; }
+    #bk1-r1-3a-photo { left: 140px; top: 608px; width: 91px; height: 80px; }
+    #bk1-r1-3a-name { left: 235px; top: 608px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-3a-score { left: 520px; top: 608px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-r1-3b-card { left: 140px; top: 692px; width: 376px; height: 80px; }
+    #bk1-r1-3b-photo { left: 140px; top: 692px; width: 91px; height: 80px; }
+    #bk1-r1-3b-name { left: 235px; top: 692px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-3b-score { left: 520px; top: 692px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-match-4 { left: 84px; top: 796px; width: 52px; height: 164px; font-size: 38px; }
+    #bk1-r1-4a-card { left: 140px; top: 796px; width: 376px; height: 80px; }
+    #bk1-r1-4a-photo { left: 140px; top: 796px; width: 91px; height: 80px; }
+    #bk1-r1-4a-name { left: 235px; top: 796px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-4a-score { left: 520px; top: 796px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-r1-4b-card { left: 140px; top: 880px; width: 376px; height: 80px; }
+    #bk1-r1-4b-photo { left: 140px; top: 880px; width: 91px; height: 80px; }
+    #bk1-r1-4b-name { left: 235px; top: 880px; width: 273px; height: 80px; font-size: 44px; }
+    #bk1-r1-4b-score { left: 520px; top: 880px; width: 76px; height: 80px; font-size: 56px; }
+    #bk1-sf-1a-card { left: 720px; top: 322px; width: 400px; height: 84px; }
+    #bk1-sf-1a-photo { left: 720px; top: 322px; width: 96px; height: 84px; }
+    #bk1-sf-1a-name { left: 820px; top: 322px; width: 292px; height: 84px; font-size: 44px; }
+    #bk1-sf-1a-score { left: 1124px; top: 322px; width: 76px; height: 84px; font-size: 56px; }
+    #bk1-sf-1b-card { left: 720px; top: 410px; width: 400px; height: 84px; }
+    #bk1-sf-1b-photo { left: 720px; top: 410px; width: 96px; height: 84px; }
+    #bk1-sf-1b-name { left: 820px; top: 410px; width: 292px; height: 84px; font-size: 44px; }
+    #bk1-sf-1b-score { left: 1124px; top: 410px; width: 76px; height: 84px; font-size: 56px; }
+    #bk1-sf-2a-card { left: 720px; top: 698px; width: 400px; height: 84px; }
+    #bk1-sf-2a-photo { left: 720px; top: 698px; width: 96px; height: 84px; }
+    #bk1-sf-2a-name { left: 820px; top: 698px; width: 292px; height: 84px; font-size: 44px; }
+    #bk1-sf-2a-score { left: 1124px; top: 698px; width: 76px; height: 84px; font-size: 56px; }
+    #bk1-sf-2b-card { left: 720px; top: 786px; width: 400px; height: 84px; }
+    #bk1-sf-2b-photo { left: 720px; top: 786px; width: 96px; height: 84px; }
+    #bk1-sf-2b-name { left: 820px; top: 786px; width: 292px; height: 84px; font-size: 44px; }
+    #bk1-sf-2b-score { left: 1124px; top: 786px; width: 76px; height: 84px; font-size: 56px; }
+    #bk1-f-1a-card { left: 1324px; top: 482px; width: 416px; height: 112px; }
+    #bk1-f-1a-photo { left: 1324px; top: 482px; width: 128px; height: 112px; }
+    #bk1-f-1a-name { left: 1456px; top: 482px; width: 276px; height: 112px; font-size: 52px; }
+    #bk1-f-1a-score { left: 1744px; top: 482px; width: 92px; height: 112px; font-size: 74px; }
+    #bk1-f-1b-card { left: 1324px; top: 598px; width: 416px; height: 112px; }
+    #bk1-f-1b-photo { left: 1324px; top: 598px; width: 128px; height: 112px; }
+    #bk1-f-1b-name { left: 1456px; top: 598px; width: 276px; height: 112px; font-size: 52px; }
+    #bk1-f-1b-score { left: 1744px; top: 598px; width: 92px; height: 112px; font-size: 74px; }
+    #bk1-third-1a-card { left: 1324px; top: 804px; width: 432px; height: 76px; }
+    #bk1-third-1a-photo { left: 1324px; top: 804px; width: 87px; height: 76px; }
+    #bk1-third-1a-name { left: 1415px; top: 804px; width: 333px; height: 76px; font-size: 44px; }
+    #bk1-third-1a-score { left: 1760px; top: 804px; width: 76px; height: 76px; font-size: 56px; }
+    #bk1-third-1b-card { left: 1324px; top: 884px; width: 432px; height: 76px; }
+    #bk1-third-1b-photo { left: 1324px; top: 884px; width: 87px; height: 76px; }
+    #bk1-third-1b-name { left: 1415px; top: 884px; width: 333px; height: 76px; font-size: 44px; }
+    #bk1-third-1b-score { left: 1760px; top: 884px; width: 76px; height: 76px; font-size: 56px; }
     #bk-label-4        { left: 1333px; top: 656px; width: 353px; height: 48px; font-size: 38px; }
     #bk-third-1a-card  { left: 1314px; top: 698px; width: 301px; height: 111px; }
     #bk-third-1a-logo  { left: 1342px; top: 722px; width: 64px; height: 64px; }
@@ -6816,6 +6972,16 @@
       </div>
     </div>
 
+    <!-- POST MATCH MP 1v1 -->
+    <div class="feature-card">
+      <div class="feature-card-label">Post Match MP 1v1</div>
+      <div class="feature-card-btns">
+        <button class="dbg-btn show" onclick="showPostMatch1v1Scene()">▶ SHOW</button>
+        <button class="dbg-btn hide" onclick="hidePostMatch1v1Scene()">■ HIDE</button>
+        <button class="dbg-btn preview" id="preview-postmatch1v1" onclick="toggleLocalPreview('postmatch1v1', this)">◈ PREVIEW</button>
+      </div>
+    </div>
+
     <!-- MAP HIGHLIGHTS -->
     <div class="feature-card">
       <div class="feature-card-label">Map Highlights</div>
@@ -7079,7 +7245,7 @@
       </div>
     </div>
     <div id="overall-ranking-page">
-      <img id="ovr-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="ovr-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div class="ovr-col" id="ovr-col-left">
         <div class="ovr-col-header">
           <img class="ovr-col-header-bg" src="/assets/Overall%20Ranking/scoreheader.png" alt="">
@@ -7112,7 +7278,7 @@
       <div id="ovr-won-text"><span>TEAM WON VIA ZOWNED!</span></div>
     </div>
     <div id="map-ranking-page">
-      <img id="mrk-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="mrk-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div class="mrk-col" id="mrk-col-left">
         <div class="mrk-col-header"><img class="mrk-col-header-bg" src="/assets/Overall%20Ranking/scoreheader.png" alt=""></div>
         <div class="mrk-col-rows"></div>
@@ -7218,7 +7384,7 @@
     </div>
     <div id="todaysmap-page">
       <img id="tdm-base" alt="">
-      <img id="tdm-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="tdm-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <img id="tdm-t1-logo" alt="">
       <div id="tdm-t1-name" class="tdm-t tdm-l"><span></span></div>
       <div id="tdm-t1-score" class="tdm-t tdm-r"><span></span></div>
@@ -8215,7 +8381,7 @@
       <img id="es-logo" alt="">
       <div id="es-t1" class="es-t"><span>THANKS FOR</span></div>
       <div id="es-t2" class="es-t"><span>WATCHING!</span></div>
-      <img id="es-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="es-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
     </div>
     <div id="caster-headliner-page">
       <img id="ch-card-l" alt="">
@@ -8250,7 +8416,7 @@
       <img id="rp-tag-live" alt="">
       <img id="rp-logo" alt="">
       <img id="rp-label-bg" alt="">
-      <img id="rp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="rp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div id="rp-label"><span></span></div>
     </div>
     <div id="mapsplit-page">
@@ -8259,6 +8425,24 @@
       <img id="ms-frame-r" alt="">
       <img id="ms-label-bg" alt="">
       <div id="ms-label"><span></span></div>
+    </div>
+    <div id="post-match-1v1-page">
+      <video id="pm1-bg" src="/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm" loop muted playsinline preload="auto"></video>
+      <img id="pm1-logo" src="/projects/community-gladiators/assets/MapSplit/logo.png" alt="">
+      <div id="pm1-title" class="pm1-t"><span></span></div>
+      <div id="pm1-stage" class="pm1-t"><span></span></div>
+      <div id="pm1-photo-l"><img alt=""></div>
+      <div id="pm1-win-l" class="pm1-t"><span>WINNER</span></div>
+      <div id="pm1-name-l" class="pm1-t"><span></span></div>
+      <div id="pm1-photo-r"><img alt=""></div>
+      <div id="pm1-win-r" class="pm1-t"><span>WINNER</span></div>
+      <div id="pm1-name-r" class="pm1-t"><span></span></div>
+      <div id="pm1-score-l" class="pm1-t"><span></span></div>
+      <div id="pm1-dash"></div>
+      <div id="pm1-score-r" class="pm1-t"><span></span></div>
+      <div id="pm1-result" class="pm1-t"><span></span></div>
+      <div id="pm1-games"></div>
+      <img id="pm1-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
     </div>
     <div id="champion-page">
       <img id="chm-bg" alt="">
@@ -8282,10 +8466,86 @@
       <img id="chm-solo-label" class="chm-s chm-a chm-up" style="--chm-d:350ms" alt="">
     </div>
     <div id="bracket-page">
+      <div id="bk1-title" class="bk1 bk1-t"><span></span></div>
+      <img id="bk1-emblem" class="bk1" src="/projects/community-gladiators/assets/Bracket/emblem.png" alt="">
+      <img id="bk1-footer" class="bk1" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
+      <div id="bk1-lines" class="bk1"><i style="left:604px;top:311px;width:58px;height:6px"></i><i style="left:604px;top:499px;width:58px;height:6px"></i><i style="left:604px;top:687px;width:58px;height:6px"></i><i style="left:604px;top:875px;width:58px;height:6px"></i><i style="left:656px;top:311px;width:6px;height:194px"></i><i style="left:656px;top:687px;width:6px;height:194px"></i><i style="left:662px;top:405px;width:50px;height:6px"></i><i style="left:662px;top:781px;width:50px;height:6px"></i><i style="left:1208px;top:405px;width:58px;height:6px"></i><i style="left:1208px;top:781px;width:58px;height:6px"></i><i style="left:1260px;top:405px;width:6px;height:382px"></i><i style="left:1266px;top:593px;width:50px;height:6px"></i></div>
+      <div id="bk1-label-1" class="bk1 bk1-t bk1-label"><span></span></div>
+      <div id="bk1-label-2" class="bk1 bk1-t bk1-label"><span></span></div>
+      <div id="bk1-label-3" class="bk1 bk1-t bk1-label"><span></span></div>
+      <div id="bk1-label-4" class="bk1 bk1-t bk1-label"><span></span></div>
+      <div id="bk1-match-1" class="bk1 bk1-t bk1-box"><span>M1</span></div>
+      <div id="bk1-r1-1a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-1a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-1a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-1a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-r1-1b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-1b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-1b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-1b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-match-2" class="bk1 bk1-t bk1-box"><span>M2</span></div>
+      <div id="bk1-r1-2a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-2a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-2a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-2a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-r1-2b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-2b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-2b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-2b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-match-3" class="bk1 bk1-t bk1-box"><span>M3</span></div>
+      <div id="bk1-r1-3a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-3a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-3a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-3a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-r1-3b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-3b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-3b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-3b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-match-4" class="bk1 bk1-t bk1-box"><span>M4</span></div>
+      <div id="bk1-r1-4a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-4a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-4a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-4a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-r1-4b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-r1-4b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-r1-4b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-r1-4b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-sf-1a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-sf-1a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-sf-1a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-sf-1a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-sf-1b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-sf-1b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-sf-1b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-sf-1b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-sf-2a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-sf-2a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-sf-2a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-sf-2a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-sf-2b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-sf-2b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-sf-2b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-sf-2b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-f-1a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-f-1a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-f-1a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-f-1a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-f-1b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-f-1b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-f-1b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-f-1b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-third-1a-card" class="bk1 bk1-card"></div>
+      <div id="bk1-third-1a-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-third-1a-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-third-1a-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
+      <div id="bk1-third-1b-card" class="bk1 bk1-card"></div>
+      <div id="bk1-third-1b-photo" class="bk1 bk1-photo"><img alt=""></div>
+      <div id="bk1-third-1b-name" class="bk1 bk1-t bk1-name"><span></span></div>
+      <div id="bk1-third-1b-score" class="bk1 bk1-t bk1-box bk1-score"><span></span></div>
       <div id="bk-lines"><i style="left:602px;top:248px;width:78px;height:9px"></i><i style="left:602px;top:436px;width:78px;height:9px"></i><i style="left:680px;top:248px;width:9px;height:197px"></i><i style="left:689px;top:342px;width:78px;height:9px"></i><i style="left:602px;top:624px;width:78px;height:9px"></i><i style="left:602px;top:812px;width:78px;height:9px"></i><i style="left:680px;top:624px;width:9px;height:197px"></i><i style="left:689px;top:718px;width:78px;height:9px"></i><i style="left:1152px;top:342px;width:78px;height:9px"></i><i style="left:1152px;top:718px;width:78px;height:9px"></i><i style="left:1230px;top:342px;width:9px;height:385px"></i><i style="left:1239px;top:530px;width:78px;height:9px"></i></div>
       <div id="bk-title" class="bk-t"><span></span></div>
       <img id="bk-emblem" src="/projects/community-gladiators/assets/Bracket/emblem.png" alt="">
-      <img id="bk-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="bk-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div id="bk-label-1" class="bk-t bk-label"><span></span></div>
       <div id="bk-label-2" class="bk-t bk-label"><span></span></div>
       <div id="bk-label-3" class="bk-t bk-label"><span></span></div>
@@ -8711,10 +8971,10 @@
         <div id="v5w-logo-box"><img id="v5w-logo-img" alt=""></div>
         <div id="v5w-name"><span class="mwn-name-text"></span></div>
       </div>
-      <img id="v5w-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="v5w-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
     </div>
     <div id="map-winner-page">
-      <img id="mwn-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="mwn-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div id="mwn-photos-back">
         <img class="mwn-photo" id="mwn-photo-1" alt="">
         <img class="mwn-photo" id="mwn-photo-2" alt="">
@@ -8740,7 +9000,7 @@
       </div>
     </div>
     <div id="map-mvp-page" class="mmvp-empty">
-      <img class="mmvp-el" id="mmvp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img class="mmvp-el" id="mmvp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div class="mmvp-el" id="mmvp-card"></div>
       <div class="mmvp-el" id="mmvp-cg-title-a"><span>MAP MVP</span></div>
       <div class="mmvp-el" id="mmvp-cg-title-b"><span>MVP</span></div>
@@ -9008,7 +9268,7 @@
       <canvas class="mhl-cg" id="mhl-cg-logo"></canvas>
       <div class="mhl-cg" id="mhl-cg-title-a"><span>POST MAP</span></div>
       <div class="mhl-cg" id="mhl-cg-title-b"><span>HIGHLIGHTS</span></div>
-      <img class="mhl-cg" id="mhl-cg-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img class="mhl-cg" id="mhl-cg-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div class="mhl-cg" id="mhl-cg-frame"></div>
       <div class="mhl-cg" id="mhl-cg-bar"><span>MAP WINNER</span></div>
       <div class="mhl-cg" id="mhl-cg-glass"></div>
@@ -9026,7 +9286,7 @@
       <canvas class="pms-el" id="pms-logo"></canvas>
       <div class="pms-el" id="pms-title-a"><span>POST MAP</span></div>
       <div class="pms-el" id="pms-title-b"><span>RESULTS</span></div>
-      <img class="pms-el" id="pms-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img class="pms-el" id="pms-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div class="pms-el" id="pms-frame"></div>
       <div class="pms-el" id="pms-bar"><span>MAP WINNER</span></div>
       <div class="pms-el" id="pms-glass"></div>
@@ -9472,6 +9732,15 @@
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showMapSplitScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
+      });
+
+      sseSource.addEventListener('post_match_1v1', (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.action === 'show') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          pm1Want = true;
+          setTimeout(() => { if (pm1Want) showPostMatch1v1Scene(); }, 100);
+        } else if (msg.action === 'hide') { pm1Want = false; hideActiveFeature(); }
       });
 
       sseSource.addEventListener('champion', (e) => {
@@ -10331,6 +10600,7 @@
       if (wtvcCg && wtvcCgMode === '5v5') {
         const ms = (wtvcMs && wtvcMs.todayMatches) || [];
         const PER = 4;
+        if (wtvcCgSolo) wtvcLoadSoloPhotos();
         for (let i = 0; i < ms.length || (i === 0 && !ms.length); i += PER) {
           const page = document.createElement('div');
           page.className = 'wtvc-page';
@@ -10398,19 +10668,22 @@
       }
       return best.size > one ? { text: best.text, size: Math.max(14, best.size) } : { text, size: Math.max(14, one) };
     }
-    /* Team cards: every name on the page gets the same size — the biggest (max 28px) at which the longest single word still
-       fits its 128px box — and wraps to as few lines (1-3) as that size allows. */
+    /* Team and MP 1v1 cards: every name on the page gets the same size — the biggest (max 28px) at which the longest single
+       word still fits its box — and wraps to as few lines (1-3) as that size allows. Player names may also wrap after a dot
+       (EYEKINSIKB. / NMR). */
     function cgLayoutTeamCards(root) {
-      const BOX = 128, MAX = 28, MIN = 17, els = Array.from(root.querySelectorAll('.wtvc-cg-team .wtvc-cg-mname[data-name]')).filter(e => e.dataset.name);
+      const duel = !!root.querySelector('.wtvc-cg-duel');
+      const BOX = duel ? 110 : 128, MAX = 28, MIN = 17, els = Array.from(root.querySelectorAll('.wtvc-cg-team .wtvc-cg-mname[data-name], .wtvc-cg-duel .wtvc-cg-mname[data-name]')).filter(e => e.dataset.name);
       if (!els.length) return;
       if (!_cgMeasureCtx) _cgMeasureCtx = document.createElement('canvas').getContext('2d');
       _cgMeasureCtx.font = "900 100px 'Refrigerator Deluxe', 'Teko', sans-serif";
       const w = str => _cgMeasureCtx.measureText(str).width * 1.02 / 100;
+      const words = text => [].concat(...text.split(/\s+/).filter(Boolean).map(t => (duel ? t.split(/(?<=\.)/) : [t]).map((p, i) => [p, i ? '' : ' '])));
       const wrap = (text, size) => { /* fewest lines at this size, or null */
         const out = []; let line = '';
-        for (const word of text.split(/\s+/).filter(Boolean)) {
+        for (const [word, glue] of words(text)) {
           if (w(word) * size > BOX) return null;
-          const next = line ? line + ' ' + word : word;
+          const next = line ? line + glue + word : word;
           if (w(next) * size > BOX) { out.push(line); line = word; } else line = next;
         }
         out.push(line);
@@ -10426,10 +10699,37 @@
     }
     function cgRefitCardNames() {
       document.querySelectorAll('#wtvc-rows .wtvc-page').forEach(cgLayoutTeamCards);
-      document.querySelectorAll('.wtvc-cg-match:not(.wtvc-cg-team) .wtvc-cg-mname[data-name]').forEach(el => {
+      document.querySelectorAll('.wtvc-cg-match:not(.wtvc-cg-team):not(.wtvc-cg-duel) .wtvc-cg-mname[data-name]').forEach(el => {
         const f = cgFitCardName(el.dataset.name, 200);
         el.textContent = f.text; el.style.fontSize = f.size + 'px';
       });
+    }
+    /* MP 1v1 photos by player name; asked again every time the cards are rebuilt (new players, new IGN) */
+    const wtvcSoloKey = s => String(s || '').normalize('NFC').trim().toLowerCase();
+    let wtvcSoloPhotos = Promise.resolve({});
+    function wtvcLoadSoloPhotos() {
+      wtvcSoloPhotos = fetch(buildUrl('/api/champion-options?mode=MP1V1'), { cache: 'no-store' }).then(r => r.json()).then(d => {
+        const out = {};
+        ((d && d.entries) || []).forEach(e => { if (e.photos && e.photos[0]) out[wtvcSoloKey(e.name)] = e.photos[0].url; });
+        return out;
+      }).catch(() => ({}));
+    }
+    /* Puts a player photo of size H into a w x h box so every head sits at the same height and in the middle, whatever
+       empty space the photo has around it. Never lifts the photo's bottom edge above the bottom of the box. */
+    function cgHeadPlace(im, w, h, H) {
+      let top = .1, mid = .5;
+      try {
+        const n = 200, c = document.createElement('canvas'); c.width = c.height = n;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0, n, n);
+        const d = x.getImageData(0, 0, n, n).data; let y0 = -1, a = n, b = -1;
+        for (let y = 0; y < n && (y0 < 0 || y < y0 + 36); y++) for (let i = 0; i < n; i++) if (d[(y * n + i) * 4 + 3] > 60) {
+          if (y0 < 0) y0 = y; if (i < a) a = i; if (i > b) b = i;
+        }
+        if (b >= 0) { top = y0 / n; mid = Math.min(Math.max((a + b + 1) / 2 / n, .35), .65); }
+      } catch (e) {}
+      im.style.width = im.style.height = H + 'px';
+      im.style.top = Math.round(Math.max(h * .06 - top * H, h - H)) + 'px';
+      im.style.left = Math.round(w / 2 - mid * H) + 'px';
     }
     function wtvcCgBuildMatch(m, num, slot) {
       const card = document.createElement('div');
@@ -10450,8 +10750,8 @@
       vs.textContent = res || 'VS';            /* a typed result (e.g. 1-2) replaces VS */
       if (res) vs.classList.add('wtvc-cg-mres');
       card.appendChild(vs);
-      const solo = wtvcCgSolo;   /* single players: names only. Teams: full name + logo */
-      if (!solo) card.classList.add('wtvc-cg-team');
+      const solo = wtvcCgSolo;   /* single players: photo + name. Teams: logo + full name */
+      card.classList.add(solo ? 'wtvc-cg-duel' : 'wtvc-cg-team');
       [['l', m && (m.team1Short || m.team1Name), m && m.team1Name], ['r', m && (m.team2Short || m.team2Name), m && m.team2Name]].forEach(([side, name, full]) => {
         const nm = String(full || name || '').toUpperCase();
         const logo = document.createElement('img');
@@ -10462,6 +10762,13 @@
         if (!solo && tries.length) { logo.onload = () => cgBackLogo(logo, logo).then(() => { /* not a square image: same dark square behind it, so every logo is the same size */
           if (logo.src.indexOf('data:') !== 0 && Math.abs(logo.naturalWidth / logo.naturalHeight - 1) > 0.03) logo.style.background = '#121212';
         }); logo.onerror(); card.appendChild(logo); }
+        if (solo) {
+          const box = document.createElement('span'), im = document.createElement('img');
+          box.className = 'wtvc-cg-mphoto ' + side; im.alt = '';
+          im.onload = () => { cgHeadPlace(im, 98, 106, 165); im.style.visibility = 'visible'; };
+          box.appendChild(im); card.appendChild(box);
+          wtvcSoloPhotos.then(list => { const u = list[wtvcSoloKey(full || name)]; if (u) im.src = u; });
+        }
         const t = document.createElement('div');
         t.className = 'wtvc-cg-mname ' + side; t.textContent = nm; t.dataset.name = nm;
         const fit = cgFitCardName(nm, 200);
@@ -14981,16 +15288,64 @@
        8 teams, data from /api/bracket (edited in html/bracket-editor.html); re-applied live on save.
     ════════════════════════════════════════════════ */
     const bkPage = document.getElementById('bracket-page');
+    let bkForce = '';   /* Edit tab only: shows one bracket whatever the Match Board mode is */
+    let bkMs = null, bkPollInt = null, bkShown = '';
     async function bkFetch() {
       /* one bracket per MP mode; any other Match Board mode shows the 5v5 one */
       let mode = '5v5';
-      try { const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.json()); if (String(ms.mode).toUpperCase() === 'MP1V1') mode = 'MP1V1'; } catch (e) {}
-      bkPage.classList.toggle('bk-solo', mode === 'MP1V1');
-      try { const r = await fetch(buildUrl('/api/bracket?mode=' + mode), { cache: 'no-store' }); return r.ok ? (await r.json()).resolved : null; } catch (e) { return null; }
+      try { const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.json()); bkMs = ms; if (String(ms.mode).toUpperCase() === 'MP1V1') mode = 'MP1V1'; } catch (e) { if (bkMs && String(bkMs.mode).toUpperCase() === 'MP1V1') mode = 'MP1V1'; }
+      if (bkForce) mode = bkForce;
+      try {
+        const get = u => fetch(buildUrl(u), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+        const [d, opt] = await Promise.all([get('/api/bracket?mode=' + mode), mode === 'MP1V1' ? get('/api/champion-options?mode=MP1V1').catch(() => null) : null]);
+        if (!d) return null;
+        if (mode !== 'MP1V1') return Object.assign({ mode }, d.resolved);
+        const out = Object.assign({ mode, photos: {} }, bk1Resolve(d.saved, bkMs));
+        ((opt && opt.entries) || []).forEach(e => { if (e.photos && e.photos[0]) out.photos[wtvcSoloKey(e.name)] = e.photos[0].url; });
+        return out;
+      } catch (e) { return null; }
+    }
+    const bk1T = (id, text) => { document.getElementById(id).firstElementChild.textContent = text == null ? '' : String(text); };
+    function bk1Apply(d) {
+      bk1T('bk1-title', d.title);
+      d.labels.forEach((l, i) => bk1T('bk1-label-' + (i + 1), l));
+      const tbd = { sf: (i, j) => 'Winner M' + (i * 2 + j + 1), f: (i, j) => 'Winner SF' + (j + 1), third: (i, j) => 'Loser SF' + (j + 1), r1: () => 'TBD' };
+      ['r1', 'sf', 'f', 'third'].forEach(r => d[r].forEach((m, i) => ['a', 'b'].forEach((s, j) => {
+        const id = 'bk1-' + r + '-' + (i + 1) + s, side = m[s], $ = k => document.getElementById(id + k);
+        const lose = !!m.win && m.win !== s;
+        bk1T(id + '-name', side.team || tbd[r](i, j));
+        bk1T(id + '-score', side.score);
+        $('-name').classList.toggle('bk1-tbd', !side.team);
+        $('-name').classList.toggle('bk1-lose', lose); $('-photo').classList.toggle('bk1-lose', lose);
+        $('-score').classList.toggle('bk1-win', m.win === s);
+        const im = $('-photo').firstElementChild, src = d.photos[wtvcSoloKey(side.team)] || '';
+        if (im.dataset.src === src) return;
+        im.dataset.src = src; im.style.visibility = 'hidden';
+        im.onload = () => { bk1Place(im); im.style.visibility = 'visible'; };
+        if (src) im.src = src; else im.removeAttribute('src');
+      })));
+    }
+    /* the scene must be on (display:block) so the box has a size; showBracketScene places every photo again once it is */
+    function bk1Place(im) { const b = im.parentElement, w = b.clientWidth, h = b.clientHeight; if (w) cgHeadPlace(im, w, h, h * 1.55); }
+    /* names in a round share one size; the "WINNER M1" texts are smaller */
+    function bk1FitAll() {
+      const fit = el => { el.style.fontSize = ''; let s = parseFloat(getComputedStyle(el).fontSize); const span = el.firstElementChild;
+        while (span.offsetWidth > el.clientWidth - 6 && s > 14) { s -= 1; el.style.fontSize = s + 'px'; } return s; };
+      bkPage.querySelectorAll('.bk1-t').forEach(fit);
+      ['r1', 'sf', 'f', 'third'].forEach(r => {
+        const all = Array.from(bkPage.querySelectorAll('[id^="bk1-' + r + '-"].bk1-name')), real = all.filter(e => !e.classList.contains('bk1-tbd'));
+        const min = Math.min.apply(null, real.map(e => parseFloat(getComputedStyle(e).fontSize)));
+        real.forEach(e => { e.style.fontSize = min + 'px'; });
+        all.filter(e => e.classList.contains('bk1-tbd')).forEach(e => { e.style.fontSize = '30px'; });
+      });
+      bkPage.querySelectorAll('.bk1-photo img').forEach(im => { if (im.style.visibility === 'visible') bk1Place(im); });
     }
     function bkSet(id, text) { document.getElementById(id).firstElementChild.textContent = text == null ? '' : String(text); }
     function bkApply(d) {
       if (!d) return;
+      bkShown = JSON.stringify(d);
+      bkPage.classList.toggle('bk-solo', d.mode === 'MP1V1');
+      if (d.mode === 'MP1V1') return bk1Apply(d);
       bkSet('bk-title', d.title);
       d.labels.forEach((l, i) => bkSet('bk-label-' + (i + 1), l));
       ['r1', 'sf', 'f', 'third'].forEach(r => (d[r] || []).forEach((m, i) => ['a', 'b'].forEach(s => {
@@ -15009,6 +15364,7 @@
     }
     /* shrink-to-fit; needs the page display:block */
     function bkFitAll() {
+      if (bkPage.classList.contains('bk-solo')) return bk1FitAll();
       bkPage.querySelectorAll('.bk-t').forEach(el => {
         el.style.fontSize = '';
         let s = parseFloat(getComputedStyle(el).fontSize);
@@ -15016,7 +15372,10 @@
         while (span.scrollWidth > el.clientWidth - 8 && s > 16) { s -= 1; el.style.fontSize = s + 'px'; }
       });
     }
-    async function showBracketScene() {
+    function showBracket1v1Demo() { return showBracketScene('MP1V1'); }
+    function showBracket5v5Demo() { return showBracketScene('5v5'); }
+    async function showBracketScene(force) {
+      bkForce = force === 'MP1V1' || force === '5v5' ? force : '';
       const dataPromise = bkFetch();
       await transitionTo('bracket');
       if (activeFeature !== 'bracket') return; /* superseded mid-await */
@@ -15030,15 +15389,20 @@
       if (activeFeature !== 'bracket') { bkPage.classList.remove('bk-on'); return; }
       void bkPage.offsetWidth;
       bkPage.classList.add('bk-visible');
+      clearInterval(bkPollInt);
+      bkPollInt = setInterval(bkRefresh, 3500);   /* follows the Match Board while on air */
     }
     function hideBracketScene() {
       activeFeature = null;
+      clearInterval(bkPollInt); bkPollInt = null;
       bkPage.classList.remove('bk-visible');
       return new Promise(resolve => setTimeout(() => { bkPage.classList.remove('bk-on'); hideBgVideo(); resolve(); }, 420));
     }
     async function bkRefresh() {
       if (activeFeature !== 'bracket') return;
-      bkApply(await bkFetch());
+      const d = await bkFetch();
+      if (activeFeature !== 'bracket' || !d || JSON.stringify(d) === bkShown) return;   /* nothing new */
+      bkApply(d);
       bkFitAll();
     }
 
@@ -15503,6 +15867,137 @@
       return new Promise(resolve => {
         setTimeout(() => { chmPage.classList.remove('chm-on', 'chm-in'); resolve(); }, 420);
       });
+    }
+
+    /* ════════════════════════════════════════════════
+       POST MATCH MP 1v1 (Community Gladiators) — everything comes from the Match Board (/match/state: home = left,
+       away = right, series, stage, games [{mode,map,winner}]); photos from the MP 1v1 player list. The score is counted
+       from the game winners, exactly like the Match Board does. Polled while on screen.
+    ════════════════════════════════════════════════ */
+    const pm1Page = document.getElementById('post-match-1v1-page');
+    const pm1Bg = document.getElementById('pm1-bg');
+    let pm1Want = false; /* pm1Want: the last thing asked for was SHOW (a quick show + hide must end hidden) */
+    const pm1Wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+    async function pm1Fetch() {
+      try {
+        const get = u => fetch(buildUrl(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+        const [ms, opt] = await Promise.all([get('/match/state'), get('/api/champion-options?mode=MP1V1').catch(() => ({}))]);
+        if (String(ms.mode || '').toUpperCase() !== 'MP1V1') return null; /* never draw 5v5 / BR data here */
+        const len = parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3;
+        const same = s => String(s || '').normalize('NFC').trim().toLowerCase();
+        const who = t => {
+          const name = t && t.teamId ? String(t.name || t.teamId).trim() : '';
+          const e = name && (opt.entries || []).find(x => same(x.name) === same(name));
+          return { name, photo: e && e.photos && e.photos[0] ? e.photos[0].url : '' };
+        };
+        const games = Array.from({ length: len }, (_, i) => {
+          const g = (ms.games || [])[i] || {};
+          return { no: i + 1, mode: g.mode || '', map: g.map || '', winner: g.winner === 'home' || g.winner === 'away' ? g.winner : '' };
+        });
+        return { stage: String(ms.stage || ''), len, l: who(ms.home), r: who(ms.away), games };
+      } catch (e) { return null; }
+    }
+    function pm1Head(im) { const box = im.parentElement; cgHeadPlace(im, box.clientWidth, box.clientHeight, box.clientWidth); }
+    /* What the games without a winner say. Only the NEXT game (the first one without a winner) gets a call:
+         LAST MAP                 only one game is left to play and nobody has won yet (1-1 in a BO3, 2-2 in a BO5)
+         MATCH POINT: <player>    that player wins the match with one more game (1-0 in a BO3, 2-0 or 2-1 in a BO5)
+         UPCOMING                 any other time
+       The games after it stay NOT PLAYED. html/post-match.html has the same rules for the dashboard tab. */
+    function pm1Track(games, len, names) {
+      const need = Math.floor(len / 2) + 1, wins = { home: 0, away: 0 };
+      games = games.map(g => { /* a winner clicked after the match was already won does not count */
+        const live = wins.home < need && wins.away < need, winner = live ? g.winner : '';
+        if (winner) wins[winner]++;
+        return Object.assign({}, g, { winner });
+      });
+      const won = wins.home >= need ? 'home' : wins.away >= need ? 'away' : '';
+      const left = games.filter(g => !g.winner);
+      left.forEach((g, i) => {
+        const point = wins.home === need - 1 ? 'home' : wins.away === need - 1 ? 'away' : '';
+        g.next = i === 0 && !won;
+        g.label = !g.next ? 'Not played' : len > 1 && left.length === 1 ? 'Last map' : len > 1 && point ? 'Match point: ' + (names[point] || 'TBD') : 'Upcoming';
+      });
+      return { games, wins, need, won };
+    }
+    async function pm1Render(d) {
+      if (!d) return; /* fetch failed, or another game mode: keep what is on screen */
+      const t = pm1Track(d.games, d.len, { home: d.l.name, away: d.r.name });
+      const l = t.wins.home, r = t.wins.away, need = t.need, won = t.won === 'home' ? 'l' : t.won ? 'r' : '';
+      /* a finished series shows only the games that were played */
+      const games = won ? t.games.filter(g => g.winner) : t.games;
+      const maps = games.map(async g => { /* never waited for: a card is navy until its picture is in */
+        let slug = g.map.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        if (slug === 'nuketown') slug = 'nuketown_russia';
+        const url = '/projects/community-gladiators/assets/Maps/' + slug + '.png';
+        return slug && await mwnProbe(url) ? url : '';
+      });
+      const text = (id, t) => { chmEl(id).querySelector('span').textContent = t; chmFit(id, false); };
+      pm1Page.classList.toggle('pm1-won-l', won === 'l');
+      pm1Page.classList.toggle('pm1-won-r', won === 'r');
+      text('pm1-title', 'Post Match Results');
+      text('pm1-stage', [d.stage, 'Best of ' + d.len].filter(Boolean).join(' | '));
+      text('pm1-name-l', d.l.name || 'TBD');
+      text('pm1-name-r', d.r.name || 'TBD');
+      text('pm1-score-l', l);
+      text('pm1-score-r', r);
+      text('pm1-result', won ? 'Final score' : 'First to ' + need);
+      const box = chmEl('pm1-games'), W = (box.clientWidth - 16 * (games.length - 1)) / games.length; /* always edge to edge with the name bars */
+      box.innerHTML = '';
+      games.forEach((g, i) => {
+        const by = g.winner === 'home' ? 'l' : g.winner === 'away' ? 'r' : '';
+        const card = document.createElement('div'); card.className = 'pm1-card'; card.style.width = W + 'px';
+        const pic = document.createElement('div'); pic.className = 'pm1-pic'; maps[i].then(u => { if (u) pic.style.backgroundImage = 'url("' + u + '")'; });
+        card.appendChild(pic); box.appendChild(card);
+        [['no', 'Game ' + g.no], ['map', g.map || 'TBD'], ['mode', g.mode], ['by', by ? d[by].name || 'TBD' : g.label]].forEach(([k, t]) => {
+          const e = document.createElement('div'); e.id = 'pm1-g' + g.no + '-' + k; e.className = 'pm1-t pm1-' + k + (k === 'by' ? (by ? ' ' + by : g.next ? ' next' : '') : '');
+          e.appendChild(document.createElement('span')); card.appendChild(e); text(e.id, t);
+        });
+      });
+      const PH = '/photos/placeholder.png';
+      await Promise.all(maps.concat(['l', 'r'].map(async k => {
+        const im = chmEl('pm1-photo-' + k).firstElementChild, src = d[k].photo || PH;
+        if (im.dataset.src === src) return;
+        im.style.visibility = 'hidden'; im.dataset.src = src;
+        await chmLoad(im, src, PH);
+        if (im.dataset.src === src) pm1Head(im);
+      })));
+    }
+    const pm1LivePoll = rnkMakeLivePoll(pm1Fetch, pm1Render, 'postmatch1v1');
+
+    async function showPostMatch1v1Scene(demo) {
+      pm1Want = true;
+      const dataPromise = demo ? Promise.resolve(demo) : pm1Fetch();
+      await transitionTo('postmatch1v1');
+      if (activeFeature !== 'postmatch1v1') return; /* superseded mid-await */
+      if (!pm1Want) return hideActiveFeature(); /* hidden again before it came up */
+      if (wtvcCg) cgHideRankHeader();
+      const data = await dataPromise;
+      if (activeFeature !== 'postmatch1v1') return;
+      pm1Bg.currentTime = 0;
+      pm1Bg.play().catch(() => {});
+      pm1Page.classList.add('pm1-on'); /* display:block first so the text can be measured */
+      await pm1Wait(document.fonts.load('900 100px "Refrigerator Deluxe"').catch(() => {}), 1500);
+      if (activeFeature === 'postmatch1v1') await pm1Wait(pm1Render(data), 1500); /* pictures that take longer drop in by themselves */
+      if (activeFeature !== 'postmatch1v1') { pm1Page.classList.remove('pm1-on'); pm1Bg.pause(); return; }
+      void pm1Page.offsetWidth;
+      pm1Page.classList.add('pm1-visible');
+      if (!demo) pm1LivePoll.start(data);
+    }
+    /* Edit tab: a finished sample series, so every element is on screen in any mode */
+    function showPostMatch1v1Demo() {
+      return showPostMatch1v1Scene({ stage: '1v1 MP Finals', len: 3, l: { name: 'ASTRO Seav', photo: '/photos/FRONT/SOLO/ASTRO%20Seav.png' }, r: { name: 'eyekinsiKB.NMR', photo: '/photos/FRONT/SOLO/eyekinsiKB.NMR.png' },
+        games: [{ no: 1, mode: 'Search & Destroy', map: 'Tunisia', winner: 'home' }, { no: 2, mode: 'Hardpoint', map: 'Summit', winner: 'away' }, { no: 3, mode: 'Search & Destroy', map: 'Crossroads Strike', winner: 'home' }] });
+    }
+
+    function hidePostMatch1v1Scene() {
+      activeFeature = null;
+      pm1Want = false;
+      pm1LivePoll.stop();
+      pm1Page.classList.remove('pm1-visible');
+      return new Promise(resolve => setTimeout(() => {
+        if (activeFeature !== 'postmatch1v1') { pm1Page.classList.remove('pm1-on'); pm1Bg.pause(); } /* shown again meanwhile: leave it */
+        resolve();
+      }, 420));
     }
 
     /* ════════════════════════════════════════════════
@@ -18253,6 +18748,7 @@
       if (prev === 'castercenter') return hideCasterCenterScene();
       if (prev === 'replay') return hideReplayScene();
       if (prev === 'mapsplit') return hideMapSplitScene();
+      if (prev === 'postmatch1v1') return hidePostMatch1v1Scene();
       if (prev === 'champion') return hideChampionScene();
       if (prev === 'bracket') return hideBracketScene();
       if (prev === 'tournamentformat') return hideTournamentFormatScene();
@@ -18641,6 +19137,7 @@
     /* Gladiators: show /logos/<team>.png in the glass box when it exists (name drops below it); otherwise name-only. */
     async function cgApplyTeamLogo(imgId, nameEl, team) {
       const img = document.getElementById(imgId);
+      if (window.cgNoLogos) { img.style.display = 'none'; nameEl.classList.remove('cg-has-logo'); return false; }   /* single players: no logo box, the name fills the glass box */
       const url = '/logos/' + encodeURIComponent(team || '') + '.png';
       const ok = team ? await mhlProbe(url) : false;
       img.src = ok ? url : CG_LOGO_PH; img.style.display = 'block'; /* placeholder box until the team has a logo */
@@ -18691,6 +19188,25 @@
     }
     const mhlLivePoll = rnkMakeLivePoll(mhlFetchWinner, mhlRenderWinner, 'maphighlights');
 
+    /* MP 1v1: the scene covers the whole series, so POST MAP HIGHLIGHTS reads SERIES HIGHLIGHTS. The words keep their usual gap and
+       the shorter title is centred over the video frame. */
+    async function mhlTitle() {
+      const a = document.getElementById('mhl-cg-title-a'), b = document.getElementById('mhl-cg-title-b'), sa = a.firstElementChild, sb = b.firstElementChild;
+      const ms = await tdmFetch().catch(() => null);
+      if (!ms || activeFeature !== 'maphighlights') return;   /* keep the last title if the Match Board can't be read */
+      try { await document.fonts.load("900 150px 'Refrigerator Deluxe'"); } catch (e) {}
+      const series = String(ms.mode).toUpperCase() === 'MP1V1';
+      a.style.transform = b.style.transform = '';
+      sa.textContent = 'POST MAP';
+      if (!series) return;
+      const before = sa.offsetWidth;
+      sa.textContent = 'SERIES';
+      const less = before - sa.offsetWidth;
+      const f = document.getElementById('mhl-cg-frame'), left = a.offsetLeft, right = b.offsetLeft - less + sb.offsetWidth;
+      const mid = Math.round(f.offsetLeft + f.offsetWidth / 2 - (left + right) / 2);
+      a.style.transform = 'translateX(' + mid + 'px)';
+      b.style.transform = 'translateX(' + (mid - less) + 'px)';
+    }
     async function showMapHighlightsScene() {
       const dataPromise = mhlFetchWinner();
       await transitionTo('maphighlights');
@@ -18702,6 +19218,8 @@
       mhlSponsorLoop.start();
       document.body.classList.add('cut-hl');
       mhlPage.classList.add('mhl-on');
+      await mhlTitle();
+      if (activeFeature !== 'maphighlights') { mhlPage.classList.remove('mhl-on'); return; }
       void mhlPage.offsetWidth; /* force reflow so the opacity transition runs */
       mhlPage.classList.add('mhl-visible');
       const winner = await dataPromise;
@@ -19214,6 +19732,7 @@
           else if (scene.activeFeature === 'casterheadliner') showCastersPicked();
           else if (scene.activeFeature === 'replay') showReplayScene();
           else if (scene.activeFeature === 'mapsplit') showMapSplitScene();
+          else if (scene.activeFeature === 'postmatch1v1') showPostMatch1v1Scene();
           else if (scene.activeFeature === 'champion') showChampionScene();
           else if (scene.activeFeature === 'bracket') showBracketScene();
           else if (scene.activeFeature === 'tournamentformat') showTournamentFormatScene();
@@ -19294,6 +19813,7 @@
         if (feature === 'castercenter') showCasterCenterScene();
         if (feature === 'replay') showReplayScene();
         if (feature === 'mapsplit') showMapSplitScene();
+        if (feature === 'postmatch1v1') showPostMatch1v1Scene();
         if (feature === 'champion') showChampionScene();
         if (feature === 'bracket') showBracketScene();
         if (feature === 'tournamentformat') showTournamentFormatScene();
@@ -19325,7 +19845,7 @@
     window.previewTrigger = function(event, action, arg) {
       document.querySelectorAll('.dbg-btn.preview').forEach(b => b.classList.remove('active'));
       if (action === 'show') {
-        const btnMap = { caster_center: 'preview-castercenter', champion: 'preview-champion', bracket: 'preview-bracket', team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp', v5_winner_l: 'preview-v5winl', v5_winner_r: 'preview-v5winr' };
+        const btnMap = { post_match_1v1: 'preview-postmatch1v1', caster_center: 'preview-castercenter', champion: 'preview-champion', bracket: 'preview-bracket', team_h2h: 'preview-teamh2h', player_h2h: 'preview-playerh2h', map_placement_avg: 'preview-mapplacementavg', average_placement: 'preview-averageplacement', zowned_rate: 'preview-zownedrate', team_lineup: 'preview-teamlineup', post_items: 'preview-items', waiting_tvc: 'preview-waiting', waiting_timer: 'preview-timer', today_schedule: 'preview-schedule', tomorrow_schedule: 'preview-tomorrowschedule', team_hexagon: 'preview-hexagon', highlights: 'preview-highlights', mvp: 'preview-mvp', final_team: 'preview-finalteam', team_lineup_blue: 'preview-lineupblue', team_lineup_red: 'preview-lineupred', post_qualified: 'preview-postqualified', map_highlights: 'preview-maphighlights', post_map_scene: 'preview-postmapscene', herolineup: 'preview-herolineup', overall_ranking: 'preview-overallranking', overall_ranking_2: 'preview-overallranking2', map_ranking: 'preview-mapranking', slot_teams: 'preview-slotteams', group_a: 'preview-groupa', group_b: 'preview-groupb', group_c: 'preview-groupc', group_d: 'preview-groupd', danger_zone: 'preview-dangerzone', qualified_teams_1: 'preview-qualifiedteams1', qualified_teams_2: 'preview-qualifiedteams2', map_rotation: 'preview-maprotation', elims_map: 'preview-elimsmap', elim_leaders: 'preview-elimleaders', group_elim_leaders: 'preview-groupelimleaders', team_map_elims: 'preview-teammapelims', team_point_percent: 'preview-teampointpct', point_contribution: 'preview-pointcontribution', qual_elim_leaders: 'preview-qualelimleaders', total_team_elims: 'preview-totalteamelims', group_team_elims: 'preview-groupteamelims', qual_team_elims: 'preview-qualteamelims', tournament_schedule: 'preview-tournamentschedule', prize_pool: 'preview-prizepool', zone_bounty: 'preview-zonebounty', zowned_points: 'preview-zownedpoints', points_system: 'preview-pointssystem', endgame_protocol: 'preview-endgameprotocol', zone_rush: 'preview-zonerush', map_winner: 'preview-mapwinner', map_mvp: 'preview-mapmvp', v5_winner_l: 'preview-v5winl', v5_winner_r: 'preview-v5winr' };
         const btn = document.getElementById(btnMap[event]);
         if (btn) btn.classList.add('active');
       }
@@ -19367,6 +19887,7 @@
         if (event === 'caster_center') { ccPreviewPick = Number(arg) || 0; showCasterCenterScene(); }
         if (event === 'replay') showReplayScene();
         if (event === 'map_split') showMapSplitScene();
+        if (event === 'post_match_1v1') showPostMatch1v1Scene();
         if (event === 'champion') showChampionScene();
         if (event === 'bracket') showBracketScene();
         if (event === 'tournament_format') showTournamentFormatScene();
@@ -19454,7 +19975,7 @@
           Object.keys(styles).forEach(function(sel) {
             if (styles[sel].asset === undefined) return;
             document.querySelectorAll(sel).forEach(function(el) {
-              if (el.tagName === 'IMG' || el.tagName === 'VIDEO') el.src = styles[sel].asset;
+              if (el.tagName === 'IMG' || el.tagName === 'VIDEO') el.src = styles[sel].asset.replace(/\/(footer_white|prize_pool_mp|prize_pool_br|tournament_format_base)\.png$/, '$&?v=2');   // v=2: sharp Garena logo (files are cached for a day)
             });
           });
         })

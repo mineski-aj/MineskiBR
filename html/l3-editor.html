@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L3</title>
+<style>
+  :root { --bg: #0d0d12; --panel: #15161e; --panel2: #1c1e29; --line: #2b2e3d; --text: #e9ebf3; --dim: #8d93a8; --accent: #5b7cfa; --win: #2fbf8f; --warn: #f0a63a; --l: #1c5fc2; --r: #f4c22e; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 'Segoe UI', system-ui, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  #air { font-weight: 600; color: var(--dim); } #air.on { color: var(--win); }
+  #status { margin-left: auto; font-size: 13px; color: var(--dim); } #status.err { color: #ff7b7b; } #status.ok { color: var(--win); }
+  .wrap { padding: 18px 20px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; align-items: start; max-width: 1500px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
+  .card.on { border-color: var(--win); }
+  .wide { grid-column: 1 / -1; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .head h2 { font-size: 15px; font-weight: 600; margin: 0 auto 0 0; }
+  .dirty { font-size: 12px; font-weight: 600; color: var(--warn); }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 7px 13px; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: #4a4f66; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.sel { background: var(--win); border-color: var(--win); color: #06210f; font-weight: 600; }
+  label.f, .f { display: block; margin-bottom: 12px; }
+  .f > span { display: block; font-size: 12px; font-weight: 600; color: var(--dim); margin-bottom: 5px; }
+  input[type=text], input[type=number], select { width: 100%; height: 38px; padding: 0 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
+  .note { font-size: 13px; color: var(--dim); margin: 0; } .note.warn { color: var(--warn); }
+  .votes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+  .pl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .pl img { width: 58px; height: 58px; object-fit: cover; object-position: top; background: var(--panel2); border-radius: 6px; border-bottom: 4px solid var(--l); flex: none; }
+  .pl.r img { border-bottom-color: var(--r); }
+  .pl b { display: block; overflow-wrap: anywhere; line-height: 1.25; margin-bottom: 4px; }
+  .pct { display: flex; align-items: center; gap: 6px; } .pct input { width: 84px; font-size: 16px; font-weight: 600; }
+  .cast { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 8px; margin-bottom: 8px; }
+  .cast .btn { height: 38px; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; }
+  .cast .btn.sel.a { background: var(--l); border-color: var(--l); color: #fff; } .cast .btn.sel.b { background: var(--r); border-color: var(--r); color: #071838; }
+  .chk { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; } .chk input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  #s-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  #s-list label { display: block; text-align: center; font-weight: 700; font-size: 16px; } #s-list label b { display: block; padding: 4px 0; border-radius: 6px 6px 0 0; background: var(--l); color: #fff; } #s-list label.r b { background: var(--r); color: #071838; }
+  #s-list input { border-radius: 0 0 6px 6px; text-align: center; padding: 0 4px; }
+  .fact { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); } .fact label { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; } .fact input { width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
+  .fact.now span { color: var(--win); font-weight: 600; } .fact .btn { padding: 4px 10px; font-size: 13px; } .fact.skip label { color: var(--dim); }
+  #f-list { max-height: 330px; overflow-y: auto; padding-right: 6px; }
+  #pvcard { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px; }
+  #pv-side { flex: 1 1 220px; min-width: 0; } #pv-side h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; } #pv-side .btn { margin-top: 10px; } #pv-note:empty { display: none; }
+  @media (min-height: 620px) { #pvcard { position: sticky; top: 66px; z-index: 4; box-shadow: 0 10px 18px rgba(0,0,0,.55); } }
+  #frame { position: relative; overflow: hidden; border-radius: 6px; background: #31404f; flex: 0 1 560px; width: 560px; min-width: 0; }
+  #frame iframe { position: absolute; border: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #cmt-now { background: var(--panel2); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .link { display: flex; align-items: center; gap: 10px; margin-top: 8px; } .link span { width: 130px; flex: none; } .link code { flex: 1; overflow-wrap: anywhere; color: #b9c8ff; }
+</style>
+</head>
+<body>
+<div class="top"><h1>L3</h1><span id="air" role="status"></span><button class="btn" id="hideall">Hide</button><span id="status" role="status"></span></div>
+<div class="wrap">
+  <div class="card wide solo" id="pvcard" hidden>
+    <div id="frame"><iframe id="pv" src="about:blank" title="Preview"></iframe></div>
+    <div id="pv-side"><h2 id="pv-name">Preview</h2><p class="note">Not on air. Only you see this.</p><p class="note warn" id="pv-note" role="status"></p>
+      <button class="btn primary" id="pv-show">Show on air</button></div>
+  </div>
+
+  <div class="card solo" data-kind="vote" hidden>
+    <div class="head"><h2>Fan vote</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Question</span><input type="text" id="v-q" maxlength="70"></label>
+    <label class="f"><span>Match</span><select id="v-m"></select></label>
+    <div class="votes">
+      <div class="pl"><img id="v-ia" alt=""><div><b id="v-na"></b><div class="pct"><input type="number" id="v-pa" min="0" max="100" aria-label="Left player percent"> %</div></div></div>
+      <div class="pl r"><img id="v-ib" alt=""><div><b id="v-nb"></b><div class="pct"><input type="number" id="v-pb" min="0" max="100" aria-label="Right player percent"> %</div></div></div>
+    </div>
+    <p class="note">Type one side and the other fills in. Leave both empty to show VOTE NOW.</p>
+  </div>
+
+  <div class="card solo" data-kind="score" hidden>
+    <div class="head"><h2>Guess the score</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="s-t" maxlength="50"></label>
+    <label class="f"><span>Match</span><select id="s-m"></select></label>
+    <div class="f"><span>Votes for each score</span><div id="s-list"></div></div>
+    <p class="note" id="s-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="cheer" hidden>
+    <div class="head"><h2>Cheer battle</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="h-t" maxlength="50"></label>
+    <label class="f"><span>Match</span><select id="h-m"></select></label>
+    <div class="votes">
+      <div class="pl"><img id="h-ia" alt=""><div><b id="h-na"></b><div class="pct"><input type="number" id="h-pa" min="0" aria-label="Comments with 1"> × "1"</div></div></div>
+      <div class="pl r"><img id="h-ib" alt=""><div><b id="h-nb"></b><div class="pct"><input type="number" id="h-pb" min="0" aria-label="Comments with 2"> × "2"</div></div></div>
+    </div>
+    <p class="note">Count the comments with 1 and with 2. Leave both empty to show COMMENT 1 and COMMENT 2.</p>
+  </div>
+
+  <div class="card solo" data-kind="next" hidden>
+    <div class="head"><h2>Up next</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="n-t" maxlength="30"></label>
+    <label class="f"><span>Match</span><select id="n-m"></select></label>
+    <p class="note" id="n-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="cast" hidden>
+    <div class="head"><h2>Caster prediction</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="c-t" maxlength="50"></label>
+    <label class="f"><span>Match</span><select id="c-m"></select></label>
+    <div class="f"><span>Who does each caster pick?</span><div id="c-list"></div></div>
+    <label class="chk"><input type="checkbox" id="c-r"> Show correct picks beside each name, like 2/3</label>
+    <p class="note" id="c-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="fact" hidden>
+    <div class="head"><h2>Did you know?</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <div style="display:flex; gap:10px"><label class="f" style="flex:1"><span>Title</span><input type="text" id="f-t" maxlength="50"></label>
+      <label class="f" style="width:130px"><span>Seconds per fact</span><input type="number" id="f-s" min="6" max="120"></label></div>
+    <div class="f"><span>Facts for this match, made automatically</span><div id="f-list"></div></div>
+    <p class="note" id="f-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="point" hidden>
+    <div class="head"><h2>Match point alert</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="p-t" maxlength="40"></label>
+    <label class="chk"><input type="checkbox" id="p-a"> Show it by itself when a player reaches match point</label>
+    <p class="note" id="p-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="series" hidden>
+    <div class="head"><h2>Series tracker</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="t-t" maxlength="50"></label>
+    <p class="note" id="t-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="face" hidden>
+    <div class="head"><h2>Finalist face-off</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="o-t" maxlength="50"></label>
+    <label class="f"><span>Match</span><select id="o-m"></select></label>
+    <p class="note" id="o-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="road" hidden>
+    <div class="head"><h2>Road to the Finals</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="r-t" maxlength="50"></label>
+    <label class="f"><span>Match</span><select id="r-m"></select></label>
+    <p class="note" id="r-note"></p>
+  </div>
+
+  <div class="card solo" data-kind="mode" hidden>
+    <div class="head"><h2>Maps won by mode</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <label class="f"><span>Title</span><input type="text" id="d-t" maxlength="40"></label>
+    <p class="note" id="d-note"></p>
+  </div>
+
+  <div class="card" id="mt" hidden>
+    <div class="head"><h2>Match text</h2><span class="dirty" id="mt-dirty" hidden>Not saved</span><button class="btn primary" id="mt-save">Save</button></div>
+    <label class="f"><span>Ingame top bar and bottom banner</span><input type="text" id="mt-in" maxlength="40"></label>
+    <div class="row" id="mt-quick"></div>
+    <p class="note" id="mt-note" style="margin-top:12px"></p>
+  </div>
+
+  <div class="card" id="cmt">
+    <div class="head"><h2>Dynamic comment</h2><button class="btn solo" id="cmt-pv" hidden>Preview</button><button class="btn primary" id="cmt-show">Show</button><button class="btn" id="cmt-hide">Hide</button></div>
+    <div class="f"><span>Comment from the tally sheet</span><div class="row" style="flex-wrap:nowrap"><select id="cmt-sel" aria-label="Comment"></select><button class="btn" id="cmt-apply">Apply</button></div></div>
+    <p id="cmt-now"></p>
+    <div class="f" style="margin:0"><span id="dir-label">Comes in from</span><div class="row" id="dir">
+      <button class="btn" data-from="right">← Right side</button><button class="btn" data-from="left">Left side →</button><button class="btn" data-from="bottom">↑ Bottom</button><button class="btn" data-from="top">↓ Top</button></div></div>
+  </div>
+
+  <div class="card solo" hidden>
+    <div class="head"><h2>Links for Bitfocus or vMix</h2></div>
+    <div id="links"></div>
+  </div>
+</div>
+<script src="js/bracket-1v1.js"></script>
+<script src="js/l3-1v1.js"></script>
+<script>
+  const $ = id => document.getElementById(id), PH = '/photos/placeholder.png', KINDS = { vote: 'Fan vote', score: 'Guess the score', cheer: 'Cheer battle', next: 'Up next', cast: 'Caster prediction', fact: 'Did you know?', point: 'Match point', series: 'Series tracker', face: 'Finalist face-off', road: 'Road to the Finals', mode: 'Maps won by mode' };
+  const get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+  const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+  const patch = (selector, props) => post('/api/overlay-nudge', { file: L31_FILE, selector, props });
+  const card = k => document.querySelector('.card[data-kind="' + k + '"]');
+  let conf = {}, ms = {}, saved = null, comments = [], picked = {}, commentOn = false, photos = {}, photosAsked = 0, pvKind = 'vote', pvComment = '', busy = 0;
+  const dirty = {}; Object.keys(KINDS).forEach(k => { dirty[k] = false; });
+  let vote = { a: '', b: '' }, score = { a: '', b: '', scores: [], list: [] }, cheer = { a: '', b: '' }, facts = { skip: [], pin: '' }, casts = { a: '', b: '', rows: [] };   /* the pair on each card; a card with unsaved typing keeps its pair */
+  let cmtTouched = false, stTimer;
+  function status(t, cls, ms2) { clearTimeout(stTimer); $('status').textContent = t; $('status').className = cls || ''; if (ms2) stTimer = setTimeout(() => status(''), ms2); }
+  const solo = () => /^MP1V1$/i.test(ms.mode || '');
+  const setVal = (el, v) => { if (el.value !== String(v)) el.value = v; };
+  function setPhoto(im, name) { const src = photos[l31Same(name)] || PH; if (im.getAttribute('src') !== src) { im.onerror = () => { im.onerror = null; im.src = PH; }; im.src = src; } }
+
+  function options(sel, kind, mm) {
+    const auto = l31Pick(kind, { [kind + 'Match']: 'auto' }, mm), name = m => m.showA + ' vs ' + m.showB;
+    const list = [['auto', 'Auto: ' + (auto ? name(auto) : 'none')]].concat(mm.list.map(m => [m.id, m.name + ': ' + name(m) + (m.win ? ' (done)' : '')]));
+    const sig = JSON.stringify(list);
+    if (sel.dataset.sig === sig) return;
+    const keep = sel.value; sel.dataset.sig = sig; sel.textContent = '';
+    list.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); });
+    if (list.some(l => l[0] === keep)) sel.value = keep;
+  }
+  /* what is typed on the cards, in the same shape as the saved data */
+  function draft() {
+    const c = Object.assign({}, conf);
+    c.settings = { question: $('v-q').value.trim(), voteMatch: $('v-m').value || 'auto', nextTitle: $('n-t').value.trim(), nextMatch: $('n-m').value || 'auto',
+                   castTitle: $('c-t').value.trim(), castMatch: $('c-m').value || 'auto', record: $('c-r').checked,
+                   scoreTitle: $('s-t').value.trim(), scoreMatch: $('s-m').value || 'auto', cheerTitle: $('h-t').value.trim(), cheerMatch: $('h-m').value || 'auto',
+                   factTitle: $('f-t').value.trim(), factSecs: Math.min(120, Math.max(6, Math.round(Number($('f-s').value) || 12))), pointTitle: $('p-t').value.trim(), pointAuto: $('p-a').checked,
+                   seriesTitle: $('t-t').value.trim(), faceTitle: $('o-t').value.trim(), faceMatch: $('o-m').value || 'auto', roadTitle: $('r-t').value.trim(), roadMatch: $('r-m').value || 'auto', modeTitle: $('d-t').value.trim() };
+    const num = v => v === '' ? '' : Math.max(0, Math.round(Number(v) || 0));
+    if (score.a && score.b) c['score:' + l31Key(score.a, score.b)] = { name: score.a, list: score.list.map(num) };
+    if (cheer.a && cheer.b) c['cheer:' + l31Key(cheer.a, cheer.b)] = { name: cheer.a, l: num($('h-pa').value), r: num($('h-pb').value) };
+    c.fact = { skip: facts.skip.slice(), pin: facts.pin };
+    if (vote.a && vote.b) c['vote:' + l31Key(vote.a, vote.b)] = { name: vote.a, pct: $('v-pa').value === '' ? '' : Number($('v-pa').value) };
+    if (casts.a && casts.b) c['picks:' + l31Key(casts.a, casts.b)] = { list: casts.rows.filter(r => r.caster.trim()).map(r => ({ caster: r.caster.trim(), pick: r.pick })) };
+    return c;
+  }
+  function fillVote(mm) {
+    const m = l31Pick('vote', { voteMatch: $('v-m').value }, mm) || {}, a = m.a || '', b = m.b || '';
+    vote = { a, b };
+    const p = a && b ? l31Pct(conf['vote:' + l31Key(a, b)], a) : null;
+    setVal($('v-pa'), p == null ? '' : p); setVal($('v-pb'), p == null ? '' : 100 - p);
+  }
+  function fillScore(mm) {
+    const m = l31Pick('score', { scoreMatch: $('s-m').value }, mm) || {}, a = m.a || '', b = m.b || '', scores = a && b ? l31Scores(l31BestOf(m, ms)) : [];
+    const old = a && b ? conf['score:' + l31Key(a, b)] : null;
+    let list = old && Array.isArray(old.list) && old.list.length === scores.length ? old.list.slice() : scores.map(() => '');
+    if (old && l31Same(old.name) !== l31Same(a)) list.reverse();
+    score = { a, b, scores, list };
+  }
+  function paintScore() {
+    const box = $('s-list'), sig = JSON.stringify(score.scores);
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.textContent = '';
+      score.scores.forEach((s, i) => {
+        const l = document.createElement('label'), b = document.createElement('b'), n = document.createElement('input');
+        if (s[1] > s[0]) l.className = 'r';
+        b.textContent = s[0] + '-' + s[1]; n.type = 'number'; n.min = 0; n.addEventListener('input', () => { score.list[i] = n.value; touch('score'); });
+        l.append(b, n); box.append(l);
+      });
+    }
+    Array.from(box.querySelectorAll('input')).forEach((n, i) => setVal(n, score.list[i]));
+    $('s-note').textContent = score.a ? 'Blue is ' + score.a + ' winning, yellow is ' + score.b + ' winning. Type votes or percentages, the total becomes 100%. Leave them empty to show only the scores.' : 'No match on the Match Board.';
+  }
+  function fillCheer(mm) {
+    const m = l31Pick('cheer', { cheerMatch: $('h-m').value }, mm) || {}, a = m.a || '', b = m.b || '', c = a && b ? l31Cheer(conf['cheer:' + l31Key(a, b)], a) : null;
+    cheer = { a, b }; setVal($('h-pa'), c ? c[0] : ''); setVal($('h-pb'), c ? c[1] : '');
+  }
+  function paintFacts(d) {
+    const all = l31Facts(d, saved, ms), now = l31FactNow(d, saved, ms), box = $('f-list'), sig = JSON.stringify(all.map(f => [f.id, f.text]));
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.textContent = '';
+      all.forEach(f => {
+        const r = document.createElement('div'), l = document.createElement('label'), c = document.createElement('input'), t = document.createElement('span'), b = document.createElement('button');
+        r.dataset.id = f.id; c.type = 'checkbox'; t.textContent = f.text; b.className = 'btn'; b.textContent = 'Only this';
+        c.addEventListener('change', () => { facts.skip = facts.skip.filter(x => x !== f.id); if (!c.checked) { facts.skip.push(f.id); if (facts.pin === f.id) facts.pin = ''; } touch('fact'); });
+        b.addEventListener('click', () => { facts.pin = facts.pin === f.id ? '' : f.id; facts.skip = facts.skip.filter(x => x !== f.id); touch('fact'); });
+        l.append(c, t); r.append(l, b); box.append(r);
+      });
+    }
+    Array.from(box.children).forEach(r => {
+      const id = r.dataset.id, skip = facts.skip.indexOf(id) >= 0, pin = facts.pin === id;
+      r.className = 'fact' + (skip ? ' skip' : '') + (now && now.id === id ? ' now' : ''); r.querySelector('input').checked = !skip;
+      const b = r.querySelector('button'); b.classList.toggle('sel', pin); b.setAttribute('aria-pressed', pin);
+    });
+    const pinned = all.some(f => f.id === facts.pin);
+    $('f-note').textContent = !now ? 'Tick at least one fact.' : pinned ? 'Only one fact is used. Press Only this again to go back to all.' : 'They change by themselves and follow the Match Board and the bracket. Untick the ones you do not want.';
+  }
+  function fillCast(mm) {
+    const m = l31Pick('cast', { castMatch: $('c-m').value }, mm) || {}, a = m.a || '', b = m.b || '';
+    const old = a && b ? (conf['picks:' + l31Key(a, b)] || {}).list : null;
+    const names = Array.from(new Set((ms.casters || []).map(s => String(s || '').trim()).filter(s => s && !/^none$/i.test(s))));
+    const rows = old && old.length ? old.map(r => ({ caster: r.caster, pick: r.pick })) : names.map(n => ({ caster: n, pick: '' }));
+    while (rows.length < 4) rows.push({ caster: '', pick: '' });
+    casts = { a, b, rows };
+  }
+  function paintCast() {
+    const box = $('c-list');
+    casts.rows.forEach((r, i) => {
+      let row = box.children[i];
+      if (!row) {
+        row = document.createElement('div'); row.className = 'cast';
+        const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 18; inp.placeholder = 'Caster ' + (i + 1); inp.setAttribute('aria-label', 'Caster ' + (i + 1));
+        inp.addEventListener('input', () => { casts.rows[i].caster = inp.value; touch('cast'); });
+        row.append(inp);
+        ['a', 'b'].forEach(s => {
+          const b = document.createElement('button'); b.className = 'btn ' + s;
+          b.addEventListener('click', () => { const x = casts.rows[i]; x.pick = x.pick === casts[s] ? '' : casts[s]; touch('cast'); });
+          row.append(b);
+        });
+        box.append(row);
+      }
+      const [inp, a, b] = row.children;
+      setVal(inp, r.caster);
+      [[a, casts.a], [b, casts.b]].forEach(([el, n]) => {
+        el.textContent = el.title = n || 'No player'; el.disabled = !n || !r.caster.trim();
+        const on = !!n && l31Same(r.pick) === l31Same(n); el.classList.toggle('sel', on); el.setAttribute('aria-pressed', on);
+      });
+    });
+    while (box.children.length > casts.rows.length) box.lastChild.remove();
+  }
+  function render() {
+    const on = solo() && !!saved;
+    document.querySelectorAll('.solo').forEach(e => { e.hidden = !on; });
+    const air = commentOn ? 'comment' : on ? l31Live(conf, saved, ms) : '';
+    $('air').textContent = air ? '● On air: ' + (KINDS[air] || 'Dynamic comment') : '○ Nothing on air'; $('air').classList.toggle('on', !!air);
+    $('hideall').disabled = !air; $('hideall').dataset.air = air;
+    $('cmt').classList.toggle('on', air === 'comment');
+    $('dir-label').textContent = on ? 'Comes in from (all the L3s here)' : 'Comes in from';
+    if (!on) { if ($('pv').getAttribute('src') !== 'about:blank') $('pv').src = 'about:blank'; return; }
+    const set = l31Settings(conf), mm = l31Matches(saved, ms);
+    options($('v-m'), 'vote', mm); options($('n-m'), 'next', mm); options($('c-m'), 'cast', mm); options($('s-m'), 'score', mm); options($('h-m'), 'cheer', mm); options($('o-m'), 'face', mm); options($('r-m'), 'road', mm);
+    const pick = (id, v) => { $(id).value = v; if (!$(id).value) $(id).value = 'auto'; };
+    if (!dirty.score) { setVal($('s-t'), set.scoreTitle); pick('s-m', set.scoreMatch); fillScore(mm); }
+    if (!dirty.cheer) { setVal($('h-t'), set.cheerTitle); pick('h-m', set.cheerMatch); fillCheer(mm); }
+    if (!dirty.fact) { setVal($('f-t'), set.factTitle); setVal($('f-s'), set.factSecs); facts = { skip: ((conf.fact || {}).skip || []).slice(), pin: (conf.fact || {}).pin || '' }; }
+    if (!dirty.series) setVal($('t-t'), set.seriesTitle);
+    if (!dirty.face) { setVal($('o-t'), set.faceTitle); pick('o-m', set.faceMatch); }
+    if (!dirty.road) { setVal($('r-t'), set.roadTitle); pick('r-m', set.roadMatch); }
+    if (!dirty.mode) setVal($('d-t'), set.modeTitle);
+    if (!dirty.point) { setVal($('p-t'), set.pointTitle); $('p-a').checked = !!set.pointAuto; }
+    if (!dirty.vote) { setVal($('v-q'), set.question); $('v-m').value = set.voteMatch; if (!$('v-m').value) $('v-m').value = 'auto'; fillVote(mm); }
+    if (!dirty.next) { setVal($('n-t'), set.nextTitle); $('n-m').value = set.nextMatch; if (!$('n-m').value) $('n-m').value = 'auto'; }
+    if (!dirty.cast) { setVal($('c-t'), set.castTitle); $('c-m').value = set.castMatch; if (!$('c-m').value) $('c-m').value = 'auto'; $('c-r').checked = !!set.record; fillCast(mm); }
+    $('v-na').textContent = vote.a || 'No player'; $('v-nb').textContent = vote.b || 'No player'; setPhoto($('v-ia'), vote.a); setPhoto($('v-ib'), vote.b);
+    $('v-pa').disabled = $('v-pb').disabled = !(vote.a && vote.b);
+    paintCast(); paintScore();
+    $('h-na').textContent = cheer.a || 'No player'; $('h-nb').textContent = cheer.b || 'No player'; setPhoto($('h-ia'), cheer.a); setPhoto($('h-ib'), cheer.b);
+    $('h-pa').disabled = $('h-pb').disabled = !(cheer.a && cheer.b);
+    const d = draft(); paintFacts(d);
+    const pt = l31Point(d, mm, ms);
+    $('p-note').textContent = (pt ? 'Now: ' + pt.big + '. ' + pt.text + '.' : 'Nobody is at match point right now, so Show is off.') + ' It comes from the Match Board score and hides when the match ends. By itself it stays 12 seconds, and it waits if another L3 is on air.';
+    const sr = l31Series(d, mm, ms);
+    $('t-note').textContent = (sr ? 'Now: ' + sr.a + ' ' + sr.sa + '-' + sr.sb + ' ' + sr.b + '. ' : 'No match on the Match Board. ') + 'It follows the maps and winners on the Match Board by itself. Blue and yellow are maps won, dark is the map now.';
+    const fm = l31Pick('face', d.settings, mm), road = n => { const r = l31Record(d, mm, ms, n, fm.id); return n + (r ? ': ' + r.beat.join(', ') : ': no finished match yet'); };
+    $('o-note').textContent = fm && fm.a && fm.b ? 'Counted from the earlier matches, not this one. ' + road(fm.a) + '. ' + road(fm.b) + '.' : 'The players of this match are not known yet.';
+    const rm = l31Pick('road', d.settings, mm), way = n => { const r = l31Record(d, mm, ms, n, rm.id); return n + (r ? ' ' + r.beat.join(', ') : ' has no finished match yet'); };
+    $('r-note').textContent = rm && rm.a && rm.b ? way(rm.a) + '. ' + way(rm.b) + '. It follows the bracket by itself.' : 'The players of this match are not known yet.';
+    const md = l31Mode(d, mm, ms);
+    $('d-note').textContent = md ? 'Counted: ' + md.rounds.join(' + ') + '. ' + (md.missing.length ? 'Not counted: ' + md.missing.join(', ') + ', because not every map was recorded for both players. ' : '') + 'It follows the winners on the Match Board by itself.' : 'No recorded maps for these players yet.';
+    const nx = l31Pick('next', d.settings, mm);
+    $('n-note').textContent = nx ? nx.showA + ' vs ' + nx.showB + (nx.label ? ', ' + nx.label : '') + '. Auto follows the bracket and skips offstream matches.' : 'No match left in the bracket.';
+    const rec = Object.values(l31Records(d, mm));
+    $('c-note').textContent = rec.length ? 'Correct so far: ' + rec.map(r => r.caster + ' ' + r.right + '/' + r.total).join(', ') + '.' : 'The count starts when a match you predicted is finished.';
+    Object.keys(KINDS).forEach(k => {
+      const can = !!l31Build(k, d, saved, ms), c = card(k);
+      c.classList.toggle('on', air === k); c.querySelector('.dirty').hidden = !dirty[k];
+      c.querySelector('[data-act=show]').disabled = !can; c.querySelector('[data-act=save]').disabled = !dirty[k]; c.querySelector('[data-act=hide]').disabled = air !== k;
+    });
+    preview(d);
+  }
+  /* the preview draws what is typed; nothing is saved or sent on air */
+  function preview(d) {
+    const f = $('pv');
+    document.querySelectorAll('[data-act=pv], #cmt-pv').forEach(b => { const on = (b.id ? 'comment' : b.closest('.card').dataset.kind) === pvKind; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+    $('pv-name').textContent = 'Preview: ' + (KINDS[pvKind] || 'Dynamic comment');
+    if (!window.innerWidth) return;
+    if (f.getAttribute('src') === 'about:blank') { f.src = '/html/LowerThirds.html?preview=1'; f.onload = () => { pvComment = ''; if (f.getAttribute('src') !== 'about:blank') render(); }; return; }
+    const cmtOn = pvKind === 'comment', ask = cmtOn ? $('cmt-show') : card(pvKind).querySelector('[data-act=show]');
+    $('pv-show').disabled = ask.disabled;
+    if (cmtOn) {
+      const i = $('cmt-sel').value, c = (i !== '' && comments[Number(i)]) || picked, has = !!(c && c.comment);
+      $('pv-note').textContent = !has ? 'Select a comment first.' : same(c, picked) ? '' : 'Press Apply to use this comment on air.';
+      $('pv-show').disabled = ask.disabled || !has || !same(c, picked);
+      try { const x = f.contentWindow; if (x.m1Preview) { x.m1Preview(null); const sig = has ? JSON.stringify(c) : ''; if (sig !== pvComment) { pvComment = sig; if (has) x.showLowerThird('comment', c); else x.previewTrigger('lowerthird_comment', 'hide'); } } } catch (e) {}
+      return;
+    }
+    if (pvComment) { pvComment = ''; try { f.contentWindow.previewTrigger('lowerthird_comment', 'hide'); } catch (e) {} }
+    let v = l31Build(pvKind, d, saved, ms);
+    if (pvKind === 'point' && !v) {   /* nobody is there yet: an example with the left player, so the look can be checked */
+      const b = l31Matches(saved, ms).board;
+      if (b) { const p = l31Prize(b); $('pv-note').textContent = 'Example. Nobody is at match point right now.'; v = { kind: 'point', a: b.a, b: '', realA: true, realB: false, side: 'a', head: d.settings.pointTitle, big: b.a, text: '1 map away from ' + (p || 'winning the match') }; try { f.contentWindow.m1Preview(v); } catch (e) {} return; }
+    }
+    $('pv-note').textContent = v ? (pvKind === 'cast' && !v.castA.length && !v.castB.length ? 'Pick a player for each caster to fill this one.' : '') : pvKind === 'point' ? 'Nobody is at match point right now.' : 'No match to show here yet.';
+    try { if (f.contentWindow.m1Preview) f.contentWindow.m1Preview(v); } catch (e) {}
+  }
+  function size() { const fr = $('frame'), k = fr.clientWidth / 548; if (!k) return; fr.style.height = 154 * k + 'px'; const f = $('pv'); f.style.transform = 'scale(' + k + ')'; f.style.left = -1361 * k + 'px'; f.style.top = -651 * k + 'px'; }
+
+  function touch(kind) { dirty[kind] = true; pvKind = kind; render(); }
+  async function save(kind) {
+    const d = draft(), s = d.settings, own = { vote: { question: s.question, voteMatch: s.voteMatch }, next: { nextTitle: s.nextTitle, nextMatch: s.nextMatch }, cast: { castTitle: s.castTitle, castMatch: s.castMatch, record: s.record },
+      score: { scoreTitle: s.scoreTitle, scoreMatch: s.scoreMatch }, cheer: { cheerTitle: s.cheerTitle, cheerMatch: s.cheerMatch }, fact: { factTitle: s.factTitle, factSecs: s.factSecs }, point: { pointTitle: s.pointTitle, pointAuto: s.pointAuto },
+      series: { seriesTitle: s.seriesTitle }, face: { faceTitle: s.faceTitle, faceMatch: s.faceMatch }, road: { roadTitle: s.roadTitle, roadMatch: s.roadMatch }, mode: { modeTitle: s.modeTitle } }[kind];
+    const pair = { vote, score, cheer, cast: casts }[kind], key = kind === 'fact' ? 'fact' : pair ? ({ cast: 'picks' }[kind] || kind) + ':' + l31Key(pair.a, pair.b) : '';
+    if (key && (kind === 'fact' || (pair.a && pair.b))) { await patch(key, d[key]); conf[key] = d[key]; }
+    await patch('settings', own);
+    conf.settings = Object.assign({}, conf.settings, own); dirty[kind] = false;
+  }
+  async function run(what, okText) {
+    busy++;
+    try { status('Saving…'); await what(); status(okText, 'ok', 2500); }
+    catch (e) { status('That did not work. Is the server running?', 'err'); }
+    busy--; await refresh();
+  }
+  const live = (on, key) => patch('live', { on, at: Date.now(), key: key || '', until: 0 });
+  Object.keys(KINDS).forEach(k => {
+    const c = card(k);
+    c.querySelector('[data-act=save]').onclick = () => run(() => save(k), 'Saved');
+    c.querySelector('[data-act=show]').onclick = () => run(async () => {
+      if (dirty[k]) await save(k);
+      if (commentOn) await get('/overlay/lowerthird/comment/hide');   /* one L3 at a time */
+      await live(k, k === 'point' ? (l31Point(conf, l31Matches(saved, ms), ms) || {}).key : '');
+    }, KINDS[k] + ' is on air');
+    c.querySelector('[data-act=hide]').onclick = () => run(() => live(''), 'Hidden');
+    c.addEventListener('focusin', () => { if (pvKind !== k) { pvKind = k; render(); } });
+  });
+  document.querySelectorAll('[data-act=pv]').forEach(b => { b.onclick = () => { pvKind = b.closest('.card').dataset.kind; render(); }; });
+  $('cmt-pv').onclick = () => { pvKind = 'comment'; render(); };
+  $('pv-show').onclick = () => (pvKind === 'comment' ? $('cmt-show') : card(pvKind).querySelector('[data-act=show]')).click();
+  $('hideall').onclick = () => run(() => $('hideall').dataset.air === 'comment' ? get('/overlay/lowerthird/comment/hide') : live(''), 'Hidden');
+  $('v-q').addEventListener('input', () => touch('vote'));
+  $('v-m').addEventListener('change', () => { fillVote(l31Matches(saved, ms)); touch('vote'); });
+  [['v-pa', 'v-pb'], ['v-pb', 'v-pa']].forEach(([x, y]) => $(x).addEventListener('input', () => {
+    if ($(x).value === '') $(y).value = '';
+    else { const n = Math.min(100, Math.max(0, Math.round(Number($(x).value) || 0))); if (String(n) !== $(x).value) $(x).value = n; $(y).value = 100 - n; }
+    touch('vote');
+  }));
+  $('n-t').addEventListener('input', () => touch('next')); $('n-m').addEventListener('change', () => touch('next'));
+  $('c-t').addEventListener('input', () => touch('cast')); $('c-r').addEventListener('change', () => touch('cast'));
+  $('c-m').addEventListener('change', () => { fillCast(l31Matches(saved, ms)); touch('cast'); });
+
+  [['s-t', 'score'], ['h-t', 'cheer'], ['h-pa', 'cheer'], ['h-pb', 'cheer'], ['f-t', 'fact'], ['f-s', 'fact'], ['p-t', 'point'], ['p-a', 'point'], ['t-t', 'series'], ['o-t', 'face'], ['o-m', 'face'], ['r-t', 'road'], ['r-m', 'road'], ['d-t', 'mode']].forEach(([id, k]) => $(id).addEventListener('input', () => touch(k)));
+  $('s-m').addEventListener('change', () => { fillScore(l31Matches(saved, ms)); touch('score'); });
+  $('h-m').addEventListener('change', () => { fillCheer(l31Matches(saved, ms)); touch('cheer'); });
+
+  /* ── Dynamic comment: the same pick and direction as the Dynamic tab ── */
+  function same(a, b) { return a.name === b.name && a.comment === b.comment && a.platform === b.platform; }
+  function renderComments() {
+    const sel = $('cmt-sel'), sig = JSON.stringify(comments), keep = cmtTouched ? sel.value : String(comments.findIndex(c => same(c, picked)));
+    if (sel.dataset.sig !== sig) {
+      sel.dataset.sig = sig; sel.textContent = '';
+      const o0 = document.createElement('option'); o0.value = ''; o0.textContent = comments.length ? 'Select a comment' : 'No comments in the sheet'; sel.append(o0);
+      comments.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + '. ' + (c.name || 'No name') + ': ' + c.comment.slice(0, 70); sel.append(o); });
+    }
+    sel.value = Array.from(sel.options).some(o => o.value === keep) ? keep : '';
+    $('cmt-now').textContent = picked.comment ? 'Ready: ' + (picked.name || 'No name') + (picked.platform ? ' (' + picked.platform + ')' : '') + ': ' + picked.comment : 'No comment picked yet.';
+    $('cmt-show').disabled = !picked.comment; $('cmt-hide').disabled = !commentOn; $('cmt-apply').disabled = sel.value === '';
+  }
+  $('cmt-sel').addEventListener('change', () => { cmtTouched = true; if (solo()) pvKind = 'comment'; renderComments(); render(); });
+  $('cmt-apply').onclick = () => run(async () => { await post('/api/dynamic-comment-selection', comments[Number($('cmt-sel').value)]); cmtTouched = false; }, 'Comment applied');
+  $('cmt-show').onclick = () => run(async () => { if (solo() && (conf.live || {}).on) await live(''); await get('/overlay/lowerthird/comment/show'); }, 'Comment is on air');
+  $('cmt-hide').onclick = () => run(() => get('/overlay/lowerthird/comment/hide'), 'Hidden');
+  document.querySelectorAll('#dir button').forEach(b => { b.onclick = () => run(() => post('/api/overlay-nudge', { file: 'comment_anim', selector: 'comment', props: { from: b.dataset.from } }), 'Saved'); });
+
+  [['Fan vote', 'l3_vote'], ['Guess the score', 'l3_score'], ['Cheer battle', 'l3_cheer'], ['Up next', 'l3_next'], ['Caster prediction', 'l3_cast'], ['Did you know?', 'l3_fact'], ['Match point', 'l3_point'], ['Series tracker', 'l3_series'], ['Finalist face-off', 'l3_face'], ['Road to the Finals', 'l3_road'], ['Maps won by mode', 'l3_mode'], ['Hide', 'l3_hide']].forEach(([t, p]) => {
+    const row = document.createElement('div'), s = document.createElement('span'), c = document.createElement('code'), b = document.createElement('button');
+    row.className = 'link'; s.textContent = t; c.textContent = location.origin + '/overlay/' + p; b.className = 'btn'; b.textContent = 'Copy';
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(c.textContent); }
+      catch (e) { const ta = document.createElement('textarea'); ta.value = c.textContent; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    };
+    row.append(s, c, b); $('links').append(row);
+  });
+
+  /* ── Match text of the ingame page: one per MP mode, empty = the Match Board stage ── */
+  let texts = {}, rounds = [], mtDirty = false, mtMode = '';
+  function renderText() {
+    const mode = String(ms.mode || '5v5').toUpperCase(), mp = !/^BR/.test(mode), cur = (texts['mode:' + mode] || {}).text || '', i = $('mt-in');
+    $('mt').hidden = !mp; if (!mp) return;
+    if (mode !== mtMode) { mtMode = mode; mtDirty = false; }
+    if (!mtDirty) setVal(i, cur);
+    i.placeholder = ms.stage || '';
+    $('mt-dirty').hidden = !mtDirty; $('mt-save').disabled = !mtDirty;
+    $('mt-note').textContent = 'On screen now: ' + (cur || ms.stage || 'nothing') + '. Leave it empty to use the Match Board stage. This does not change the bracket or the Match Board.';
+    const list = Array.from(new Set(rounds.filter(Boolean))).concat(['']), box = $('mt-quick'), sig = JSON.stringify(list);
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.textContent = '';
+      list.forEach(t => { const b = document.createElement('button'); b.className = 'btn'; b.dataset.t = t; b.textContent = t || 'Use Match Board stage'; b.onclick = () => { i.value = t; mtDirty = true; renderText(); }; box.append(b); });
+    }
+    box.querySelectorAll('button').forEach(b => { const on = b.dataset.t === i.value.trim(); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+  }
+  $('mt-in').addEventListener('input', () => { mtDirty = true; renderText(); });
+  $('mt-in').addEventListener('keydown', e => { if (e.key === 'Enter' && mtDirty) $('mt-save').click(); });
+  $('mt-save').onclick = () => run(async () => { await post('/api/overlay-nudge', { file: 'ingame_text', selector: 'mode:' + mtMode, props: { text: $('mt-in').value.trim() } }); mtDirty = false; }, 'Match text saved');
+
+  let failed = false, turn = 0;
+  async function refresh() {
+    if (!window.innerWidth || busy) return;   /* another dashboard tab is open, or a save is running */
+    const my = ++turn;
+    try {
+      const [c, m, b, ov, sel, dir, list, txt, b5] = await Promise.all([get('/api/overlay-styles?file=' + L31_FILE), get('/match/state'), get('/api/bracket?mode=MP1V1'), get('/overlay/check-overlays'),
+        get('/api/dynamic-comment-selection'), get('/api/overlay-styles?file=comment_anim'), get('/api/dynamic-comments').catch(() => ({ comments })),
+        get('/api/overlay-styles?file=ingame_text'), get('/api/bracket?mode=5v5').catch(() => null)]);
+      if (my !== turn || busy) return;
+      conf = c; ms = m; saved = b.saved; commentOn = !!ov.lowerthird_comment; picked = sel || {}; comments = list.comments || [];
+      const from = (dir.comment && dir.comment.from) || 'right';
+      document.querySelectorAll('#dir button').forEach(x => { x.classList.toggle('sel', x.dataset.from === from); x.setAttribute('aria-pressed', x.dataset.from === from); });
+      if (solo() && [m.home, m.away].concat(b.saved.r1.flatMap(x => [x.a, x.b])).some(t => t && (t.name || t.team) && !photos[l31Same(t.name || t.team)]) && Date.now() - photosAsked > 20000) {
+        photosAsked = Date.now();
+        const o = await get('/api/champion-options?mode=MP1V1').catch(() => null);
+        ((o && o.entries) || []).forEach(e => { if (e.photos && e.photos[0]) photos[l31Same(e.name)] = e.photos[0].url; });
+      }
+      texts = txt || {}; rounds = ((solo() ? b.saved : (b5 || {}).saved) || {}).labels || [];
+      renderComments(); render(); renderText(); size();
+      if (failed) { failed = false; status(''); }
+    } catch (e) { failed = true; status('Could not reach the server.', 'err'); }
+  }
+  window.addEventListener('resize', () => { size(); refresh(); });
+  refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

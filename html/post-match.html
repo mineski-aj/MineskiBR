@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post Match</title>
+<style>
+  :root { --bg: #0d0d12; --panel: #15161e; --panel2: #1c1e29; --line: #2b2e3d; --text: #e9ebf3; --dim: #8d93a8; --accent: #5b7cfa; --win: #2fbf8f; --warn: #f0a63a; --l: #1c5fc2; --r: #f4c22e; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px 'Segoe UI', system-ui, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  .mode { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: #203058; color: #b9c8ff; }
+  #status { margin-left: auto; font-size: 13px; color: var(--dim); }
+  #status.err { color: #ff7b7b; }
+  .wrap { padding: 18px 20px 28px; max-width: 980px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  #air { font-weight: 600; margin-right: auto; color: var(--dim); }
+  .on #air { color: var(--win); } .card.on { border-color: var(--win); }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 9px 15px; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: #4a4f66; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; }
+  .pl { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .pl.r { flex-direction: row-reverse; text-align: right; }
+  .pl img { width: 84px; height: 84px; object-fit: cover; object-position: top; background: var(--panel2); border-radius: 6px; border-bottom: 4px solid var(--l); }
+  .pl.r img { border-bottom-color: var(--r); }
+  .pl b { display: block; font-size: 17px; overflow-wrap: anywhere; }
+  .pl small { color: var(--win); font-weight: 600; }
+  #score { font-size: 34px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  #series { display: block; font-size: 12px; font-weight: 400; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th { text-align: left; font-size: 12px; font-weight: 400; color: var(--dim); }
+  th, td { padding: 9px 8px; border-top: 1px solid var(--line); }
+  td.none { color: var(--dim); }
+  .chip { display: inline-block; padding: 3px 10px; border-radius: 4px; font-weight: 600; background: var(--l); color: #fff; }
+  .chip.r { background: var(--r); color: #071838; }
+  .chip.next { background: #eef4fb; color: #0a1a45; }
+  #notes { margin: 14px 0 0; padding: 0 0 0 18px; color: var(--warn); line-height: 1.6; }
+  .help { margin-top: 12px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+  #frame { position: relative; width: 100%; padding-top: 56.25%; margin-top: 14px; background: #000; border-radius: 6px; overflow: hidden; }
+  #frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
+  .links div { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .links code { flex: 1; overflow-wrap: anywhere; color: #b9c8ff; }
+  #none { padding: 24px 20px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="top"><h1>Post Match</h1><span class="mode">MP 1v1</span><span id="status" role="status"></span></div>
+<div id="none" hidden></div>
+<div class="wrap" id="main" hidden>
+  <div class="card" id="live">
+    <div class="bar">
+      <span id="air"></span>
+      <button class="btn primary" id="show">Show</button>
+      <button class="btn" id="hide">Hide</button>
+      <button class="btn" id="preview" aria-pressed="false">Preview</button>
+    </div>
+    <div id="frame" hidden><iframe id="pv" src="about:blank" title="Preview"></iframe></div>
+  </div>
+  <div class="card">
+    <div class="vs">
+      <div class="pl"><img id="img-l" alt=""><div><b id="name-l"></b><small id="win-l">Winner</small></div></div>
+      <div id="score"><span id="num"></span><span id="series"></span></div>
+      <div class="pl r"><img id="img-r" alt=""><div><b id="name-r"></b><small id="win-r">Winner</small></div></div>
+    </div>
+    <table><thead><tr><th>Game</th><th>Mode</th><th>Map</th><th>Winner</th></tr></thead><tbody id="games"></tbody></table>
+    <ul id="notes"></ul>
+    <div class="help">Everything here comes from the Match Board. To change a player, map, mode or winner, change it there. The scene follows within a few seconds, even while it is on air.</div>
+  </div>
+  <div class="card links">
+    <b>Links for Bitfocus or vMix</b>
+    <div><code id="u-show"></code><button class="btn" data-copy="u-show">Copy Show</button></div>
+    <div><code id="u-hide"></code><button class="btn" data-copy="u-hide">Copy Hide</button></div>
+  </div>
+</div>
+<script>
+  const $ = id => document.getElementById(id), PATH = '/overlay/post_match_1v1/', PH = '/photos/placeholder.png';
+  const get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+  let statusTimer, photos = {}, photosFor = '';
+  function status(t, cls, ms) { clearTimeout(statusTimer); $('status').textContent = t; $('status').className = cls || ''; if (ms) statusTimer = setTimeout(() => status(''), ms); }
+  const same = s => String(s || '').normalize('NFC').trim().toLowerCase();
+  ['show', 'hide'].forEach(a => { $('u-' + a).textContent = location.origin + PATH + a; });
+
+  function setPhoto(id, src) { const im = $(id); if (im.getAttribute('src') !== src) { im.onerror = () => { im.onerror = null; im.src = PH; }; im.src = src; } }
+  function render(ms, scene) {
+    const on = String(ms.mode || '').toUpperCase() === 'MP1V1';
+    $('main').hidden = !on; $('none').hidden = on;
+    $('none').textContent = on ? '' : 'This scene is only for MP 1v1. Set the mode to MP 1v1 on the Match Board.';
+    if (!on) { stopPreview(); return; }
+    const live = scene.activeFeature === 'postmatch1v1';
+    $('live').classList.toggle('on', live);
+    $('air').textContent = live ? '● On air' : '○ Not on air';
+    const len = parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3, need = Math.floor(len / 2) + 1;
+    /* same rules as pm1Track() in Fullscreen.html */
+    const n = { l: 0, r: 0 };
+    const games = Array.from({ length: len }, (_, i) => {
+      const g = Object.assign({}, (ms.games || [])[i]);
+      if (n.l >= need || n.r >= need) g.winner = ''; /* clicked after the match was already won */
+      if (g.winner === 'home') n.l++; else if (g.winner === 'away') n.r++; else g.winner = '';
+      return g;
+    });
+    const left = games.filter(g => !g.winner);
+    const name = { l: ms.home && ms.home.teamId ? ms.home.name : '', r: ms.away && ms.away.teamId ? ms.away.name : '' };
+    const notes = [], done = n.l >= need || n.r >= need;
+    ['l', 'r'].forEach(k => {
+      $('name-' + k).textContent = name[k] || 'No player picked';
+      $('win-' + k).hidden = n[k] < need;
+      const p = photos[same(name[k])];
+      setPhoto('img-' + k, p || PH);
+      if (!name[k]) notes.push('Pick the ' + (k === 'l' ? 'left (blue)' : 'right (yellow)') + ' player on the Match Board.');
+      else if (photosFor && !p) notes.push('No photo for ' + name[k] + '. Its photo spot will be empty.');
+    });
+    $('num').textContent = n.l + ' – ' + n.r;
+    $('series').textContent = 'Best of ' + len;
+    $('games').innerHTML = '';
+    games.forEach((g, i) => {
+      const tr = $('games').insertRow(), k = g.winner === 'home' ? 'l' : g.winner === 'away' ? 'r' : '';
+      [i + 1, g.mode || '–', g.map || '–'].forEach(t => { tr.insertCell().textContent = t; });
+      const c = tr.insertCell();
+      if (k) { const s = document.createElement('span'); s.className = 'chip ' + k; s.textContent = name[k] || (k === 'l' ? 'Left player' : 'Right player'); c.append(s); }
+      else if (!done && g === left[0]) {
+        const pt = n.l === need - 1 ? 'l' : n.r === need - 1 ? 'r' : '', s = document.createElement('span');
+        s.className = 'chip next';
+        s.textContent = len > 1 && left.length === 1 ? 'Last map' : len > 1 && pt ? 'Match point: ' + (name[pt] || 'TBD') : 'Upcoming';
+        c.append(s);
+      }
+      else { c.className = 'none'; c.textContent = done ? 'Not needed, hidden on the scene' : 'Not played'; }
+      if (k && !g.map) notes.push('Game ' + (i + 1) + ' has no map.');
+    });
+    if (!done) notes.push('The match has no winner yet. After each game, click its winner on the Match Board.');
+    $('notes').innerHTML = '';
+    notes.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('notes').append(li); });
+    $('notes').hidden = !notes.length;
+  }
+
+  let failed = false;
+  async function refresh() {
+    if (!window.innerWidth) { stopPreview(); return; } /* another dashboard tab is open */
+    try {
+      const [ms, scene] = await Promise.all([get('/match/state'), get('/overlay/fullscreen-scene')]);
+      const key = [ms.home && ms.home.name, ms.away && ms.away.name].join('|');
+      if (key !== photosFor) {
+        const o = await get('/api/champion-options?mode=MP1V1').catch(() => null);
+        if (o) { photos = {}; (o.entries || []).forEach(e => { if (e.photos && e.photos[0]) photos[same(e.name)] = e.photos[0].url; }); photosFor = key; }
+      }
+      if (failed) { failed = false; status(''); }
+      render(ms, scene);
+    } catch (e) { failed = true; status('Connection lost. Retrying…', 'err'); }
+  }
+  async function send(a) {
+    try {
+      const r = await fetch(PATH + a, { cache: 'no-store' });
+      if (r.ok) status(a === 'show' ? 'Now on air' : 'Hidden', '', 2500);
+      else status(r.status === 409 ? 'Set the Match Board mode to MP 1v1 first.' : 'Restart the server once to turn this scene on.', 'err', 6000);
+    } catch (e) { status('Could not reach the server.', 'err', 6000); }
+    refresh();
+  }
+  $('show').onclick = () => send('show');
+  $('hide').onclick = () => send('hide');
+
+  /* Preview: this window only, never on air. Unloaded when it is switched off or another tab is opened. */
+  let pvOn = false;
+  function scale() { $('pv').style.transform = 'scale(' + $('frame').clientWidth / 1920 + ')'; }
+  function stopPreview() {
+    if (!pvOn) return;
+    pvOn = false; $('pv').onload = null; $('pv').src = 'about:blank'; $('frame').hidden = true;
+    $('preview').textContent = 'Preview'; $('preview').setAttribute('aria-pressed', 'false');
+  }
+  $('preview').onclick = () => {
+    if (pvOn) return stopPreview();
+    pvOn = true; $('frame').hidden = false; scale();
+    $('preview').textContent = 'Close preview'; $('preview').setAttribute('aria-pressed', 'true');
+    $('pv').onload = () => { if (pvOn && $('pv').contentWindow.previewTrigger) $('pv').contentWindow.previewTrigger('post_match_1v1', 'show'); };
+    $('pv').src = '/html/Fullscreen.html?preview=1';
+  };
+  window.addEventListener('resize', () => { if (pvOn && window.innerWidth) scale(); });
+
+  document.querySelectorAll('[data-copy]').forEach(b => { b.onclick = async () => {
+    const t = $(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+    status('Link copied', '', 2000);
+  }; });
+  refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

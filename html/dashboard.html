@@ -130,7 +130,7 @@
 
     /* ── Tab bar ─────────────────────────────────────────────── */
     #tab-bar {
-      display: flex;
+      display: flex; flex-wrap: wrap;
       align-items: center;
       gap: 4px;
       padding: 12px 0;
@@ -968,10 +968,12 @@
   <button class="tab-btn" data-page="ssanimator">SS Animator</button>
   <button class="tab-btn active" data-page="control">Control</button>
   <button class="tab-btn" data-page="dynamic">Dynamic</button>
+  <button class="tab-btn" data-page="l3" style="display:none">L3</button>
   <button class="tab-btn" data-page="inthezone">In The Zone</button>
   <button class="tab-btn" data-page="elimtracker">Elim Tracker</button>
   <button class="tab-btn" data-page="playoffs">Playoffs</button>
   <button class="tab-btn" data-page="bracket" style="display:none">Bracket</button>
+  <button class="tab-btn" data-page="postmatch" style="display:none">Post Match</button>
   <button class="tab-btn" data-page="mvpstats" style="display:none">MVP Stats</button>
   <button class="tab-btn" data-page="igneditor" style="display:none">Edit IGN</button>
   <button class="tab-btn" data-page="sponsors">Sponsors</button>
@@ -1041,6 +1043,12 @@
 <!-- Page: MVP Stats — post-match stats for the Map MVP scene (MP 5v5 / 1v1 only). Fetch-only. -->
 <div id="page-igneditor" class="page">
   <iframe id="igneditor-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+</div>
+<div id="page-l3" class="page">
+  <iframe id="l3-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+</div>
+<div id="page-postmatch" class="page">
+  <iframe id="postmatch-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
 </div>
 <div id="page-mvpstats" class="page">
   <iframe id="mvpstats-iframe" src="about:blank" style="width:100%;flex:1;border:none;min-height:0;"></iframe>
@@ -1423,6 +1431,17 @@
     var f = document.getElementById('mvpstats-iframe');
     if (f.getAttribute('src') === 'about:blank') f.src = '/html/mvp-stats.html';
   });
+  /* Post Match tab: MP 1v1 only. */
+  var postMatchTabBtn = document.querySelector('.tab-btn[data-page="postmatch"]');
+  function applyPostMatchTab(mode) {
+    var on = /^mp1v1$/i.test(String(mode || '')) && mvpStatsTabBtn.style.display !== 'none';
+    if (!on && postMatchTabBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
+    postMatchTabBtn.style.display = on ? '' : 'none';
+  }
+  postMatchTabBtn.addEventListener('click', function () {
+    var f = document.getElementById('postmatch-iframe');
+    if (f.getAttribute('src') === 'about:blank') f.src = '/html/post-match.html';
+  });
   /* Edit IGN tab: every Community Gladiators mode, BR included. */
   var ignTabBtn = document.querySelector('.tab-btn[data-page="igneditor"]');
   function applyIgnTab(mode) {
@@ -1434,9 +1453,20 @@
     var f = document.getElementById('igneditor-iframe');
     if (f.getAttribute('src') === 'about:blank') f.src = '/html/ign-editor.html';
   });
+  /* L3 tab: same modes as Edit IGN. The page itself only offers the three 1v1 L3s in MP 1v1; the comment works in every mode. */
+  var l3TabBtn = document.querySelector('.tab-btn[data-page="l3"]');
+  function applyL3Tab() {
+    var on = ignTabBtn.style.display !== 'none';
+    if (!on && l3TabBtn.classList.contains('active')) document.querySelector('.tab-btn[data-page="control"]').click();
+    l3TabBtn.style.display = on ? '' : 'none';
+  }
+  l3TabBtn.addEventListener('click', function () {
+    var f = document.getElementById('l3-iframe');
+    if (f.getAttribute('src') === 'about:blank') f.src = '/html/l3-editor.html';
+  });
   function pollStageForTab() {
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { applyPlayoffsTabStage(d && d.stage); applyBracketTab(d && d.mode); applyMvpStatsTab(d && d.mode); applyIgnTab(d && d.mode); }).catch(function () {});
+      .then(function (d) { applyPlayoffsTabStage(d && d.stage); applyBracketTab(d && d.mode); applyMvpStatsTab(d && d.mode); applyPostMatchTab(d && d.mode); applyIgnTab(d && d.mode); applyL3Tab(); }).catch(function () {});
   }
   pollStageForTab();
   setInterval(pollStageForTab, 3000);
@@ -1885,6 +1915,7 @@
     tournament_format: 'tournamentformat',
     bracket: 'bracket',
     champion: 'champion',
+    post_match_1v1: 'postmatch1v1',
     zone_bounty:       'zonebounty',
     zowned_points:     'zownedpoints',
     points_system:         'pointssystem',
@@ -1915,7 +1946,7 @@
     groupa: 'Group A', groupb: 'Group B', groupc: 'Group C', groupd: 'Group D', dangerzone: 'Danger Zone',
     qualifiedteams1: 'Qualified Teams 1', qualifiedteams2: 'Qualified Teams 2',
     averageplacement: 'Average Placement', mapplacementavg: 'Map Placement AVG', playerh2h: 'Player H2H', teamh2h: 'Team H2H', zownedrate: 'Zowned Rate', maprotation: 'Map Rotation', elimsmap: 'Eliminations/Map', elimleaders: 'Total Elim Leaders', groupelimleaders: 'Group Elim Leaders', teammapelims: 'Team Map Elims', pointcontribution: 'Point Contribution', teampointpct: 'Team Point Percent', qualelimleaders: 'Qualifier Elim Leaders', totalteamelims: 'Total Team Elims', groupteamelims: 'Group Team Elims', qualteamelims: 'Qualifier Team Elims', playoffselimleaders: 'Playoffs Elim Leaders', playoffsteamelims: 'Playoffs Team Elims',
-    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', champion: 'Champion', casterheadliner: 'Caster Scene Duo', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
+    tournamentschedule: 'Tournament Schedule', prizepool: 'Prize Pool', endslate: 'End Slate', todaysmap: "Today's Map", tournamentformat: 'Tournament Format', bracket: 'Bracket', champion: 'Champion', postmatch1v1: 'Post Match MP 1v1', casterheadliner: 'Caster Scene Duo', replay: 'Replay', mapsplit: 'Map Split', zonebounty: 'Zone Bounty', zownedpoints: 'Zowned Points', zonerush: 'Zone Rush', endgameprotocol: 'Endgame Protocol', pointssystem: 'Points System', teamlineup: 'Team Lineup', mapwinner: 'Map Winner', v5winl: '5v5 Winner L', v5winr: '5v5 Winner R', mapmvp: 'Map MVP',
     postqualified: 'Post Qualified', maphighlights: 'Map Highlights', postmapscene: 'Post Map Scene',
   };
 
@@ -2069,6 +2100,7 @@
       if (shown) ready = setCasterCenter(key === 'caster_center' ? casterCenterPick : 0).catch(function (e) { alert(e.message); throw e; });
     }
     ready.then(function () { return fetch(url); }).then(function (r) {
+      if (!r.ok && key === 'post_match_1v1') alert(r.status === 409 ? 'Set the Match Board mode to MP 1v1 first.' : 'The server must be restarted once before this scene can be shown.');
       if (r.ok && body) {
         body.classList.remove('flash-ok');
         void body.offsetWidth;
@@ -2163,8 +2195,10 @@
     document.querySelectorAll('.playerh2h-picker').forEach(function (w) { if (w._sync) w._sync(); });
   });
   /* MP 1v1 player card: status line in the Ingame controls */
+  var POV_CARD_OFF = true;   /* same switch as CARD_OFF in js/overlay-pov1v1.js */
   function pov1v1Now(d) {
     var n = document.getElementById('pov1v1-now');
+    if (n && POV_CARD_OFF) { n.textContent = 'Turned off for now: the card does not show on air, even when you press Show.'; return; }
     if (n) n.textContent = !d.enabled ? 'Works in MP 1v1 mode only.'
       : (d.shown ? '● On air: ' : '○ Hidden, ready: ') + (d.name || 'no player picked') + ' · ' + d.label + (d.mode ? ' · ' + d.mode : '') + (d.name && !d.photo ? ' · no photo' : '');
   }
@@ -2431,6 +2465,7 @@
         { name: 'Map Split', show: '/overlay/map_split/show', hide: '/overlay/map_split/hide' },
         { name: 'Tournament Format', show: '/overlay/tournament_format/show', hide: '/overlay/tournament_format/hide' },
         { name: 'Bracket', show: '/overlay/bracket/show', hide: '/overlay/bracket/hide', editPage: '/html/bracket-editor.html' },
+        { name: 'Post Match MP 1v1', show: '/overlay/post_match_1v1/show', hide: '/overlay/post_match_1v1/hide', cgOnly: true },
         { name: 'Champion', show: '/overlay/champion/show', hide: '/overlay/champion/hide', cgOnly: true },
         { name: 'Zone Bounty', show: '/overlay/zone_bounty/show', hide: '/overlay/zone_bounty/hide' },
         { name: 'Zowned Points', show: '/overlay/zowned_points/show', hide: '/overlay/zowned_points/hide' },
@@ -4465,8 +4500,10 @@
     '#cg-mp-t2-flag':  { left: 1157, top: 18,  width: 29,  height: 15 },
     '#cg-mp-t1-mini':  { left: 782,  top: 10,  width: 33,  height: 32 },
     '#cg-mp-t2-mini':  { left: 1107, top: 10,  width: 33,  height: 32 },
-    '#cg-mp-tag':      { left: 556,  top: 968, width: 808, height: 102 },
-    '#cg-pov':         { left: 1411, top: 676, width: 488, height: 118 },
+    '#cg-mp-t1-photo': { left: 537,  top: 6,   width: 116, height: 117 },
+    '#cg-mp-t2-photo': { left: 1268, top: 6,   width: 116, height: 117 },
+    '#cg-mp-tag':      { left: 425,  top: 919, width: 948, height: 119 },
+    '#cg-pov':         { left: 1411, top: 742, width: 488, height: 99 },
     '#cg-br-mapbox':   { left: 11,   top: 881, width: 325, height: 46 },
   };
   var ARROW_MAP = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
@@ -4485,6 +4522,8 @@
     { group: 'CG 5v5 Team 2 Flag',  id: '#cg-mp-t2-flag',  name: '5v5 · Team 2 flag' },
     { group: 'CG 5v5 Team 1 Mini',  id: '#cg-mp-t1-mini',  name: '5v5 · Team 1 small logo' },
     { group: 'CG 5v5 Team 2 Mini',  id: '#cg-mp-t2-mini',  name: '5v5 · Team 2 small logo' },
+    { group: 'CG 1v1 Player 1 Photo', id: '#cg-mp-t1-photo', name: '1v1 · Player 1 photo' },
+    { group: 'CG 1v1 Player 2 Photo', id: '#cg-mp-t2-photo', name: '1v1 · Player 2 photo' },
     { group: 'CG MP Event Tag',     id: '#cg-mp-tag',      name: 'MP · Event tag (bottom center)' },
     { group: 'CG 1v1 Player Card',  id: '#cg-pov',         name: 'MP 1v1 · Player card' },
     { group: 'CG BR Map Box',       id: '#cg-br-mapbox',   name: 'BR · Map title bar' },
@@ -4672,6 +4711,42 @@
 
   /* ── Bracket (Fullscreen.html) — Community Gladiators, 8 teams; every piece independently editable ── */
   /* ── Champion (Fullscreen.html) — Community Gladiators. Photo spots are the six-player layout. ── */
+  var PM1_DEFAULTS = {
+    '#pm1-bg': { left: 0, top: 0, width: 1920, height: 1080 },
+    '#pm1-logo': { left: 797, top: 34, width: 326, height: 90 },
+    '#pm1-title': { left: 560, top: 134, width: 800, height: 96, fontSize: 100 },
+    '#pm1-stage': { left: 740, top: 240, width: 440, height: 46, fontSize: 34 },
+    '#pm1-photo-l': { left: 60, top: 120, width: 680, height: 600 },
+    '#pm1-photo-r': { left: 1180, top: 120, width: 680, height: 600 },
+    '#pm1-win-l': { left: 60, top: 580, width: 230, height: 50, fontSize: 40 },
+    '#pm1-win-r': { left: 1630, top: 580, width: 230, height: 50, fontSize: 40 },
+    '#pm1-name-l': { left: 60, top: 630, width: 680, height: 90, fontSize: 76 },
+    '#pm1-name-r': { left: 1180, top: 630, width: 680, height: 90, fontSize: 76 },
+    '#pm1-score-l': { left: 760, top: 340, width: 170, height: 220, fontSize: 260 },
+    '#pm1-dash': { left: 935, top: 440, width: 50, height: 18 },
+    '#pm1-score-r': { left: 990, top: 340, width: 170, height: 220, fontSize: 260 },
+    '#pm1-result': { left: 755, top: 590, width: 410, height: 60, fontSize: 44 },
+    '#pm1-games': { left: 60, top: 758, width: 1800, height: 206 },
+    '#pm1-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var PM1_ELEMENTS = [
+    { group: 'PM1 Background Video', id: '#pm1-bg', name: 'Background Video' },
+    { group: 'PM1 Emblem + Winter Cup', id: '#pm1-logo', name: 'Emblem + Winter Cup' },
+    { group: 'PM1 POST MATCH RESULTS', id: '#pm1-title', name: 'POST MATCH RESULTS' },
+    { group: 'PM1 Stage + Best of', id: '#pm1-stage', name: 'Stage + Best of' },
+    { group: 'PM1 Left Player Photo', id: '#pm1-photo-l', name: 'Left Player Photo' },
+    { group: 'PM1 Right Player Photo', id: '#pm1-photo-r', name: 'Right Player Photo' },
+    { group: 'PM1 Left WINNER Tag', id: '#pm1-win-l', name: 'Left WINNER Tag' },
+    { group: 'PM1 Right WINNER Tag', id: '#pm1-win-r', name: 'Right WINNER Tag' },
+    { group: 'PM1 Left Player Name', id: '#pm1-name-l', name: 'Left Player Name' },
+    { group: 'PM1 Right Player Name', id: '#pm1-name-r', name: 'Right Player Name' },
+    { group: 'PM1 Left Score', id: '#pm1-score-l', name: 'Left Score' },
+    { group: 'PM1 Score Dash', id: '#pm1-dash', name: 'Score Dash' },
+    { group: 'PM1 Right Score', id: '#pm1-score-r', name: 'Right Score' },
+    { group: 'PM1 Final Score Text', id: '#pm1-result', name: 'Final Score Text' },
+    { group: 'PM1 Game Cards', id: '#pm1-games', name: 'Game Cards' },
+    { group: 'PM1 Garena + CODM Footer', id: '#pm1-footer', name: 'Garena + CODM Footer' },
+  ];
   var CHM_DEFAULTS = {
     '#chm-title': { left: 132, top: 244, width: 1656, height: 253 },
     '#chm-operator': { left: 1586, top: 411, width: 334, height: 669 },
@@ -4711,6 +4786,163 @@
     { group: 'Champion Solo Player name', id: '#chm-solo-name', name: 'Solo · Player name' },
     { group: 'Champion Solo CHAMPION title', id: '#chm-solo-title', name: 'Solo · CHAMPION title' },
     { group: 'Champion Solo Mode bar', id: '#chm-solo-label', name: 'Solo · Mode bar' },
+  ];
+  /* MP 1v1 bracket (bk1-*): same scene, own pieces */
+  var BK1_DEFAULTS = {
+    '#bk1-title': { left: 460, top: 20, width: 1000, height: 140, fontSize: 132 },
+    '#bk1-emblem': { left: 1700, top: 22, width: 136, height: 127 },
+    '#bk1-footer': { left: 1573, top: 984, width: 347, height: 96 },
+    '#bk1-lines': { left: 0, top: 0, width: 1920, height: 1080 },
+    '#bk1-label-1': { left: 84, top: 172, width: 512, height: 44, fontSize: 34 },
+    '#bk1-label-2': { left: 720, top: 262, width: 480, height: 44, fontSize: 34 },
+    '#bk1-label-3': { left: 1324, top: 422, width: 512, height: 44, fontSize: 34 },
+    '#bk1-label-4': { left: 1324, top: 752, width: 512, height: 44, fontSize: 34 },
+    '#bk1-match-1': { left: 84, top: 232, width: 52, height: 164, fontSize: 38 },
+    '#bk1-r1-1a-card': { left: 140, top: 232, width: 376, height: 80 },
+    '#bk1-r1-1a-photo': { left: 140, top: 232, width: 91, height: 80 },
+    '#bk1-r1-1a-name': { left: 235, top: 232, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-1a-score': { left: 520, top: 232, width: 76, height: 80, fontSize: 56 },
+    '#bk1-r1-1b-card': { left: 140, top: 316, width: 376, height: 80 },
+    '#bk1-r1-1b-photo': { left: 140, top: 316, width: 91, height: 80 },
+    '#bk1-r1-1b-name': { left: 235, top: 316, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-1b-score': { left: 520, top: 316, width: 76, height: 80, fontSize: 56 },
+    '#bk1-match-2': { left: 84, top: 420, width: 52, height: 164, fontSize: 38 },
+    '#bk1-r1-2a-card': { left: 140, top: 420, width: 376, height: 80 },
+    '#bk1-r1-2a-photo': { left: 140, top: 420, width: 91, height: 80 },
+    '#bk1-r1-2a-name': { left: 235, top: 420, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-2a-score': { left: 520, top: 420, width: 76, height: 80, fontSize: 56 },
+    '#bk1-r1-2b-card': { left: 140, top: 504, width: 376, height: 80 },
+    '#bk1-r1-2b-photo': { left: 140, top: 504, width: 91, height: 80 },
+    '#bk1-r1-2b-name': { left: 235, top: 504, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-2b-score': { left: 520, top: 504, width: 76, height: 80, fontSize: 56 },
+    '#bk1-match-3': { left: 84, top: 608, width: 52, height: 164, fontSize: 38 },
+    '#bk1-r1-3a-card': { left: 140, top: 608, width: 376, height: 80 },
+    '#bk1-r1-3a-photo': { left: 140, top: 608, width: 91, height: 80 },
+    '#bk1-r1-3a-name': { left: 235, top: 608, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-3a-score': { left: 520, top: 608, width: 76, height: 80, fontSize: 56 },
+    '#bk1-r1-3b-card': { left: 140, top: 692, width: 376, height: 80 },
+    '#bk1-r1-3b-photo': { left: 140, top: 692, width: 91, height: 80 },
+    '#bk1-r1-3b-name': { left: 235, top: 692, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-3b-score': { left: 520, top: 692, width: 76, height: 80, fontSize: 56 },
+    '#bk1-match-4': { left: 84, top: 796, width: 52, height: 164, fontSize: 38 },
+    '#bk1-r1-4a-card': { left: 140, top: 796, width: 376, height: 80 },
+    '#bk1-r1-4a-photo': { left: 140, top: 796, width: 91, height: 80 },
+    '#bk1-r1-4a-name': { left: 235, top: 796, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-4a-score': { left: 520, top: 796, width: 76, height: 80, fontSize: 56 },
+    '#bk1-r1-4b-card': { left: 140, top: 880, width: 376, height: 80 },
+    '#bk1-r1-4b-photo': { left: 140, top: 880, width: 91, height: 80 },
+    '#bk1-r1-4b-name': { left: 235, top: 880, width: 273, height: 80, fontSize: 44 },
+    '#bk1-r1-4b-score': { left: 520, top: 880, width: 76, height: 80, fontSize: 56 },
+    '#bk1-sf-1a-card': { left: 720, top: 322, width: 400, height: 84 },
+    '#bk1-sf-1a-photo': { left: 720, top: 322, width: 96, height: 84 },
+    '#bk1-sf-1a-name': { left: 820, top: 322, width: 292, height: 84, fontSize: 44 },
+    '#bk1-sf-1a-score': { left: 1124, top: 322, width: 76, height: 84, fontSize: 56 },
+    '#bk1-sf-1b-card': { left: 720, top: 410, width: 400, height: 84 },
+    '#bk1-sf-1b-photo': { left: 720, top: 410, width: 96, height: 84 },
+    '#bk1-sf-1b-name': { left: 820, top: 410, width: 292, height: 84, fontSize: 44 },
+    '#bk1-sf-1b-score': { left: 1124, top: 410, width: 76, height: 84, fontSize: 56 },
+    '#bk1-sf-2a-card': { left: 720, top: 698, width: 400, height: 84 },
+    '#bk1-sf-2a-photo': { left: 720, top: 698, width: 96, height: 84 },
+    '#bk1-sf-2a-name': { left: 820, top: 698, width: 292, height: 84, fontSize: 44 },
+    '#bk1-sf-2a-score': { left: 1124, top: 698, width: 76, height: 84, fontSize: 56 },
+    '#bk1-sf-2b-card': { left: 720, top: 786, width: 400, height: 84 },
+    '#bk1-sf-2b-photo': { left: 720, top: 786, width: 96, height: 84 },
+    '#bk1-sf-2b-name': { left: 820, top: 786, width: 292, height: 84, fontSize: 44 },
+    '#bk1-sf-2b-score': { left: 1124, top: 786, width: 76, height: 84, fontSize: 56 },
+    '#bk1-f-1a-card': { left: 1324, top: 482, width: 416, height: 112 },
+    '#bk1-f-1a-photo': { left: 1324, top: 482, width: 128, height: 112 },
+    '#bk1-f-1a-name': { left: 1456, top: 482, width: 276, height: 112, fontSize: 52 },
+    '#bk1-f-1a-score': { left: 1744, top: 482, width: 92, height: 112, fontSize: 74 },
+    '#bk1-f-1b-card': { left: 1324, top: 598, width: 416, height: 112 },
+    '#bk1-f-1b-photo': { left: 1324, top: 598, width: 128, height: 112 },
+    '#bk1-f-1b-name': { left: 1456, top: 598, width: 276, height: 112, fontSize: 52 },
+    '#bk1-f-1b-score': { left: 1744, top: 598, width: 92, height: 112, fontSize: 74 },
+    '#bk1-third-1a-card': { left: 1324, top: 804, width: 432, height: 76 },
+    '#bk1-third-1a-photo': { left: 1324, top: 804, width: 87, height: 76 },
+    '#bk1-third-1a-name': { left: 1415, top: 804, width: 333, height: 76, fontSize: 44 },
+    '#bk1-third-1a-score': { left: 1760, top: 804, width: 76, height: 76, fontSize: 56 },
+    '#bk1-third-1b-card': { left: 1324, top: 884, width: 432, height: 76 },
+    '#bk1-third-1b-photo': { left: 1324, top: 884, width: 87, height: 76 },
+    '#bk1-third-1b-name': { left: 1415, top: 884, width: 333, height: 76, fontSize: 44 },
+    '#bk1-third-1b-score': { left: 1760, top: 884, width: 76, height: 76, fontSize: 56 },
+  };
+  var BK1_ELEMENTS = [
+    { group: 'Bracket 1v1 Title', id: '#bk1-title', name: 'Title' },
+    { group: 'Bracket 1v1 Emblem', id: '#bk1-emblem', name: 'Emblem' },
+    { group: 'Bracket 1v1 Footer', id: '#bk1-footer', name: 'Garena + CODM footer' },
+    { group: 'Bracket 1v1 Lines', id: '#bk1-lines', name: 'Connector lines' },
+    { group: 'Bracket 1v1 Labels', id: '#bk1-label-1', name: 'Quarter-finals label' },
+    { group: 'Bracket 1v1 Labels', id: '#bk1-label-2', name: 'Semi-finals label' },
+    { group: 'Bracket 1v1 Labels', id: '#bk1-label-3', name: 'Finals label' },
+    { group: 'Bracket 1v1 Labels', id: '#bk1-label-4', name: 'Battle for 3rd label' },
+    { group: 'Bracket 1v1 QF1', id: '#bk1-match-1', name: 'M1 box' },
+    { group: 'Bracket 1v1 QF1 A', id: '#bk1-r1-1a-card', name: 'QF1 A · card' },
+    { group: 'Bracket 1v1 QF1 A', id: '#bk1-r1-1a-photo', name: 'QF1 A · photo' },
+    { group: 'Bracket 1v1 QF1 A', id: '#bk1-r1-1a-name', name: 'QF1 A · player' },
+    { group: 'Bracket 1v1 QF1 A', id: '#bk1-r1-1a-score', name: 'QF1 A · score' },
+    { group: 'Bracket 1v1 QF1 B', id: '#bk1-r1-1b-card', name: 'QF1 B · card' },
+    { group: 'Bracket 1v1 QF1 B', id: '#bk1-r1-1b-photo', name: 'QF1 B · photo' },
+    { group: 'Bracket 1v1 QF1 B', id: '#bk1-r1-1b-name', name: 'QF1 B · player' },
+    { group: 'Bracket 1v1 QF1 B', id: '#bk1-r1-1b-score', name: 'QF1 B · score' },
+    { group: 'Bracket 1v1 QF2', id: '#bk1-match-2', name: 'M2 box' },
+    { group: 'Bracket 1v1 QF2 A', id: '#bk1-r1-2a-card', name: 'QF2 A · card' },
+    { group: 'Bracket 1v1 QF2 A', id: '#bk1-r1-2a-photo', name: 'QF2 A · photo' },
+    { group: 'Bracket 1v1 QF2 A', id: '#bk1-r1-2a-name', name: 'QF2 A · player' },
+    { group: 'Bracket 1v1 QF2 A', id: '#bk1-r1-2a-score', name: 'QF2 A · score' },
+    { group: 'Bracket 1v1 QF2 B', id: '#bk1-r1-2b-card', name: 'QF2 B · card' },
+    { group: 'Bracket 1v1 QF2 B', id: '#bk1-r1-2b-photo', name: 'QF2 B · photo' },
+    { group: 'Bracket 1v1 QF2 B', id: '#bk1-r1-2b-name', name: 'QF2 B · player' },
+    { group: 'Bracket 1v1 QF2 B', id: '#bk1-r1-2b-score', name: 'QF2 B · score' },
+    { group: 'Bracket 1v1 QF3', id: '#bk1-match-3', name: 'M3 box' },
+    { group: 'Bracket 1v1 QF3 A', id: '#bk1-r1-3a-card', name: 'QF3 A · card' },
+    { group: 'Bracket 1v1 QF3 A', id: '#bk1-r1-3a-photo', name: 'QF3 A · photo' },
+    { group: 'Bracket 1v1 QF3 A', id: '#bk1-r1-3a-name', name: 'QF3 A · player' },
+    { group: 'Bracket 1v1 QF3 A', id: '#bk1-r1-3a-score', name: 'QF3 A · score' },
+    { group: 'Bracket 1v1 QF3 B', id: '#bk1-r1-3b-card', name: 'QF3 B · card' },
+    { group: 'Bracket 1v1 QF3 B', id: '#bk1-r1-3b-photo', name: 'QF3 B · photo' },
+    { group: 'Bracket 1v1 QF3 B', id: '#bk1-r1-3b-name', name: 'QF3 B · player' },
+    { group: 'Bracket 1v1 QF3 B', id: '#bk1-r1-3b-score', name: 'QF3 B · score' },
+    { group: 'Bracket 1v1 QF4', id: '#bk1-match-4', name: 'M4 box' },
+    { group: 'Bracket 1v1 QF4 A', id: '#bk1-r1-4a-card', name: 'QF4 A · card' },
+    { group: 'Bracket 1v1 QF4 A', id: '#bk1-r1-4a-photo', name: 'QF4 A · photo' },
+    { group: 'Bracket 1v1 QF4 A', id: '#bk1-r1-4a-name', name: 'QF4 A · player' },
+    { group: 'Bracket 1v1 QF4 A', id: '#bk1-r1-4a-score', name: 'QF4 A · score' },
+    { group: 'Bracket 1v1 QF4 B', id: '#bk1-r1-4b-card', name: 'QF4 B · card' },
+    { group: 'Bracket 1v1 QF4 B', id: '#bk1-r1-4b-photo', name: 'QF4 B · photo' },
+    { group: 'Bracket 1v1 QF4 B', id: '#bk1-r1-4b-name', name: 'QF4 B · player' },
+    { group: 'Bracket 1v1 QF4 B', id: '#bk1-r1-4b-score', name: 'QF4 B · score' },
+    { group: 'Bracket 1v1 Semi 1 A', id: '#bk1-sf-1a-card', name: 'Semi 1 A · card' },
+    { group: 'Bracket 1v1 Semi 1 A', id: '#bk1-sf-1a-photo', name: 'Semi 1 A · photo' },
+    { group: 'Bracket 1v1 Semi 1 A', id: '#bk1-sf-1a-name', name: 'Semi 1 A · player' },
+    { group: 'Bracket 1v1 Semi 1 A', id: '#bk1-sf-1a-score', name: 'Semi 1 A · score' },
+    { group: 'Bracket 1v1 Semi 1 B', id: '#bk1-sf-1b-card', name: 'Semi 1 B · card' },
+    { group: 'Bracket 1v1 Semi 1 B', id: '#bk1-sf-1b-photo', name: 'Semi 1 B · photo' },
+    { group: 'Bracket 1v1 Semi 1 B', id: '#bk1-sf-1b-name', name: 'Semi 1 B · player' },
+    { group: 'Bracket 1v1 Semi 1 B', id: '#bk1-sf-1b-score', name: 'Semi 1 B · score' },
+    { group: 'Bracket 1v1 Semi 2 A', id: '#bk1-sf-2a-card', name: 'Semi 2 A · card' },
+    { group: 'Bracket 1v1 Semi 2 A', id: '#bk1-sf-2a-photo', name: 'Semi 2 A · photo' },
+    { group: 'Bracket 1v1 Semi 2 A', id: '#bk1-sf-2a-name', name: 'Semi 2 A · player' },
+    { group: 'Bracket 1v1 Semi 2 A', id: '#bk1-sf-2a-score', name: 'Semi 2 A · score' },
+    { group: 'Bracket 1v1 Semi 2 B', id: '#bk1-sf-2b-card', name: 'Semi 2 B · card' },
+    { group: 'Bracket 1v1 Semi 2 B', id: '#bk1-sf-2b-photo', name: 'Semi 2 B · photo' },
+    { group: 'Bracket 1v1 Semi 2 B', id: '#bk1-sf-2b-name', name: 'Semi 2 B · player' },
+    { group: 'Bracket 1v1 Semi 2 B', id: '#bk1-sf-2b-score', name: 'Semi 2 B · score' },
+    { group: 'Bracket 1v1 Final A', id: '#bk1-f-1a-card', name: 'Final A · card' },
+    { group: 'Bracket 1v1 Final A', id: '#bk1-f-1a-photo', name: 'Final A · photo' },
+    { group: 'Bracket 1v1 Final A', id: '#bk1-f-1a-name', name: 'Final A · player' },
+    { group: 'Bracket 1v1 Final A', id: '#bk1-f-1a-score', name: 'Final A · score' },
+    { group: 'Bracket 1v1 Final B', id: '#bk1-f-1b-card', name: 'Final B · card' },
+    { group: 'Bracket 1v1 Final B', id: '#bk1-f-1b-photo', name: 'Final B · photo' },
+    { group: 'Bracket 1v1 Final B', id: '#bk1-f-1b-name', name: 'Final B · player' },
+    { group: 'Bracket 1v1 Final B', id: '#bk1-f-1b-score', name: 'Final B · score' },
+    { group: 'Bracket 1v1 3rd A', id: '#bk1-third-1a-card', name: '3rd A · card' },
+    { group: 'Bracket 1v1 3rd A', id: '#bk1-third-1a-photo', name: '3rd A · photo' },
+    { group: 'Bracket 1v1 3rd A', id: '#bk1-third-1a-name', name: '3rd A · player' },
+    { group: 'Bracket 1v1 3rd A', id: '#bk1-third-1a-score', name: '3rd A · score' },
+    { group: 'Bracket 1v1 3rd B', id: '#bk1-third-1b-card', name: '3rd B · card' },
+    { group: 'Bracket 1v1 3rd B', id: '#bk1-third-1b-photo', name: '3rd B · photo' },
+    { group: 'Bracket 1v1 3rd B', id: '#bk1-third-1b-name', name: '3rd B · player' },
+    { group: 'Bracket 1v1 3rd B', id: '#bk1-third-1b-score', name: '3rd B · score' },
   ];
   var BK_DEFAULTS = {
     '#bk-match-1': { left: 128, top: 172, width: 86, height: 160, fontSize: 56 },
@@ -5958,6 +6190,64 @@
     { group: 'CM Name',     id: '#cm-name',     name: 'Commenter name' },
     { group: 'CM Platform', id: '#cm-platform', name: 'Platform chip' },
     { group: 'CM Text',     id: '#cm-text',     name: 'Comment text' },
+  ];
+
+  /* ── Comment, MP 1v1 version (LowerThirds.html) — cs-* selectors. ── */
+  var CS_DEFAULTS = {
+    '#cs-bg':       { left: 1372, top: 660, width: 527, height: 153 },
+    '#cs-name':     { left: 1622, top: 689, width: 206, height: 30, fontSize: 27 },
+    '#cs-platform': { left: 1815, top: 691, width: 74,  height: 26, fontSize: 17 },
+    '#cs-text':     { left: 1622, top: 723, width: 267, height: 66, fontSize: 32 },
+  };
+  var CS_ELEMENTS = [
+    { group: 'CS Background', id: '#cs-bg',       name: 'Banner (characters + frost)' },
+    { group: 'CS Name',       id: '#cs-name',     name: 'Commenter name' },
+    { group: 'CS Platform',   id: '#cs-platform', name: 'Platform chip' },
+    { group: 'CS Text',       id: '#cs-text',     name: 'Comment text' },
+  ];
+
+  /* ── MP 1v1 L3s: Fan vote / Up next / Caster prediction (LowerThirds.html) — m1-* selectors. Words and numbers: L3 tab. ── */
+  var M1_DEFAULTS = {
+    '#m1-bg': { left: 1411, top: 681, width: 488, height: 114 },
+    '#m1-head': { left: 1411, top: 681, width: 488, height: 32 },
+    '#m1-photo-l': { left: 1411, top: 713, width: 82, height: 82 },
+    '#m1-photo-r': { left: 1817, top: 713, width: 82, height: 82 },
+    '#m1-bar': { left: 1501, top: 777, width: 308, height: 12 },
+    '#m1-pct-l': { left: 1501, top: 739, width: 152, height: 36 },
+    '#m1-pct-r': { left: 1657, top: 739, width: 152, height: 36 },
+    '#m1-votenow': { left: 1501, top: 742, width: 308, height: 46 },
+    '#m1-vs': { left: 1633, top: 734, width: 44, height: 40 },
+    '#m1-cast-l': { left: 1501, top: 743, width: 152, height: 47 },
+    '#m1-cast-r': { left: 1657, top: 743, width: 152, height: 47 },
+    '#m1-scores': { left: 1501, top: 743, width: 308, height: 47 },
+    '#m1-fact': { left: 1505, top: 717, width: 384, height: 74 },
+    '#m1-big': { left: 1501, top: 717, width: 388, height: 44 },
+    '#m1-line': { left: 1501, top: 761, width: 388, height: 28 },
+    '#m1-tally': { left: 1627, top: 716, width: 56, height: 25 },
+    '#m1-face': { left: 1501, top: 743, width: 308, height: 48 },
+    '#m1-road': { left: 1501, top: 743, width: 308, height: 48 },
+    '#m1-modes': { left: 1501, top: 743, width: 308, height: 48 },
+  };
+  var M1_ELEMENTS = [
+    { group: 'M1 Background', id: '#m1-bg', name: 'Background' },
+    { group: 'M1 Question / title', id: '#m1-head', name: 'Question / title' },
+    { group: 'M1 Left photo', id: '#m1-photo-l', name: 'Left photo' },
+    { group: 'M1 Right photo', id: '#m1-photo-r', name: 'Right photo' },
+    { group: 'M1 Vote bar', id: '#m1-bar', name: 'Vote bar' },
+    { group: 'M1 Left %', id: '#m1-pct-l', name: 'Left %' },
+    { group: 'M1 Right %', id: '#m1-pct-r', name: 'Right %' },
+    { group: 'M1 Vote now box', id: '#m1-votenow', name: '"Vote now" box' },
+    { group: 'M1 VS box (Up next)', id: '#m1-vs', name: 'VS box (Up next)' },
+    { group: 'M1 Left casters', id: '#m1-cast-l', name: 'Left casters' },
+    { group: 'M1 Right casters', id: '#m1-cast-r', name: 'Right casters' },
+    { group: 'M1 Score boxes', id: '#m1-scores', name: 'Score boxes (Guess the score)' },
+    { group: 'M1 Fact text', id: '#m1-fact', name: 'Fact text (Did you know)' },
+    { group: 'M1 Match point name', id: '#m1-big', name: 'Player name (Match point)' },
+    { group: 'M1 Match point line', id: '#m1-line', name: 'Text under it (Match point)' },
+    { group: 'M1 Series score', id: '#m1-tally', name: 'Score (Series tracker)' },
+    { group: 'M1 Face-off numbers', id: '#m1-face', name: 'Numbers (Finalist face-off)' },
+    { group: 'M1 Road rows', id: '#m1-road', name: 'Rows (Road to the Finals)' },
+    { group: 'M1 Mode numbers', id: '#m1-modes', name: 'Numbers (Maps won by mode)' },
   ];
 
   /* ── EOD Highlights (LowerThirds.html) — eod-* selectors (Community Gladiators). ── */
@@ -7606,6 +7896,114 @@
       defaults:    CM_DEFAULTS,
       showFn:      'showCommentDemo',
     },
+    lowerthirds_comment1v1: {
+      label:       'Comment MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_comment1v1',
+      elements:    CS_ELEMENTS,
+      defaults:    CS_DEFAULTS,
+      showFn:      'showComment1v1Demo',
+    },
+    lowerthirds_l3_vote: {
+      label:       'Fan Vote MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_vote',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31Demo',
+    },
+    lowerthirds_l3_next: {
+      label:       'Up Next MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_next',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31NextDemo',
+    },
+    lowerthirds_l3_cast: {
+      label:       'Caster Prediction MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_cast',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31CastDemo',
+    },
+    lowerthirds_l3_score: {
+      label:       'Guess the Score MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_score',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31ScoreDemo',
+    },
+    lowerthirds_l3_cheer: {
+      label:       'Cheer Battle MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_cheer',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31CheerDemo',
+    },
+    lowerthirds_l3_fact: {
+      label:       'Did You Know MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_fact',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31FactDemo',
+    },
+    lowerthirds_l3_point: {
+      label:       'Match Point MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_point',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31PointDemo',
+    },
+    lowerthirds_l3_series: {
+      label:       'Series Tracker MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_series',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31SeriesDemo',
+    },
+    lowerthirds_l3_face: {
+      label:       'Finalist Face-off MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_face',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31FaceDemo',
+    },
+    lowerthirds_l3_road: {
+      label:       'Road to the Finals MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_road',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31RoadDemo',
+    },
+    lowerthirds_l3_mode: {
+      label:       'Maps Won by Mode MP 1v1 · Lower Thirds',
+      file:        'LowerThirds.html',
+      styleFile:   'lowerthirds',
+      defaultsKey: 'sb_edit_defaults_lowerthirds_l3_mode',
+      elements:    M1_ELEMENTS,
+      defaults:    M1_DEFAULTS,
+      showFn:      'showL31ModeDemo',
+    },
     lowerthirds_eod: {
       label:       'EOD Highlights · Lower Thirds',
       file:        'LowerThirds.html',
@@ -7823,6 +8221,15 @@
       defaults:    CC_DEFAULTS,
       showFn:      'showCasterCenterScene',
     },
+    fullscreen_postmatch1v1: {
+      label:       'Post Match MP 1v1 · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_postmatch1v1',
+      elements:    PM1_ELEMENTS,
+      defaults:    PM1_DEFAULTS,
+      showFn:      'showPostMatch1v1Demo',
+    },
     fullscreen_champion: {
       label:       'Champion · Fullscreen',
       file:        'Fullscreen.html',
@@ -7833,13 +8240,22 @@
       showFn:      'showChampionDemo',
     },
     fullscreen_bracket: {
-      label:       'Bracket · Fullscreen',
+      label:       'Bracket MP 5v5 · Fullscreen',
       file:        'Fullscreen.html',
       styleFile:   'fullscreen',
       defaultsKey: 'sb_edit_defaults_fullscreen_bracket',
       elements:    BK_ELEMENTS,
       defaults:    BK_DEFAULTS,
-      showFn:      'showBracketScene',
+      showFn:      'showBracket5v5Demo',
+    },
+    fullscreen_bracket1v1: {
+      label:       'Bracket MP 1v1 · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_bracket1v1',
+      elements:    BK1_ELEMENTS,
+      defaults:    BK1_DEFAULTS,
+      showFn:      'showBracket1v1Demo',
     },
     fullscreen_tournamentformat: {
       label:       'Tournament Format · Fullscreen',

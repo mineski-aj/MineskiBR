@@ -1,32 +1,32 @@
 {
   "home": {
-    "teamId": "ELN.Bxdman",
+    "teamId": "PrimFL",
     "lineup": [
       {
-        "ign": "ELN.Bxdman"
+        "ign": "PrimFL"
       }
     ],
-    "name": "ELN.Bxdman",
-    "short": "ELN.Bxdman",
-    "score": 0,
+    "name": "PrimFL",
+    "short": "PrimFL",
+    "score": 3,
     "coach": "",
     "region": "PH"
   },
   "away": {
-    "teamId": "eyekinsiKB.NMR",
+    "teamId": "XELA Kervs.XE",
     "lineup": [
       {
-        "ign": "eyekinsiKB.NMR"
+        "ign": "XELA Kervs.XE"
       }
     ],
-    "name": "eyekinsiKB.NMR",
-    "short": "eyekinsiKB.NMR",
-    "score": 0,
+    "name": "XELA Kervs.XE",
+    "short": "XELA Kervs.XE",
+    "score": 2,
     "coach": "",
     "region": "PH"
   },
   "series": "BO5",
-  "game": 1,
+  "game": 5,
   "swapped": false,
   "official": true,
   "week": 1,
@@ -38,55 +38,115 @@
     "None"
   ],
   "casters": [
-    "PICA",
+    "WARDEN",
     "BLACKENBLUE",
-    "PICA"
+    "WARDEN"
   ],
   "todayMatches": [
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "ASTRO Seav",
+      "team1Name": "ASTRO Seav",
+      "team1Short": "ASTRO Seav",
+      "team2Id": "eyekinsiKB.NMR",
+      "team2Name": "eyekinsiKB.NMR",
+      "team2Short": "eyekinsiKB.NMR",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "6:00 PM",
       "star": false,
       "matchType": "regular",
-      "result": ""
+      "result": "2-0"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "XELA Kervs.XE",
+      "team1Name": "XELA Kervs.XE",
+      "team1Short": "XELA Kervs.XE",
+      "team2Id": "Suitchy",
+      "team2Name": "Suitchy",
+      "team2Short": "Suitchy",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "6:00 PM",
+      "time": "6:45 PM",
       "star": false,
       "matchType": "regular",
-      "result": ""
+      "result": "2-0"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "PrimFL",
+      "team1Name": "PrimFL",
+      "team1Short": "PrimFL",
+      "team2Id": "ELN.Bxdman",
+      "team2Name": "ELN.Bxdman",
+      "team2Short": "ELN.Bxdman",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "6:00 PM",
+      "time": "7:30 PM",
       "star": false,
       "matchType": "regular",
-      "result": ""
+      "result": "2-0"
+    },
+    {
+      "team1Id": "FTSM.Yagami",
+      "team1Name": "FTSM.Yagami",
+      "team1Short": "FTSM.Yagami",
+      "team2Id": "ZOL.V DREI",
+      "team2Name": "ZOL.V DREI",
+      "team2Short": "ZOL.V DREI",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "8:15 PM",
+      "star": false,
+      "matchType": "regular",
+      "result": "2-0"
+    },
+    {
+      "team1Id": "ASTRO Seav",
+      "team1Name": "ASTRO Seav",
+      "team1Short": "ASTRO Seav",
+      "team2Id": "XELA Kervs.XE",
+      "team2Name": "XELA Kervs.XE",
+      "team2Short": "XELA Kervs.XE",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "9:00 PM",
+      "star": false,
+      "matchType": "regular",
+      "result": "2-3"
+    },
+    {
+      "team1Id": "PrimFL",
+      "team1Name": "PrimFL",
+      "team1Short": "PrimFL",
+      "team2Id": "FTSM.Yagami",
+      "team2Name": "FTSM.Yagami",
+      "team2Short": "FTSM.Yagami",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "9:45 PM",
+      "star": false,
+      "matchType": "regular",
+      "result": "3-0"
+    },
+    {
+      "team1Id": "XELA Kervs.XE",
+      "team1Name": "XELA Kervs.XE",
+      "team1Short": "XELA Kervs.XE",
+      "team2Id": "PrimFL",
+      "team2Name": "PrimFL",
+      "team2Short": "PrimFL",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "10:35 PM",
+      "star": false,
+      "matchType": "regular",
+      "result": "2-3"
     }
   ],
   "tomorrowMatches": [
@@ -133,8 +193,8 @@
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
-    "endAt": 1798385626092,
-    "remaining": 180
+    "endAt": 1798468433389,
+    "remaining": 600
   },
   "map": "Isolated",
   "enCasters": [
@@ -142,7 +202,7 @@
     "Naisou",
     "Wolf"
   ],
-  "stage": "Grand Finals - Group BR",
+  "stage": "1v1 MP Finals",
   "todayMapsCount": 12,
   "todayMaps": [
     {
@@ -257,32 +317,32 @@
       "winner": ""
     }
   ],
-  "mode": "BR",
+  "mode": "MP1V1",
   "games": [
     {
-      "mode": "Hardpoint",
-      "map": "Summit",
-      "winner": ""
-    },
-    {
-      "mode": "Search & Destroy",
-      "map": "Tunisia",
-      "winner": ""
-    },
-    {
-      "mode": "Control",
-      "map": "Crossroads Strike",
-      "winner": ""
+      "mode": "Team Death Match",
+      "map": "Killhouse",
+      "winner": "away"
     },
     {
       "mode": "Hardpoint",
-      "map": "Arsenal",
-      "winner": ""
+      "map": "Takeoff",
+      "winner": "away"
     },
     {
       "mode": "Search & Destroy",
       "map": "Coastal",
-      "winner": ""
+      "winner": "home"
+    },
+    {
+      "mode": "Team Death Match",
+      "map": "Shipment",
+      "winner": "home"
+    },
+    {
+      "mode": "Search & Destroy",
+      "map": "Firing Range",
+      "winner": "home"
     }
   ],
   "matchesByMode": {
@@ -442,6 +502,51 @@
     ],
     "MP1V1": [
       {
+        "team1Id": "ASTRO Seav",
+        "team1Name": "ASTRO Seav",
+        "team1Short": "ASTRO Seav",
+        "team2Id": "eyekinsiKB.NMR",
+        "team2Name": "eyekinsiKB.NMR",
+        "team2Short": "eyekinsiKB.NMR",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:00 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": ""
+      },
+      {
+        "team1Id": "XELA Kervs.XE",
+        "team1Name": "XELA Kervs.XE",
+        "team1Short": "XELA Kervs.XE",
+        "team2Id": "Suitchy",
+        "team2Name": "Suitchy",
+        "team2Short": "Suitchy",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "6:45 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": ""
+      },
+      {
+        "team1Id": "PrimFL",
+        "team1Name": "PrimFL",
+        "team1Short": "PrimFL",
+        "team2Id": "ELN.Bxdman",
+        "team2Name": "ELN.Bxdman",
+        "team2Short": "ELN.Bxdman",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "7:30 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": ""
+      },
+      {
         "team1Id": "FTSM.Yagami",
         "team1Name": "FTSM.Yagami",
         "team1Short": "FTSM.Yagami",
@@ -451,108 +556,7 @@
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular",
-        "result": ""
-      },
-      {
-        "team1Id": "eyekinsiKB.NMR",
-        "team1Name": "eyekinsiKB.NMR",
-        "team1Short": "eyekinsiKB.NMR",
-        "team2Id": "FTSM.Yagami",
-        "team2Name": "FTSM.Yagami",
-        "team2Short": "FTSM.Yagami",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular",
-        "result": ""
-      },
-      {
-        "team1Id": "FTSM.Yagami",
-        "team1Name": "FTSM.Yagami",
-        "team1Short": "FTSM.Yagami",
-        "team2Id": "XELA Kervs.XE",
-        "team2Name": "XELA Kervs.XE",
-        "team2Short": "XELA Kervs.XE",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular",
-        "result": ""
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
-        "star": false,
-        "matchType": "regular"
-      },
-      {
-        "team1Id": "",
-        "team1Name": "",
-        "team1Short": "",
-        "team2Id": "",
-        "team2Name": "",
-        "team2Short": "",
-        "score1": 0,
-        "score2": 0,
-        "vsDisplay": "VS",
-        "time": "6:00 PM",
+        "time": "8:15 PM",
         "star": false,
         "matchType": "regular"
       }

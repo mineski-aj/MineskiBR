@@ -1065,7 +1065,13 @@
     if (isV5()) {
       if (!window.confirm('Reset the series? This clears every game winner and goes back to Game 1.')) return;
       var cleared = v5Games().map(function (g) { return Object.assign({}, g, { winner: '' }); });
-      v5PushGames(cleared, { game: 1 });
+      var row = v5SeriesRow(), m = row < 0 ? null : localState.todayMatches[row], opt = { game: 1 };
+      if (m && m.result) {
+        /* the result is what the bracket shows: ask, because Reset is also used just to start the next match */
+        var del = window.confirm('Match ' + (row + 1) + ' has the result ' + m.team1Name + ' ' + m.result + ' ' + m.team2Name + '.\n\nOK = delete this result too (the bracket goes back)\nCancel = keep this result on the bracket');
+        opt.todayMatches = del ? v5WithResult(row, '') : localState.todayMatches;
+      }
+      v5PushGames(cleared, opt);
       return;
     }
     localState.home.score = 0;
@@ -1803,7 +1809,7 @@
   }
   function v5PushMatches(list) {
     localState.todayMatches = list;
-    renderV5Matches();
+    renderV5();   /* also redraws the matches list */
     push({ todayMatches: list });
   }
   function renderV5Matches() {
@@ -1921,14 +1927,50 @@
       var w = scores.home >= need ? h : a;
       st.textContent = (w.teamId ? w.name : (scores.home >= need ? 'Blue' : 'Red')) + ' wins the series ' + Math.max(scores.home, scores.away) + '–' + Math.min(scores.home, scores.away);
       st.className = 'v5-series-status done';
+      if (localState.mode === 'MP1V1') {
+        var sr = v5SeriesRow();
+        st.textContent += sr < 0 ? ' · Not in Today\'s Matches: add this match there so the bracket keeps the result' : ' · Result in Match ' + (sr + 1) + ': ' + (localState.todayMatches[sr].result || 'empty');
+      }
     } else {
       st.textContent = 'First to ' + need + ' · click a team under Winner to record a game (click again to clear)';
       st.className = 'v5-series-status';
     }
   }
 
+  /* ── MP 1v1: the series result goes to its row in Today's Matches by itself (and from there to the bracket, the
+     Waiting TVC and the schedule). Win = filled in, winner taken back = emptied again. A row belongs to the series when
+     it has the same two players, in either order. ── */
+  function v5Key(s) { return String(s || '').normalize('NFC').trim().toLowerCase(); }
+  function v5SeriesRow() {   /* index in todayMatches, or -1 */
+    var h = v5Key(v5Side('home').name), a = v5Key(v5Side('away').name), list = localState.todayMatches || [];
+    if (localState.mode !== 'MP1V1' || !v5Side('home').teamId || !v5Side('away').teamId) return -1;
+    for (var i = list.length - 1; i >= 0; i--) {
+      var x = v5Key(list[i].team1Name), y = v5Key(list[i].team2Name);
+      if ((x === h && y === a) || (x === a && y === h)) return i;
+    }
+    return -1;
+  }
+  function v5RowText(i, sc) {   /* the score in the order that row lists the players */
+    return v5Key(localState.todayMatches[i].team1Name) === v5Key(v5Side('home').name) ? sc.home + '-' + sc.away : sc.away + '-' + sc.home;
+  }
+  function v5WithResult(i, text) {
+    return localState.todayMatches.map(function (m, k) { return k === i ? Object.assign({}, m, { result: text }) : m; });
+  }
+  /* New todayMatches list if the result has to change, else null */
+  function v5ResultSync(before, now) {
+    var i = v5SeriesRow(), need = v5WinsNeeded();
+    if (i < 0) return null;
+    var cur = String(localState.todayMatches[i].result || '').replace(/\s/g, '');
+    if (now.home >= need || now.away >= need) return cur === v5RowText(i, now) ? null : v5WithResult(i, v5RowText(i, now));
+    return cur && (cur === v5RowText(i, before) || cur === v5RowText(i, now)) ? v5WithResult(i, '') : null;
+  }
   function v5PushGames(games, extra) {
-    var sc = v5Scores(games);
+    var sc = v5Scores(games), was = v5Scores(localState.games || []);
+    if (localState.mode === 'MP1V1' && !(extra && extra.todayMatches) && (sc.home !== was.home || sc.away !== was.away || (extra && extra.series))) {
+      var tm = v5ResultSync(was, sc);
+      if (tm) extra = Object.assign({}, extra || {}, { todayMatches: tm });
+    }
+    if (extra && extra.todayMatches) localState.todayMatches = extra.todayMatches;
     localState.games = games;
     localState.home = Object.assign({}, localState.home, { score: sc.home });
     localState.away = Object.assign({}, localState.away, { score: sc.away });
@@ -1947,8 +1989,18 @@
         teamId: name, name: name, short: v5DefaultShort(name), region: team ? team.region : '',
         lineup: (team ? team.players.slice(0, V5_STARTERS) : []).map(function (n) { return { ign: n }; }),
       } : { teamId: '', name: side === 'home' ? 'Home Team' : 'Away Team', short: side === 'home' ? 'HME' : 'AWY', region: '', lineup: [] });
+      var changed = v5Key(obj.name) !== v5Key(v5Side(side).name), gs = v5Games(), old = v5Scores(gs), nd = v5WinsNeeded();
       localState[side] = obj;
       var patch = {}; patch[side] = obj;
+      /* MP 1v1: a new player after a finished series = the next match, so the old winners must not count for the new pair */
+      if (changed && localState.mode === 'MP1V1' && (old.home >= nd || old.away >= nd)) {
+        var oth = side === 'home' ? 'away' : 'home';
+        localState.games = patch.games = gs.map(function (g) { return Object.assign({}, g, { winner: '' }); });
+        localState.game = patch.game = 1;
+        obj.score = 0;
+        localState[oth] = Object.assign({}, v5Side(oth), { score: 0 });
+        patch[oth] = { score: 0 };
+      }
       renderV5(); push(patch);
     } else if (el.classList.contains('v5-short-input')) {
       var s2 = el.dataset.side, v = el.value.trim().toUpperCase();

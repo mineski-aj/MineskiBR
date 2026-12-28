@@ -168,5 +168,189 @@
     "#fm-bg": {
       "asset": "/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
     }
+  },
+  "mp1v1_l3": {
+    "live": {
+      "on": "",
+      "at": 1798472656881,
+      "key": "",
+      "until": 0
+    },
+    "vote:astro seav|eyekinsikb.nmr": {
+      "name": "ASTRO Seav",
+      "pct": 67
+    },
+    "settings": {
+      "question": "Who will win in First Series?",
+      "voteMatch": "auto",
+      "castTitle": "Caster Prediction",
+      "castMatch": "r1-1",
+      "record": true,
+      "nextTitle": "Up Next",
+      "nextMatch": "auto",
+      "factTitle": "Did you know?",
+      "factSecs": 12,
+      "cheerTitle": "Cheer battle",
+      "cheerMatch": "auto",
+      "pointTitle": "Match point",
+      "pointAuto": false
+    },
+    "picks:astro seav|eyekinsikb.nmr": {
+      "list": [
+        {
+          "caster": "WARDEN",
+          "pick": "ASTRO Seav"
+        },
+        {
+          "caster": "BLACKENBLUE",
+          "pick": "ASTRO Seav"
+        }
+      ]
+    },
+    "fact": {
+      "skip": [
+        "full",
+        "left",
+        "map-coastal",
+        "map-summit",
+        "map-cage",
+        "need",
+        "rule-team death match-1",
+        "now-0",
+        "rec-xela kervs.xe",
+        "rule-team death match-0",
+        "map-takeoff",
+        "map-firing range",
+        "rec-primfl",
+        "map-hacienda",
+        "map-killhouse",
+        "wait",
+        "rec-ftsm.yagami",
+        "prize",
+        "now-1",
+        "won-0",
+        "rule-hardpoint-1",
+        "beat-xela kervs.xe-r1-2",
+        "beat-astro seav-r1-1",
+        "map-tunisia",
+        "map-rust",
+        "rec-astro seav"
+      ],
+      "pin": ""
+    },
+    "cheer:eln.bxdman|primfl": {
+      "name": "PrimFL",
+      "l": 1,
+      "r": 2
+    },
+    "cheer:ftsm.yagami|zol.v drei": {
+      "name": "ZOL.V DREI",
+      "l": 2,
+      "r": 5
+    },
+    "games:ftsm.yagami|zol.v drei": {
+      "a": "FTSM.Yagami",
+      "b": "ZOL.V DREI",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Killhouse",
+          "win": "FTSM.Yagami"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Hacienda",
+          "win": "FTSM.Yagami"
+        }
+      ]
+    },
+    "games:astro seav|xela kervs.xe": {
+      "a": "ASTRO Seav",
+      "b": "XELA Kervs.XE",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Killhouse",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Combine",
+          "win": "ASTRO Seav"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Tunisia",
+          "win": "ASTRO Seav"
+        },
+        {
+          "mode": "Team Death Match",
+          "map": "Rust",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Firing Range",
+          "win": "XELA Kervs.XE"
+        }
+      ]
+    },
+    "games:ftsm.yagami|primfl": {
+      "a": "PrimFL",
+      "b": "FTSM.Yagami",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Rust",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Takeoff",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Firing Range",
+          "win": "PrimFL"
+        }
+      ]
+    },
+    "games:primfl|xela kervs.xe": {
+      "a": "PrimFL",
+      "b": "XELA Kervs.XE",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Killhouse",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Takeoff",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Coastal",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Team Death Match",
+          "map": "Shipment",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Firing Range",
+          "win": "PrimFL"
+        }
+      ]
+    }
+  },
+  "ingame_text": {
+    "mode:MP1V1": {
+      "text": "FINALS (BO5)"
+    }
   }
 }

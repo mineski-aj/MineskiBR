@@ -74,13 +74,17 @@
     }
   ],
   "favorites": [
-    "map_winner",
-    "map_mvp",
-    "map_ranking",
+    "post_match_1v1",
     "map_rotation",
+    "map_winner",
+    "bracket",
+    "champion",
+    "map_mvp",
     "waiting_tvc",
     "prize_pool",
     "tournament_schedule",
+    "v5_winner_l",
+    "v5_winner_r",
     "overall_ranking",
     "overall_ranking_2",
     "group_a",
@@ -88,16 +92,12 @@
     "group_c",
     "group_d",
     "map_highlights",
-    "caster_headliner",
-    "caster_center",
     "replay",
     "map_split",
     "tournament_format",
-    "bracket",
-    "champion",
-    "v5_winner_l",
-    "v5_winner_r",
-    "post_map_scene"
+    "post_map_scene",
+    "caster_center",
+    "caster_headliner"
   ],
   "favoritesOpen": true
 }

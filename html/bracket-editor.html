@@ -50,6 +50,7 @@
   .pick .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13px; }
   .pick.empty .nm { color: var(--dim); font-weight: 400; }
   .pick .car { color: var(--dim); font-size: 10px; }
+  .board { font-size: 10px; color: #a9ecd2; background: #16402f; border-radius: 3px; padding: 1px 4px; }
   .auto { font-size: 10px; color: #b9c8ff; background: #203058; border-radius: 3px; padding: 1px 4px; }
   .logo { flex: none; width: 26px; height: 26px; border-radius: 4px; background: #262938; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; font-weight: 600; color: var(--dim); }
   .logo img { width: 100%; height: 100%; object-fit: contain; }
@@ -112,6 +113,7 @@
     <div id="board"></div>
     <div id="warn"></div>
     <div class="help">Click a team to choose from the full list. Winners move to the next round by themselves, and the Semi-Final losers go to the Battle for 3rd. The overlay changes only when you press Save (or Ctrl+S).</div>
+    <div class="help" id="help1v1" style="display:none">MP 1v1 follows the Match Board: matches 1 to 4 in Today's Matches are the quarter-finals, and later rounds go in the rows below. Winning a series fills in its Result there, and Reset Scores can delete it again. Those scores cannot be changed here.</div>
     <div class="foot">
       <button class="btn" id="clearScores">Clear scores</button>
       <button class="btn" id="clearAll">Clear teams and scores</button>
@@ -119,6 +121,7 @@
   </div>
 </div>
 <div id="menu" hidden><input id="search" placeholder="Search or type a name" autocomplete="off" aria-label="Search teams"><div id="list"></div></div>
+<script src="js/bracket-1v1.js"></script>
 <script>
   /* Wins needed per round: must match ROUNDS in routes/bracket.js */
   const WINS = { r1: 2, sf: 2, f: 3, third: 2 };
@@ -158,6 +161,10 @@
     });
     return o;
   }
+  /* MP 1v1 shows what the overlay shows: players and scores from the Match Board on top of what is saved here */
+  let board = null, shownJson = '';
+  const view = () => mode === 'MP1V1' ? bk1Resolve(data, board) : resolve(data);
+  const winOf = (m, key) => mode === 'MP1V1' ? m.win || null : winSide(m, key);
   function source(key, i, s) {
     const n = i * 2 + (s === 'b' ? 1 : 0);
     if (key === 'sf') return 'Winner of Match ' + (n + 1);
@@ -177,7 +184,8 @@
     return box;
   }
   function sideRow(key, i, s, rv) {
-    const own = data[key][i][s], shown = rv[key][i][s], win = winSide(rv[key][i], key);
+    const own = data[key][i][s], shown = rv[key][i][s], win = winOf(rv[key][i], key);
+    const fromBoard = !!rv[key][i].board, boardTeam = key === 'r1' && !!rv.boardTeams;
     const id = key + '-' + i + '-' + s, isAuto = key !== 'r1' && !own.team;
     const row = el('div', 'side' + (win ? (win === s ? ' win' : ' lose') : ''));
 
@@ -185,12 +193,13 @@
     pick.type = 'button'; pick.id = id + '-pick'; pick.setAttribute('aria-expanded', 'false');
     pick.title = shown.team || '';
     pick.append(logo(shown.team), el('span', 'nm', shown.team || source(key, i, s) || 'Choose team'));
-    pick.append(isAuto && shown.team ? el('span', 'auto', 'Auto') : el('span', 'car', '▼'));
+    pick.append(boardTeam ? el('span', 'board', 'Match Board') : isAuto && shown.team ? el('span', 'auto', 'Auto') : el('span', 'car', '▼'));
+    if (boardTeam) { pick.disabled = true; pick.title += ' — change it in Today\'s Matches on the Match Board'; }
     pick.addEventListener('click', () => openMenu(pick, key, i, s));
 
     const tag = el('input', 'tag');
     tag.id = id + '-tag'; tag.maxLength = 20; tag.placeholder = 'Tag'; tag.value = shown.tag || '';
-    tag.setAttribute('aria-label', 'Tag'); tag.disabled = isAuto;
+    tag.setAttribute('aria-label', 'Tag'); tag.disabled = isAuto || boardTeam;
     tag.addEventListener('input', () => { own.tag = tag.value; if (own.team && tag.value) usedTags[own.team] = tag.value; changed(); });
     tag.addEventListener('change', render); /* carries the tag into later rounds */
 
@@ -203,15 +212,16 @@
       return b;
     };
     sc.append(
-      btn('−', 'minus', own.score === '', () => num(own.score) > 0 ? num(own.score) - 1 : ''),
-      el('span', '', own.score === '' ? '–' : own.score),
-      btn('+', 'plus', num(own.score) >= max, () => num(own.score) + 1));
+      btn('−', 'minus', fromBoard || own.score === '', () => num(own.score) > 0 ? num(own.score) - 1 : ''),
+      el('span', '', (fromBoard ? shown : own).score === '' ? '–' : (fromBoard ? shown : own).score),
+      btn('+', 'plus', fromBoard || num(own.score) >= max, () => num(own.score) + 1));
+    if (fromBoard) sc.title = 'Score from the Match Board';
     row.append(pick, tag, sc);
     return row;
   }
   function card(key, i, rv) {
     const c = el('div', 'card'), h = el('div', 'chead');
-    h.append(el('span', '', NAMES[key](i)), winSide(rv[key][i], key) ? el('span', 'done', 'Finished') : el('span', '', 'First to ' + WINS[key]));
+    h.append(el('span', '', NAMES[key](i)), winOf(rv[key][i], key) ? el('span', 'done', 'Finished') : el('span', '', 'First to ' + WINS[key]));
     c.append(h, sideRow(key, i, 'a', rv), sideRow(key, i, 'b', rv));
     return c;
   }
@@ -223,7 +233,8 @@
   }
   function render() {
     if (!data) return;
-    const rv = resolve(data), focusId = document.activeElement && document.activeElement.id;
+    const rv = view(), focusId = document.activeElement && document.activeElement.id;
+    shownJson = JSON.stringify(rv);
     const grid = el('div', 'rounds');
     [0, 1, 2].forEach(n => grid.append(labelInput(n)));
     ['r1', 'sf', 'f'].forEach(key => {
@@ -233,7 +244,7 @@
         slot.append(card(key, i, rv)); col.append(slot);
       }
       if (key === 'f') {
-        const w = winSide(rv.f[0], 'f'), name = w && rv.f[0][w].team;
+        const w = winOf(rv.f[0], 'f'), name = w && rv.f[0][w].team;
         const ch = el('div', 'champ' + (name ? ' set' : '')), b = el('b');
         if (name) b.append(logo(name), el('span', '', name)); else b.textContent = 'Not decided';
         ch.append(el('small', '', 'Champion'), b);
@@ -360,7 +371,7 @@
     ['r1', 'sf', 'f', 'third'].forEach(k => data[k].forEach(m => ['a', 'b'].forEach(s => { m[s].score = ''; if (withTeams) { m[s].team = ''; m[s].tag = ''; } })));
     render();
   }
-  $('clearScores').addEventListener('click', () => { if (confirm('Clear every score? The overlay changes when you press Save.')) clear(false); });
+  $('clearScores').addEventListener('click', () => { if (confirm('Clear every score? The overlay changes when you press Save.' + (mode === 'MP1V1' ? '\n\nScores from the Match Board stay: use Reset Scores or the Result box there.' : ''))) clear(false); });
   $('clearAll').addEventListener('click', () => { if (confirm('Clear every team and score? The overlay changes when you press Save.')) clear(true); });
 
   /* MP rosters only: the "MP 5v5 Team" / "MP 1v1 Player (IGN)" tables of the tally sheet. */
@@ -407,13 +418,16 @@
     const next = m === 'MP1V1' ? 'MP1V1' : m === '5V5' ? '5v5' : null;
     $('notmp').style.display = next ? 'none' : '';
     $('editor').style.display = next ? '' : 'none';
-    if (next === mode) return;
+    board = s;
+    /* new score or player on the Match Board: redraw, but not under someone's hands */
+    if (next === mode) { if (mode === 'MP1V1' && data && !target && !/^(INPUT)$/.test((document.activeElement || {}).tagName) && JSON.stringify(view()) !== shownJson) render(); return; }
     if (mode && dirty()) drafts[mode] = copy(data); else delete drafts[mode];
     closeMenu();
     mode = next; data = null; teams = []; sheetTags = {};
     $('board').replaceChildren(); $('warn').textContent = '';
     $('save').disabled = $('revert').disabled = true;
     if (!mode) return;
+    $('help1v1').style.display = mode === 'MP1V1' ? '' : 'none';
     $('modeName').textContent = mode === 'MP1V1' ? 'MP 1v1' : 'MP 5v5';
     status('Loading…');
     loadTeams(next);

@@ -119,6 +119,195 @@
     opacity: 0; transform: translateY(14px); transition-delay: 0s;
   }
 
+  /* ───────── COMMENT, MP 1v1 version ─────────
+     Same Dynamic-tab comment, same Show/Hide; used instead of #cm-tag while the Match Board mode is MP 1v1.
+     Same banner art as #cm-tag: its frost bar is exactly 488 x 114 (x 1411 - 1899, y 681 - 795: the width of the
+     game's own player bar, blue / yellow from y 796, and right on top of it); the characters stick out a little on the left and top. Fades up. */
+  /* nothing is drawn on the game's player bar (from y 795, x 1411): the comment comes out from BEHIND it and goes back behind it.
+     Comment moved? Change these two numbers too. (With the 1v1 player card on, it sat 53px higher: 742.) */
+  #cs-tag      { -webkit-clip-path: polygon(0 0, 1920px 0, 1920px 795px, 1411px 795px, 1411px 1080px, 0 1080px); clip-path: polygon(0 0, 1920px 0, 1920px 795px, 1411px 795px, 1411px 1080px, 0 1080px); }
+  #cs-bg       { position: absolute; left: 1372px; top: 660px; width: 527px; height: 153px;
+                 background: url('/projects/community-gladiators/assets/LowerThirds/comment_banner.png?v=1') left top / 573px 153px no-repeat; }
+  #cs-name     { position: absolute; left: 1622px; top: 689px; width: 206px; height: 30px; color: #eef5fd; overflow: visible; justify-content: flex-start; text-align: left;
+                 text-shadow: 0 1px 2px rgba(7,24,56,.75), 0 0 8px rgba(7,24,56,.55);
+                 font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 27px; line-height: 1; }
+  #cs-platform { position: absolute; left: 1815px; top: 691px; width: 74px; height: 26px; background: #555; color: #fff; border-radius: 3px;
+                 font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 800; font-size: 17px; line-height: 1; }
+  #cs-platform.facebook  { background: #1f4fa8; }
+  #cs-platform.youtube   { background: #c4281c; }
+  #cs-platform.tiktok    { background: #000; }
+  #cs-platform.instagram { background: #b3317f; }
+  #cs-platform.twitch    { background: #6a3fc4; }
+  #cs-platform.x, #cs-platform.twitter { background: #1a1a1a; }
+  #cs-text     { position: absolute; left: 1622px; top: 723px; width: 267px; height: 66px; overflow: hidden; color: #071838;
+                 display: flex; align-items: center; justify-content: flex-start; text-align: left; white-space: normal;
+                 text-shadow: 0 0 5px rgba(235,243,252,.55);
+                 font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.02; }
+  #cs-text span { width: 100%; min-width: 0; overflow-wrap: break-word; }
+  #cs-name span, #cs-platform span { display: block; transform: translateY(.06em); }
+  #cs-bg, #cs-name, #cs-platform, #cs-text { opacity: 0; transform: translateY(46px); transition: opacity 400ms ease, transform 400ms cubic-bezier(.2,.8,.2,1); }
+  #cs-tag.lt-visible #cs-bg, #cs-tag.lt-visible #cs-name, #cs-tag.lt-visible #cs-platform, #cs-tag.lt-visible #cs-text { opacity: 1; transform: translateY(0); }
+  #cs-tag.lt-visible #cs-name, #cs-tag.lt-visible #cs-platform { transition-delay: 100ms; }
+  #cs-tag.lt-visible #cs-text { transition-delay: 160ms; }
+  #cs-tag.lt-visible.cm-swapping #cs-name, #cs-tag.lt-visible.cm-swapping #cs-platform, #cs-tag.lt-visible.cm-swapping #cs-text { opacity: 0; transform: translateY(12px); transition-delay: 0s; }
+
+  /* ───────── MP 1v1 L3s: Fan vote / Guess the score / Cheer battle / Up next / Caster prediction / Did you know / Match point / Series tracker / Finalist face-off / Road to the Finals / Maps won by mode ─────────
+     Edited and shown from the L3 tab (l3-editor.html); rules in js/l3-1v1.js. Same place and size as the 1v1 comment (#cs-tag):
+     488 x 114 on top of the game's player bar. One of them, or the comment, at a time. */
+  #m1-tag     { -webkit-clip-path: polygon(0 0, 1920px 0, 1920px 795px, 1411px 795px, 1411px 1080px, 0 1080px); clip-path: polygon(0 0, 1920px 0, 1920px 795px, 1411px 795px, 1411px 1080px, 0 1080px); }
+  #m1-bg      { position: absolute; left: 1411px; top: 681px; width: 488px; height: 114px; background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center / 1200px 260px no-repeat; }
+  #m1-bg::after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(255,255,255,.4); }
+  #m1-head    { position: absolute; left: 1411px; top: 681px; width: 488px; height: 32px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 23px; line-height: 1; letter-spacing: .02em; }
+  .m1-photo   { position: absolute; top: 713px; width: 82px; height: 82px; overflow: hidden; background: #a9c3de; }
+  #m1-photo-l { left: 1411px; } #m1-photo-r { left: 1817px; }
+  .m1-photo img { position: absolute; display: block; }
+  .m1-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #1c5fc2; }
+  #m1-photo-r::after { background: #f4c22e; }
+  .m1-name    { position: absolute; top: 717px; width: 152px; height: 24px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; }
+  #m1-name-l  { left: 1501px; justify-content: flex-start; text-align: left; } #m1-name-r { left: 1657px; justify-content: flex-end; text-align: right; }
+  .m1-pct     { position: absolute; top: 739px; width: 152px; height: 36px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; }
+  #m1-pct-l   { left: 1501px; justify-content: flex-start; } #m1-pct-r { left: 1657px; justify-content: flex-end; }
+  #m1-votenow { position: absolute; left: 1501px; top: 742px; width: 308px; height: 46px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: .04em; }
+  #m1-bar     { position: absolute; left: 1501px; top: 777px; width: 308px; height: 12px; background: #f4c22e; overflow: hidden; }
+  #m1-fill    { position: absolute; left: 0; top: 0; height: 100%; background: #1c5fc2; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  #m1-vs      { position: absolute; left: 1633px; top: 734px; width: 44px; height: 40px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
+  .m1-cast    { position: absolute; top: 743px; width: 152px; height: 47px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px; overflow: hidden; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 17px; line-height: 1; text-transform: uppercase; }
+  #m1-cast-l  { left: 1501px; } #m1-cast-r { left: 1657px; justify-content: flex-end; }
+  .m1-cast b  { font-weight: 900; background: #1c5fc2; color: #fff; padding: 3px 6px 2px; white-space: nowrap; }
+  #m1-cast-r b { background: #f4c22e; color: #071838; }
+  .m1-cast i  { font-style: normal; font-weight: 500; opacity: .85; margin-left: 5px; }
+  /* guess the score: one box per possible score, the left player's wins first */
+  #m1-scores  { position: absolute; left: 1501px; top: 743px; width: 308px; height: 47px; display: flex; gap: 4px; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+  #m1-scores div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1c5fc2; }
+  #m1-scores div.r { background: #f4c22e; color: #071838; }
+  #m1-scores b { font-size: 22px; font-weight: 900; } #m1-scores i { font-style: normal; font-size: 18px; margin-top: 1px; }
+  #m1-scores.wait b { font-size: 30px; transform: translateY(.05em); }
+  #m1-scores.top div { opacity: .75; } #m1-scores.top div.best { opacity: 1; }
+  /* cheer battle: what to comment, then the counts */
+  .m1-key     { position: absolute; top: 743px; height: 45px; width: 152px; background: #1c5fc2; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 28px; line-height: 1; }
+  #m1-key-l   { left: 1501px; } #m1-key-r { left: 1657px; background: #f4c22e; color: #071838; }
+  #m1-tag.m1-counts .m1-key { top: 742px; width: 30px; height: 30px; font-size: 24px; }
+  #m1-tag.m1-counts #m1-key-r { left: 1779px; }
+  #m1-tag.m1-counts #m1-pct-l { left: 1537px; width: 116px; } #m1-tag.m1-counts #m1-pct-r { width: 116px; }
+  /* did you know: one fact, with the player, the map or the emblem beside it */
+  #m1-fact    { position: absolute; left: 1505px; top: 717px; width: 384px; height: 74px; justify-content: flex-start; text-align: left; white-space: normal; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 25px; line-height: 1.02; }
+  .m1-photo.m1-map img { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: cover; }
+  .m1-photo.m1-logo { background: #dfe9f5; } .m1-photo.m1-logo img { width: 66px !important; height: 63px !important; left: 8px !important; top: 7px !important; object-fit: contain; }
+  #m1-tag.m1-side-b.m1-fact-on #m1-photo-l::after { background: #f4c22e; }
+  #m1-tag #m1-fact > span, #m1-tag .m1-photo img { transition: opacity 220ms ease; }
+  #m1-tag.m1-swap #m1-fact > span, #m1-tag.m1-swap .m1-photo img { opacity: 0; }
+  /* match point: the title bar takes the player's colour, a light runs over it */
+  #m1-big     { position: absolute; left: 1501px; top: 717px; width: 388px; height: 44px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 44px; line-height: 1; }
+  #m1-line    { position: absolute; left: 1501px; top: 761px; width: 388px; height: 28px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
+  #m1-tag.m1-side-b #m1-big, #m1-tag.m1-side-b #m1-line { left: 1421px; }
+  #m1-tag.m1-point-on:not(.m1-side-a):not(.m1-side-b) #m1-big, #m1-tag.m1-point-on:not(.m1-side-a):not(.m1-side-b) #m1-line { width: 308px; }
+  #m1-tag.m1-point-on #m1-head { overflow: hidden; font-size: 27px; letter-spacing: .08em; }
+  #m1-tag.m1-point-on.m1-side-a #m1-head { background: #1c5fc2; } #m1-tag.m1-point-on.m1-side-b #m1-head { background: #f4c22e; color: #071838; }
+  #m1-tag.m1-point-on #m1-head::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 110px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); animation: m1Light 2.2s linear infinite; }
+  /* Match point comes in like the kill events: the medallion is thrown across and cuts the bar open, the photos rise,
+     the words slam in with a flash and ice pieces, then a light keeps running over it. Hiding it stays the same. */
+  #m1-fx      { position: absolute; left: 1411px; top: 681px; width: 488px; height: 114px; pointer-events: none; }
+  #m1-tag:not(.m1-point-on) #m1-fx { display: none; }
+  #m1-fx i    { position: absolute; display: block; opacity: 0; }
+  #m1-fx .coin { left: 199px; top: 12px; width: 90px; height: 90px; box-sizing: border-box; border-radius: 50%; border: 4px solid #f4fbff; background: radial-gradient(circle at 34% 26%, #fff, #dceefa 42%, #8fc4e2 100%); }
+  #m1-fx .coin::after { content: ''; position: absolute; left: 13%; top: 15%; width: 74%; height: 70%; background: url('/projects/community-gladiators/assets/Replay/logo.png') center top / 100% auto no-repeat; }
+  #m1-fx .cut { left: 0; top: 55px; width: 488px; height: 4px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 40%, #fff 60%, rgba(255,255,255,0)); }
+  #m1-fx .flash { left: 44px; top: -43px; width: 400px; height: 200px; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(190,222,255,.5) 45%, rgba(190,222,255,0)); }
+  #m1-fx .ice { left: 236px; top: 44px; width: 16px; height: 26px; background: #1c5fc2; -webkit-clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 60%); clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 60%); }
+  #m1-fx .ice.y { background: #f4c22e; } #m1-fx .ice.w { background: #eaf4ff; }
+  #m1-tag.m1-side-a #m1-fx .ice.y { background: #6aa5f0; } #m1-tag.m1-side-b #m1-fx .ice:not(.y):not(.w) { background: #ffdf7a; }
+  #m1-tag.m1-point-on #m1-big, #m1-tag.m1-point-on #m1-line { overflow: visible; }
+  #m1-tag.m1-point-on.lt-visible #m1-fx    { animation: m1Stay 1ms linear both; }
+  #m1-tag.m1-point-on.lt-visible #m1-fx .coin  { animation: m1Blade 620ms linear both; }
+  #m1-tag.m1-point-on.lt-visible #m1-bg    { animation: m1Open 504ms linear 89ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-head  { animation: m1Open 504ms linear 89ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-head > span { animation: m1Lift 300ms cubic-bezier(.2,.9,.3,1) 520ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-fx .cut   { animation: m1Cut 420ms ease-out 330ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-photo-l { animation: m1Rise 420ms cubic-bezier(.15,.9,.25,1.12) 420ms both; } #m1-tag.m1-point-on.lt-visible #m1-photo-r { animation: m1Rise 420ms cubic-bezier(.15,.9,.25,1.12) 520ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-big   { animation: m1Stay 1ms linear both; } #m1-tag.m1-point-on.lt-visible #m1-big > span { animation: m1Slam 260ms cubic-bezier(.5,0,.9,.5) 760ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-fx .flash { animation: m1Flash 460ms ease-out 980ms both; }
+  #m1-tag.m1-point-on.lt-visible #m1-fx .ice   { animation: m1Ice 900ms cubic-bezier(.1,.7,.4,1) 1000ms both; }
+  #m1-tag.m1-point-on.lt-visible { animation: m1Shake 340ms linear 1010ms; }
+  #m1-tag.m1-point-on.lt-visible #m1-line  { animation: m1Open 380ms cubic-bezier(.2,.8,.2,1) 1180ms both; }
+  @keyframes m1Stay  { from, to { opacity: 1; transform: none; } }
+  @keyframes m1Blade { 0% { opacity: 0; transform: translateX(-330px) rotate(-720deg) scale(.9); } 12%, 84% { opacity: 1; } 100% { opacity: 0; transform: translateX(270px) rotate(200deg) scale(1.05); } }
+  @keyframes m1Open  { from { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+  @keyframes m1Lift  { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: translateY(.05em); } }
+  @keyframes m1Cut   { 0% { opacity: 0; transform: scaleX(.1); } 35% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleY(5); } }
+  @keyframes m1Rise  { from { opacity: 1; transform: translateY(90px); } to { opacity: 1; transform: none; } }
+  @keyframes m1Slam  { from { opacity: 0; transform: translateY(.05em) scale(2.6); } 40% { opacity: 1; } to { opacity: 1; transform: translateY(.05em); } }
+  @keyframes m1Flash { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
+  @keyframes m1Ice   { from { opacity: 0; transform: scale(1.2); } 2%, 60% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.6); } }
+  @keyframes m1Shake { 0%, 100% { transform: none; } 20% { transform: translate(-5px,-2px); } 40% { transform: translate(5px,0); } 60% { transform: translate(-3px,-2px); } 80% { transform: translate(2px,0); } }
+  @keyframes m1Light { 0% { transform: translateX(-130px); } 60%, 100% { transform: translateX(500px); } }
+  /* series tracker: one box per map. BO5 and longer uses the whole width, without photos, so the map names stay readable */
+  #m1-tally   { position: absolute; left: 1627px; top: 716px; width: 56px; height: 25px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 23px; line-height: 1; }
+  #m1-tag.m1-series .m1-name { top: 716px; width: 122px; height: 25px; box-sizing: border-box; border: 0 solid transparent; border-width: 0 6px; justify-content: center; text-align: center; background: #1c5fc2; color: #fff; }   /* the name has the colour of the maps that player won */
+  #m1-tag.m1-series #m1-name-r { left: 1687px; background: #f4c22e; color: #071838; }
+  #m1-tag.m1-wide #m1-name-l { left: 1419px; width: 204px; } #m1-tag.m1-wide #m1-name-r { left: 1687px; width: 204px; }
+  #m1-tag.m1-wide .m1-photo { display: none; }
+  #m1-maps    { position: absolute; left: 1501px; top: 744px; width: 308px; height: 46px; display: flex; gap: 4px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 19px; line-height: 1; text-transform: uppercase; }
+  #m1-tag.m1-wide #m1-maps { left: 1419px; width: 472px; }
+  #m1-maps div { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,.6); transition: background-color 400ms ease; }
+  #m1-maps div.a { background: #1c5fc2; color: #fff; } #m1-maps div.b { background: #f4c22e; }
+  #m1-maps div.now { background: #071838; color: #fff; }
+  #m1-maps i  { font-style: normal; font-size: 15px; } #m1-maps b { font-weight: 900; margin-top: 2px; white-space: nowrap; }
+  /* finalist face-off: two numbers for each player, the better one in full colour */
+  #m1-face    { position: absolute; left: 1501px; top: 743px; width: 308px; height: 48px; display: flex; flex-direction: column; gap: 2px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 21px; line-height: 1; text-transform: uppercase; }
+  #m1-face div { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.6); }
+  #m1-face b  { width: 54px; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 900; background: #1c5fc2; color: #fff; } #m1-face b:last-child { background: #f4c22e; color: #071838; }
+  #m1-face b.less { background: rgba(28,95,194,.28); color: #071838; } #m1-face b.less:last-child { background: rgba(244,194,46,.35); }
+  /* road to the finals: a row per round, score and opponent on each player's side. A lost match is lighter. */
+  #m1-road    { position: absolute; left: 1501px; top: 743px; width: 308px; height: 48px; display: flex; flex-direction: column; gap: 2px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 17px; line-height: 1; text-transform: uppercase; }
+  #m1-road div { flex: 1 1 0; min-height: 0; display: flex; background: rgba(255,255,255,.6); }
+  #m1-road u  { width: 30px; flex: none; text-decoration: none; background: #071838; color: #fff; display: flex; align-items: center; justify-content: center; }
+  #m1-road p  { flex: 1 1 0; min-width: 0; margin: 0; display: flex; align-items: center; } #m1-road p:last-child { flex-direction: row-reverse; }
+  #m1-road b  { width: 34px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 900; background: #1c5fc2; color: #fff; } #m1-road p:last-child b { background: #f4c22e; color: #071838; }
+  #m1-road p.lost b { background: rgba(28,95,194,.28); color: #071838; } #m1-road p.lost:last-child b { background: rgba(244,194,46,.35); }
+  #m1-road span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; } #m1-road span i { font-style: normal; display: inline-block; }
+  /* one round only (semi-finals): the space of two rows, so the score goes on top of the opponent */
+  #m1-road.one p, #m1-road.one p:last-child { flex-direction: column; } #m1-road.one b { width: 100%; flex: 0 0 25px; font-size: 24px; } #m1-road.one span { width: 100%; flex: 0 0 auto; margin-top: 3px; font-size: 18px; }
+  #m1-road.one u { font-size: 20px; width: 36px; }
+  /* maps won by mode: a box per mode, left player's number in blue, right player's in yellow, the lower one lighter */
+  #m1-modes   { position: absolute; left: 1501px; top: 743px; width: 308px; height: 48px; display: flex; gap: 4px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; text-transform: uppercase; }
+  #m1-modes div { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; }
+  #m1-modes u { flex: 0 0 100%; height: 20px; text-decoration: none; background: #071838; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  #m1-modes b { flex: 0 0 50%; height: 28px; font-size: 25px; font-weight: 900; display: flex; align-items: center; justify-content: center; background: #1c5fc2; color: #fff; } #m1-modes b:last-child { background: #f4c22e; color: #071838; }
+  #m1-modes b.less { background: #b9cbe6; color: #071838; } #m1-modes b.less:last-child { background: #f3e6bb; }
+  #m1-tag .lt-text > span { display: block; transform: translateY(.05em); }
+  /* what each kind uses */
+  #m1-tag:not(.m1-vote):not(.m1-counts) .m1-pct, #m1-tag:not(.m1-vote):not(.m1-counts) #m1-bar, #m1-tag:not(.m1-vote) #m1-votenow,
+  #m1-tag:not(.m1-series) #m1-maps, #m1-tag:not(.m1-series) #m1-tally, #m1-tag:not(.m1-face) #m1-face, #m1-tag:not(.m1-road) #m1-road, #m1-tag:not(.m1-mode) #m1-modes,
+  #m1-tag:not(.m1-score) #m1-scores, #m1-tag:not(.m1-cheer) .m1-key, #m1-tag:not(.m1-fact-on) #m1-fact, #m1-tag:not(.m1-point-on) #m1-big, #m1-tag:not(.m1-point-on) #m1-line,
+  #m1-tag.m1-fact-on .m1-name, #m1-tag.m1-point-on .m1-name, #m1-tag.m1-fact-on #m1-photo-r, #m1-tag.m1-point-on.m1-side-a #m1-photo-r, #m1-tag.m1-point-on.m1-side-b #m1-photo-l, #m1-tag:not(.m1-next) #m1-vs, #m1-tag:not(.m1-cast-on) .m1-cast,
+  #m1-tag.m1-novotes .m1-pct, #m1-tag.m1-novotes #m1-bar, #m1-tag:not(.m1-novotes) #m1-votenow { display: none; }
+  /* up next: bigger names in the middle, two lines if needed */
+  #m1-tag.m1-next .m1-name { top: 722px; width: 126px; height: 64px; justify-content: center; text-align: center; white-space: normal; }
+  #m1-tag.m1-next #m1-name-r { left: 1683px; }
+  #m1-tag.m1-next .m1-name.m1-one { white-space: nowrap; } .m1-one wbr { display: none; }   /* a <wbr> breaks even in nowrap text */
+  #m1-tag.m1-next .m1-name.m1-tbd { opacity: .62; }
+  /* in / out: the same direction setting as the comment */
+  #m1-tag > * { opacity: 0; transform: translateY(46px); transition: opacity 400ms ease, transform 400ms cubic-bezier(.2,.8,.2,1); }
+  #m1-tag.lt-visible > * { opacity: 1; transform: translateY(0); }
+  #m1-tag.cm-from-right { --cm-off: translateX(570px); }
+  #m1-tag.cm-from-left  { --cm-off: translateX(-160px); }
+  #m1-tag.cm-from-top   { --cm-off: translateY(-60px); }
+  #m1-tag.cm-dir:not(.lt-visible) > * { transform: var(--cm-off); transition: transform 400ms cubic-bezier(.5,0,.8,.4), opacity 160ms ease 230ms !important; }
+  #m1-tag.cm-dir.lt-visible > * { transition: transform 600ms cubic-bezier(.16,.84,.3,1), opacity 200ms ease !important; }
+  #m1-tag.cm-nojump > * { transition: none !important; }
+
+  /* ───────── COMMENT: where it comes in from ─────────
+     Picked in the Dynamic tab (Comment panel), saved as { comment: { from } } in the 'comment_anim' overlay-styles bucket. It leaves the
+     same way. bottom = the rules above. Right: a full slide from the edge of the screen; the parts move as one piece. */
+  #cm-tag.cm-from-right { --cm-off: translateX(1400px); }
+  #cs-tag.cm-from-right { --cm-off: translateX(570px); }
+  #cm-tag.cm-from-left  { --cm-off: translateX(-1480px); }
+  #cs-tag.cm-from-left  { --cm-off: translateX(-160px); }   /* short: a full slide would cross the whole gameplay */
+  #cm-tag.cm-from-top, #cs-tag.cm-from-top { --cm-off: translateY(-60px); }
+  #cm-tag.cm-dir:not(.lt-visible) > *, #cs-tag.cm-dir:not(.lt-visible) > * { transform: var(--cm-off); transition: transform 400ms cubic-bezier(.5,0,.8,.4), opacity 160ms ease 230ms !important; }
+  #cm-tag.cm-dir.lt-visible:not(.cm-swapping) > *, #cs-tag.cm-dir.lt-visible:not(.cm-swapping) > * { transition: transform 600ms cubic-bezier(.16,.84,.3,1), opacity 200ms ease !important; }
+  #cm-tag.cm-nojump > *, #cs-tag.cm-nojump > * { transition: none !important; }
+
   /* ───────── TEAM NAME TAG (Grand Finals squads: logo + name, then stats) ─────────
      Slanted black bar with a yellow base strip, a slanted logo block that pokes
      above it and a yellow country chip on top. The name sits in its own text box;
@@ -378,7 +567,7 @@
 
   <!-- Comment -->
   <div id="eod-tag" class="lt-tag">
-    <img id="eod-logo" src="/projects/community-gladiators/assets/LowerThirds/eod_logo.png?v=3" alt="">
+    <img id="eod-logo" src="/projects/community-gladiators/assets/LowerThirds/eod_logo.png?v=4" alt="">
     <img id="eod-cglogo" src="/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2" alt="">
     <img id="eod-bar" src="/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2" alt="">
     <div id="eod-title" class="lt-text"><span id="eod-title-text">END OF DAY HIGHLIGHTS</span></div>
@@ -390,6 +579,42 @@
     <div id="cm-name" class="lt-text"><span id="cm-name-text"></span></div>
     <div id="cm-platform" class="lt-text"><span id="cm-platform-text"></span></div>
     <div id="cm-text"><span id="cm-text-span"></span></div>
+  </div>
+
+  <!-- MP 1v1: Fan vote / Up next / Caster prediction (before the comment, so the comment is on top) -->
+  <div id="m1-tag" class="lt-tag">
+    <div id="m1-bg"></div>
+    <div id="m1-head" class="lt-text"><span></span></div>
+    <div id="m1-photo-l" class="m1-photo"><img alt=""></div>
+    <div id="m1-photo-r" class="m1-photo"><img alt=""></div>
+    <div id="m1-name-l" class="m1-name lt-text"><span></span></div>
+    <div id="m1-name-r" class="m1-name lt-text"><span></span></div>
+    <div id="m1-pct-l" class="m1-pct lt-text"><span></span></div>
+    <div id="m1-pct-r" class="m1-pct lt-text"><span></span></div>
+    <div id="m1-votenow" class="lt-text"><span>Vote now</span></div>
+    <div id="m1-bar"><div id="m1-fill"></div></div>
+    <div id="m1-vs" class="lt-text"><span>VS</span></div>
+    <div id="m1-cast-l" class="m1-cast"></div>
+    <div id="m1-cast-r" class="m1-cast"></div>
+    <div id="m1-scores"></div>
+    <div id="m1-key-l" class="m1-key lt-text"><span></span></div>
+    <div id="m1-key-r" class="m1-key lt-text"><span></span></div>
+    <div id="m1-fact" class="lt-text"><span></span></div>
+    <div id="m1-fx"><i class="cut"></i><i class="ice" style="--x:-250px;--y:-50px;--r:200deg"></i><i class="ice w" style="--x:-205px;--y:-84px;--r:-160deg"></i><i class="ice y" style="--x:-150px;--y:-62px;--r:240deg"></i><i class="ice" style="--x:-95px;--y:-98px;--r:-220deg"></i><i class="ice w" style="--x:-40px;--y:-74px;--r:180deg"></i><i class="ice y" style="--x:30px;--y:-104px;--r:-200deg"></i><i class="ice" style="--x:85px;--y:-70px;--r:230deg"></i><i class="ice w" style="--x:140px;--y:-94px;--r:-170deg"></i><i class="ice y" style="--x:200px;--y:-58px;--r:210deg"></i><i class="ice" style="--x:250px;--y:-80px;--r:-240deg"></i><i class="ice y" style="--x:-230px;--y:30px;--r:150deg"></i><i class="ice w" style="--x:225px;--y:34px;--r:-150deg"></i><i class="ice w" style="--x:-120px;--y:44px;--r:190deg"></i><i class="ice" style="--x:125px;--y:46px;--r:-190deg"></i><i class="flash"></i><i class="coin"></i></div>
+    <div id="m1-big" class="lt-text"><span></span></div>
+    <div id="m1-line" class="lt-text"><span></span></div>
+    <div id="m1-tally" class="lt-text"><span></span></div>
+    <div id="m1-maps"></div>
+    <div id="m1-face"></div>
+    <div id="m1-road"></div>
+    <div id="m1-modes"></div>
+  </div>
+
+  <div id="cs-tag" class="lt-tag">
+    <div id="cs-bg"></div>
+    <div id="cs-name" class="lt-text"><span id="cs-name-text"></span></div>
+    <div id="cs-platform" class="lt-text"><span id="cs-platform-text"></span></div>
+    <div id="cs-text"><span id="cs-text-span"></span></div>
   </div>
 
   <!-- Team Name Tag -->
@@ -462,6 +687,8 @@
 </div>
 
 <script src="/html/js/overlay-sse-shim.js"></script>
+<script src="/html/js/bracket-1v1.js"></script>
+<script src="/html/js/l3-1v1.js"></script>
 <script>
 const isPreviewFrame = new URLSearchParams(location.search).get('preview') === '1';
 
@@ -473,6 +700,9 @@ const LT = {
              fit: [['sp-tab', 'sp-label', 44, 22], ['sp-line1', 'sp-line1-text', 72, 36]] },
   comment: { page: 'cm-tag', fields: [['cm-name-text', 'name'], ['cm-platform-text', 'platform'], ['cm-text-span', 'comment']],
              fit: [['cm-name', 'cm-name-text', 40, 20], ['cm-platform', 'cm-platform-text', 22, 12]], fitMulti: [['cm-text', 46, 22]] },
+  /* MP 1v1 version of 'comment' — picked by commentType(), never sent by the server */
+  comment1v1: { page: 'cs-tag', fields: [['cs-name-text', 'name'], ['cs-platform-text', 'platform'], ['cs-text-span', 'comment']],
+             fit: [['cs-name', 'cs-name-text', 27, 9], ['cs-platform', 'cs-platform-text', 17, 9]], fitMulti: [['cs-text', 32, 11, 25]] },
   teamtag: { page: 'tt-tag', fields: [['tt-name-text', 'name'], ['tt-code-text', 'country']], fit: [['tt-name', 'tt-name-text', 58, 28], ['tt-stats', 'tt-stats-text', 54, 30]] },
   eod: { page: 'eod-tag', fields: [], fit: [['eod-title', 'eod-title-text', 240, 70], ['eod-spon-label', 'eod-spon-label-text', 33.3, 18]] },
   playerh2h: { page: 'pl-tag', fields: [], fit: [] },
@@ -496,8 +726,13 @@ function lowerThirdFit(box, span, maxSize, minSize) {
 }
 
 /* Multi-line variant: shrink until the wrapped text fits the box's height. */
-function lowerThirdFitMulti(box, maxSize, minSize) {
-  const run = () => { let size = maxSize; box.style.fontSize = size + 'px';
+function lowerThirdFitMulti(box, maxSize, minSize, oneLineMin) {
+  const run = () => { let size = maxSize;
+    /* oneLineMin: stay on ONE line when the text fits at that size or bigger (no lonely word on line 2) */
+    if (oneLineMin) { const sp = box.querySelector('span'); sp.style.whiteSpace = 'nowrap';
+      for (let z = maxSize; z >= oneLineMin; z--) { box.style.fontSize = z + 'px'; if (sp.scrollWidth <= box.clientWidth) return; }
+      sp.style.whiteSpace = ''; }
+    box.style.fontSize = size + 'px';
     while (box.scrollHeight > box.clientHeight && size > minSize) box.style.fontSize = (--size) + 'px'; };
   run();
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(run);
@@ -704,13 +939,36 @@ async function fetchCurrentComment() {
   catch (e) { return {}; }
 }
 
+/* Where the comment comes in from: right (default) | left | bottom | top. Read fresh on every Show. */
+async function commentFrom() {
+  try { const s = await (await fetch('/api/overlay-styles?file=comment_anim', { cache: 'no-store' })).json(), f = s.comment && s.comment.from; return ['right', 'left', 'bottom', 'top'].includes(f) ? f : 'right'; }
+  catch (e) { return 'right'; }
+}
+function setCommentFrom(page, from) {
+  if (page.dataset.from === from) return;
+  page.dataset.from = from;
+  page.classList.add('cm-nojump');                 // jump to the new starting side, don't glide there
+  ['right', 'left', 'top'].forEach(k => page.classList.toggle('cm-from-' + k, k === from));
+  page.classList.toggle('cm-dir', from !== 'bottom');
+  void page.offsetWidth;
+}
+
+/* Which comment tag to use now: the Match Board mode decides (MP 1v1 = the small one above the player card). */
+let cmSeq = 0;
+async function commentType() {
+  await cgReady;
+  if (!tmCg) return 'comment';
+  try { const m = await (await fetch('/match/state', { cache: 'no-store' })).json(); return /^MP1V1$/i.test(m.mode || '') ? 'comment1v1' : 'comment'; }
+  catch (e) { return 'comment'; }
+}
+
 /* Nametag: line1 = title/role, line2 = name. Super: line1 = headline, line2 = label.
    Runner: line1 = scrolling text, line2 = label (e.g. "UPDATE"). */
 function applyLowerThird(type, d) {
   const cfg = LT[type];
   cfg.fields.forEach(([id, k]) => { const el = document.getElementById(id), v = (d[k] || '').toString(); if (type === 'teamtag' && k === 'name') el.innerHTML = teamNameHtml(v); else el.textContent = v; });
-  if (type === 'comment') {
-    const plat = document.getElementById('cm-platform');
+  if (type === 'comment' || type === 'comment1v1') {
+    const plat = document.getElementById(type === 'comment' ? 'cm-platform' : 'cs-platform');
     plat.className = 'lt-text ' + (d.platform || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     plat.style.display = d.platform ? '' : 'none';
   }
@@ -796,11 +1054,20 @@ function ttStartSeq() {
 }
 
 async function showLowerThird(type, d) {
-  const cfg = LT[type]; if (!cfg) return;
+  let cfg = LT[type], from = ''; if (!cfg) return;
   if (type === 'playerh2h') return showPlayerH2HL3();
   if (type === 'teamh2h') return showTeamH2HL3();
-  if (type === 'comment' && !(d && d.comment)) d = await fetchCurrentComment();
-  if (type === 'comment' && !(d && d.comment)) return;      // nothing picked — nothing to show
+  if (type === 'comment') {
+    const my = ++cmSeq;
+    if (!(d && d.comment)) d = await fetchCurrentComment();
+    if (!(d && d.comment)) return;                          // nothing picked — nothing to show
+    const [use, side] = await Promise.all([commentType(), commentFrom()]);
+    from = side;
+    if (my !== cmSeq) return;                               // hidden or shown again meanwhile
+    const other = use === 'comment' ? 'comment1v1' : 'comment';
+    if (document.getElementById(LT[other].page).classList.contains('lt-on')) hideOneLowerThird(other);
+    type = use; cfg = LT[type];
+  }
   if (type === 'teamtag') {
     if (!(d && d.name)) return;
     const [st] = await Promise.all([ttFetchStats(d.name), ttPreload(d.name)]);
@@ -813,12 +1080,14 @@ async function showLowerThird(type, d) {
   const wasOn = page.classList.contains('lt-on');
   const go = () => {
     applyLowerThird(type, d);
+    if (from) setCommentFrom(page, from);
     page.classList.add('lt-on');
     void page.offsetWidth;                          // real layout before measuring/animating
     cfg.fit.forEach(([b, s, mx, mn]) => lowerThirdFit(document.getElementById(b), document.getElementById(s), mx, mn));
-    (cfg.fitMulti || []).forEach(([b, mx, mn]) => lowerThirdFitMulti(document.getElementById(b), mx, mn));
+    (cfg.fitMulti || []).forEach(([b, mx, mn, one]) => lowerThirdFitMulti(document.getElementById(b), mx, mn, one));
     if (type === 'runner') startRunner(d.speed);
     if (type === 'timerbug') tbStart();                 // every Show restarts at 1:00
+    page.classList.remove('cm-nojump'); void page.offsetWidth;
     page.classList.add('lt-visible');
     if (type === 'teamtag') ttStartSeq();
   };
@@ -829,12 +1098,16 @@ async function showLowerThird(type, d) {
 }
 
 function hideLowerThird(type) {
+  if (type === 'comment') { cmSeq++; hideOneLowerThird('comment1v1'); }   // both versions share one Hide
+  hideOneLowerThird(type);
+}
+function hideOneLowerThird(type) {
   const cfg = LT[type]; if (!cfg) return;
   const page = document.getElementById(cfg.page);
   clearTimeout(ltTimers[type]);
   if (type === 'teamtag') { ttCurrent = null; ttClearSeq(); }
   if (type === 'timerbug') tbStop();
-  if (type === 'comment') { clearTimeout(cmSwapTimer); page.classList.remove('cm-swapping'); }
+  if (type === 'comment' || type === 'comment1v1') { clearTimeout(cmSwapTimer); page.classList.remove('cm-swapping'); }
   page.classList.remove('lt-visible');
   ltTimers[type] = setTimeout(() => {
     page.classList.remove('lt-on');
@@ -845,13 +1118,14 @@ function hideLowerThird(type) {
 }
 let cmSwapTimer = null;
 function swapComment(d) {
-  const page = document.getElementById('cm-tag'), cfg = LT.comment;
+  const type = document.getElementById('cs-tag').classList.contains('lt-visible') ? 'comment1v1' : 'comment';
+  const cfg = LT[type], page = document.getElementById(cfg.page);
   clearTimeout(cmSwapTimer);
   page.classList.add('cm-swapping');
   cmSwapTimer = setTimeout(() => {
-    applyLowerThird('comment', d);
+    applyLowerThird(type, d);
     cfg.fit.forEach(([b, s, mx, mn]) => lowerThirdFit(document.getElementById(b), document.getElementById(s), mx, mn));
-    cfg.fitMulti.forEach(([b, mx, mn]) => lowerThirdFitMulti(document.getElementById(b), mx, mn));
+    cfg.fitMulti.forEach(([b, mx, mn, one]) => lowerThirdFitMulti(document.getElementById(b), mx, mn, one));
     page.classList.remove('cm-swapping');
   }, 380);
 }
@@ -868,13 +1142,36 @@ function startRunner(pxPerSec) {
 
 /* ── Live control: SSE event 'lowerthird'
       { action:'show'|'hide'|'hideall', type:'nametag'|'super'|'runner', line1, line2, speed } ── */
+/* Head to head + comment tags follow the server's on-air state, not only the live event: a page that was opened or reloaded while
+   one is on air (or missed the event) catches up on load and every 4s. want = what this page was last told to show;
+   an answer asked for before the newest event is ignored. */
+const h2hWant = { teamh2h: false, playerh2h: false, comment: false };
+let h2hSeq = 0;
+function h2hEvent(msg) {
+  if (msg.action === 'hideall') { h2hWant.teamh2h = h2hWant.playerh2h = h2hWant.comment = false; h2hSeq++; }
+  else if (msg.type in h2hWant && (msg.action === 'show' || msg.action === 'hide')) { h2hWant[msg.type] = msg.action === 'show'; h2hSeq++; }
+}
+async function h2hCatchUp() {
+  const seq = h2hSeq;
+  try {
+    const st = await (await fetch('/overlay/check-overlays', { cache: 'no-store' })).json();
+    if (seq !== h2hSeq) return;
+    [['teamh2h', 'lowerthird_team_h2h'], ['playerh2h', 'lowerthird_player_h2h'], ['comment', 'lowerthird_comment']].forEach(([type, key]) => {
+      if (typeof st[key] !== 'boolean' || st[key] === h2hWant[type]) return;
+      h2hWant[type] = st[key];
+      if (st[key]) showLowerThird(type); else hideLowerThird(type);
+    });
+  } catch (e) {}
+}
 function handleLowerThirdEvent(msg) {
+  h2hEvent(msg);
+  if (m1.sig && (msg.action === 'hideall' || (msg.action === 'show' && msg.type === 'comment'))) m1Live('').then(m1Sync);
   if (msg.action === 'show') showLowerThird(msg.type, msg);
   else if (msg.action === 'update') {
     /* Dynamic tab applied a new comment: if the tag is on air, animate out and
        back in with it; if hidden, do nothing (it re-reads the pick on Show). */
-    if (msg.type === 'comment' && msg.comment && document.getElementById('cm-tag').classList.contains('lt-visible')
-        && msg.comment !== document.getElementById('cm-text-span').textContent) swapComment(msg);
+    if (msg.type === 'comment' && msg.comment && [['cm-tag', 'cm-text-span'], ['cs-tag', 'cs-text-span']].some(([p, t]) =>
+        document.getElementById(p).classList.contains('lt-visible') && msg.comment !== document.getElementById(t).textContent)) swapComment(msg);
   }
   else if (msg.action === 'hide') {
     if (msg.type === 'teamtag' && msg.name && ttCurrent && msg.name !== ttCurrent) return;  // another squad is up
@@ -882,13 +1179,262 @@ function handleLowerThirdEvent(msg) {
   }
   else if (msg.action === 'hideall') hideAllLowerThirds();
 }
+
+/* ── MP 1v1 L3s (rules in js/l3-1v1.js). What is on air is saved on the server ('live' in the mp1v1_l3 bucket),
+   so a page that loads late catches up. Links for Companion / vMix: /overlay/ + a name in M1_SLOTS. ── */
+const M1_SLOTS = { l3_vote: 'vote', l3_score: 'score', l3_cheer: 'cheer', l3_next: 'next', l3_cast: 'cast', l3_fact: 'fact', l3_point: 'point', l3_series: 'series', l3_face: 'face', l3_road: 'road', l3_mode: 'mode', l3_hide: '' };
+const M1_LOGO = '/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2', M1_ALERT = 12000;   // an automatic Match point stays 12s
+const m1 = { shown: '', sig: '', turn: 0, seq: 0, photos: {}, asked: 0, point: null, timer: 0 };
+const m1Save = (selector, props) => fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: L31_FILE, selector, props }) }).catch(() => {});
+const m1Get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const m1Live = (on, key, until) => m1Save('live', { on, at: Date.now(), key: key || '', until: until || 0 });
+async function m1Photos(d) {
+  const miss = [d.a, d.b].some((n, i) => (i ? d.realB : d.realA) && !m1.photos[l31Same(n)]);
+  if (miss && Date.now() - m1.asked > 15000) {
+    m1.asked = Date.now();
+    try { ((await m1Get('/api/champion-options?mode=MP1V1')).entries || []).forEach(e => { if (e.photos && e.photos[0]) m1.photos[l31Same(e.name)] = e.photos[0].url; }); } catch (e) {}
+  }
+}
+/* look: '' = a player (heads lined up), 'map' = fills the box, 'logo' = the emblem */
+function m1Photo(id, url, look) {
+  const im = document.querySelector('#' + id + ' img');
+  im.parentNode.classList.toggle('m1-map', look === 'map'); im.parentNode.classList.toggle('m1-logo', look === 'logo');
+  if (im.dataset.src === url) return Promise.resolve();
+  im.dataset.src = url; im.style.visibility = 'hidden';
+  if (!url) { im.removeAttribute('src'); return Promise.resolve(); }
+  return new Promise(ok => {
+    const t = setTimeout(ok, 1500);
+    im.onload = () => { clearTimeout(t); if (im.dataset.src === url) { const b = im.parentNode; if (!look) l31Head(im, b.clientWidth || 82, b.clientHeight || 82, (b.clientWidth || 82) * 1.45); im.style.visibility = 'visible'; } ok(); };
+    im.onerror = () => { clearTimeout(t); ok(); };
+    im.src = url;
+  });
+}
+/* shrink-to-fit without the 24px margin of lowerThirdFit */
+function m1Fit(id, max, min) {
+  const el = document.getElementById(id), sp = el.firstElementChild; let z = max;
+  el.style.fontSize = z + 'px';
+  while ((sp.offsetWidth > el.clientWidth || sp.offsetHeight > el.clientHeight || sp.scrollWidth > sp.offsetWidth + 1) && z > min) el.style.fontSize = (--z) + 'px';
+  return z;
+}
+function m1Paint(d) {
+  const page = document.getElementById('m1-tag'), txt = (id, t) => { document.getElementById(id).firstElementChild.textContent = t; };
+  page.classList.toggle('m1-vote', d.kind === 'vote'); page.classList.toggle('m1-next', d.kind === 'next'); page.classList.toggle('m1-cast-on', d.kind === 'cast');
+  page.classList.toggle('m1-score', d.kind === 'score'); page.classList.toggle('m1-cheer', d.kind === 'cheer'); page.classList.toggle('m1-counts', d.kind === 'cheer' && !!d.cheer);
+  page.classList.toggle('m1-series', d.kind === 'series'); page.classList.toggle('m1-wide', d.kind === 'series' && d.bo > 3); page.classList.toggle('m1-face', d.kind === 'face'); page.classList.toggle('m1-road', d.kind === 'road'); page.classList.toggle('m1-mode', d.kind === 'mode');
+  page.classList.toggle('m1-fact-on', d.kind === 'fact'); page.classList.toggle('m1-point-on', d.kind === 'point'); page.classList.toggle('m1-side-a', d.side === 'a'); page.classList.toggle('m1-side-b', d.side === 'b');
+  page.classList.toggle('m1-novotes', d.kind === 'vote' && d.pct == null);
+  txt('m1-head', d.head || '');
+  /* two-line names break after a dot first ("eyekinsiKB." / "NMR") */
+  [['l', d.a, d.realA], ['r', d.b, d.realB]].forEach(([s, n, real]) => {
+    const el = document.getElementById('m1-name-' + s), sp = el.firstElementChild; sp.textContent = '';
+    if (d.kind === 'next') String(n).split(/(?<=\.)/).forEach((p, i) => { if (i) sp.append(document.createElement('wbr')); sp.append(p); }); else sp.textContent = n;
+    el.classList.toggle('m1-tbd', !real);
+  });
+  let p = d.pct == null ? 50 : d.pct;
+  txt('m1-pct-l', p + '%'); txt('m1-pct-r', (100 - p) + '%');
+  if (d.kind === 'cheer') {
+    const c = d.cheer;
+    txt('m1-key-l', c ? '1' : 'Comment 1'); txt('m1-key-r', c ? '2' : 'Comment 2');
+    if (c) { txt('m1-pct-l', c[0].toLocaleString('en-US')); txt('m1-pct-r', c[1].toLocaleString('en-US')); p = c[0] + c[1] ? c[0] / (c[0] + c[1]) * 100 : 50; }
+  }
+  if (d.kind === 'score') {
+    const box = document.getElementById('m1-scores'), top = d.pcts ? Math.max(...d.pcts) : 0; box.textContent = '';
+    box.classList.toggle('wait', !d.pcts); box.classList.toggle('top', !!d.pcts);
+    d.scores.forEach((s, i) => {
+      const o = document.createElement('div'), b = document.createElement('b'); b.textContent = s[0] + '-' + s[1]; o.append(b);
+      if (s[1] > s[0]) o.classList.add('r');
+      if (d.pcts) { const n = document.createElement('i'); n.textContent = d.pcts[i] + '%'; o.append(n); if (d.pcts[i] === top) o.classList.add('best'); }
+      box.append(o);
+    });
+  }
+  if (d.kind === 'series') {
+    const box = document.getElementById('m1-maps'); txt('m1-tally', d.sa + '-' + d.sb);
+    while (box.children.length > d.maps.length) box.lastChild.remove();
+    d.maps.forEach((g, i) => {   /* boxes stay, so a new winner fades into its colour */
+      let o = box.children[i]; if (!o) { o = document.createElement('div'); o.append(document.createElement('i'), document.createElement('b')); box.append(o); }
+      o.className = g.win || (g.now ? 'now' : ''); o.children[0].textContent = g.mode; o.children[1].textContent = g.map;
+    });
+  }
+  if (d.kind === 'mode') {
+    const box = document.getElementById('m1-modes'); box.textContent = '';
+    d.modes.forEach(o => {
+      const c = document.createElement('div'), u = document.createElement('u'), l = document.createElement('b'), r = document.createElement('b');
+      u.textContent = o.name; l.textContent = o.a; r.textContent = o.b; l.classList.toggle('less', o.a < o.b); r.classList.toggle('less', o.b < o.a);
+      c.append(u, l, r); box.append(c);
+    });
+  }
+  if (d.kind === 'road') {
+    const box = document.getElementById('m1-road'); box.textContent = ''; box.classList.toggle('one', d.rows.length === 1);
+    const side = g => {
+      const p = document.createElement('p'), b = document.createElement('b'), s = document.createElement('span'), i = document.createElement('i');
+      b.textContent = g ? g.w + '-' + g.l : '-'; i.textContent = g ? (d.rows.length === 1 ? 'vs ' : '') + g.name : ''; if (!g || g.w < g.l) p.className = 'lost';
+      s.append(i); p.append(b, s); return p;
+    };
+    d.rows.forEach(r => { const o = document.createElement('div'), u = document.createElement('u'); u.textContent = r.short; o.append(side(r.a), u, side(r.b)); box.append(o); });
+  }
+  if (d.kind === 'face') {
+    const box = document.getElementById('m1-face'); box.textContent = '';
+    [['Maps won', d.won, 1], ['Maps lost', d.lost, -1]].forEach(([t, v, k]) => {
+      const o = document.createElement('div'), l = document.createElement('b'), m = document.createElement('span'), r = document.createElement('b');
+      l.textContent = v[0]; m.textContent = t; r.textContent = v[1];
+      l.classList.toggle('less', (v[0] - v[1]) * k < 0); r.classList.toggle('less', (v[1] - v[0]) * k < 0);
+      o.append(l, m, r); box.append(o);
+    });
+  }
+  txt('m1-fact', d.kind === 'fact' ? d.text : ''); txt('m1-big', d.kind === 'point' ? d.big : ''); txt('m1-line', d.kind === 'point' ? d.text : '');
+  document.getElementById('m1-fill').style.width = p + '%';
+  [['l', d.castA], ['r', d.castB]].forEach(([s, list]) => {
+    const el = document.getElementById('m1-cast-' + s); el.textContent = '';
+    (list || []).forEach(c => { const b = document.createElement('b'); b.textContent = c.caster; if (c.rec) { const i = document.createElement('i'); i.textContent = c.rec; b.append(i); } el.append(b); });
+  });
+}
+function m1FitAll(d) {
+  const big = d.kind === 'next';
+  m1Fit('m1-head', d.kind === 'point' ? 27 : 23, 11);
+  if (d.kind === 'fact') { m1Fit('m1-fact', 25, 12); return; }
+  if (d.kind === 'point') { m1Fit('m1-big', 44, 16); m1Fit('m1-line', 26, 12); return; }
+  /* up next: each name on one line when that still gives 19px or more, else two lines */
+  const names = ['l', 'r'].map(s => document.getElementById('m1-name-' + s));
+  names.forEach(e => e.classList.toggle('m1-one', big));
+  let z = Math.min(m1Fit('m1-name-l', big ? 27 : 22, 9), m1Fit('m1-name-r', big ? 27 : 22, 9));   // both names in one size
+  if (big && z < 19) { names.forEach(e => e.classList.remove('m1-one')); z = Math.min(m1Fit('m1-name-l', 27, 9), m1Fit('m1-name-r', 27, 9)); }
+  ['l', 'r'].forEach(s => { document.getElementById('m1-name-' + s).style.fontSize = z + 'px'; });
+  if (d.kind === 'vote') { m1Fit('m1-votenow', 32, 14); m1Fit('m1-pct-l', 40, 20); m1Fit('m1-pct-r', 40, 20); }
+  if (d.kind === 'series') Array.from(document.getElementById('m1-maps').children).forEach(o => {   /* long map names get smaller, each in its own box */
+    const b = o.children[1]; let c = 19; b.style.fontSize = c + 'px';
+    while (b.offsetWidth > o.clientWidth - 8 && c > 9) b.style.fontSize = (--c) + 'px';
+  });
+  if (d.kind === 'road') {   /* all the opponents in one size */
+    const l = Array.from(document.querySelectorAll('#m1-road span')); let c = d.rows.length === 1 ? 18 : 17;
+    const put = () => l.forEach(s => { s.style.fontSize = c + 'px'; }); put();
+    while (c > 9 && l.some(s => s.firstChild.offsetWidth > s.clientWidth - 6)) { c--; put(); }
+  }
+  if (d.kind === 'cheer') { m1Fit('m1-key-l', d.cheer ? 24 : 28, 12); m1Fit('m1-key-r', d.cheer ? 24 : 28, 12); if (d.cheer) { m1Fit('m1-pct-l', 40, 16); m1Fit('m1-pct-r', 40, 16); } }
+  if (d.kind === 'cast') {
+    const els = ['l', 'r'].map(s => document.getElementById('m1-cast-' + s)); let c = 17;
+    const over = () => els.some(e => e.scrollHeight > e.clientHeight + 1 || Array.from(e.children).some(b => b.offsetWidth > e.clientWidth));
+    els.forEach(e => { e.style.fontSize = c + 'px'; });
+    while (over() && c > 8) { c--; els.forEach(e => { e.style.fontSize = c + 'px'; }); }
+  }
+}
+const m1Pics = d => {
+  const face = (n, real) => real ? m1.photos[l31Same(n)] || '' : '';
+  if (d.kind === 'fact') { const f = face(d.a, d.realA); return Promise.all([m1Photo('m1-photo-l', f || d.pic || M1_LOGO, f ? '' : d.pic ? 'map' : 'logo'), m1Photo('m1-photo-r', '')]); }
+  return Promise.all([m1Photo('m1-photo-l', face(d.a, d.realA)), m1Photo('m1-photo-r', face(d.b, d.realB))]);
+};
+const m1Wait = ms => new Promise(r => setTimeout(r, ms));
+/* d = what l31Build made (null = hide). Same thing already up: nothing. Only new numbers: they change in place. Else out, change, in. */
+async function m1Show(d) {
+  const page = document.getElementById('m1-tag'), sig = d ? JSON.stringify(d) : '';
+  if (sig === m1.sig) return;
+  const old = m1.sig ? JSON.parse(m1.sig) : null; m1.sig = sig;
+  const my = ++m1.turn, up = page.classList.contains('lt-visible');
+  if (!d) {
+    page.classList.remove('lt-visible');
+    await m1Wait(430); if (my === m1.turn) page.classList.remove('lt-on');
+    return;
+  }
+  const still = up && old && old.kind === d.kind && (d.kind === 'fact' || (old.a === d.a && old.b === d.b));
+  const [from] = await Promise.all([commentFrom(), m1Photos(d), document.fonts.load("900 40px 'Refrigerator Deluxe'").catch(() => {})]);
+  if (my !== m1.turn) return;
+  if (still && d.kind === 'fact') {   /* next fact: only the words and the picture fade over */
+    page.classList.add('m1-swap'); await m1Wait(230); if (my !== m1.turn) return;
+    m1Paint(d); m1FitAll(d); await m1Pics(d); if (my !== m1.turn) return;
+    page.classList.remove('m1-swap'); return;
+  }
+  page.classList.remove('m1-swap');
+  if (still) { m1Paint(d); m1FitAll(d); return; }
+  if (page.classList.contains('lt-on')) { page.classList.remove('lt-visible'); await m1Wait(430); if (my !== m1.turn) return; }
+  m1Paint(d);
+  await m1Pics(d);
+  if (my !== m1.turn) return;
+  setCommentFrom(page, from);
+  page.classList.add('lt-on'); void page.offsetWidth;
+  m1FitAll(d);
+  page.classList.remove('cm-nojump'); void page.offsetWidth;
+  page.classList.add('lt-visible');
+}
+/* keeps the maps of the series on the Match Board: the board only has the match of now, the facts also need the older ones */
+function m1Keep(conf, ms) {
+  const a = ms.home && ms.home.teamId && ms.home.name, b = ms.away && ms.away.teamId && ms.away.name, l = (ms.games || []).filter(g => g.winner).map(g => ({ mode: g.mode || '', map: g.map || '', win: g.winner === 'home' ? a : b }));
+  if (!a || !b || !l.length) return;
+  const sel = 'games:' + l31Key(a, b), old = conf[sel] || {};
+  if (JSON.stringify(old.list || []) !== JSON.stringify(l)) m1Save(sel, { a, b, list: l });
+}
+/* automatic Match point: comes up by itself once when the score gets there, waits while something else is on air */
+async function m1Auto(conf, saved, ms, busy) {
+  const p = l31Point(conf, l31Matches(saved, ms), ms), key = p ? p.key : '', first = m1.point === null;
+  if (first) { m1.point = { key, done: true }; return; }   /* already at match point when the page opened */
+  if (key !== m1.point.key) m1.point = { key, done: !key };
+  if (m1.point.done || busy || !l31Settings(conf).pointAuto) { if (!l31Settings(conf).pointAuto) m1.point.done = true; return; }
+  m1.point.done = true;
+  if ((conf.point || {}).shown === key) return;
+  await m1Save('point', { shown: key }); await m1Live('point', key, Date.now() + M1_ALERT);
+}
+async function m1Sync() {
+  const my = ++m1.seq;
+  try {
+    await cgReady; if (!tmCg) return;
+    const [conf, ms] = await Promise.all([m1Get('/api/overlay-styles?file=' + L31_FILE), m1Get('/match/state')]);
+    let d = null, on = '';
+    if (/^MP1V1$/i.test(ms.mode || '')) {
+      const saved = (await m1Get('/api/bracket?mode=MP1V1')).saved;
+      if (my !== m1.seq) return;
+      on = l31Live(conf, saved, ms);
+      if (on && !h2hWant.comment) d = l31Build(on, conf, saved, ms);
+      if ((conf.live || {}).on === 'point' && !on) m1Live('');   /* its moment is over: it must not come back if the score is changed back */
+      m1Keep(conf, ms); m1Auto(conf, saved, ms, !!on || h2hWant.comment);
+    }
+    if (my !== m1.seq) return;
+    m1Show(d);
+    /* on time instead of at the next 4s check: the next fact, the end of an automatic Match point */
+    clearTimeout(m1.timer);
+    const v = conf.live || {}, secs = Math.min(120, Math.max(6, Number(l31Settings(conf).factSecs) || 12)) * 1000;
+    const left = on === 'fact' ? secs - (Date.now() - v.at) % secs : on === 'point' && v.until ? v.until - Date.now() : 0;
+    if (left > 0 && left < 4000) m1.timer = setTimeout(m1Sync, left + 30);
+  } catch (e) {}   // server busy: keep what is up, try again in 4s
+}
+/* the last one pressed wins: an L3 takes the comment down, the comment takes the L3 down */
+async function m1Slot(slot) {
+  const on = M1_SLOTS[slot]; let key = '';
+  if (on === undefined) return;
+  if (on) {
+    const ms = await m1Get('/match/state').catch(() => null);
+    if (!ms || !/^MP1V1$/i.test(ms.mode || '')) return;
+    if (on === 'point' || on === 'face' || on === 'road' || on === 'mode') {   /* nobody is at match point / no earlier results: leave everything as it is */
+      const [conf, br] = await Promise.all([m1Get('/api/overlay-styles?file=' + L31_FILE), m1Get('/api/bracket?mode=MP1V1')]).catch(() => []);
+      const p = br && l31Build(on, conf, br.saved, ms); if (!p) return;
+      key = p.key || '';
+    }
+  }
+  if (on && h2hWant.comment) await fetch('/overlay/lowerthird/comment/hide').catch(() => {});
+  await m1Live(on, key); m1Sync();
+}
+window.showL31Demo = () => m1Show({ kind: 'vote', a: 'ASTRO Seav', b: 'eyekinsiKB.NMR', realA: true, realB: true, head: L31_DEFAULTS.question, pct: 63 });   // Edit-tab showFn
+window.showL31NextDemo = () => m1Show({ kind: 'next', a: 'ASTRO Seav', b: 'eyekinsiKB.NMR', realA: true, realB: true, head: 'Up Next · Quarter Finals (BO3)' });
+window.showL31CastDemo = () => m1Show({ kind: 'cast', a: 'ASTRO Seav', b: 'eyekinsiKB.NMR', realA: true, realB: true, head: L31_DEFAULTS.castTitle, castA: [{ caster: 'Caster 1', rec: '2/3' }], castB: [{ caster: 'Caster 2', rec: '1/3' }, { caster: 'Caster 3', rec: '' }] });
+const M1_DUO = { a: 'ASTRO Seav', b: 'eyekinsiKB.NMR', realA: true, realB: true };
+window.showL31ScoreDemo = () => m1Show({ kind: 'score', ...M1_DUO, head: L31_DEFAULTS.scoreTitle, scores: l31Scores(3), pcts: [45, 25, 20, 10] });
+window.showL31CheerDemo = () => m1Show({ kind: 'cheer', ...M1_DUO, head: L31_DEFAULTS.cheerTitle, cheer: [128, 94] });
+window.showL31FactDemo = () => m1Show({ kind: 'fact', a: '', b: '', realA: false, realB: false, side: '', head: L31_DEFAULTS.factTitle, text: L31_MAPS.cage, pic: l31MapPic('Cage') });
+window.showL31PointDemo = () => m1Show({ kind: 'point', a: 'ASTRO Seav', b: '', realA: true, realB: false, side: 'a', head: L31_DEFAULTS.pointTitle, big: 'ASTRO Seav', text: '1 map away from the Semi-Finals' });
+window.showL31SeriesDemo = () => m1Show({ kind: 'series', ...M1_DUO, head: L31_DEFAULTS.seriesTitle, sa: 1, sb: 1, bo: 5, maps: [{ mode: 'TDM', map: 'Killhouse', win: 'a' }, { mode: 'Hardpoint', map: 'Combine', win: 'b' }, { mode: 'S&D', map: 'Tunisia', win: '', now: true }, { mode: 'TDM', map: 'Rust', win: '' }, { mode: 'S&D', map: 'Coastal', win: '' }] });
+window.showL31FaceDemo = () => m1Show({ kind: 'face', ...M1_DUO, head: L31_DEFAULTS.faceTitle, won: [5, 4], lost: [2, 1] });
+window.showL31RoadDemo = () => m1Show({ kind: 'road', ...M1_DUO, head: L31_DEFAULTS.roadTitle, rows: [{ short: 'QF', a: { name: 'Suitchy', w: 2, l: 0 }, b: { name: 'PrimFL', w: 2, l: 1 } }, { short: 'SF', a: { name: 'XELA Kervs.XE', w: 3, l: 2 }, b: { name: 'FTSM.Yagami', w: 3, l: 1 } }] });
+window.showL31ModeDemo = () => m1Show({ kind: 'mode', ...M1_DUO, head: L31_DEFAULTS.modeTitle + ' · SF + Final', modes: [{ name: 'TDM', a: 2, b: 1 }, { name: 'Hardpoint', a: 0, b: 1 }, { name: 'S&D', a: 1, b: 1 }] });
+window.m1Preview = d => m1Show(d);   // L3 tab: draws what is typed, saves nothing
 if (!isPreviewFrame) {
   const sse = createOverlaySSE();
+  sse.addEventListener('show', (e) => { try { m1Slot(JSON.parse(e.data).slot); } catch (err) {} });
+  sse.addEventListener('stylepatch', (e) => { try { if (JSON.parse(e.data).file === L31_FILE) m1Sync(); } catch (err) {} });
   sse.addEventListener('lowerthird', (e) => { try { handleLowerThirdEvent(JSON.parse(e.data)); } catch (err) {} });
   /* Player H2H L3 shares the scene's picker: only 'refresh' matters here (show/hide go via 'lowerthird'). */
   sse.addEventListener('player_h2h', (e) => { try { if (JSON.parse(e.data).action === 'refresh') refreshPlayerH2HL3(); } catch (err) {} });
   sse.addEventListener('team_h2h', (e) => { try { if (JSON.parse(e.data).action === 'refresh') refreshTeamH2HL3(); } catch (err) {} });
   sse.addEventListener('reload', () => window.location.reload());
+  h2hCatchUp().then(m1Sync);
+  setInterval(h2hCatchUp, 4000);
+  setInterval(m1Sync, 4000);
 }
 
 /* Control-tab preview contract: purely local, no network. */
@@ -923,6 +1469,8 @@ window.addEventListener('keydown', (e) => {
 });
 window.showTeamTagDemo = () => showLowerThird('teamtag', { name: 'ADMT MAIN' });
 window.showCommentDemo = () => showLowerThird('comment', { name: 'Namer One', platform: 'Facebook', comment: 'Lorem ipsum dolor sit amet consectetur adipiscing elit vero eu quod quo.' });   // Edit-tab showFn
+window.showComment1v1Demo = () => { const c = { name: 'Namer One', platform: 'Facebook', comment: 'Lorem ipsum dolor sit amet consectetur adipiscing elit.' }, p = document.getElementById('cs-tag');
+  applyLowerThird('comment1v1', c); p.classList.add('lt-on'); void p.offsetWidth; p.classList.add('lt-visible'); swapComment(c); };   // Edit-tab showFn: always the MP 1v1 version
 window.showEodDemo = () => showLowerThird('eod', {});   // Edit-tab showFn
 window.showTimerBugDemo = () => showLowerThird('timerbug', {});   // Edit-tab showFn
 window.showPlayerH2HL3 = showPlayerH2HL3; window.showTeamH2HL3 = showTeamH2HL3; // Edit-tab showFn

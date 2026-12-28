@@ -930,6 +930,16 @@ router.get('/overlay/post_map_scene/hide', (req, res) => {
   res.set({ "Cache-Control": "no-store" }).json({ ok: true, action: "hide" });
 });
 
+// GET /overlay/post_match_1v1/show | hide — Community Gladiators MP 1v1 post match results (data: the Match Board).
+['show', 'hide'].forEach(action => router.get('/overlay/post_match_1v1/' + action, (req, res) => {
+  res.set({ "Cache-Control": "no-store" });
+  if (action === 'show' && String((matchState.get() || {}).mode || '').toUpperCase() !== 'MP1V1')
+    return res.status(409).json({ ok: false, error: 'Set the game mode to MP 1v1 first.' });
+  state.fullscreenScene.activeFeature = action === 'show' ? 'postmatch1v1' : null;
+  state.overlayClients.forEach(c => { try { c.write('event: post_match_1v1\ndata: {"action":"' + action + '"}\n\n'); } catch {} });
+  res.json({ ok: true, action });
+}));
+
 // GET /overlay/highlights/show
 router.get('/overlay/highlights/show', (req, res) => {
   state.fullscreenScene.activeFeature = 'highlights';

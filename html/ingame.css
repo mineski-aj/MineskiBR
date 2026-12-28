@@ -747,11 +747,13 @@ body.proj-cg.cg-br #cg-br-mapbox.sb-slide-in { transform: translateX(0); }
 /* ── MP (5v5 / 1v1): bottom-centre event tag. Navy side = Winter Cup logo in white, frost side = the Match Board stage.
    Slides in/out with the score plate. ── */
 body.proj-cg.cg-mp #cg-mp-tag {
-  display: flex; position: absolute; left: 556px; top: 968px; width: 808px; height: 102px; z-index: 28; overflow: hidden;
+  display: flex; position: absolute; left: 425px; top: 919px; width: 948px; height: 119px; z-index: 28; overflow: hidden;
   background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center / 1200px 260px no-repeat;
   box-shadow: 0 6px 18px rgba(7,24,56,.4);
-  transform: translateY(150px); transition: transform .6s cubic-bezier(0,0,.2,1);
+  transform: translateY(190px); transition: transform .6s cubic-bezier(0,0,.2,1);
 }
+/* MP 1v1: covers the game's spectator control buttons (x 496 - 1360) and stays clear of the minimap */
+body.proj-cg.cg-mp #cg-mp-tag.solo { left: 496px; top: 932px; width: 864px; height: 134px; }
 body.proj-cg.cg-mp #cg-mp-tag.sb-slide-in { transform: translateY(0); }
 #cg-mp-tag-logo { flex: none; width: 36%; height: 100%; background: #071838; display: flex; align-items: center; justify-content: center; }
 #cg-mp-tag-logo img { width: 86%; height: 78%; object-fit: contain; filter: brightness(0) invert(1); }
@@ -761,36 +763,36 @@ body.proj-cg.cg-mp #cg-mp-tag.sb-slide-in { transform: translateY(0); }
   font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; font-size: 72px; letter-spacing: .02em;
 }
 #cg-mp-tag-text span { display: block; transform: translateY(.05em); }
+#cg-mp-tag-text span.two, #cg-mp-stage span.two { white-space: normal; text-align: center; line-height: .95; }   /* long match text on two lines */
 
-/* ── MP 1v1: player card (js/overlay-pov1v1.js) in the Winter Cup KV look (frost + navy, same family as the event tag and
-   the Head to Head L3s). Sits on the in-game name bar; the head rises out of the top. --c = the side box's colour, red or blue in every mode. ── */
+/* ── MP 1v1: player card (js/overlay-pov1v1.js) in the Winter Cup KV look. Covers the game's own name bar:
+   left = IGN above side, right = map picture + map + mode. --c = the side box's colour, blue or yellow like in the game. ── */
 #cg-pov { display: none; }
 body.proj-cg.cg-mp #cg-pov {
   --c: #1c5fc2;
-  display: block; position: absolute; left: 1411px; top: 676px; width: 488px; height: 118px; z-index: 29;
+  display: block; position: absolute; left: 1411px; top: 742px; width: 488px; height: 99px; z-index: 29; overflow: hidden;
+  background: #071838; box-shadow: 0 4px 14px rgba(7,24,56,.4);
   font-family: 'Refrigerator Deluxe', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1;
   transform: translateX(560px); transition: transform .5s cubic-bezier(0,0,.2,1);
 }
 body.proj-cg.cg-mp #cg-pov.pov-on { transform: translateX(0); }
-body.proj-cg.cg-mp #cg-pov[data-color="red"] { --c: #c4232f; }
-#cg-pov > div { position: absolute; }
-#cg-pov-bg {
-  left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; border-top: 5px solid #0a1a45;
-  background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') left center / 900px 210px no-repeat;
-  box-shadow: 0 4px 14px rgba(7,24,56,.4);
+body.proj-cg.cg-mp #cg-pov[data-color="yellow"] { --c: #f4c22e; }
+body.proj-cg.cg-mp #cg-pov[data-color="yellow"] #cg-pov-side { color: #071838; }
+#cg-pov > div { position: absolute; box-sizing: border-box; overflow: hidden; }
+#cg-pov-name, #cg-pov-side, #cg-pov-map, #cg-pov-mode { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+#cg-pov span { display: block; transform: translateY(.05em); transition: opacity .2s ease; }
+#cg-pov-name {
+  left: 0; top: 0; width: 244px; height: 50px; color: #0a1a45;
+  background: linear-gradient(90deg, rgba(255,255,255,.85), rgba(255,255,255,.55)), #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center / 1200px 260px no-repeat;
 }
-#cg-pov-photo { left: 0; bottom: 0; width: 32%; height: calc(100% + 30px); overflow: hidden; }
-#cg-pov-photo img { position: absolute; top: 0; left: 50%; height: 206px; transform: translateX(-50%); filter: drop-shadow(0 2px 6px rgba(7,24,56,.5)); }
-#cg-pov-info { left: 32%; right: 0; top: 5px; bottom: 0; }
-#cg-pov-info > div { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
-#cg-pov-info span { display: block; transform: translateY(.05em); }
-#cg-pov-name { left: 0; top: 0; width: 100%; height: 50%; color: #0a1a45; background: linear-gradient(90deg, rgba(255,255,255,.9), rgba(226,237,248,.72)); }
-#cg-pov-side { left: 0; top: 50%; width: 58%; height: 50%; color: #fff; background: var(--c); }
-#cg-pov-mode, #cg-pov-map { left: 58%; width: 42%; color: #0a1a45; background: rgba(169,191,217,.6); }
-#cg-pov-mode { top: 50%; height: 26%; align-items: flex-end; }
-#cg-pov-map  { top: 76%; height: 24%; align-items: flex-start; }
-#cg-pov-photo img, #cg-pov-info span { transition: opacity .2s ease; }
-#cg-pov.pov-swap #cg-pov-photo img, #cg-pov.pov-swap #cg-pov-info span { opacity: 0; }
+#cg-pov-side { left: 0; top: 50px; bottom: 0; width: 244px; color: #fff; background: var(--c) linear-gradient(180deg, rgba(255,255,255,.1), rgba(7,24,56,.18)); transition: background-color .25s ease, color .25s ease; }
+#cg-pov-pic  { left: 244px; top: 0; bottom: 0; right: 0; background: #0a1a45 center 45% / cover no-repeat; transition: opacity .2s ease; }
+#cg-pov-shade { left: 244px; top: 0; bottom: 0; right: 0; background: linear-gradient(180deg, rgba(7,24,56,.08), rgba(7,24,56,.62) 75%); }
+#cg-pov-map  { left: 244px; top: 16px; right: 0; height: 42px; color: #fff; text-shadow: 0 0 3px rgba(7,24,56,.9), 0 2px 8px rgba(7,24,56,.9); }
+#cg-pov-mode { left: 244px; top: 58px; right: 0; height: 26px; color: #fff; text-shadow: 0 0 3px rgba(7,24,56,.95), 0 1px 6px rgba(7,24,56,.95); }
+/* on a change only the parts that differ fade (out() in the js) */
+#cg-pov.out-name #cg-pov-name span, #cg-pov.out-label #cg-pov-side span, #cg-pov.out-mode #cg-pov-mode span,
+#cg-pov.out-map #cg-pov-map span, #cg-pov.out-map #cg-pov-pic { opacity: 0; }
 
 /* ── 5v5: top score plate + player cam frame ── */
 body.proj-cg.cg-mp #sb-cg-mp {
@@ -801,8 +803,8 @@ body.proj-cg.cg-mp #sb-cg-mp.sb-slide-in { transform: translateY(0); }
 #sb-cg-mp > div, #sb-cg-mp > img { position: absolute; box-sizing: border-box; }
 /* Layout from CODM_CGS3_IN-GAME MP.psb (centre x = 960):
    [navy score box][frosted logo plate][ --- code | logo NAME   STAGE   NAME logo | code --- ][frosted logo plate][navy score box]
-   Solo modes (MP 1v1 / BR Solo) have no logos, so #sb-cg-mp.solo hides the logo plates + mini logos and moves the score
-   boxes against the bar. */
+   MP 1v1 (#sb-cg-mp.solo) has no logos: [player photo][score box][ --- IGN | STAGE | IGN --- ][score box][player photo],
+   x 537 - 1384, so the plate fills the space between the game's own two player pictures. */
 #cg-mp-bar    { left: 726px;  top: 6px; width: 469px; height: 39px;  background: #071838; }
 #cg-mp-t1-splate { left: 539px; top: 6px; width: 73px; height: 117px; background: #071838; }
 #cg-mp-t2-splate { left: 1308px; top: 6px; width: 73px; height: 117px; background: #071838; }
@@ -823,17 +825,28 @@ body.proj-cg.cg-mp #sb-cg-mp.sb-slide-in { transform: translateY(0); }
 #cg-mp-t2-div { left: 1144px; }
 #sb-cg-mp.solo #cg-mp-t1-logo, #sb-cg-mp.solo #cg-mp-t2-logo, #sb-cg-mp.solo #cg-mp-t1-plate, #sb-cg-mp.solo #cg-mp-t2-plate,
 #sb-cg-mp.solo #cg-mp-t1-mini, #sb-cg-mp.solo #cg-mp-t2-mini, #sb-cg-mp.solo #cg-mp-t1-code, #sb-cg-mp.solo #cg-mp-t2-code,
-#sb-cg-mp.solo #cg-mp-t1-div, #sb-cg-mp.solo #cg-mp-t2-div, #sb-cg-mp.solo #cg-mp-t1-flag, #sb-cg-mp.solo #cg-mp-t2-flag { display: none; }
+#sb-cg-mp.solo #cg-mp-t1-flag, #sb-cg-mp.solo #cg-mp-t2-flag { display: none; }
 #sb-cg-mp.solo #cg-mp-t1-splate { left: 653px; }
 #sb-cg-mp.solo #cg-mp-t2-splate { left: 1195px; }
 #sb-cg-mp.solo #cg-mp-t1-score { left: 653px; }
 #sb-cg-mp.solo #cg-mp-t2-score { left: 1195px; }
-/* solo: only the player IGNs — one line each, hugging the stage label (left IGN right-aligned, right IGN left-aligned) */
-#sb-cg-mp.solo #cg-mp-t1-name { left: 735px;  width: 150px; justify-content: flex-end; }
-#sb-cg-mp.solo #cg-mp-t2-name { left: 1035px; width: 150px; justify-content: flex-start; }
-#sb-cg-mp.solo #cg-mp-t1-name span { white-space: nowrap; text-align: right; line-height: 1; }
-#sb-cg-mp.solo #cg-mp-t2-name span { white-space: nowrap; text-align: left;  line-height: 1; }
-#sb-cg-mp.solo #cg-mp-stage { left: 895px; width: 130px; }
+/* solo: the IGNs sit centred in two equal boxes, mirrored around the stage label; both use the same font size (update()) */
+#sb-cg-mp.solo #cg-mp-t1-name { left: 732px;  width: 158px; justify-content: center; }
+#sb-cg-mp.solo #cg-mp-t2-name { left: 1031px; width: 158px; justify-content: center; }
+#sb-cg-mp.solo #cg-mp-t1-name span { white-space: nowrap; text-align: center; line-height: 1; }
+#sb-cg-mp.solo #cg-mp-t2-name span { white-space: nowrap; text-align: center; line-height: 1; }
+#sb-cg-mp.solo #cg-mp-stage { left: 896px; width: 129px; }
+#sb-cg-mp.solo #cg-mp-t1-div, #sb-cg-mp.solo #cg-mp-t2-div { top: 13px; width: 2px; height: 25px; background: rgba(169,191,217,.55); }
+#sb-cg-mp.solo #cg-mp-t1-div { left: 892px; }
+#sb-cg-mp.solo #cg-mp-t2-div { left: 1027px; }
+#cg-mp-t1-photo, #cg-mp-t2-photo {
+  display: none; top: 6px; width: 116px; height: 117px; overflow: hidden; border-top: 5px solid #071838;
+  background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center / 1200px 260px no-repeat;
+}
+#sb-cg-mp.solo #cg-mp-t1-photo, #sb-cg-mp.solo #cg-mp-t2-photo { display: block; }
+#cg-mp-t1-photo { left: 537px; }
+#cg-mp-t2-photo { left: 1268px; }
+#cg-mp-t1-photo img, #cg-mp-t2-photo img { position: absolute; top: 0; left: 50%; height: 142%; transform: translateX(-50%); }
 .cg-mp-t {
   display: flex; align-items: center; color: #fff; line-height: 1; white-space: nowrap; overflow: hidden;
   font-family: 'Refrigerator Deluxe', sans-serif; text-transform: uppercase;
