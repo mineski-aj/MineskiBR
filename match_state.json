@@ -44,109 +44,49 @@
   ],
   "todayMatches": [
     {
-      "team1Id": "ASTRO Seav",
-      "team1Name": "ASTRO Seav",
-      "team1Short": "ASTRO Seav",
-      "team2Id": "eyekinsiKB.NMR",
-      "team2Name": "eyekinsiKB.NMR",
-      "team2Short": "eyekinsiKB.NMR",
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "6:00 PM",
       "star": false,
       "matchType": "regular",
-      "result": "2-0"
+      "result": ""
     },
     {
-      "team1Id": "XELA Kervs.XE",
-      "team1Name": "XELA Kervs.XE",
-      "team1Short": "XELA Kervs.XE",
-      "team2Id": "Suitchy",
-      "team2Name": "Suitchy",
-      "team2Short": "Suitchy",
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "6:45 PM",
+      "time": "6:00 PM",
       "star": false,
       "matchType": "regular",
-      "result": "2-0"
+      "result": ""
     },
     {
-      "team1Id": "PrimFL",
-      "team1Name": "PrimFL",
-      "team1Short": "PrimFL",
-      "team2Id": "ELN.Bxdman",
-      "team2Name": "ELN.Bxdman",
-      "team2Short": "ELN.Bxdman",
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "7:30 PM",
+      "time": "6:00 PM",
       "star": false,
       "matchType": "regular",
-      "result": "2-0"
-    },
-    {
-      "team1Id": "FTSM.Yagami",
-      "team1Name": "FTSM.Yagami",
-      "team1Short": "FTSM.Yagami",
-      "team2Id": "ZOL.V DREI",
-      "team2Name": "ZOL.V DREI",
-      "team2Short": "ZOL.V DREI",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "8:15 PM",
-      "star": false,
-      "matchType": "regular",
-      "result": "2-0"
-    },
-    {
-      "team1Id": "ASTRO Seav",
-      "team1Name": "ASTRO Seav",
-      "team1Short": "ASTRO Seav",
-      "team2Id": "XELA Kervs.XE",
-      "team2Name": "XELA Kervs.XE",
-      "team2Short": "XELA Kervs.XE",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "9:00 PM",
-      "star": false,
-      "matchType": "regular",
-      "result": "2-3"
-    },
-    {
-      "team1Id": "PrimFL",
-      "team1Name": "PrimFL",
-      "team1Short": "PrimFL",
-      "team2Id": "FTSM.Yagami",
-      "team2Name": "FTSM.Yagami",
-      "team2Short": "FTSM.Yagami",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "9:45 PM",
-      "star": false,
-      "matchType": "regular",
-      "result": "3-0"
-    },
-    {
-      "team1Id": "XELA Kervs.XE",
-      "team1Name": "XELA Kervs.XE",
-      "team1Short": "XELA Kervs.XE",
-      "team2Id": "PrimFL",
-      "team2Name": "PrimFL",
-      "team2Short": "PrimFL",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "10:35 PM",
-      "star": false,
-      "matchType": "regular",
-      "result": "2-3"
+      "result": ""
     }
   ],
   "tomorrowMatches": [
@@ -187,28 +127,28 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 1,
+  "match": 2,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
     "endAt": 1798468433389,
     "remaining": 600
   },
-  "map": "Isolated",
+  "map": "Blackout",
   "enCasters": [
     "Leo",
     "Naisou",
     "Wolf"
   ],
-  "stage": "1v1 MP Finals",
-  "todayMapsCount": 12,
+  "stage": "Grand Finals - Solo BR",
+  "todayMapsCount": 6,
   "todayMaps": [
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "YKBM IMPERIUM",
+      "winner": "REI FPS",
       "mapName": "Isolated",
       "done": false
     },
@@ -243,42 +183,6 @@
       "mapName": "Isolated",
       "groupMatch": "B",
       "winner": "YOKOBOMU SHOGUN JA"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "C",
-      "winner": "ADAMANTEM ESPORTS"
-    },
-    {
-      "time": "",
-      "mapName": "Blackout",
-      "groupMatch": "C",
-      "winner": "4KINGS"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "C",
-      "winner": "DVO SEIREN CC"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "D",
-      "winner": "CKG ALEISTER WD"
-    },
-    {
-      "time": "",
-      "mapName": "Blackout",
-      "groupMatch": "D",
-      "winner": "LEAP UNBOUND"
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "D",
-      "winner": "LEAP UNBOUND"
     }
   ],
   "tomorrowMapsCount": 6,
@@ -317,7 +221,7 @@
       "winner": ""
     }
   ],
-  "mode": "MP1V1",
+  "mode": "BRSOLO",
   "games": [
     {
       "mode": "Team Death Match",
@@ -514,7 +418,7 @@
         "time": "6:00 PM",
         "star": false,
         "matchType": "regular",
-        "result": ""
+        "result": "2-0"
       },
       {
         "team1Id": "XELA Kervs.XE",
@@ -529,7 +433,7 @@
         "time": "6:45 PM",
         "star": false,
         "matchType": "regular",
-        "result": ""
+        "result": "2-0"
       },
       {
         "team1Id": "PrimFL",
@@ -544,7 +448,7 @@
         "time": "7:30 PM",
         "star": false,
         "matchType": "regular",
-        "result": ""
+        "result": "2-0"
       },
       {
         "team1Id": "FTSM.Yagami",
@@ -558,7 +462,53 @@
         "vsDisplay": "VS",
         "time": "8:15 PM",
         "star": false,
-        "matchType": "regular"
+        "matchType": "regular",
+        "result": "2-0"
+      },
+      {
+        "team1Id": "ASTRO Seav",
+        "team1Name": "ASTRO Seav",
+        "team1Short": "ASTRO Seav",
+        "team2Id": "XELA Kervs.XE",
+        "team2Name": "XELA Kervs.XE",
+        "team2Short": "XELA Kervs.XE",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "9:00 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "2-3"
+      },
+      {
+        "team1Id": "PrimFL",
+        "team1Name": "PrimFL",
+        "team1Short": "PrimFL",
+        "team2Id": "FTSM.Yagami",
+        "team2Name": "FTSM.Yagami",
+        "team2Short": "FTSM.Yagami",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "9:45 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "3-0"
+      },
+      {
+        "team1Id": "XELA Kervs.XE",
+        "team1Name": "XELA Kervs.XE",
+        "team1Short": "XELA Kervs.XE",
+        "team2Id": "PrimFL",
+        "team2Name": "PrimFL",
+        "team2Short": "PrimFL",
+        "score1": 0,
+        "score2": 0,
+        "vsDisplay": "VS",
+        "time": "10:35 PM",
+        "star": false,
+        "matchType": "regular",
+        "result": "2-3"
       }
     ],
     "BRSOLO": [
