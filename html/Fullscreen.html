@@ -4918,6 +4918,11 @@
     /* Showmatch (no player photos): plate moves to the vertical centre of the photo+plate column
        (photos panel 458px + plate 270px → plate up by 229px), letter replaces the logo. */
     #mwn-team-back.mwn-showmatch { transform: translateY(-229px); }
+    /* BR Solo: its own "MAP WINNER" bar under the name plate. */
+    #mwn-solo-label { display: none; position: absolute; left: 118px; top: 934px; width: 1072px; height: 72px; background: #0a1a45;
+      align-items: center; justify-content: center; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif;
+      font-weight: 900; font-size: 56px; line-height: 1; white-space: nowrap; }
+    #mwn-solo-label span { display: block; transform: translateY(.04em); }
     #mwn-logo-flag.mwn-letter { color: #FFD21F; font-size: 290px; overflow: visible; }
     #mwn-logo-flag.mwn-letter span { transform: translateY(0.092em); } /* optical centring (measured: default sat ~8px low) */
     #mwn-name {
@@ -8998,6 +9003,7 @@
         <div id="mwn-flag"><span></span></div>
         <div id="mwn-name"><span class="mwn-name-text"></span></div>
       </div>
+      <div id="mwn-solo-label"><span>MAP WINNER</span></div>
       <div id="mwn-stats-back">
         <div id="mwn-stats-title"><span class="mwn-fit">TOTAL POINTS</span></div>
         <div id="mwn-stats-total"><span class="mwn-fit"></span></div>
@@ -16739,6 +16745,7 @@
       const cg = document.body.classList.contains('proj-cg');
       mwnRenderPhotos(d && !sm ? d.players : null, d ? (d.photoTeam || d.name) : '', animate);
       mwnCard.classList.toggle('mwn-showmatch', sm && !cg);
+      document.getElementById('mwn-solo-label').style.display = d && cg && window.cgNoLogos ? 'flex' : 'none';
       if (!d) { mwnCard.style.display = 'none'; return; }
       if (cg) { /* name, plus the team logo when one exists */
         const nameEl = document.getElementById('mwn-name');
