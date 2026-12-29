@@ -127,16 +127,16 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 1,
+  "match": 2,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
     "endAt": 1798468433389,
     "remaining": 600
   },
-  "map": "Isolated",
+  "map": "Blackout",
   "enCasters": [
     "Leo",
     "Naisou",
@@ -146,6 +146,27 @@
   "todayMapsCount": 6,
   "todayMaps": [
     {
+      "time": " ",
+      "groupMatch": "A",
+      "winner": "REI FPS",
+      "mapName": "Isolated",
+      "done": false
+    },
+    {
+      "time": "                                           ",
+      "groupMatch": "A",
+      "winner": "AVX DELTA FOC",
+      "mapName": "Blackout",
+      "done": false
+    },
+    {
+      "time": " ",
+      "groupMatch": "A",
+      "winner": "UNBOTHERED RAKUZA CC",
+      "mapName": "Isolated",
+      "done": false
+    },
+    {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "",
@@ -166,20 +187,8 @@
     {
       "time": "",
       "mapName": "Isolated",
-      "groupMatch": "",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Blackout",
-      "groupMatch": "",
-      "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Verdansk",
-      "groupMatch": "",
-      "winner": ""
+      "groupMatch": "B",
+      "winner": "YOKOBOMU SHOGUN JA"
     }
   ],
   "tomorrowMapsCount": 6,

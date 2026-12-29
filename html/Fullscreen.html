@@ -4969,6 +4969,9 @@
     body.proj-cg #mwn-photos-back { left: -35px; top: 282px; background: none; }
     /* Gladiators: never show the silhouette placeholder, in any scene */
     body.proj-cg img[src*="/photos/placeholder.png"] { visibility: hidden !important; }
+    /* BR Solo: one winner, so the photo fills the space above the name plate (bottom stays on the plate's top edge). */
+    body.proj-cg #mwn-photos-back.mwn-solo { clip-path: none; }
+    body.proj-cg #mwn-photos-back.mwn-solo #mwn-photo-1 { left: 289px; top: -332px; width: 800px; height: 800px; margin-left: 0 !important; }
     body.proj-cg .mwn-photo { -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); }
     #ovr-footer, #mrk-footer { display: none; }
     body.proj-cg #ovr-footer, body.proj-cg #mrk-footer { display: block; position: absolute; left: 1573px; top: 984px; width: 347px; height: 96px; pointer-events: none; }
@@ -10281,6 +10284,7 @@
       Alcatraz: 'alcatraz',
       Krai: 'krai',
       'Rebirth Island': 'rebirth',
+      Verdansk: 'verdansk',
     };
     const wtvcBgVideo = document.getElementById('wtvc-bg-video');
     let wtvcStageName = ''; /* Match Board stage — Grand Finals/Showmatch never use the top-team yellow backer */
@@ -10471,6 +10475,23 @@
       return box;
     }
 
+    /* BR Solo winner: photos/FRONT/SOLO/<IGN>.png on the same dark square a transparent team logo gets.
+       Stays hidden when the player has no photo. */
+    function mapWinnerPhotoEl(map, className) {
+      const w = String((map && map.winner) || '').trim();
+      if (!w) return null;
+      const box = document.createElement('div');
+      box.className = className + ' mrr-logo-backed';
+      box.style.display = 'none';
+      const im = document.createElement('img');
+      im.alt = '';
+      im.onload = () => { box.style.display = 'flex'; };
+      im.onerror = () => { box.style.display = 'none'; };
+      im.src = '/photos/FRONT/SOLO/' + encodeURIComponent(w.replace(/[<>:"|?*]/g, '')) + '.png';
+      box.appendChild(im);
+      return box;
+    }
+
     function wtvcBuildMapCard(map, mapNumber) {
       const card = document.createElement('div');
       card.className = 'wtvc-map-card wtvc-anim-item';
@@ -10570,7 +10591,7 @@
     function wtvcUpdateDots() {
       /* called on every page change, so the header's group name follows the page */
       const slide = wtvcSlides[wtvcCurrentPage], group = slide && slide.dataset.group;
-      document.getElementById('wtvc-label-team').textContent = group ? 'GROUP ' + group : wtvcCg && window.cgBrSolo ? 'PLAYER' : 'TEAM';
+      document.getElementById('wtvc-label-team').textContent = group ? 'GROUP ' + group : (window.cgNoLogos ? 'PLAYER' : 'TEAM');
       [...document.getElementById('wtvc-dots').children].forEach((dot, i) => {
         if (wtvcCg) { dot.classList.toggle('on', i === wtvcCurrentPage); dot.style.background = ''; return; }
         dot.style.background = i === wtvcCurrentPage ? '#000' : '#bdbdbd';
@@ -10620,7 +10641,9 @@
         pages.forEach(p => root.appendChild(wtvcBuildPage(p.teams || [], 1, (p.sheet || '').toUpperCase())));
         return;
       }
-      const maxTeams = WTVC_ROWS_PER_PAGE * (wtvcStandings && wtvcStandings.mode === 'groupstage' ? 4 : 2);
+      /* Solo BR Grand Finals tally: every player is listed (25 = pages of 10 / 10 / 5). */
+      const soloFinals = /^solo\s+br\s+grand\s+finals$/i.test(String((wtvcStandings && wtvcStandings.sheet) || '').trim());
+      const maxTeams = soloFinals ? Infinity : WTVC_ROWS_PER_PAGE * (wtvcStandings && wtvcStandings.mode === 'groupstage' ? 4 : 2);
       const teams = ((wtvcStandings && wtvcStandings.teams) || []).slice(0, maxTeams);
       const pages = [];
       for (let i = 0; i < teams.length; i += WTVC_ROWS_PER_PAGE) pages.push(teams.slice(i, i + WTVC_ROWS_PER_PAGE));
@@ -13087,7 +13110,8 @@
           '<img class="mrr-card-label" src="' + (wtvcCg ? CG_ASSET + 'Scenes/br_label_plate.png' : '/maps/Map%20Rotation/maplabel_rotation.png') + '" alt="">' +
           '<div class="mrr-card-number"><span>MAP ' + (m.label || (i + 1)) + '</span></div>' +
           '<div class="mrr-card-name"><span>' + (m.mapName || '') + '</span></div>';
-        const gm = String(m.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
+        /* BR Solo has no groups: ignore whatever the Match Board row still says. */
+        const gm = window.cgNoLogos ? '' : String(m.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
         if (wtvcCg && !gm) card.classList.add('mrr-nogm');
         if (gm) {
           const tag = document.createElement('div');
@@ -13096,7 +13120,8 @@
           tag.querySelector('.mrr-gm-name').textContent = gm;
           card.appendChild(tag);
         }
-        const winLogo = mapWinnerLogoEl(m, 'mrr-card-winner', true);
+        /* BR Solo: the winner is a single player, so their photo takes the logo's place. */
+        const winLogo = window.cgNoLogos ? mapWinnerPhotoEl(m, 'mrr-card-winner') : mapWinnerLogoEl(m, 'mrr-card-winner', true);
         if (winLogo) {
           card.classList.add('has-winner'); card.appendChild(winLogo);
           if (wtvcCg) {
@@ -13129,7 +13154,7 @@
       const cur = maps.find(m => String(m.label) === String(ms.match)) || maps[Math.min(Math.max(parseInt(ms.match, 10) || 1, 1), maps.length) - 1] || {};
       const num = cur.label || Math.min(Math.max(parseInt(ms.match, 10) || 1, 1), maps.length || 1);
       const st = /^groupstage\s*-\s*([a-d])$/i.exec(ms.stage || ''); /* the chosen tally sheet's group, same as the header */
-      const gm = st ? st[1].toUpperCase() : String(cur.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
+      const gm = window.cgNoLogos ? '' : st ? st[1].toUpperCase() : String(cur.groupMatch || '').trim().replace(/\s*\+\s*/g, ' + ');
       const l = document.querySelector('#mrr-cg-tag-l span'), r = document.querySelector('#mrr-cg-tag-r span');
       const total = Math.max(maps.length, ...maps.map(m => parseInt(m.label, 10) || 0));
       l.textContent = ('MAP ' + num + '/' + total + (gm ? ' | GROUP ' + gm : '')).toUpperCase();
@@ -13148,6 +13173,7 @@
         const ms = res.ok ? await res.json() : null;
         const dd = dres && dres.ok ? await dres.json().catch(() => null) : null;
         mrrLastMs = ms;
+        if (ms) cgApplyModeFlags(ms); /* solo or team decides photo vs logo on the winner */
         return brMapRotationRows(ms, dd && dd.day);
       } catch (e) { return []; }
     }
@@ -13225,7 +13251,7 @@
     const ekPage = document.getElementById('elims-page');
     const EK_MAP_ASSET = {
       'Isolated': 'isolated', 'Blackout': 'blackout', 'Alcatraz': 'alcatraz',
-      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth',
+      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth', 'Verdansk': 'verdansk',
     };
     const EK_FLIP_STAGGER_MS = 130;
 
@@ -13634,7 +13660,7 @@
     const tmePage = document.getElementById('teammap-page');
     const TME_MAP_ASSET = {
       'Isolated': 'isolated', 'Blackout': 'blackout', 'Alcatraz': 'alcatraz',
-      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth',
+      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth', 'Verdansk': 'verdansk',
     };
     const TME_FLIP_STAGGER_MS = 130;
 
@@ -13757,7 +13783,7 @@
     const zrPage = document.getElementById('zowned-page');
     const ZR_MAP_ASSET = {
       'Isolated': 'isolated', 'Blackout': 'blackout', 'Alcatraz': 'alcatraz',
-      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth',
+      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth', 'Verdansk': 'verdansk',
     };
     const ZR_FLIP_STAGGER_MS = 130;
 
@@ -13984,7 +14010,7 @@
 
     const MPA_MAP_ASSET = {
       'Isolated': 'isolated', 'Blackout': 'blackout', 'Alcatraz': 'alcatraz',
-      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth',
+      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Rebirth': 'rebirth', 'Verdansk': 'verdansk',
     };
 
     function mpaSetImg(img, src) {
@@ -16465,6 +16491,7 @@
         ]);
         const ms = msRes.ok ? await msRes.json() : null;
         const cm = cmRes.ok ? await cmRes.json() : null;
+        if (ms) cgApplyModeFlags(ms); /* solo winners get no logo box */
         /* `match` is the broadcast map number (1-6) = the row in Today's Maps. */
         const idx = Math.max(1, parseInt(ms && ms.match, 10) || 1) - 1;
         const m = ms && ms.todayMaps && ms.todayMaps[idx];
@@ -16663,6 +16690,7 @@
     function mwnRenderPhotos(players, teamName, animate) {
       const box = document.getElementById('mwn-photos-back');
       box.style.display = players && players.length ? '' : 'none';
+      box.classList.toggle('mwn-solo', !!window.cgNoLogos);
       const seq = ++mwnPhotoSeq;
       const settled = [];
       for (let i = 0; i < 5; i++) {
@@ -16708,6 +16736,15 @@
       if (cg) { /* name, plus the team logo when one exists */
         const nameEl = document.getElementById('mwn-name');
         const cgLogo = document.getElementById('mwn-logo-img');
+        if (window.cgNoLogos) { /* BR Solo: a player, not a team: no logo box, the name takes the plate */
+          cgLogo.style.display = document.getElementById('mwn-logo-flag').style.display = 'none';
+          document.getElementById('mwn-logo-box').style.background = 'transparent';
+          mwnCard.classList.remove('cg-has-logo');
+          nameEl.querySelector('.mwn-name-text').textContent = d.name;
+          mwnCard.style.display = '';
+          await mwnFitName(nameEl);
+          return;
+        }
         const cgUrl = '/logos/' + encodeURIComponent(d.name) + '.png';
         const cgHas = await mwnProbe(cgUrl);
         if (activeFeature !== 'mapwinner') return;
@@ -19993,3 +20030,4 @@
 
 </body>
 </html>
+  
