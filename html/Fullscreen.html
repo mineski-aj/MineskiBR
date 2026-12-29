@@ -6181,6 +6181,11 @@
     /* team logo inside the glass box, name drops below it (shown only when /logos/<team>.png exists) */
     #mhl-cg-teamlogo, #pms-teamlogo { display: none; left: 205px; top: 540px; width: 200px; height: 200px; object-fit: contain; }
     #mhl-cg-name.cg-has-logo, #pms-name.cg-has-logo { top: 745px; height: 115px; }
+    /* Solo winner with a photo: photo fills the glass box, name gets its own navy bar below it. No photo = name only, centred. */
+    #mhl-cg-photo { display: none; left: 53px; top: 528px; width: 505px; height: 338px; overflow: hidden; }
+    #mhl-cg-photo img { position: absolute; max-width: none; }
+    #mhl-cg-namebar { display: none; left: 51px; top: 877px; width: 509px; height: 57px; background: #0a1a45; }
+    #mhl-cg-name.cg-has-photo { left: 61px; top: 877px; width: 489px; height: 57px; font-size: 52px; color: #fff; white-space: nowrap; }
     /* Exact copy of #rnk-sponsorbox (see that rule's own comment) —
        same position/size/asset/font, just this scene's own ids. */
     /* Community Gladiators: the highlight clip is layered in underneath from vMix — cut the background loop out of the frame window so it is fully transparent */
@@ -9276,6 +9281,8 @@
       <div class="mhl-cg" id="mhl-cg-bar"><span>MAP WINNER</span></div>
       <div class="mhl-cg" id="mhl-cg-glass"></div>
       <img class="mhl-cg" id="mhl-cg-teamlogo" alt="">
+      <div class="mhl-cg" id="mhl-cg-photo"><img alt=""></div>
+      <div class="mhl-cg" id="mhl-cg-namebar"></div>
       <div class="mhl-cg" id="mhl-cg-name"><span class="mhl-name-text"></span></div>
       <div id="mhl-winner-back">
         <div id="mhl-winner-title"><span class="mhl-fit">MAP WINNER</span></div>
@@ -19130,6 +19137,7 @@
         await wtvcCgReady;
         if (wtvcCg) {
           const ms = await tdmFetch();
+          if (ms) cgApplyModeFlags(ms); /* solo winners get a player photo, teams a logo */
           if (ms && cgModeFamily(ms) === '5v5') {
             const g = (ms.games || []).filter(x => x.winner === 'home' || x.winner === 'away').pop();
             const t = g && ms[g.winner];
@@ -19189,14 +19197,47 @@
       await cgBackLogo(img, img);
       return ok;
     }
+    /* Sizes the player as large as the window allows: the transparent margins are ignored, the whole person stays
+       visible and stands on the window's bottom edge. */
+    async function mhlFillPhoto(box, url) {
+      const im = box.querySelector('img');
+      im.src = url;
+      try { await im.decode(); } catch (e) { return; }
+      let x0 = 0, y0 = 0, x1 = 1, y1 = 1; /* the person's bounds, as fractions of the file */
+      try {
+        const n = 200, c = document.createElement('canvas'); c.width = c.height = n;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0, n, n);
+        const d = x.getImageData(0, 0, n, n).data;
+        let a = n, b = n, r = -1, t = -1;
+        for (let py = 0; py < n; py++) for (let px = 0; px < n; px++) if (d[(py * n + px) * 4 + 3] > 40) {
+          if (px < a) a = px; if (py < b) b = py; if (px > r) r = px; if (py > t) t = py;
+        }
+        if (r >= 0) { x0 = a / n; y0 = b / n; x1 = (r + 1) / n; y1 = (t + 1) / n; }
+      } catch (e) {}
+      const W = box.clientWidth, H = box.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
+      const k = Math.min(W / ((x1 - x0) * nw), (H - 8) / ((y1 - y0) * nh));
+      im.style.width = nw * k + 'px';
+      im.style.height = nh * k + 'px';
+      im.style.left = (W / 2 - (x0 + x1) / 2 * nw * k) + 'px';
+      im.style.top = (H - y1 * nh * k) + 'px';
+    }
     async function mhlRenderWinner(w) {
       if (document.body.classList.contains('proj-cg')) { /* Gladiators: name (+ logo if any), centred in the glass box */
         const cgName = document.getElementById('mhl-cg-name');
         const show = !!w;
-        ['mhl-cg-bar', 'mhl-cg-glass', 'mhl-cg-name', 'mhl-cg-teamlogo'].forEach(id => { document.getElementById(id).style.visibility = show ? '' : 'hidden'; });
+        ['mhl-cg-bar', 'mhl-cg-glass', 'mhl-cg-name', 'mhl-cg-teamlogo', 'mhl-cg-photo', 'mhl-cg-namebar'].forEach(id => { document.getElementById(id).style.visibility = show ? '' : 'hidden'; });
         if (!w) return;
         await cgApplyTeamLogo('mhl-cg-teamlogo', cgName, w.name);
+        /* Solo modes: the winner is one player, photo from photos/FRONT/SOLO when there is one. */
+        const photo = document.getElementById('mhl-cg-photo');
+        const photoUrl = '/photos/FRONT/SOLO/' + photoPart(w.name) + '.png';
+        const hasPhoto = !!window.cgNoLogos && await mhlProbe(photoUrl);
         if (activeFeature !== 'maphighlights') return;
+        photo.style.display = hasPhoto ? 'block' : 'none';
+        document.getElementById('mhl-cg-namebar').style.display = hasPhoto ? 'block' : 'none';
+        if (hasPhoto) await mhlFillPhoto(photo, photoUrl);
+        if (activeFeature !== 'maphighlights') return;
+        cgName.classList.toggle('cg-has-photo', hasPhoto);
         cgName.querySelector('.mhl-name-text').textContent = w.name;
         await mhlFitName(cgName);
         return;
