@@ -127,16 +127,16 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 2,
+  "match": 1,
   "countdownLabelAuto": true,
   "timer": {
     "running": true,
     "endAt": 1798468433389,
     "remaining": 600
   },
-  "map": "Blackout",
+  "map": "Isolated",
   "enCasters": [
     "Leo",
     "Naisou",
