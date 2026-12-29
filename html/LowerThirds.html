@@ -752,6 +752,8 @@ async function plFetch() {
 }
 /* one part of a /photos/ link: photo folders and files are stored without the characters Windows does not allow (NRX 4:13 -> NRX 413) */
 function photoPart(n) { return encodeURIComponent(String(n == null ? '' : n).replace(/[<>:"|?*]/g, '')); }
+/* BR Solo: on the sheet a player is his own squad */
+const isSoloP = p => !!p && p.team === p.name;
 function plSetImg(img, src, fallback) {
   img.style.display = '';
   img.onerror = () => { if (fallback && img.getAttribute('src') !== fallback) { img.src = fallback; return; } img.style.display = 'none'; };
@@ -761,12 +763,12 @@ function plSet(id, text) { const el = document.getElementById(id); el.querySelec
 /* Must run once #pl-tag is display:block — the fits measure real layout. */
 function plApply(data) {
   /* no maps played yet: "-" instead of 0 */
-  const st = p => p && tmCg && !p.maps ? Object.assign({}, p, { perMap: null, share: null, best: null }) : p;
+  const st = p => p && tmCg && !p.maps ? Object.assign({}, p, { perMap: null, share: null, best: null, avgPlace: null }) : p;
   const a = st(data && data.a), b = st(data && data.b);
   [['a', a], ['b', b]].forEach(([side, p]) => {
     plSetImg(document.getElementById('pl-photo-' + side), p ? '/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png' : '', '/photos/placeholder.png');
-    plSetImg(document.getElementById('pl-logo-' + side), p ? '/logos/' + photoPart(p.team) + '.png' : '');
-    const code = plSet('pl-code-' + side, p ? (tmCg ? p.team : p.country || '') : '');
+    plSetImg(document.getElementById('pl-logo-' + side), p && !(tmCg && isSoloP(p)) ? '/logos/' + photoPart(p.team) + '.png' : '');
+    const code = plSet('pl-code-' + side, p ? (tmCg ? (isSoloP(p) ? 'BR SOLO' : p.team) : p.country || '') : '');
     const name = plSet('pl-name-' + side, p ? p.name : '');
     /* the font has no reversed E: draw it as a mirrored E so it matches the other letters */
     if (tmCg && p) name.querySelector('span').innerHTML = p.name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/Ǝ/g, '<b style="display:inline-block;font-weight:inherit;transform:scaleX(-1)">E</b>');
@@ -774,7 +776,8 @@ function plApply(data) {
     lowerThirdFit(code, code.querySelector('span'), 34, 16);
     lowerThirdFit(name, name.querySelector('span'), 34, 16);
   });
-  ltFillRows('pl', PL_ROWS, a, b);
+  /* a solo player always has 100% of his own elims: compare placement instead */
+  ltFillRows('pl', tmCg && isSoloP(a) && isSoloP(b) ? PL_ROWS.map(r => r.key === 'share' ? { key: 'avgPlace', label: 'AVG PLACEMENT', fmt: v => v.toFixed(1), lowerBetter: true } : r) : PL_ROWS, a, b);
   if (tmCg) cgFitVals('pl', 42);
 }
 /* Shared by the H2H L3 tags: value text, label, and the split bar (higher side yellow, lower black;
@@ -851,13 +854,15 @@ async function tmFetch() {
   await cgReady;
   try {
     /* CG compares Total Points (placement points + elims, the sheet's own total), which only /api/tally-roster has */
-    const [r, ro] = await Promise.all([fetch('/api/team-h2h', { cache: 'no-store' }),
+    const [r, ms, ro] = await Promise.all([fetch('/api/team-h2h', { cache: 'no-store' }),
+      tmCg ? fetch('/match/state', { cache: 'no-store' }).then(x => x.json()).catch(() => null) : null,
       tmCg ? fetch('/api/tally-roster', { cache: 'no-store' }).then(x => x.json()).catch(() => null) : null]);
     const d = r.ok ? await r.json() : null;
     if (d && tmCg) [d.a, d.b].forEach(t => {
       const m = t && ((ro && ro.teams) || []).find(x => x.name === t.name);
       if (t) t.points = m ? m.totalScore : null;
     });
+    if (d) d.solo = !!ms && /^BRSOLO$/i.test(ms.mode || '');   /* players, not teams */
     return d;
   }
   catch (e) { return null; }
@@ -893,7 +898,7 @@ function cgFitVals(prefix, max) {
 function tmApply(data) {
   const a = tmNoStats(data && data.a), b = tmNoStats(data && data.b);
   [['a', a], ['b', b]].forEach(([side, t]) => {
-    plSetImg(document.getElementById('tm-logo-' + side), t ? '/logos/' + photoPart(t.name) + '.png' : '');
+    plSetImg(document.getElementById('tm-logo-' + side), t ? '/logos/' + photoPart(t.name) + '.png' : '', t && tmCg ? '/photos/FRONT/' + photoPart(t.name) + '/' + photoPart(t.name) + '.png' : '');   /* BR Solo: no logo, so the player's photo */
     /* "PH - TEAM NAME": the code stays on one line, the name may wrap to a 2nd row; shrink until it fits the bar. */
     const tag = document.getElementById('tm-tag-' + side), sp = tag.querySelector('span');
     sp.textContent = '';
@@ -903,6 +908,7 @@ function tmApply(data) {
     }
     if (tmCg) tmFitName(tag, sp, t && t.name); else lowerThirdFitMulti(tag, 34, 12);
   });
+  if (tmCg) document.querySelector('#tm-title span').textContent = (data && data.solo ? 'PLAYER' : 'TEAM') + ' HEAD TO HEAD';
   ltFillRows('tm', tmCg ? TM_ROWS_CG : TM_ROWS, a, b);
   if (tmCg) cgFitVals('tm', 44);
 }

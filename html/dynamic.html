@@ -686,11 +686,11 @@
   function h2hSections(teams, live) {
     const isGroup = n => /^Group [A-Z]$/i.test(n), out = [];
     [...new Set(teams.map(t => t.group || ''))].sort((x, y) => !x - !y || x.localeCompare(y)).forEach(g =>
-      out.push({ tab: g ? 'Group ' + g : '', label: g ? 'Group ' + g : 'Other', teams: teams.filter(t => (t.group || '') === g) }));
+      out.push({ tab: g ? 'Group ' + g : '', label: g ? 'Group ' + g : 'Other', teams: teams.filter(t => (t.group || '') === g && (g || !(t.appearances || []).some(n => !isGroup(n)))) }));   /* no group: only when no finals heading has it either */
     [...new Set(teams.flatMap(t => t.appearances || []))].filter(n => !isGroup(n)).forEach(n =>
       out.push({ tab: n, label: n.replace(/^Group /i, ''), teams: teams.filter(t => (t.appearances || []).includes(n)) }));
     out.forEach(s => { s.live = !!live && s.tab.toLowerCase() === live.toLowerCase(); if (s.live) s.label += ' (current)'; s.teams.sort((x, y) => x.name.localeCompare(y.name)); });
-    return out.sort((x, y) => y.live - x.live);
+    return out.filter(s => s.teams.length).sort((x, y) => y.live - x.live);
   }
   /* ── Auto matchups (both head to head panels) ──
      pairs come from the live ranking of the group / finals being played. Choosing one only fills the pickers (Apply or
@@ -819,7 +819,11 @@
       }).join('');
       [['a', a], ['b', b]].forEach(([s, n]) => {
         const im = document.getElementById('h2h-logo-' + s), src = '/logos/' + encodeURIComponent(n.replace(/[<>:"|?*]/g, '')) + '.png';
-        if (im.getAttribute('src') !== src) im.src = src;
+        if (im.dataset.src === src) return;
+        im.dataset.src = src;
+        /* BR Solo: a player has no logo, show his photo */
+        im.onerror = () => { im.onerror = () => { im.onerror = null; im.src = '/photos/placeholder.png'; }; const f = encodeURIComponent(n.replace(/[<>:"|?*]/g, '')); im.src = '/photos/FRONT/' + f + '/' + f + '.png'; };
+        im.src = src;
       });
       card.style.display = '';
     } catch (e) { if (req === h2hReq) card.style.display = 'none'; }
@@ -927,9 +931,9 @@
       try {
         const d = await getJ('/api/player-h2h?' + new URLSearchParams({ aTeam: a.team, a: a.name, bTeam: b.team, b: b.name }));
         if (my !== req) return;
-        const rows = [['Elims / Map', 'perMap', v => v.toFixed(1)], ['Team Kill Share', 'share', v => Math.round(v) + '%'], ['Best Map Elims', 'best', String], ['Total Elims', 'kills', String]];
-        $('table').innerHTML = rows.map(([label, k, f]) => {
-          const [x, y] = [d.a, d.b].map(p => p && p.maps ? f(p[k]) : '-'), c = x === y || x === '-' || y === '-' ? 0 : d.a[k] > d.b[k] ? 1 : 2;
+        const rows = [['Elims / Map', 'perMap', v => v.toFixed(1)], a.team === a.name && b.team === b.name ? ['Avg Placement', 'avgPlace', v => v.toFixed(1), true] : ['Team Kill Share', 'share', v => Math.round(v) + '%'], ['Best Map Elims', 'best', String], ['Total Elims', 'kills', String]];
+        $('table').innerHTML = rows.map(([label, k, f, low]) => {
+          const [x, y] = [d.a, d.b].map(p => p && p.maps ? f(p[k]) : '-'), c = x === y || x === '-' || y === '-' ? 0 : (d.a[k] > d.b[k]) === !low ? 1 : 2;
           return '<tr><td' + (c === 1 ? ' class="best"' : '') + '>' + x + '</td><td>' + label + '</td><td' + (c === 2 ? ' class="best"' : '') + '>' + y + '</td></tr>';
         }).join('');
         [['a', a], ['b', b]].forEach(([s, p]) => {

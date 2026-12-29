@@ -23,7 +23,7 @@ const matchState = require('./lib/matchState');
 const teamLineups = require('./lib/teamLineups');
 const projects   = require('./lib/projects');
 const stageSync  = require('./lib/cgStageSync');
-stageSync.stageFollowsTab(); // at startup: the chosen tally sheet decides the Stage
+stageSync.stageFollowsTab(); // at startup: the mode and the chosen tally sheet decide the Stage and Today's Maps
 
 function getMatchPassword() {
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).dashboard_password || ''; }
@@ -57,7 +57,7 @@ app.post('/match/state', function (req, res) {
   if (getMatchPassword() && token !== getMatchPassword()) return res.status(401).json({ error: 'Unauthorized' });
   delete body.token;
   const previous = stageSync.snapshot();
-  matchState.set(body);
+  matchState.set(stageSync.prepare(body));
   stageSync.afterMatchSave(previous);
   res.json({ ok: true, state: matchState.get() });
 });
@@ -123,6 +123,21 @@ app.use(['/logos', '/photos', '/hires'], function (req, res, next) {
     var decoded = decodeURIComponent(req.url.split('?')[0]);
     var safe = decoded.replace(/[<>:"|?*]/g, '');
     if (safe !== decoded) req.url = encodeURI(safe) + (req.url.indexOf('?') > -1 ? req.url.slice(req.url.indexOf('?')) : '');
+  } catch (e) {}
+  next();
+});
+
+// BR Solo: a player is his own squad on the tally sheet, so every page asks for /photos/<pose>/<IGN>/<IGN>.png. Those photos
+// live in photos/<pose>/SOLO/<IGN>.png.
+app.use('/photos', function (req, res, next) {
+  try {
+    var q = req.url.indexOf('?') > -1 ? req.url.slice(req.url.indexOf('?')) : '';
+    var part = decodeURIComponent(req.url.split('?')[0]).split('/');   // ['', pose, squad, file]
+    if (part.length === 4 && part[3] === part[2] + '.png' && part.indexOf('..') === -1 && !/\\/.test(part.join(''))
+        && !fs.existsSync(path.join(__dirname, 'photos', part[1], part[2], part[3]))
+        && fs.existsSync(path.join(__dirname, 'photos', part[1], 'SOLO', part[3]))) {
+      req.url = '/' + encodeURIComponent(part[1]) + '/SOLO/' + encodeURIComponent(part[3]) + q;
+    }
   } catch (e) {}
   next();
 });

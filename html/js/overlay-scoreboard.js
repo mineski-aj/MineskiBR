@@ -990,6 +990,8 @@ try {
     var ms = window._sbMs;
     if (!on || !ms) return;
     var br = /^(BR|BRSOLO)$/.test(String(ms.mode || '5v5').toUpperCase());
+    var colName = document.querySelector('#sb-score-header .ssh-team');   /* BR Solo ranks players */
+    if (colName) colName.textContent = String(ms.mode || '').toUpperCase() === 'BRSOLO' ? 'Player' : 'Team';
     document.body.classList.toggle('cg-br', br);
     document.body.classList.toggle('cg-mp', !br);
     if (br) {

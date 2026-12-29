@@ -3415,12 +3415,12 @@
       };
       var uniq = function (a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); };
       uniq(teams.map(function (t) { return t.group || ''; })).sort(function (x, y) { return (!x) - (!y) || x.localeCompare(y); }).forEach(function (g) {
-        add(g ? 'Group ' + g : '', g ? 'Group ' + g : 'Other', teams.filter(function (t) { return (t.group || '') === g; }));
+        add(g ? 'Group ' + g : '', g ? 'Group ' + g : 'Other', teams.filter(function (t) { return (t.group || '') === g && (g || !(t.appearances || []).some(function (n) { return !/^Group [A-Z]$/i.test(n); })); }));   /* no group: only when no finals heading has it either */
       });
       uniq([].concat.apply([], teams.map(function (t) { return t.appearances || []; }))).forEach(function (n) {
         if (!/^Group [A-Z]$/i.test(n)) add(n, n.replace(/^Group /i, ''), teams.filter(function (t) { return (t.appearances || []).indexOf(n) !== -1; }));
       });
-      return out.sort(function (x, y) { return y.live - x.live; });
+      return out.filter(function (s) { return s.teams.length; }).sort(function (x, y) { return y.live - x.live; });
     }
 
     /* Player H2H — two player pickers. Community Gladiators: every team on the
@@ -3491,6 +3491,7 @@
           [selA, selB].forEach(function (s) { if (s.selectedIndex < 0) s.value = ''; });
         };
         apply(sel);
+        wrap._rebuild = function () { if (wrap.parentNode) wrap.parentNode.replaceChild(buildH2HSelect(), wrap); };
         wrap._sync = function () { fetch('/overlay/player_h2h/selection', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(apply).catch(function () {}); };
       }).catch(function () {});
 
@@ -3565,6 +3566,7 @@
           prev = { a: selA.value, b: selB.value };
         };
         apply(sel);
+        wrap._rebuild = function () { if (wrap.parentNode) wrap.parentNode.replaceChild(buildTeamH2HSelect(), wrap); };
         wrap._sync = function () { getJson('/overlay/team_h2h/selection').then(apply).catch(function () {}); };
       }).catch(function () {});
 
@@ -4401,7 +4403,7 @@
      server's match state back from the relay so every dashboard stays in sync. */
   var modeSwitchEl = document.getElementById('mode-switch');
   var modeToastEl = document.getElementById('mode-toast');
-  var currentMode = null, modeToastTimer = null;
+  var currentMode = null, listMode = null, modeToastTimer = null;
   function showModeToast(mode) {
     var MODE_UI = { '5v5': ['5v5 Multiplayer', '#19b5a5'], 'MP1V1': ['1v1 Multiplayer', '#8f6bff'], 'BR': ['Battle Royale', '#ff5a36'], 'BRSOLO': ['Battle Royale Solo', '#e0a400'] };
     modeToastEl.textContent = 'Mode: ' + MODE_UI[mode][0];
@@ -4418,6 +4420,9 @@
     modeSwitchEl.classList.remove('busy');
     modeSwitchEl.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
     if (changed && announce !== false) showModeToast(mode);
+    /* the head to head lists belong to the mode: load them again (from the server's own event only, once it has switched) */
+    if (listMode !== null && announce !== false && listMode !== mode) document.querySelectorAll('.playerh2h-picker, .teamh2h-picker').forEach(function (w) { if (w._rebuild) w._rebuild(); });
+    if (listMode === null || announce !== false) listMode = mode;
   }
   modeSwitchEl.addEventListener('click', function (e) {
     var btn = e.target.closest('button'); if (!btn) return;

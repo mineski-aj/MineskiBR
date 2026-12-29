@@ -9973,6 +9973,7 @@
       sseSource.addEventListener('match', (e) => {
         let ms = null;
         try { ms = JSON.parse(e.data); } catch { return; }
+        cgApplyModeFlags(ms);   /* solo modes: no logos, from the moment the mode is switched */
         onMatchEvent(ms);
       });
     }
@@ -10299,6 +10300,9 @@
       const k = cgModeKey(ms);
       window.cgNoLogos = (k === 'BRSOLO' || k === 'MP1V1');
       document.body.classList.toggle('cg-nologo', window.cgNoLogos);
+      /* BR Solo ranks players, so the ranking columns say PLAYER (Map Ranking: mrkFillHeader) */
+      window.cgBrSolo = k === 'BRSOLO';
+      document.querySelectorAll('.ovr-hc-team').forEach(el => { el.textContent = window.cgBrSolo ? 'Player' : 'Team'; });
     }
     /* In a solo mode every /logos/ (and the "no logo yet" placeholder box) request is turned into an image error,
        so each scene falls back to its own logo-less layout. CSS (body.cg-nologo) hides any that slip through. */
@@ -10566,7 +10570,7 @@
     function wtvcUpdateDots() {
       /* called on every page change, so the header's group name follows the page */
       const slide = wtvcSlides[wtvcCurrentPage], group = slide && slide.dataset.group;
-      document.getElementById('wtvc-label-team').textContent = group ? 'GROUP ' + group : 'TEAM';
+      document.getElementById('wtvc-label-team').textContent = group ? 'GROUP ' + group : wtvcCg && window.cgBrSolo ? 'PLAYER' : 'TEAM';
       [...document.getElementById('wtvc-dots').children].forEach((dot, i) => {
         if (wtvcCg) { dot.classList.toggle('on', i === wtvcCurrentPage); dot.style.background = ''; return; }
         dot.style.background = i === wtvcCurrentPage ? '#000' : '#bdbdbd';
@@ -11700,6 +11704,7 @@
       if (/grand\s*finals/i.test((ms && ms.stage) || '')) {
         /* stamp the real map number so Day 2's cards read MAP 7-12, not 1-6 */
         const numbered = maps.map((m, i) => Object.assign({}, m, { label: String(i + 1) }));
+        if (CG_ON() && numbered.length <= 6) return numbered;   /* Gladiators: a final is one day of 6 maps, whatever the Day says */
         if (day === 1) return numbered.slice(0, 6);
         if (day === 2) return numbered.slice(6, 12);
         return numbered;
@@ -12287,7 +12292,7 @@
         cell.className = 'mrk-col-header-cell' + (c.black ? ' mrk-hc-black' : '');
         cell.style.left = c.left + 'px';
         cell.style.width = c.width + 'px';
-        cell.textContent = CG_ON() ? ({ EP: 'KP', PP: 'PS' }[c.label] || c.label) : c.label;
+        cell.textContent = CG_ON() ? ({ EP: 'KP', PP: 'PS', Team: window.cgBrSolo ? 'Player' : 'Team' }[c.label] || c.label) : c.label;
         headerEl.appendChild(cell);
       });
     }
@@ -13022,7 +13027,7 @@
     const mrrPage = document.getElementById('map-rotation-page');
     const MRR_MAP_ASSET = {
       'Isolated': 'isolated', 'Blackout': 'blackout', 'Alcatraz': 'alcatraz',
-      'Krai': 'krai', 'Rebirth Island': 'rebirth',
+      'Krai': 'krai', 'Rebirth Island': 'rebirth', 'Verdansk': 'verdansk',
     };
     // Pitch (left-edge to left-edge) and reference count from the design
     // spec's own two anchor cards (left card at 202px, the 5th/last at
@@ -14125,7 +14130,9 @@
         nameEl.querySelector('span').textContent = p ? p.name : '';
         ovrFitText(nameEl, 52, 22);
       });
-      HH_ROWS.forEach((r, i) => {
+      /* BR Solo: a player is his own squad, so no team share and no "TEAM" in the labels */
+      const solo = CG_ON() && !!a && !!b && a.team === a.name && b.team === b.name;
+      HH_ROWS.map(r => !solo ? r : r.key === 'share' ? { key: 'top3', label: 'TOP 3 FINISHES', fmt: v => String(Math.round(v)) } : Object.assign({}, r, { label: r.label.replace(/^TEAM /, '') })).forEach((r, i) => {
         const row = document.getElementById('hh-row-' + (i + 1));
         const l = row.querySelector('.hh-lval'), c = row.querySelector('.hh-label'), rt = row.querySelector('.hh-rval');
         const av = a ? a[r.key] : null, bv = b ? b[r.key] : null;
@@ -14236,7 +14243,7 @@
     function tmhApply(data) {
       const a = data && data.a, b = data && data.b;
       [['a', a], ['b', b]].forEach(([side, t]) => {
-        tmhSetImg(document.getElementById('tmh-logo-' + side), t ? '/logos/' + encodeURIComponent(t.name) + '.png' : '');
+        tmhSetImg(document.getElementById('tmh-logo-' + side), !t ? '' : CG_ON() && window.cgBrSolo ? '/photos/FRONT/' + photoPart(t.name) + '/' + photoPart(t.name) + '.png' : '/logos/' + encodeURIComponent(t.name) + '.png');
         setFlagCode(document.getElementById('tmh-flag-' + side), t ? t.country : '', 80);
         const nameEl = document.getElementById('tmh-name-' + side);
         nameEl.querySelector('span').textContent = t ? t.name : '';
@@ -14286,7 +14293,7 @@
       const dataPromise = tmhFetchData();
       await transitionTo('teamh2h');
       if (activeFeature !== 'teamh2h') return; /* superseded mid-await */
-      rnkShowHeader('Team H2H');
+      rnkShowHeader(CG_ON() && window.cgBrSolo ? 'Player H2H' : 'Team H2H');
       rnkShowBgVideo();
       tmhPage.classList.add('tmh-on');
       void tmhPage.offsetWidth; /* force reflow so the opacity transition runs */
