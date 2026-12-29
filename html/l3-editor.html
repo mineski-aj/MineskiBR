@@ -33,6 +33,12 @@
   input[type=text], input[type=number], select { width: 100%; height: 38px; padding: 0 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
   .note { font-size: 13px; color: var(--dim); margin: 0; } .note.warn { color: var(--warn); }
   .votes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+  #v-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; max-height: 400px; overflow-y: auto; padding-right: 6px; }
+  #v-names > div { display: flex; align-items: center; gap: 8px; height: 34px; min-width: 0; } #v-names label { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; } #v-names label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #v-names input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: var(--accent); } #v-names input[type=number] { width: 74px; height: 30px; flex: none; } #v-names .off { color: var(--dim); } #v-names label { cursor: pointer; } #v-names label i, #v-names label em { font-style: normal; color: var(--dim); flex: none; } #v-names label i { width: 30px; text-align: right; font-size: 13px; } #v-names label b { margin-left: auto; flex: none; font-weight: 600; font-variant-numeric: tabular-nums; } #v-names label em { width: 74px; font-size: 12px; } #v-names .in span { font-weight: 600; } #v-names > div:not(.in) label { margin-right: 82px; }
+  .ask { display: grid; grid-template-columns: 190px 200px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 0; } .ask label { display: flex; align-items: center; gap: 8px; min-width: 0; } .ask label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ask input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: var(--accent); } .ask input[type=text] { height: 32px; } .ask input.cut { border-color: var(--warn); } .ask .btn { padding: 5px 10px; font-size: 13px; } .ask.skip label { color: var(--dim); } .ask.now label span { color: var(--win); font-weight: 600; }
+  #k-list { max-height: 420px; overflow-y: auto; padding-right: 6px; } #k-paste { width: 100%; height: 74px; padding: 8px 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
   .pl { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .pl img { width: 58px; height: 58px; object-fit: cover; object-position: top; background: var(--panel2); border-radius: 6px; border-bottom: 4px solid var(--l); flex: none; }
   .pl.r img { border-bottom-color: var(--r); }
@@ -46,6 +52,7 @@
   #s-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
   #s-list label { display: block; text-align: center; font-weight: 700; font-size: 16px; } #s-list label b { display: block; padding: 4px 0; border-radius: 6px 6px 0 0; background: var(--l); color: #fff; } #s-list label.r b { background: var(--r); color: #071838; }
   #s-list input { border-radius: 0 0 6px 6px; text-align: center; padding: 0 4px; }
+  #s-list label.nm b { font-size: 12px; height: 38px; padding: 0 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
   .fact { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); } .fact label { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; } .fact input { width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
   .fact.now span { color: var(--win); font-weight: 600; } .fact .btn { padding: 4px 10px; font-size: 13px; } .fact.skip label { color: var(--dim); }
   #f-list { max-height: 330px; overflow-y: auto; padding-right: 6px; }
@@ -55,6 +62,8 @@
   #frame { position: relative; overflow: hidden; border-radius: 6px; background: #31404f; flex: 0 1 560px; width: 560px; min-width: 0; }
   #frame iframe { position: absolute; border: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
   #cmt-now { background: var(--panel2); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; } .two b { color: var(--dim); }
+  .link[hidden] { display: none; }
   .link { display: flex; align-items: center; gap: 10px; margin-top: 8px; } .link span { width: 130px; flex: none; } .link code { flex: 1; overflow-wrap: anywhere; color: #b9c8ff; }
 </style>
 </head>
@@ -76,7 +85,13 @@
       <div class="pl"><img id="v-ia" alt=""><div><b id="v-na"></b><div class="pct"><input type="number" id="v-pa" min="0" max="100" aria-label="Left player percent"> %</div></div></div>
       <div class="pl r"><img id="v-ib" alt=""><div><b id="v-nb"></b><div class="pct"><input type="number" id="v-pb" min="0" max="100" aria-label="Right player percent"> %</div></div></div>
     </div>
-    <p class="note">Type one side and the other fills in. Leave both empty to show VOTE NOW.</p>
+    <p class="note" id="v-two">Type one side and the other fills in. Leave both empty to show VOTE NOW.</p>
+    <div id="v-poll" hidden>
+      <div class="f"><span id="v-count"></span><div id="v-names"></div></div>
+      <div class="row" style="margin-bottom:12px"><button class="btn" id="v-auto">Use the top 10</button><button class="btn" id="v-none">Untick all</button><button class="btn" id="v-clear">Clear votes</button></div>
+      <label class="f"><span>Seconds for each two players</span><input type="number" id="v-s" min="3" max="20" style="width:110px"></label>
+      <p class="note">Sorted by total points, from the score sheet. Two players show at a time, in the order you tick them (In poll: 1, 2, 3...). Type votes or percentages beside the names, the total becomes 100%. Leave them empty to show VOTE NOW.</p>
+    </div>
   </div>
 
   <div class="card solo" data-kind="score" hidden>
@@ -86,6 +101,16 @@
     <label class="f"><span>Match</span><select id="s-m"></select></label>
     <div class="f"><span>Votes for each score</span><div id="s-list"></div></div>
     <p class="note" id="s-note"></p>
+  </div>
+
+  <div class="card wide solo" data-kind="ask" hidden>
+    <div class="head"><h2>Player answers</h2><span class="dirty" hidden>Not saved</span>
+      <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
+    <div style="display:grid;grid-template-columns:1fr 160px;gap:14px"><label class="f"><span>Title, before the IGN</span><input type="text" id="k-t" maxlength="40"></label><label class="f"><span>Seconds per player</span><input type="number" id="k-s" min="4" max="30"></label></div>
+    <div class="f"><span>Favorite gun, and what they would do with the prize money</span><div id="k-list"></div></div>
+    <p class="note" id="k-note" style="margin-bottom:12px"></p>
+    <label class="f"><span>Paste from the sheet: copy the three columns (IGN, gun, prize money) and paste here</span><textarea id="k-paste"></textarea></label>
+    <p class="note" id="k-res" role="status"></p>
   </div>
 
   <div class="card solo" data-kind="cheer" hidden>
@@ -113,6 +138,7 @@
       <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
     <label class="f"><span>Title</span><input type="text" id="c-t" maxlength="50"></label>
     <label class="f"><span>Match</span><select id="c-m"></select></label>
+    <div class="f" id="c-two" hidden><span>Or choose any two</span><div class="two"><select id="c-pa" aria-label="Left side"></select><b>vs</b><select id="c-pb" aria-label="Right side"></select></div></div>
     <div class="f"><span>Who does each caster pick?</span><div id="c-list"></div></div>
     <label class="chk"><input type="checkbox" id="c-r"> Show correct picks beside each name, like 2/3</label>
     <p class="note" id="c-note"></p>
@@ -186,26 +212,43 @@
   </div>
 </div>
 <script src="js/bracket-1v1.js"></script>
-<script src="js/l3-1v1.js"></script>
+<script src="js/l3-1v1.js?v=3"></script>
+<script src="js/l3-br.js?v=3"></script>
 <script>
-  const $ = id => document.getElementById(id), PH = '/photos/placeholder.png', KINDS = { vote: 'Fan vote', score: 'Guess the score', cheer: 'Cheer battle', next: 'Up next', cast: 'Caster prediction', fact: 'Did you know?', point: 'Match point', series: 'Series tracker', face: 'Finalist face-off', road: 'Road to the Finals', mode: 'Maps won by mode' };
+  const $ = id => document.getElementById(id), PH = '/photos/placeholder.png', KINDS = { vote: 'Fan vote', score: 'Guess the score', cheer: 'Cheer battle', next: 'Up next', cast: 'Caster prediction', fact: 'Did you know?', point: 'Match point', series: 'Series tracker', face: 'Finalist face-off', road: 'Road to the Finals', mode: 'Maps won by mode', ask: 'Player answers' };
   const get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-  const patch = (selector, props) => post('/api/overlay-nudge', { file: L31_FILE, selector, props });
+  const patch = (selector, props) => post('/api/overlay-nudge', { file: L31_FILE, selector: l31Sel(selector, l31GameMode(ms)), props });
+  /* names of the L3s that are something else in BR */
+  const BR_KINDS = { score: 'Guess the champion', next: 'Up next (map)', point: 'Final map alert', series: 'Map winners', face: 'Face-off', road: 'Last 2 maps', mode: 'Points breakdown' };
+  const isBr = () => !!L31_BR[l31GameMode(ms)], kindName = k => (isBr() && BR_KINDS[k]) || KINDS[k];
   const card = k => document.querySelector('.card[data-kind="' + k + '"]');
   let conf = {}, ms = {}, saved = null, comments = [], picked = {}, commentOn = false, photos = {}, photosAsked = 0, pvKind = 'vote', pvComment = '', busy = 0;
   const dirty = {}; Object.keys(KINDS).forEach(k => { dirty[k] = false; });
   let vote = { a: '', b: '' }, score = { a: '', b: '', scores: [], list: [] }, cheer = { a: '', b: '' }, facts = { skip: [], pin: '' }, casts = { a: '', b: '', rows: [] };   /* the pair on each card; a card with unsaved typing keeps its pair */
+  let poll = { auto: true, names: [], votes: {} };   /* fan vote in BR Solo: who is in the poll, votes by name */
+  const isPoll = () => l31GameMode(ms) === 'BRSOLO';
+  let ask = { rows: [], pin: '' };   /* player answers, BR Solo */
   let cmtTouched = false, stTimer;
   function status(t, cls, ms2) { clearTimeout(stTimer); $('status').textContent = t; $('status').className = cls || ''; if (ms2) stTimer = setTimeout(() => status(''), ms2); }
-  const solo = () => /^MP1V1$/i.test(ms.mode || '');
+  const solo = () => !!l31GameMode(ms);   /* the modes with these L3s: MP 1v1, BR Solo, BR Squad */
   const setVal = (el, v) => { if (el.value !== String(v)) el.value = v; };
   function setPhoto(im, name) { const src = photos[l31Same(name)] || PH; if (im.getAttribute('src') !== src) { im.onerror = () => { im.onerror = null; im.src = PH; }; im.src = src; } }
 
   function options(sel, kind, mm) {
+    if (mm.br && kind === 'next') return mapOptions(sel, mm);
     const auto = l31Pick(kind, { [kind + 'Match']: 'auto' }, mm), name = m => m.showA + ' vs ' + m.showB;
     const list = [['auto', 'Auto: ' + (auto ? name(auto) : 'none')]].concat(mm.list.map(m => [m.id, m.name + ': ' + name(m) + (m.win ? ' (done)' : '')]));
+    /* BR: a fixed pair stays in the list also when the ranking has moved */
+    if (mm.br) [sel.value, l31Settings(conf)[kind + 'Match']].forEach(v => { if (v && !list.some(l => l[0] === v)) { const m = mm.find(v); if (m) list.push([v, 'Picked: ' + name(m)]); } });
     const sig = JSON.stringify(list);
+    if (sel.dataset.sig === sig) return;
+    const keep = sel.value; sel.dataset.sig = sig; sel.textContent = '';
+    list.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); });
+    if (list.some(l => l[0] === keep)) sel.value = keep;
+  }
+  function mapOptions(sel, mm) {
+    const a = l31BrNextMap(mm.br, 'auto'), name = m => 'Map ' + m.n + ': ' + m.name, list = [['auto', 'Auto: ' + (a ? name(a) : 'none')]].concat(mm.br.maps.map(m => ['map:' + m.n, name(m) + (m.win ? ' (done)' : '')])), sig = JSON.stringify(list);
     if (sel.dataset.sig === sig) return;
     const keep = sel.value; sel.dataset.sig = sig; sel.textContent = '';
     list.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); });
@@ -220,20 +263,74 @@
                    factTitle: $('f-t').value.trim(), factSecs: Math.min(120, Math.max(6, Math.round(Number($('f-s').value) || 12))), pointTitle: $('p-t').value.trim(), pointAuto: $('p-a').checked,
                    seriesTitle: $('t-t').value.trim(), faceTitle: $('o-t').value.trim(), faceMatch: $('o-m').value || 'auto', roadTitle: $('r-t').value.trim(), roadMatch: $('r-m').value || 'auto', modeTitle: $('d-t').value.trim() };
     const num = v => v === '' ? '' : Math.max(0, Math.round(Number(v) || 0));
-    if (score.a && score.b) c['score:' + l31Key(score.a, score.b)] = { name: score.a, list: score.list.map(num) };
+    if (score.key) c[score.key] = { names: score.names, list: score.list.map(num) };
+    else if (score.a && score.b) c['score:' + l31Key(score.a, score.b)] = { name: score.a, list: score.list.map(num) };
     if (cheer.a && cheer.b) c['cheer:' + l31Key(cheer.a, cheer.b)] = { name: cheer.a, l: num($('h-pa').value), r: num($('h-pb').value) };
+    if (isPoll()) { c.settings.voteList = poll.auto ? 'auto' : poll.names.slice(); c.settings.voteSecs = Math.min(20, Math.max(3, Math.round(Number($('v-s').value) || 4))); c[l31BrPollKey(saved)] = { names: poll.names.slice(), list: poll.names.map(n => num(poll.votes[n] == null ? '' : poll.votes[n])) }; }
+    if (isPoll()) { c.settings.askTitle = $('k-t').value.trim(); c.settings.askSecs = Math.min(30, Math.max(4, Math.round(Number($('k-s').value) || 7))); c.settings.askPin = ask.pin; c.answers = { list: ask.rows.map(r => ({ name: r.name, gun: r.gun.trim(), prize: r.prize.trim(), off: r.off, cut: r.cut })) }; }
     c.fact = { skip: facts.skip.slice(), pin: facts.pin };
-    if (vote.a && vote.b) c['vote:' + l31Key(vote.a, vote.b)] = { name: vote.a, pct: $('v-pa').value === '' ? '' : Number($('v-pa').value) };
+    if (!isPoll() && vote.a && vote.b) c['vote:' + l31Key(vote.a, vote.b)] = { name: vote.a, pct: $('v-pa').value === '' ? '' : Number($('v-pa').value) };
     if (casts.a && casts.b) c['picks:' + l31Key(casts.a, casts.b)] = { list: casts.rows.filter(r => r.caster.trim()).map(r => ({ caster: r.caster.trim(), pick: r.pick })) };
     return c;
   }
+  function fillAsk() { const set = l31Settings(conf); setVal($('k-t'), set.askTitle); setVal($('k-s'), l31BrAskSecs(conf)); ask = { rows: l31BrAskRows(conf, saved), pin: set.askPin || '' }; }
+  function paintAsk(d) {
+    const box = $('k-list'), sig = JSON.stringify(ask.rows.map(r => r.name)), row = n => ask.rows.find(r => r.name === n), now = l31Build('ask', d, saved, ms);
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.textContent = '';
+      ask.rows.forEach(({ name: n }) => {
+        const r = document.createElement('div'), l = document.createElement('label'), c = document.createElement('input'), t = document.createElement('span'), g = document.createElement('input'), p = document.createElement('input'), b = document.createElement('button');
+        r.dataset.n = n; c.type = 'checkbox'; t.textContent = t.title = n; g.type = p.type = 'text'; g.maxLength = 40; p.maxLength = 160; g.placeholder = 'gun'; p.placeholder = 'prize money'; g.setAttribute('aria-label', 'Favorite gun of ' + n); p.setAttribute('aria-label', 'Prize money answer of ' + n); b.className = 'btn'; b.textContent = 'Only this';
+        c.addEventListener('change', () => { row(n).off = !c.checked; if (!c.checked && ask.pin === n) ask.pin = ''; touch('ask'); });
+        g.addEventListener('input', () => { row(n).gun = g.value; touch('ask'); }); p.addEventListener('input', () => { row(n).prize = p.value; row(n).cut = false; touch('ask'); });
+        b.addEventListener('click', () => { ask.pin = ask.pin === n ? '' : n; row(n).off = false; touch('ask'); });
+        l.append(c, t); r.append(l, g, p, b); box.append(r);
+      });
+    }
+    Array.from(box.children).forEach(e => {
+      const r = row(e.dataset.n), [c, g, p] = e.querySelectorAll('input'), b = e.querySelector('button'), has = !!(r.gun.trim() || r.prize.trim());
+      c.checked = has && !r.off; c.disabled = !has; setVal(g, r.gun); setVal(p, r.prize); p.classList.toggle('cut', r.cut); b.disabled = !has;
+      e.className = 'ask' + (has && !r.off ? '' : ' skip') + (now && now.a === r.name ? ' now' : ''); b.classList.toggle('sel', ask.pin === r.name); b.setAttribute('aria-pressed', ask.pin === r.name);
+    });
+    const none = ask.rows.filter(r => !r.gun.trim() && !r.prize.trim()).map(r => r.name), cut = ask.rows.some(r => r.cut);
+    $('k-note').textContent = (none.length ? 'No answers yet, so not shown: ' + none.join(', ') + '. ' : '') + (cut ? 'Yellow boxes: the answer was cut off in the screenshot, please check them.' : '');
+  }
+  function fillPoll() {
+    const p = l31BrPoll(conf, saved); poll = { auto: !Array.isArray(l31Settings(conf).voteList), names: p.names, votes: {} };
+    p.names.forEach((n, i) => { poll.votes[n] = p.list[i]; }); setVal($('v-s'), l31BrPollSecs(conf));
+  }
+  function paintPoll() {
+    const box = $('v-names'), all = saved.teams.map(t => t.name), sig = JSON.stringify(all);   /* same order as the Overall Ranking */
+    const typing = box.contains(document.activeElement) && document.activeElement.type === 'number' && box.children.length === all.length;   /* no reorder under the fingers */
+    if (box.dataset.sig !== sig && !typing) {
+      box.dataset.sig = sig; box.textContent = '';
+      all.forEach(n => {
+        const r = document.createElement('div'), l = document.createElement('label'), c = document.createElement('input'), t = document.createElement('span'), v = document.createElement('input'), k = document.createElement('i'), p = document.createElement('b'), o = document.createElement('em');
+        r.dataset.n = n; c.type = 'checkbox'; t.textContent = n; v.type = 'number'; v.min = 0; v.placeholder = 'votes'; v.setAttribute('aria-label', 'Votes for ' + n); t.title = n;
+        c.addEventListener('change', () => { poll.auto = false; poll.names = poll.names.filter(x => x !== n); if (c.checked && poll.names.length < L31_POLL) poll.names.push(n); touch('vote'); });
+        v.addEventListener('input', () => { poll.votes[n] = v.value; touch('vote'); });
+        l.append(c, k, t, p, o); r.append(l, v); box.append(r);
+      });
+    }
+    const full = poll.names.length >= L31_POLL;
+    Array.from(box.children).forEach(r => {
+      const n = r.dataset.n, i = poll.names.indexOf(n), at = saved.teams.findIndex(t => t.name === n), [c, v] = r.querySelectorAll('input');
+      c.checked = i >= 0; c.disabled = i < 0 && full; r.classList.toggle('off', c.disabled); r.classList.toggle('in', i >= 0);
+      r.querySelector('i').textContent = at < 0 ? '' : '#' + (at + 1); r.querySelector('b').textContent = at < 0 ? '' : saved.teams[at].total + (saved.teams[at].total === 1 ? ' pt' : ' pts'); r.querySelector('em').textContent = i < 0 ? '' : 'In poll: ' + (i + 1);
+      v.hidden = i < 0; setVal(v, i < 0 || poll.votes[n] == null ? '' : poll.votes[n]);
+    });
+    $('v-count').textContent = 'Players in the poll: ' + poll.names.length + ' of ' + L31_POLL + (poll.auto ? ' (auto: top of the ranking)' : poll.names.length < 2 ? '. Tick at least 2.' : '');
+    $('v-auto').classList.toggle('sel', poll.auto); $('v-auto').setAttribute('aria-pressed', poll.auto);
+  }
   function fillVote(mm) {
+    if (isPoll()) return fillPoll();
     const m = l31Pick('vote', { voteMatch: $('v-m').value }, mm) || {}, a = m.a || '', b = m.b || '';
     vote = { a, b };
     const p = a && b ? l31Pct(conf['vote:' + l31Key(a, b)], a) : null;
     setVal($('v-pa'), p == null ? '' : p); setVal($('v-pb'), p == null ? '' : 100 - p);
   }
   function fillScore(mm) {
+    if (mm.br) { const c = l31BrChamp(conf, mm.br); score = { key: l31BrChampKey(mm.br), names: c.names, a: '', b: '', scores: c.names, list: c.list }; return; }
     const m = l31Pick('score', { scoreMatch: $('s-m').value }, mm) || {}, a = m.a || '', b = m.b || '', scores = a && b ? l31Scores(l31BestOf(m, ms)) : [];
     const old = a && b ? conf['score:' + l31Key(a, b)] : null;
     let list = old && Array.isArray(old.list) && old.list.length === scores.length ? old.list.slice() : scores.map(() => '');
@@ -246,12 +343,13 @@
       box.dataset.sig = sig; box.textContent = '';
       score.scores.forEach((s, i) => {
         const l = document.createElement('label'), b = document.createElement('b'), n = document.createElement('input');
-        if (s[1] > s[0]) l.className = 'r';
-        b.textContent = s[0] + '-' + s[1]; n.type = 'number'; n.min = 0; n.addEventListener('input', () => { score.list[i] = n.value; touch('score'); });
+        if (!score.key && s[1] > s[0]) l.className = 'r'; if (score.key) l.className = 'nm';
+        b.textContent = b.title = score.key ? s : s[0] + '-' + s[1]; n.type = 'number'; n.min = 0; n.addEventListener('input', () => { score.list[i] = n.value; touch('score'); });
         l.append(b, n); box.append(l);
       });
     }
     Array.from(box.querySelectorAll('input')).forEach((n, i) => setVal(n, score.list[i]));
+    if (score.key) { $('s-note').textContent = score.names.length ? 'The top 5 of the ranking. Type votes or percentages, the total becomes 100%. While votes are typed the names stay the same; empty them to use the new top 5.' : 'No scores in the tally sheet yet.'; return; }
     $('s-note').textContent = score.a ? 'Blue is ' + score.a + ' winning, yellow is ' + score.b + ' winning. Type votes or percentages, the total becomes 100%. Leave them empty to show only the scores.' : 'No match on the Match Board.';
   }
   function fillCheer(mm) {
@@ -276,7 +374,7 @@
       const b = r.querySelector('button'); b.classList.toggle('sel', pin); b.setAttribute('aria-pressed', pin);
     });
     const pinned = all.some(f => f.id === facts.pin);
-    $('f-note').textContent = !now ? 'Tick at least one fact.' : pinned ? 'Only one fact is used. Press Only this again to go back to all.' : 'They change by themselves and follow the Match Board and the bracket. Untick the ones you do not want.';
+    $('f-note').textContent = !now ? 'Tick at least one fact.' : pinned ? 'Only one fact is used. Press Only this again to go back to all.' : 'They change by themselves and follow ' + (isBr() ? 'the score sheet' : 'the Match Board and the bracket') + '. Untick the ones you do not want.';
   }
   function fillCast(mm) {
     const m = l31Pick('cast', { castMatch: $('c-m').value }, mm) || {}, a = m.a || '', b = m.b || '';
@@ -285,6 +383,28 @@
     const rows = old && old.length ? old.map(r => ({ caster: r.caster, pick: r.pick })) : names.map(n => ({ caster: n, pick: '' }));
     while (rows.length < 4) rows.push({ caster: '', pick: '' });
     casts = { a, b, rows };
+  }
+  /* BR: any player / squad against any other, in ranking order */
+  function paintTwo(mm) {
+    $('c-two').hidden = !mm.br; if (!mm.br) return;
+    [['c-pa', casts.a], ['c-pb', casts.b]].forEach(([id, n]) => {
+      const sel = $(id), sig = JSON.stringify(mm.br.teams.map(t => [t.name, t.total]));
+      if (sel.dataset.sig !== sig && document.activeElement !== sel) {
+        sel.dataset.sig = sig; sel.textContent = '';
+        mm.br.teams.forEach((t, i) => { const o = document.createElement('option'); o.value = t.name; o.textContent = '#' + (i + 1) + ' ' + t.name + ' (' + t.total + (t.total === 1 ? ' pt)' : ' pts)'); sel.append(o); });
+      }
+      if (sel.value !== n) sel.value = n;
+    });
+  }
+  function pickTwo(side) {
+    let a = $('c-pa').value, b = $('c-pb').value; if (a === b) { if (side === 'a') b = casts.a; else a = casts.b; }   /* the same one on both sides: they trade places */
+    const mm = l31Matches(saved, ms), id = 'pair:' + a + '|' + b, sel = $('c-m'), was = casts.rows;
+    if (!a || !b || !mm.find(id)) return;
+    if (!Array.from(sel.options).some(o => o.value === id)) { const o = document.createElement('option'); o.value = id; sel.append(o); }
+    sel.value = id; fillCast(mm);
+    /* a new pair keeps the caster names, without their picks */
+    if (!((conf['picks:' + l31Key(a, b)] || {}).list || []).length && was.some(r => r.caster.trim())) casts.rows = was.map(r => ({ caster: r.caster, pick: '' }));
+    touch('cast');
   }
   function paintCast() {
     const box = $('c-list');
@@ -311,11 +431,28 @@
     });
     while (box.children.length > casts.rows.length) box.lastChild.remove();
   }
+  /* titles and words that differ per mode */
+  let wordsFor = '';
+  function words() {
+    const br = isBr(), mode = l31GameMode(ms); if (wordsFor === mode) return; wordsFor = mode;
+    Object.keys(KINDS).forEach(k => { card(k).querySelector('h2').textContent = kindName(k); });
+    ['v-m', 'h-m', 'c-m', 'o-m', 'r-m'].forEach(id => { $(id).closest('.f').querySelector('span').textContent = !br ? 'Match' : mode === 'BRSOLO' ? 'Players' : 'Squads'; });
+    const pl = mode === 'BRSOLO'; $('v-poll').hidden = !pl; $('v-two').hidden = pl; $('v-m').closest('.f').hidden = pl; $('v-pa').closest('.votes').style.display = pl ? 'none' : '';
+    $('n-m').closest('.f').querySelector('span').textContent = br ? 'Map' : 'Match';
+    $('s-m').closest('.f').hidden = br; $('s-list').closest('.f').querySelector('span').textContent = !br ? 'Votes for each score' : mode === 'BRSOLO' ? 'Votes for each player' : 'Votes for each squad'; $('c-r').closest('.chk').hidden = br; $('c-note').hidden = br;
+    $('p-a').parentNode.lastChild.textContent = br ? ' Show it by itself when the last map starts' : ' Show it by itself when a player reaches match point';
+    $('f-list').closest('.f').querySelector('span').textContent = br ? 'Facts from the scores, made automatically' : 'Facts for this match, made automatically';
+    document.querySelectorAll('#links .link').forEach(r => { const k = r.dataset.kind; if (k) r.firstChild.textContent = kindName(k); });
+    /* another mode: nothing typed for the old one may be saved into this one */
+    Object.keys(dirty).forEach(k => { dirty[k] = false; }); size();
+  }
   function render() {
+    if (l31GameMode(ms)) words();
     const on = solo() && !!saved;
     document.querySelectorAll('.solo').forEach(e => { e.hidden = !on; });
+    card('ask').hidden = !(on && isPoll()); document.querySelector('#links .link[data-kind=ask]').hidden = !isPoll();
     const air = commentOn ? 'comment' : on ? l31Live(conf, saved, ms) : '';
-    $('air').textContent = air ? '● On air: ' + (KINDS[air] || 'Dynamic comment') : '○ Nothing on air'; $('air').classList.toggle('on', !!air);
+    $('air').textContent = air ? '● On air: ' + (kindName(air) || 'Dynamic comment') : '○ Nothing on air'; $('air').classList.toggle('on', !!air);
     $('hideall').disabled = !air; $('hideall').dataset.air = air;
     $('cmt').classList.toggle('on', air === 'comment');
     $('dir-label').textContent = on ? 'Comes in from (all the L3s here)' : 'Comes in from';
@@ -332,14 +469,17 @@
     if (!dirty.mode) setVal($('d-t'), set.modeTitle);
     if (!dirty.point) { setVal($('p-t'), set.pointTitle); $('p-a').checked = !!set.pointAuto; }
     if (!dirty.vote) { setVal($('v-q'), set.question); $('v-m').value = set.voteMatch; if (!$('v-m').value) $('v-m').value = 'auto'; fillVote(mm); }
+    if (isPoll() && !dirty.ask) fillAsk();
     if (!dirty.next) { setVal($('n-t'), set.nextTitle); $('n-m').value = set.nextMatch; if (!$('n-m').value) $('n-m').value = 'auto'; }
     if (!dirty.cast) { setVal($('c-t'), set.castTitle); $('c-m').value = set.castMatch; if (!$('c-m').value) $('c-m').value = 'auto'; $('c-r').checked = !!set.record; fillCast(mm); }
+    if (mm.br) mm.br.teams.forEach(t => { const f = encodeURIComponent(t.name.replace(/[<>:"|?*]/g, '')); photos[l31Same(t.name)] = mm.br.solo ? '/photos/FRONT/' + f + '/' + f + '.png' : '/logos/' + f + '.png'; });
     $('v-na').textContent = vote.a || 'No player'; $('v-nb').textContent = vote.b || 'No player'; setPhoto($('v-ia'), vote.a); setPhoto($('v-ib'), vote.b);
     $('v-pa').disabled = $('v-pb').disabled = !(vote.a && vote.b);
-    paintCast(); paintScore();
+    paintTwo(mm); paintCast(); paintScore(); if (isPoll()) paintPoll();
     $('h-na').textContent = cheer.a || 'No player'; $('h-nb').textContent = cheer.b || 'No player'; setPhoto($('h-ia'), cheer.a); setPhoto($('h-ib'), cheer.b);
     $('h-pa').disabled = $('h-pb').disabled = !(cheer.a && cheer.b);
-    const d = draft(); paintFacts(d);
+    const d = draft(); paintFacts(d); if (isPoll()) paintAsk(d);
+    if (mm.br) brNotes(d, mm); else {
     const pt = l31Point(d, mm, ms);
     $('p-note').textContent = (pt ? 'Now: ' + pt.big + '. ' + pt.text + '.' : 'Nobody is at match point right now, so Show is off.') + ' It comes from the Match Board score and hides when the match ends. By itself it stays 12 seconds, and it waits if another L3 is on air.';
     const sr = l31Series(d, mm, ms);
@@ -354,6 +494,7 @@
     $('n-note').textContent = nx ? nx.showA + ' vs ' + nx.showB + (nx.label ? ', ' + nx.label : '') + '. Auto follows the bracket and skips offstream matches.' : 'No match left in the bracket.';
     const rec = Object.values(l31Records(d, mm));
     $('c-note').textContent = rec.length ? 'Correct so far: ' + rec.map(r => r.caster + ' ' + r.right + '/' + r.total).join(', ') + '.' : 'The count starts when a match you predicted is finished.';
+    }
     Object.keys(KINDS).forEach(k => {
       const can = !!l31Build(k, d, saved, ms), c = card(k);
       c.classList.toggle('on', air === k); c.querySelector('.dirty').hidden = !dirty[k];
@@ -361,11 +502,19 @@
     });
     preview(d);
   }
+  function brNotes(d, mm) {
+    const s = mm.br, by = ' It follows the score sheet by itself.', none = 'No scores in the tally sheet yet.', two = v => v.a + ' and ' + v.b + '.' + by;
+    const pt = l31BrPoint(d, mm), nx = l31BrNextMap(s, d.settings.nextMatch), f = l31BrFace(d, mm), r = l31BrRoad(d, mm), won = s.maps.filter(m => m.win);
+    $('p-note').textContent = (pt ? 'Now: ' + pt.big + '. ' + pt.text + '.' : 'Works on the last map only, so Show is off.') + ' It hides when the winner of that map is typed. By itself it stays 12 seconds, and it waits if another L3 is on air.';
+    $('t-note').textContent = s.maps.length ? (won.length ? won.map(m => 'Map ' + m.n + ': ' + m.win).join(', ') + '.' : 'No map winner yet.') + ' The winner is the one with 1 in the P column.' : none;
+    $('o-note').textContent = f ? two(f) : none; $('r-note').textContent = r ? two(r) : none; $('d-note').textContent = f ? two(f) + ' It uses the same two as the Face-off.' : none;
+    $('n-note').textContent = nx ? 'Map ' + nx.n + ', ' + nx.name + '. Auto is the Match Board map, or the one after it once scores are typed.' : 'The last map has started, so there is no next map.';
+  }
   /* the preview draws what is typed; nothing is saved or sent on air */
   function preview(d) {
     const f = $('pv');
     document.querySelectorAll('[data-act=pv], #cmt-pv').forEach(b => { const on = (b.id ? 'comment' : b.closest('.card').dataset.kind) === pvKind; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
-    $('pv-name').textContent = 'Preview: ' + (KINDS[pvKind] || 'Dynamic comment');
+    $('pv-name').textContent = 'Preview: ' + (kindName(pvKind) || 'Dynamic comment');
     if (!window.innerWidth) return;
     if (f.getAttribute('src') === 'about:blank') { f.src = '/html/LowerThirds.html?preview=1'; f.onload = () => { pvComment = ''; if (f.getAttribute('src') !== 'about:blank') render(); }; return; }
     const cmtOn = pvKind === 'comment', ask = cmtOn ? $('cmt-show') : card(pvKind).querySelector('[data-act=show]');
@@ -379,22 +528,27 @@
     }
     if (pvComment) { pvComment = ''; try { f.contentWindow.previewTrigger('lowerthird_comment', 'hide'); } catch (e) {} }
     let v = l31Build(pvKind, d, saved, ms);
-    if (pvKind === 'point' && !v) {   /* nobody is there yet: an example with the left player, so the look can be checked */
+    if (pvKind === 'point' && !v && saved.br) {
+      const t = saved.teams[0], n = saved.maps.length;
+      if (t && n > 1) { $('pv-note').textContent = 'Example. It works on the last map.'; try { f.contentWindow.m1Preview({ kind: 'point', br: saved.solo ? 'solo' : 'squad', a: t.name, b: '', realA: true, realB: false, side: 'a', head: d.settings.pointTitle, big: t.name, text: 'Leads by 5 points before Map ' + n }); } catch (e) {} return; }
+    }
+    if (pvKind === 'point' && !v && !saved.br) {   /* nobody is there yet: an example with the left player, so the look can be checked */
       const b = l31Matches(saved, ms).board;
       if (b) { const p = l31Prize(b); $('pv-note').textContent = 'Example. Nobody is at match point right now.'; v = { kind: 'point', a: b.a, b: '', realA: true, realB: false, side: 'a', head: d.settings.pointTitle, big: b.a, text: '1 map away from ' + (p || 'winning the match') }; try { f.contentWindow.m1Preview(v); } catch (e) {} return; }
     }
-    $('pv-note').textContent = v ? (pvKind === 'cast' && !v.castA.length && !v.castB.length ? 'Pick a player for each caster to fill this one.' : '') : pvKind === 'point' ? 'Nobody is at match point right now.' : 'No match to show here yet.';
+    $('pv-note').textContent = v ? (pvKind === 'cast' && !v.castA.length && !v.castB.length ? 'Pick a player for each caster to fill this one.' : '') : saved.br ? 'No scores to show here yet.' : pvKind === 'point' ? 'Nobody is at match point right now.' : 'No match to show here yet.';
     try { if (f.contentWindow.m1Preview) f.contentWindow.m1Preview(v); } catch (e) {}
   }
-  function size() { const fr = $('frame'), k = fr.clientWidth / 548; if (!k) return; fr.style.height = 154 * k + 'px'; const f = $('pv'); f.style.transform = 'scale(' + k + ')'; f.style.left = -1361 * k + 'px'; f.style.top = -651 * k + 'px'; }
+  function size() { const fr = $('frame'), [x, y, w, h] = isBr() ? [536, 822, 992, 258] : [1361, 651, 548, 154], k = fr.clientWidth / w; if (!k) return; fr.style.height = h * k + 'px'; const f = $('pv'); f.style.transform = 'scale(' + k + ')'; f.style.left = -x * k + 'px'; f.style.top = -y * k + 'px'; }
 
   function touch(kind) { dirty[kind] = true; pvKind = kind; render(); }
   async function save(kind) {
-    const d = draft(), s = d.settings, own = { vote: { question: s.question, voteMatch: s.voteMatch }, next: { nextTitle: s.nextTitle, nextMatch: s.nextMatch }, cast: { castTitle: s.castTitle, castMatch: s.castMatch, record: s.record },
+    const d = draft(), s = d.settings, own = { vote: isPoll() ? { question: s.question, voteList: s.voteList, voteSecs: s.voteSecs } : { question: s.question, voteMatch: s.voteMatch }, next: { nextTitle: s.nextTitle, nextMatch: s.nextMatch }, cast: { castTitle: s.castTitle, castMatch: s.castMatch, record: s.record },
       score: { scoreTitle: s.scoreTitle, scoreMatch: s.scoreMatch }, cheer: { cheerTitle: s.cheerTitle, cheerMatch: s.cheerMatch }, fact: { factTitle: s.factTitle, factSecs: s.factSecs }, point: { pointTitle: s.pointTitle, pointAuto: s.pointAuto },
-      series: { seriesTitle: s.seriesTitle }, face: { faceTitle: s.faceTitle, faceMatch: s.faceMatch }, road: { roadTitle: s.roadTitle, roadMatch: s.roadMatch }, mode: { modeTitle: s.modeTitle } }[kind];
-    const pair = { vote, score, cheer, cast: casts }[kind], key = kind === 'fact' ? 'fact' : pair ? ({ cast: 'picks' }[kind] || kind) + ':' + l31Key(pair.a, pair.b) : '';
-    if (key && (kind === 'fact' || (pair.a && pair.b))) { await patch(key, d[key]); conf[key] = d[key]; }
+      series: { seriesTitle: s.seriesTitle }, face: { faceTitle: s.faceTitle, faceMatch: s.faceMatch }, road: { roadTitle: s.roadTitle, roadMatch: s.roadMatch }, mode: { modeTitle: s.modeTitle }, ask: { askTitle: s.askTitle, askSecs: s.askSecs, askPin: s.askPin } }[kind];
+    if (kind === 'ask') { await patch('answers', d.answers); conf.answers = d.answers; }
+    const pair = { vote: isPoll() ? { key: l31BrPollKey(saved) } : vote, score, cheer, cast: casts }[kind], key = kind === 'fact' ? 'fact' : pair && pair.key ? pair.key : pair ? ({ cast: 'picks' }[kind] || kind) + ':' + l31Key(pair.a, pair.b) : '';
+    if (key && (kind === 'fact' || pair.key || (pair.a && pair.b))) { await patch(key, d[key]); conf[key] = d[key]; }
     await patch('settings', own);
     conf.settings = Object.assign({}, conf.settings, own); dirty[kind] = false;
   }
@@ -404,15 +558,15 @@
     catch (e) { status('That did not work. Is the server running?', 'err'); }
     busy--; await refresh();
   }
-  const live = (on, key) => patch('live', { on, at: Date.now(), key: key || '', until: 0 });
+  const live = (on, key) => patch('live', { on, at: Date.now(), key: key || '', until: 0, mode: l31GameMode(ms) || 'MP1V1' });
   Object.keys(KINDS).forEach(k => {
     const c = card(k);
     c.querySelector('[data-act=save]').onclick = () => run(() => save(k), 'Saved');
     c.querySelector('[data-act=show]').onclick = () => run(async () => {
       if (dirty[k]) await save(k);
       if (commentOn) await get('/overlay/lowerthird/comment/hide');   /* one L3 at a time */
-      await live(k, k === 'point' ? (l31Point(conf, l31Matches(saved, ms), ms) || {}).key : '');
-    }, KINDS[k] + ' is on air');
+      await live(k, l31LiveKey(l31Build(k, conf, saved, ms)));
+    }, kindName(k) + ' is on air');
     c.querySelector('[data-act=hide]').onclick = () => run(() => live(''), 'Hidden');
     c.addEventListener('focusin', () => { if (pvKind !== k) { pvKind = k; render(); } });
   });
@@ -421,6 +575,23 @@
   $('pv-show').onclick = () => (pvKind === 'comment' ? $('cmt-show') : card(pvKind).querySelector('[data-act=show]')).click();
   $('hideall').onclick = () => run(() => $('hideall').dataset.air === 'comment' ? get('/overlay/lowerthird/comment/hide') : live(''), 'Hidden');
   $('v-q').addEventListener('input', () => touch('vote'));
+  $('v-s').addEventListener('input', () => touch('vote'));
+  $('v-auto').onclick = () => { poll.auto = true; poll.names = saved.teams.slice(0, L31_POLL).map(t => t.name); poll.votes = {}; touch('vote'); };
+  $('v-none').onclick = () => { poll.auto = false; poll.names = []; poll.votes = {}; touch('vote'); };
+  $('v-clear').onclick = () => { poll.votes = {}; touch('vote'); };
+  /* the preview changes players at the same speed as on air */
+  setInterval(() => { if (window.innerWidth && (pvKind === 'vote' || pvKind === 'ask') && saved && isPoll()) { const d = draft(); preview(d); paintAsk(d); } }, 500);
+  ['k-t', 'k-s'].forEach(id => $(id).addEventListener('input', () => touch('ask')));
+  $('k-paste').addEventListener('input', () => {
+    const names = ask.rows.map(r => r.name), miss = []; let n = 0;
+    l31Cells($('k-paste').value).forEach(([ign, gun, prize]) => {
+      if (!ign || /in-game name/i.test(ign)) return;
+      const r = ask.rows.find(x => x.name === l31BrWho(ign, names)); if (!r) { miss.push(ign); return; }
+      if (gun) r.gun = gun; if (prize) { r.prize = prize; r.cut = false; } if (gun || prize) n++;
+    });
+    $('k-res').textContent = $('k-paste').value.trim() ? n + ' players filled in. ' + (miss.length ? 'Not found in the tally sheet: ' + miss.join(', ') + '. Type those beside the right name.' : '') + ' Press Save to keep them.' : '';
+    if (n) touch('ask');
+  });
   $('v-m').addEventListener('change', () => { fillVote(l31Matches(saved, ms)); touch('vote'); });
   [['v-pa', 'v-pb'], ['v-pb', 'v-pa']].forEach(([x, y]) => $(x).addEventListener('input', () => {
     if ($(x).value === '') $(y).value = '';
@@ -429,6 +600,7 @@
   }));
   $('n-t').addEventListener('input', () => touch('next')); $('n-m').addEventListener('change', () => touch('next'));
   $('c-t').addEventListener('input', () => touch('cast')); $('c-r').addEventListener('change', () => touch('cast'));
+  $('c-pa').addEventListener('change', () => pickTwo('a')); $('c-pb').addEventListener('change', () => pickTwo('b'));
   $('c-m').addEventListener('change', () => { fillCast(l31Matches(saved, ms)); touch('cast'); });
 
   [['s-t', 'score'], ['h-t', 'cheer'], ['h-pa', 'cheer'], ['h-pb', 'cheer'], ['f-t', 'fact'], ['f-s', 'fact'], ['p-t', 'point'], ['p-a', 'point'], ['t-t', 'series'], ['o-t', 'face'], ['o-m', 'face'], ['r-t', 'road'], ['r-m', 'road'], ['d-t', 'mode']].forEach(([id, k]) => $(id).addEventListener('input', () => touch(k)));
@@ -454,9 +626,10 @@
   $('cmt-hide').onclick = () => run(() => get('/overlay/lowerthird/comment/hide'), 'Hidden');
   document.querySelectorAll('#dir button').forEach(b => { b.onclick = () => run(() => post('/api/overlay-nudge', { file: 'comment_anim', selector: 'comment', props: { from: b.dataset.from } }), 'Saved'); });
 
-  [['Fan vote', 'l3_vote'], ['Guess the score', 'l3_score'], ['Cheer battle', 'l3_cheer'], ['Up next', 'l3_next'], ['Caster prediction', 'l3_cast'], ['Did you know?', 'l3_fact'], ['Match point', 'l3_point'], ['Series tracker', 'l3_series'], ['Finalist face-off', 'l3_face'], ['Road to the Finals', 'l3_road'], ['Maps won by mode', 'l3_mode'], ['Hide', 'l3_hide']].forEach(([t, p]) => {
+  const M1_KIND = p => p === 'l3_hide' ? '' : p.slice(3);
+  [['Fan vote', 'l3_vote'], ['Guess the score', 'l3_score'], ['Cheer battle', 'l3_cheer'], ['Up next', 'l3_next'], ['Caster prediction', 'l3_cast'], ['Did you know?', 'l3_fact'], ['Match point', 'l3_point'], ['Series tracker', 'l3_series'], ['Finalist face-off', 'l3_face'], ['Road to the Finals', 'l3_road'], ['Maps won by mode', 'l3_mode'], ['Player answers', 'l3_ask'], ['Hide', 'l3_hide']].forEach(([t, p]) => {
     const row = document.createElement('div'), s = document.createElement('span'), c = document.createElement('code'), b = document.createElement('button');
-    row.className = 'link'; s.textContent = t; c.textContent = location.origin + '/overlay/' + p; b.className = 'btn'; b.textContent = 'Copy';
+    row.className = 'link'; row.dataset.kind = M1_KIND(p); s.textContent = t; c.textContent = location.origin + '/overlay/' + p; b.className = 'btn'; b.textContent = 'Copy';
     b.onclick = async () => {
       try { await navigator.clipboard.writeText(c.textContent); }
       catch (e) { const ta = document.createElement('textarea'); ta.value = c.textContent; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
@@ -494,16 +667,18 @@
       const [c, m, b, ov, sel, dir, list, txt, b5] = await Promise.all([get('/api/overlay-styles?file=' + L31_FILE), get('/match/state'), get('/api/bracket?mode=MP1V1'), get('/overlay/check-overlays'),
         get('/api/dynamic-comment-selection'), get('/api/overlay-styles?file=comment_anim'), get('/api/dynamic-comments').catch(() => ({ comments })),
         get('/api/overlay-styles?file=ingame_text'), get('/api/bracket?mode=5v5').catch(() => null)]);
+      const mode = l31GameMode(m); let src = b.saved;
+      if (L31_BR[mode]) { const [ext, t, h] = await Promise.all([get('/tally/external'), get('/tally/state'), get('/api/team-h2h').catch(() => null)]); src = l31BrSaved(ext, t.liveTallyTab, h, m, c); }
       if (my !== turn || busy) return;
-      conf = c; ms = m; saved = b.saved; commentOn = !!ov.lowerthird_comment; picked = sel || {}; comments = list.comments || [];
+      conf = l31Of(c, mode); ms = m; saved = src; commentOn = !!ov.lowerthird_comment; picked = sel || {}; comments = list.comments || [];
       const from = (dir.comment && dir.comment.from) || 'right';
       document.querySelectorAll('#dir button').forEach(x => { x.classList.toggle('sel', x.dataset.from === from); x.setAttribute('aria-pressed', x.dataset.from === from); });
-      if (solo() && [m.home, m.away].concat(b.saved.r1.flatMap(x => [x.a, x.b])).some(t => t && (t.name || t.team) && !photos[l31Same(t.name || t.team)]) && Date.now() - photosAsked > 20000) {
+      if (mode === 'MP1V1' && [m.home, m.away].concat(b.saved.r1.flatMap(x => [x.a, x.b])).some(t => t && (t.name || t.team) && !photos[l31Same(t.name || t.team)]) && Date.now() - photosAsked > 20000) {
         photosAsked = Date.now();
         const o = await get('/api/champion-options?mode=MP1V1').catch(() => null);
         ((o && o.entries) || []).forEach(e => { if (e.photos && e.photos[0]) photos[l31Same(e.name)] = e.photos[0].url; });
       }
-      texts = txt || {}; rounds = ((solo() ? b.saved : (b5 || {}).saved) || {}).labels || [];
+      texts = txt || {}; rounds = ((mode === 'MP1V1' ? b.saved : (b5 || {}).saved) || {}).labels || [];
       renderComments(); render(); renderText(); size();
       if (failed) { failed = false; status(''); }
     } catch (e) { failed = true; status('Could not reach the server.', 'err'); }

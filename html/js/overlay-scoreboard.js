@@ -252,7 +252,8 @@ function sbPollMatchState() {
     .then(function(s) {
       var nameEl = document.querySelector('.sb-mh1-name-text');
       if (nameEl) {
-        nameEl.textContent = s.stage || '';
+        /* BR Solo: Playoffs, and Grand Finals on the last map (cgStageText in Fullscreen.html) */
+        nameEl.textContent = /^grand finals - solo br$/i.test(s.stage || '') ? 'Solo BR ' + ((s.match || 1) >= (s.todayMapsCount || 99) ? 'Grand Finals' : 'Playoffs') : s.stage || '';
         sbFitText(nameEl, SB_MH1_TEXT_WIDTH, SB_MH1_NAME_MAXSIZE);
       }
       _sbMatchNum = s.match || 1;

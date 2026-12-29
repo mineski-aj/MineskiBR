@@ -683,6 +683,12 @@
   function isMpMode() { return !!MP_STAGE[localState.mode || '5v5']; }
   /* BR Solo has one stage; BR Squad has all the others (the server keeps it that way, lib/cgStageSync.js). */
   function cgStages() { var solo = localState.mode === 'BRSOLO'; return CG_STAGES.filter(function (n) { return /solo/i.test(n) === solo; }); }
+  /* What the overlays print for BR Solo (same rule as cgStageText in Fullscreen.html): Playoffs, and Grand Finals on the last map. */
+  function cgStageShown() {
+    var s = localState.stage || '';
+    if (!/^grand finals - solo br$/i.test(s)) return s;
+    return 'Solo BR ' + ((localState.match || 1) >= (localState.todayMapsCount || 99) ? 'Grand Finals' : 'Playoffs');
+  }
   function cgFillStageOptions() {
     var sel = document.getElementById('stage'), cur = localState.stage || sel.value;
     sel.innerHTML = '';
@@ -692,7 +698,7 @@
       return;
     }
     var list = cgStages();
-    list.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+    list.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = /solo/i.test(n) ? 'Solo BR Playoffs & Grand Finals' : n; sel.appendChild(o); });
     if (cur && list.indexOf(cur) === -1) { var o = document.createElement('option'); o.value = cur; o.textContent = cur; sel.appendChild(o); }
     if (cur) sel.value = cur;
   }
@@ -854,7 +860,7 @@
 
   function updatePreview() {
     var s = localState;
-    document.getElementById('pv-meta').textContent = (s.stage || 'Qualifiers') + (isGrandFinalsStage() ? ' · D' + (s.day||1) : ' · W' + (s.week||1) + ' D' + (s.day||1));
+    document.getElementById('pv-meta').textContent = (cgStageShown() || 'Qualifiers') + (isGrandFinalsStage() ? ' · D' + (s.day||1) : ' · W' + (s.week||1) + ' D' + (s.day||1));
   }
 
   /* ── PUSH ── */
@@ -1793,7 +1799,7 @@
     document.getElementById('v5-pv-meta').textContent =
       (localState.series || 'BO5') + ' · Game ' + game +
       (cur.mode ? ' · ' + cur.mode : '') + (cur.map ? ' · ' + cur.map : '') +
-      ' · ' + (localState.stage || '');
+      ' · ' + cgStageShown();
 
     /* solo: a "tag" saved earlier as initials (e.g. "P") becomes the full name */
     if (isSoloMode()) {

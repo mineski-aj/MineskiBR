@@ -74,12 +74,13 @@
     }
   ],
   "favorites": [
-    "player_h2h",
     "map_winner",
-    "map_rotation",
+    "map_ranking",
     "overall_ranking",
-    "overall_ranking_2",
     "champion",
+    "player_h2h",
+    "map_rotation",
+    "overall_ranking_2",
     "post_match_1v1",
     "bracket",
     "map_mvp",

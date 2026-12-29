@@ -90,11 +90,11 @@
   /* ───────── COMMENT (viewer comment: name + platform + text) ─────────
      Dark slanted bar, white slanted emblem panel on the left (same look as the
      Grand Finals header), big Anton name, comment text under it. */
-  #cm-bar     { position: absolute; left: 548px; top: 837px; width: 909px; height: 243px; }
-  #cm-name    { position: absolute; left: 950px; top: 884px; width: 380px; height: 46px; color: #eef5fd; overflow: visible; text-shadow: 0 1px 2px rgba(7,24,56,.75), 0 0 8px rgba(7,24,56,.55);
+  #cm-bar     { position: absolute; left: 541px; top: 823px; width: 957px; height: 279px; object-fit: cover; object-position: left top; }   /* its frost bar is the kill events' box: x 612-1498, y 862-1070 */
+  #cm-name    { position: absolute; left: 1000px; top: 876px; width: 376px; height: 50px; color: #eef5fd; overflow: visible; text-shadow: 0 1px 2px rgba(7,24,56,.75), 0 0 8px rgba(7,24,56,.55);
                 justify-content: flex-start; text-align: left;
-                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; }
-  #cm-platform { position: absolute; left: 1345px; top: 888px; width: 100px; height: 36px; background: #555; color: #fff;
+                font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 44px; line-height: 1; }
+  #cm-platform { position: absolute; left: 1382px; top: 881px; width: 104px; height: 38px; background: #555; color: #fff;
                 font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 800; font-size: 22px; border-radius: 4px; }
   #cm-name span, #cm-platform span { display: block; transform: translateY(.06em); }
   #cm-platform.facebook  { background: #1f4fa8; }
@@ -103,7 +103,7 @@
   #cm-platform.instagram { background: #b3317f; }
   #cm-platform.twitch    { background: #6a3fc4; }
   #cm-platform.x, #cm-platform.twitter { background: #1a1a1a; }
-  #cm-text    { position: absolute; left: 950px; top: 934px; width: 490px; height: 104px; overflow: hidden; color: #071838;
+  #cm-text    { position: absolute; left: 1000px; top: 930px; width: 486px; height: 130px; overflow: hidden; color: #071838;
                 display: flex; align-items: center; justify-content: flex-start; text-align: left; white-space: normal;
                 font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 46px; line-height: 1.02; }
   #cm-bar, #cm-name, #cm-platform, #cm-text {
@@ -196,6 +196,21 @@
   #m1-tag.m1-side-b.m1-fact-on #m1-photo-l::after { background: #f4c22e; }
   #m1-tag #m1-fact > span, #m1-tag .m1-photo img { transition: opacity 220ms ease; }
   #m1-tag.m1-swap #m1-fact > span, #m1-tag.m1-swap .m1-photo img { opacity: 0; }
+  /* fan vote in BR Solo: two players at a time; each one's own % of all the votes on the bar */
+  #m1-tag .m1-name > span, #m1-tag .m1-pct > span { transition: opacity 220ms ease; }
+  #m1-tag.m1-swap .m1-name > span, #m1-tag.m1-swap .m1-pct > span { opacity: 0; }
+  #m1-tag.m1-pool #m1-bar { background: #dfe9f5; }
+  #m1-fill-r { display: none; position: absolute; right: 0; top: 0; height: 100%; background: #f4c22e; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  #m1-tag.m1-pool #m1-fill-r { display: block; }
+  /* player answers in BR Solo: favorite gun, plan for the prize money */
+  #m1-ask     { position: absolute; left: 1501px; top: 719px; width: 390px; height: 70px; display: flex; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+  #m1-ask > div { position: relative; flex: 1 1 0; min-width: 0; background: rgba(255,255,255,.72); } #m1-ask > div:first-child:not(:last-child) { flex: 0 0 124px; margin-right: 5px; }
+  #m1-ask u   { position: absolute; left: 0; right: 0; top: 0; height: 19px; text-decoration: none; text-transform: uppercase; letter-spacing: .03em; font-size: 15px; background: #1c5fc2; color: #fff; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  #m1-ask div + div u { background: #f4c22e; color: #071838; }
+  #m1-ask .lt-text { position: absolute; left: 5px; right: 5px; top: 21px; bottom: 1px; text-align: center; white-space: normal; line-height: 1; }
+  #m1-tag:not(.m1-ask-on) #m1-ask, #m1-tag.m1-ask-on .m1-name, #m1-tag.m1-ask-on #m1-photo-r { display: none; }
+  #m1-ask .lt-text > span, #m1-head > span { transition: opacity 220ms ease; }
+  #m1-tag.m1-ask-on.m1-swap #m1-ask .lt-text > span, #m1-tag.m1-ask-on.m1-swap #m1-head > span { opacity: 0; }
   /* match point: the title bar takes the player's colour, a light runs over it */
   #m1-big     { position: absolute; left: 1501px; top: 717px; width: 388px; height: 44px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 44px; line-height: 1; }
   #m1-line    { position: absolute; left: 1501px; top: 761px; width: 388px; height: 28px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
@@ -296,12 +311,44 @@
   #m1-tag.cm-dir.lt-visible > * { transition: transform 600ms cubic-bezier(.16,.84,.3,1), opacity 200ms ease !important; }
   #m1-tag.cm-nojump > * { transition: none !important; }
 
+  /* ───────── the same L3s in BR Solo / BR Squad (js/l3-br.js) ─────────
+     One size for every BR L3: the kill events' box, x 612-1498, y 862-1070. #m1-tag keeps its own 488 x 114 numbers and is enlarged by #m1-wrap. */
+  #m1-wrap    { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; transform-origin: 0 0; }
+  #m1-wrap.m1-br { transform: matrix(1.815574, 0, 0, 1.824561, -1949.775, -380.526); }
+  .m1-br #m1-tag { -webkit-clip-path: none; clip-path: none; }   /* nothing of the game to stay behind here */
+  .m1-br #m1-tag.cm-from-right { --cm-off: translateX(740px); }
+  .m1-br #m1-tag.cm-from-left  { --cm-off: translateX(-830px); }
+  /* squads: logos, never cropped */
+  .m1-br .m1-photo.m1-logo img { width: 74px !important; height: 68px !important; left: 4px !important; top: 5px !important; }
+  /* up next: the map picture, its name, which map it is */
+  #m1-tag.m1-map-on #m1-big, #m1-tag.m1-map-on #m1-line { display: flex; }
+  #m1-tag.m1-map-on .m1-name, #m1-tag.m1-map-on #m1-photo-r, #m1-tag.m1-map-on #m1-vs { display: none; }
+  .m1-br .m1-photo.m1-map img { transform: scale(1.1); }   /* the map pictures have a dark edge */
+  #m1-tag.m1-map-on #m1-photo-l { width: 146px; } #m1-tag.m1-map-on #m1-big, #m1-tag.m1-map-on #m1-line { left: 1565px; width: 324px; }
+  /* map winners: the whole width, one box per map */
+  .m1-br #m1-tag.m1-series .m1-name, .m1-br #m1-tag.m1-series .m1-photo, .m1-br #m1-tag.m1-series #m1-tally { display: none; }
+  .m1-br #m1-maps { left: 1419px; top: 720px; width: 472px; height: 68px; }
+  .m1-br #m1-maps div { justify-content: flex-start; } .m1-br #m1-maps i { font-size: 12px; margin-top: 5px; } .m1-br #m1-maps b { font-size: 15px; margin-top: 1px; }
+  #m1-maps u  { text-decoration: none; flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 0 3px; margin-top: 3px; display: flex; align-items: center; justify-content: center; text-align: center; text-transform: none; font-weight: 900; line-height: .95; background: rgba(255,255,255,.92); color: #071838; }
+  #m1-maps u span { display: block; max-width: 100%; }
+  #m1-maps div:not(.a) u { background: none; color: inherit; }
+  /* guess the champion: five boxes with photo, name and % */
+  #m1-tag.m1-champ .m1-name, #m1-tag.m1-champ .m1-photo { display: none; }
+  #m1-tag.m1-champ #m1-scores { left: 1419px; top: 719px; width: 472px; height: 70px; }
+  #m1-tag.m1-champ #m1-scores div { position: relative; overflow: hidden; display: block; opacity: 1; background: #a9c3de; }
+  #m1-tag.m1-champ #m1-scores img { position: absolute; display: block; }
+  #m1-tag.m1-champ #m1-scores img.logo { left: 0; top: 2px; width: 100%; height: 46px; object-fit: contain; }
+  #m1-tag.m1-champ #m1-scores.pct img.logo { width: calc(100% - 36px); }   /* the % never covers the face or logo */
+  #m1-tag.m1-champ #m1-scores b { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; transform: none; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: #071838; color: #fff; font-size: 16px; }
+  #m1-tag.m1-champ #m1-scores i { position: absolute; right: 0; top: 0; margin: 0; padding: 3px 5px 2px; background: #1c5fc2; color: #fff; font-size: 17px; }
+  #m1-tag.m1-champ #m1-scores div.best b, #m1-tag.m1-champ #m1-scores div.best i { background: #f4c22e; color: #071838; }
+
   /* ───────── COMMENT: where it comes in from ─────────
      Picked in the Dynamic tab (Comment panel), saved as { comment: { from } } in the 'comment_anim' overlay-styles bucket. It leaves the
      same way. bottom = the rules above. Right: a full slide from the edge of the screen; the parts move as one piece. */
   #cm-tag.cm-from-right { --cm-off: translateX(1400px); }
   #cs-tag.cm-from-right { --cm-off: translateX(570px); }
-  #cm-tag.cm-from-left  { --cm-off: translateX(-1480px); }
+  #cm-tag.cm-from-left  { --cm-off: translateX(-1510px); }
   #cs-tag.cm-from-left  { --cm-off: translateX(-160px); }   /* short: a full slide would cross the whole gameplay */
   #cm-tag.cm-from-top, #cs-tag.cm-from-top { --cm-off: translateY(-60px); }
   #cm-tag.cm-dir:not(.lt-visible) > *, #cs-tag.cm-dir:not(.lt-visible) > * { transform: var(--cm-off); transition: transform 400ms cubic-bezier(.5,0,.8,.4), opacity 160ms ease 230ms !important; }
@@ -474,10 +521,10 @@
 <style id="tm-cg-style" media="not all">
   /* ── Player H2H: photos pop out of the box, team plate + name plate over the chest.
      Same gameplay box as Team H2H: between the Winter Cup plate and the player HUD ── */
-  #pl-box { left: 612px; top: 846px; width: 886px; height: 224px; border: 0; background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center bottom -2px / 1300px 250px no-repeat;
+  #pl-box { left: 612px; top: 862px; width: 886px; height: 208px; border: 0; background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center bottom -2px / 1300px 250px no-repeat;
             box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 10px 26px rgba(7,24,56,.45); }
-  #pl-strip { display: block; left: 612px; top: 846px; width: 886px; height: 6px; background: #0a1a45; }
-  #pl-title { left: 875px; top: 808px; width: 360px; height: 44px; background: #0a1a45; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 35px; letter-spacing: .03em; }
+  #pl-strip { display: block; left: 612px; top: 862px; width: 886px; height: 6px; background: #0a1a45; }
+  #pl-title { left: 875px; top: 824px; width: 360px; height: 44px; background: #0a1a45; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 35px; letter-spacing: .03em; }
   #pl-title span, #pl-name-a span, #pl-name-b span { display: block; transform: translateY(.04em); }
   #pl-photo-a, #pl-photo-b { filter: drop-shadow(0 4px 10px rgba(7,24,56,.5)); }
   #pl-plate-a, #pl-plate-b { background: linear-gradient(90deg, #fff, #dce9f6); }
@@ -495,25 +542,25 @@
   #pl-code-b { left: 1238px; top: 980px; width: 202px; height: 36px; }
   #pl-name-a { left: 622px; top: 1016px; width: 250px; height: 46px; }
   #pl-name-b { left: 1238px; top: 1016px; width: 250px; height: 46px; }
-  #pl-row-1 { left: 882px; top: 860px; width: 346px; height: 62px; }
-  #pl-row-2 { left: 882px; top: 930px; width: 346px; height: 62px; }
-  #pl-row-3 { left: 882px; top: 1000px; width: 346px; height: 62px; }
+  #pl-row-1 { left: 882px; top: 874px; width: 346px; height: 60px; }
+  #pl-row-2 { left: 882px; top: 938px; width: 346px; height: 60px; }
+  #pl-row-3 { left: 882px; top: 1002px; width: 346px; height: 60px; }
   .pl-label { left: 76px; top: 4px; width: 194px; height: 28px; background: transparent; border: 0; color: #0a1a45; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: .04em; }
   .pl-bar   { left: 84px; top: 35px; width: 178px; height: 18px; border: 0; background: #a9bfd9; }
   .pl-bar.pl-a-win { background: #a9bfd9; } .pl-bar.pl-a-win .pl-fill { background: #0a1a45; }
   .pl-bar.pl-b-win { background: #0a1a45; } .pl-bar.pl-b-win .pl-fill { background: #a9bfd9; }
   .pl-bar.pl-tie   { background: #6f8fb5; } .pl-bar.pl-tie .pl-fill { background: #6f8fb5; border-right: 4px solid #fff; }
   .pl-lval, .pl-rval { color: #0a1a45; padding: 0; justify-content: center; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 42px; }
-  .pl-lval { left: 1px; top: 0px; width: 82px; height: 62px; } .pl-rval { left: 263px; top: 0px; width: 82px; height: 62px; }
+  .pl-lval { left: 1px; top: 0px; width: 82px; height: 60px; } .pl-rval { left: 263px; top: 0px; width: 82px; height: 60px; }
   #pl-code-a span, #pl-code-b span, .pl-label span, .pl-lval span, .pl-rval span { transform: translateY(.04em); }
 
   /* ── Team H2H ── */
-  /* Fits the free area between the ingame Winter Cup plate and the player HUD: x 612-1498, y 808-1070 */
-  #tm-box { left: 612px; top: 846px; width: 886px; height: 224px; border: 0;
+  /* Fits the free area between the ingame Winter Cup plate and the player HUD: x 612-1498; the box is exactly the kill events' box (y 862-1070) */
+  #tm-box { left: 612px; top: 862px; width: 886px; height: 208px; border: 0;
             background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center bottom -2px / 1300px 250px no-repeat;  /* seen only until the KV loop plays */
             box-shadow: inset 0 0 0 2px rgba(255,255,255,.6), 0 10px 26px rgba(7,24,56,.45); }
-  #tm-strip { display: block; left: 612px; top: 846px; width: 886px; height: 6px; background: #0a1a45; }
-  #tm-title { left: 875px; top: 808px; width: 360px; height: 44px; background: #0a1a45; color: #fff;
+  #tm-strip { display: block; left: 612px; top: 862px; width: 886px; height: 6px; background: #0a1a45; }
+  #tm-title { left: 875px; top: 824px; width: 360px; height: 44px; background: #0a1a45; color: #fff;
               font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 37px; letter-spacing: .03em; }
   #tm-title span { display: block; transform: translateY(.04em); }
   /* logo on top, team name in a slim bar under it */
@@ -521,20 +568,20 @@
   #tm-tag-a, #tm-tag-b { padding: 0; background: #0a1a45; color: #fff; white-space: nowrap;
               font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 40px; line-height: .98; }
   #tm-row-1, #tm-row-2, #tm-row-3 { background: linear-gradient(90deg, rgba(255,255,255,.86), rgba(226,237,248,.8)); }
-  #tm-logo-a { left: 668px; top: 860px; width: 138px; height: 138px; }
-  #tm-logo-b { left: 1304px; top: 860px; width: 138px; height: 138px; }
+  #tm-logo-a { left: 673px; top: 873px; width: 128px; height: 128px; }
+  #tm-logo-b { left: 1309px; top: 873px; width: 128px; height: 128px; }
   #tm-tag-a { left: 622px; top: 1004px; width: 230px; height: 58px; }
   #tm-tag-b { left: 1258px; top: 1004px; width: 230px; height: 58px; }
-  #tm-row-1 { left: 862px; top: 860px; width: 386px; height: 62px; }
-  #tm-row-2 { left: 862px; top: 930px; width: 386px; height: 62px; }
-  #tm-row-3 { left: 862px; top: 1000px; width: 386px; height: 62px; }
+  #tm-row-1 { left: 862px; top: 874px; width: 386px; height: 60px; }
+  #tm-row-2 { left: 862px; top: 938px; width: 386px; height: 60px; }
+  #tm-row-3 { left: 862px; top: 1002px; width: 386px; height: 60px; }
   .tm-label { left: 92px; top: 4px; width: 202px; height: 28px; background: transparent; border: 0; color: #0a1a45;
               font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: .04em; }
   .tm-bar   { left: 96px; top: 35px; width: 194px; height: 18px; border: 0; background: #a9bfd9; }
   .tm-bar.tm-a-win { background: #a9bfd9; } .tm-bar.tm-a-win .tm-fill { background: #0a1a45; }
   .tm-bar.tm-b-win { background: #0a1a45; } .tm-bar.tm-b-win .tm-fill { background: #a9bfd9; }
   .tm-bar.tm-tie   { background: #6f8fb5; } .tm-bar.tm-tie .tm-fill { background: #6f8fb5; border-right: 4px solid #fff; }
-  .tm-lval, .tm-rval { top: 0; width: 92px; height: 62px; color: #0a1a45; padding: 0; justify-content: center;
+  .tm-lval, .tm-rval { top: 0; width: 92px; height: 60px; color: #0a1a45; padding: 0; justify-content: center;
               font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 44px; }
   .tm-lval { left: 2px; } .tm-rval { left: 292px; }
   #tm-tag-a > span, #tm-tag-b > span, .tm-label span, .tm-lval span, .tm-rval span { transform: translateY(.04em); }
@@ -582,7 +629,7 @@
   </div>
 
   <!-- MP 1v1: Fan vote / Up next / Caster prediction (before the comment, so the comment is on top) -->
-  <div id="m1-tag" class="lt-tag">
+  <div id="m1-wrap"><div id="m1-tag" class="lt-tag">
     <div id="m1-bg"></div>
     <div id="m1-head" class="lt-text"><span></span></div>
     <div id="m1-photo-l" class="m1-photo"><img alt=""></div>
@@ -592,11 +639,12 @@
     <div id="m1-pct-l" class="m1-pct lt-text"><span></span></div>
     <div id="m1-pct-r" class="m1-pct lt-text"><span></span></div>
     <div id="m1-votenow" class="lt-text"><span>Vote now</span></div>
-    <div id="m1-bar"><div id="m1-fill"></div></div>
+    <div id="m1-bar"><div id="m1-fill"></div><div id="m1-fill-r"></div></div>
     <div id="m1-vs" class="lt-text"><span>VS</span></div>
     <div id="m1-cast-l" class="m1-cast"></div>
     <div id="m1-cast-r" class="m1-cast"></div>
     <div id="m1-scores"></div>
+    <div id="m1-ask"></div>
     <div id="m1-key-l" class="m1-key lt-text"><span></span></div>
     <div id="m1-key-r" class="m1-key lt-text"><span></span></div>
     <div id="m1-fact" class="lt-text"><span></span></div>
@@ -608,7 +656,7 @@
     <div id="m1-face"></div>
     <div id="m1-road"></div>
     <div id="m1-modes"></div>
-  </div>
+  </div></div>
 
   <div id="cs-tag" class="lt-tag">
     <div id="cs-bg"></div>
@@ -688,7 +736,8 @@
 
 <script src="/html/js/overlay-sse-shim.js"></script>
 <script src="/html/js/bracket-1v1.js"></script>
-<script src="/html/js/l3-1v1.js"></script>
+<script src="/html/js/l3-1v1.js?v=3"></script>
+<script src="/html/js/l3-br.js?v=3"></script>
 <script>
 const isPreviewFrame = new URLSearchParams(location.search).get('preview') === '1';
 
@@ -699,7 +748,7 @@ const LT = {
   super:   { page: 'sp-tag', fields: [['sp-label', 'line2'], ['sp-line1-text', 'line1']],
              fit: [['sp-tab', 'sp-label', 44, 22], ['sp-line1', 'sp-line1-text', 72, 36]] },
   comment: { page: 'cm-tag', fields: [['cm-name-text', 'name'], ['cm-platform-text', 'platform'], ['cm-text-span', 'comment']],
-             fit: [['cm-name', 'cm-name-text', 40, 20], ['cm-platform', 'cm-platform-text', 22, 12]], fitMulti: [['cm-text', 46, 22]] },
+             fit: [['cm-name', 'cm-name-text', 44, 20], ['cm-platform', 'cm-platform-text', 23, 12]], fitMulti: [['cm-text', 50, 22]] },
   /* MP 1v1 version of 'comment' — picked by commentType(), never sent by the server */
   comment1v1: { page: 'cs-tag', fields: [['cs-name-text', 'name'], ['cs-platform-text', 'platform'], ['cs-text-span', 'comment']],
              fit: [['cs-name', 'cs-name-text', 27, 9], ['cs-platform', 'cs-platform-text', 17, 9]], fitMulti: [['cs-text', 32, 11, 25]] },
@@ -1188,13 +1237,22 @@ function handleLowerThirdEvent(msg) {
 
 /* ── MP 1v1 L3s (rules in js/l3-1v1.js). What is on air is saved on the server ('live' in the mp1v1_l3 bucket),
    so a page that loads late catches up. Links for Companion / vMix: /overlay/ + a name in M1_SLOTS. ── */
-const M1_SLOTS = { l3_vote: 'vote', l3_score: 'score', l3_cheer: 'cheer', l3_next: 'next', l3_cast: 'cast', l3_fact: 'fact', l3_point: 'point', l3_series: 'series', l3_face: 'face', l3_road: 'road', l3_mode: 'mode', l3_hide: '' };
+const M1_SLOTS = { l3_vote: 'vote', l3_score: 'score', l3_cheer: 'cheer', l3_next: 'next', l3_cast: 'cast', l3_fact: 'fact', l3_point: 'point', l3_series: 'series', l3_face: 'face', l3_road: 'road', l3_mode: 'mode', l3_ask: 'ask', l3_hide: '' };
 const M1_LOGO = '/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2', M1_ALERT = 12000;   // an automatic Match point stays 12s
-const m1 = { shown: '', sig: '', turn: 0, seq: 0, photos: {}, asked: 0, point: null, timer: 0 };
+const m1 = { drawn: null, shown: '', sig: '', turn: 0, seq: 0, photos: {}, pre: {}, asked: 0, point: null, timer: 0 };
 const m1Save = (selector, props) => fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: L31_FILE, selector, props }) }).catch(() => {});
 const m1Get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-const m1Live = (on, key, until) => m1Save('live', { on, at: Date.now(), key: key || '', until: until || 0 });
+const m1Live = (on, key, until, mode) => m1Save('live', { on, at: Date.now(), key: key || '', until: until || 0, mode: mode || 'MP1V1' });
+/* what the rules read from: the 1v1 bracket, or the live tally sheet in BR */
+async function m1Saved(conf, ms) {
+  if (l31GameMode(ms) === 'MP1V1') return (await m1Get('/api/bracket?mode=MP1V1')).saved;
+  const [ext, t, h] = await Promise.all([m1Get('/tally/external'), m1Get('/tally/state'), m1Get('/api/team-h2h').catch(() => null)]);
+  return l31BrSaved(ext, t.liveTallyTab, h, ms, conf);
+}
+/* BR pictures: solo = the player's photo, squad = the logo */
+const m1BrPic = (n, solo) => { const f = photoPart(n); return solo ? '/photos/FRONT/' + f + '/' + f + '.png' : '/logos/' + f + '.png'; };
 async function m1Photos(d) {
+  if (d.br) return;
   const miss = [d.a, d.b].some((n, i) => (i ? d.realB : d.realA) && !m1.photos[l31Same(n)]);
   if (miss && Date.now() - m1.asked > 15000) {
     m1.asked = Date.now();
@@ -1202,7 +1260,7 @@ async function m1Photos(d) {
   }
 }
 /* look: '' = a player (heads lined up), 'map' = fills the box, 'logo' = the emblem */
-function m1Photo(id, url, look) {
+function m1Photo(id, url, look, spare) {   // spare: shown when the picture does not exist
   const im = document.querySelector('#' + id + ' img');
   im.parentNode.classList.toggle('m1-map', look === 'map'); im.parentNode.classList.toggle('m1-logo', look === 'logo');
   if (im.dataset.src === url) return Promise.resolve();
@@ -1211,7 +1269,7 @@ function m1Photo(id, url, look) {
   return new Promise(ok => {
     const t = setTimeout(ok, 1500);
     im.onload = () => { clearTimeout(t); if (im.dataset.src === url) { const b = im.parentNode; if (!look) l31Head(im, b.clientWidth || 82, b.clientHeight || 82, (b.clientWidth || 82) * 1.45); im.style.visibility = 'visible'; } ok(); };
-    im.onerror = () => { clearTimeout(t); ok(); };
+    im.onerror = () => { clearTimeout(t); if (spare && im.dataset.src === url) { im.onload = () => { im.style.visibility = 'visible'; ok(); }; im.onerror = () => ok(); im.parentNode.classList.add('m1-logo'); im.src = spare; } else ok(); };
     im.src = url;
   });
 }
@@ -1223,11 +1281,19 @@ function m1Fit(id, max, min) {
   return z;
 }
 function m1Paint(d) {
+  m1.drawn = d;
   const page = document.getElementById('m1-tag'), txt = (id, t) => { document.getElementById(id).firstElementChild.textContent = t; };
-  page.classList.toggle('m1-vote', d.kind === 'vote'); page.classList.toggle('m1-next', d.kind === 'next'); page.classList.toggle('m1-cast-on', d.kind === 'cast');
+  document.getElementById('m1-wrap').classList.toggle('m1-br', !!d.br); page.classList.toggle('m1-map-on', d.kind === 'next' && !!d.br); page.classList.toggle('m1-champ', d.kind === 'score' && !!d.br);
+  page.classList.toggle('m1-vote', d.kind === 'vote'); page.classList.toggle('m1-next', d.kind === 'next' && !d.br); page.classList.toggle('m1-cast-on', d.kind === 'cast');
   page.classList.toggle('m1-score', d.kind === 'score'); page.classList.toggle('m1-cheer', d.kind === 'cheer'); page.classList.toggle('m1-counts', d.kind === 'cheer' && !!d.cheer);
   page.classList.toggle('m1-series', d.kind === 'series'); page.classList.toggle('m1-wide', d.kind === 'series' && d.bo > 3); page.classList.toggle('m1-face', d.kind === 'face'); page.classList.toggle('m1-road', d.kind === 'road'); page.classList.toggle('m1-mode', d.kind === 'mode');
   page.classList.toggle('m1-fact-on', d.kind === 'fact'); page.classList.toggle('m1-point-on', d.kind === 'point'); page.classList.toggle('m1-side-a', d.side === 'a'); page.classList.toggle('m1-side-b', d.side === 'b');
+  page.classList.toggle('m1-ask-on', d.kind === 'ask');
+  if (d.kind === 'ask') {
+    const box = document.getElementById('m1-ask'); box.textContent = '';
+    [['Favorite gun', d.gun, 'm1-gun'], ['If I win the prize money', d.prize, 'm1-prize']].forEach(([t, v, id]) => { if (!v) return; const o = document.createElement('div'), u = document.createElement('u'), x = document.createElement('div'), s = document.createElement('span'); u.textContent = t; if (id === 'm1-gun') v.split(' ').forEach((p, i) => { const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.textContent = p; if (i) s.append(' '); s.append(w); }); else s.textContent = v; x.id = id; x.className = 'lt-text'; x.append(s); o.append(u, x); box.append(o); });
+  }
+  page.classList.toggle('m1-pool', d.kind === 'vote' && !!d.pool); document.getElementById('m1-fill-r').style.width = (d.pctB || 0) + '%';
   page.classList.toggle('m1-novotes', d.kind === 'vote' && d.pct == null);
   txt('m1-head', d.head || '');
   /* two-line names break after a dot first ("eyekinsiKB." / "NMR") */
@@ -1237,7 +1303,7 @@ function m1Paint(d) {
     el.classList.toggle('m1-tbd', !real);
   });
   let p = d.pct == null ? 50 : d.pct;
-  txt('m1-pct-l', p + '%'); txt('m1-pct-r', (100 - p) + '%');
+  txt('m1-pct-l', p + '%'); txt('m1-pct-r', (d.pool ? d.pctB || 0 : 100 - p) + '%');
   if (d.kind === 'cheer') {
     const c = d.cheer;
     txt('m1-key-l', c ? '1' : 'Comment 1'); txt('m1-key-r', c ? '2' : 'Comment 2');
@@ -1245,8 +1311,15 @@ function m1Paint(d) {
   }
   if (d.kind === 'score') {
     const box = document.getElementById('m1-scores'), top = d.pcts ? Math.max(...d.pcts) : 0; box.textContent = '';
-    box.classList.toggle('wait', !d.pcts); box.classList.toggle('top', !!d.pcts);
-    d.scores.forEach((s, i) => {
+    box.classList.toggle('wait', !d.pcts && !d.br); box.classList.toggle('pct', !!d.pcts); box.classList.toggle('top', !!d.pcts && !d.br);
+    (d.names || []).forEach((n, i) => {
+      const o = document.createElement('div'), im = document.createElement('img'), b = document.createElement('b'), s = document.createElement('span'); im.alt = ''; s.textContent = n; b.append(s);
+      const logo = src => { im.className = 'logo'; im.onload = null; im.onerror = () => { im.onerror = null; im.src = M1_LOGO; }; im.src = src; };
+      if (d.br === 'solo') { im.style.visibility = 'hidden'; im.onload = () => { l31Head(im, d.pcts ? 58 : 91, 50, 88); im.style.visibility = 'visible'; }; im.onerror = () => { im.style.visibility = 'visible'; logo(M1_LOGO); }; im.src = m1BrPic(n, true); } else logo(m1BrPic(n));
+      o.append(im, b); if (d.pcts) { const p = document.createElement('i'); p.textContent = d.pcts[i] + '%'; o.append(p); if (d.pcts[i] === top) o.classList.add('best'); }
+      box.append(o);
+    });
+    (d.scores || []).forEach((s, i) => {
       const o = document.createElement('div'), b = document.createElement('b'); b.textContent = s[0] + '-' + s[1]; o.append(b);
       if (s[1] > s[0]) o.classList.add('r');
       if (d.pcts) { const n = document.createElement('i'); n.textContent = d.pcts[i] + '%'; o.append(n); if (d.pcts[i] === top) o.classList.add('best'); }
@@ -1254,11 +1327,12 @@ function m1Paint(d) {
     });
   }
   if (d.kind === 'series') {
-    const box = document.getElementById('m1-maps'); txt('m1-tally', d.sa + '-' + d.sb);
+    const box = document.getElementById('m1-maps'); txt('m1-tally', d.sa + '-' + d.sb); if (box.dataset.br !== (d.br || '')) { box.textContent = ''; box.dataset.br = d.br || ''; }
     while (box.children.length > d.maps.length) box.lastChild.remove();
     d.maps.forEach((g, i) => {   /* boxes stay, so a new winner fades into its colour */
       let o = box.children[i]; if (!o) { o = document.createElement('div'); o.append(document.createElement('i'), document.createElement('b')); box.append(o); }
       o.className = g.win || (g.now ? 'now' : ''); o.children[0].textContent = g.mode; o.children[1].textContent = g.map;
+      if (d.br) { if (!o.children[2]) { const u = document.createElement('u'); u.append(document.createElement('span')); o.append(u); } o.children[2].firstChild.textContent = g.who || (g.now ? 'Now' : ''); }
     });
   }
   if (d.kind === 'mode') {
@@ -1273,21 +1347,21 @@ function m1Paint(d) {
     const box = document.getElementById('m1-road'); box.textContent = ''; box.classList.toggle('one', d.rows.length === 1);
     const side = g => {
       const p = document.createElement('p'), b = document.createElement('b'), s = document.createElement('span'), i = document.createElement('i');
-      b.textContent = g ? g.w + '-' + g.l : '-'; i.textContent = g ? (d.rows.length === 1 ? 'vs ' : '') + g.name : ''; if (!g || g.w < g.l) p.className = 'lost';
+      b.textContent = !g ? '-' : g.big || g.w + '-' + g.l; i.textContent = g ? (d.rows.length === 1 && !g.big ? 'vs ' : '') + g.name : ''; if (!g || g.less || g.w < g.l) p.className = 'lost';
       s.append(i); p.append(b, s); return p;
     };
     d.rows.forEach(r => { const o = document.createElement('div'), u = document.createElement('u'); u.textContent = r.short; o.append(side(r.a), u, side(r.b)); box.append(o); });
   }
   if (d.kind === 'face') {
     const box = document.getElementById('m1-face'); box.textContent = '';
-    [['Maps won', d.won, 1], ['Maps lost', d.lost, -1]].forEach(([t, v, k]) => {
+    (d.rows || [['Maps won', d.won, 1], ['Maps lost', d.lost, -1]]).forEach(([t, v, k]) => {
       const o = document.createElement('div'), l = document.createElement('b'), m = document.createElement('span'), r = document.createElement('b');
       l.textContent = v[0]; m.textContent = t; r.textContent = v[1];
       l.classList.toggle('less', (v[0] - v[1]) * k < 0); r.classList.toggle('less', (v[1] - v[0]) * k < 0);
       o.append(l, m, r); box.append(o);
     });
   }
-  txt('m1-fact', d.kind === 'fact' ? d.text : ''); txt('m1-big', d.kind === 'point' ? d.big : ''); txt('m1-line', d.kind === 'point' ? d.text : '');
+  txt('m1-fact', d.kind === 'fact' ? d.text : ''); txt('m1-big', d.big || ''); txt('m1-line', d.big ? d.text : '');
   document.getElementById('m1-fill').style.width = p + '%';
   [['l', d.castA], ['r', d.castB]].forEach(([s, list]) => {
     const el = document.getElementById('m1-cast-' + s); el.textContent = '';
@@ -1298,7 +1372,14 @@ function m1FitAll(d) {
   const big = d.kind === 'next';
   m1Fit('m1-head', d.kind === 'point' ? 27 : 23, 11);
   if (d.kind === 'fact') { m1Fit('m1-fact', 25, 12); return; }
-  if (d.kind === 'point') { m1Fit('m1-big', 44, 16); m1Fit('m1-line', 26, 12); return; }
+  if (d.kind === 'ask') { if (d.gun) m1Fit('m1-gun', 30, 11); if (d.prize) m1Fit('m1-prize', 28, 10); return; }
+  if (d.kind === 'point' || (d.br && d.kind === 'next')) { m1Fit('m1-big', 44, 16); m1Fit('m1-line', 26, 12); return; }
+  if (d.br && d.kind === 'score') { document.querySelectorAll('#m1-scores b').forEach(b => { let c = 16; b.style.fontSize = c + 'px'; while (b.firstChild.offsetWidth > b.clientWidth - 4 && c > 7) b.style.fontSize = (--c) + 'px'; }); return; }
+  if (d.br && d.kind === 'series') {   /* winners in one size, on two lines when needed */
+    const l = Array.from(document.querySelectorAll('#m1-maps u')); let c = 16; const put = () => l.forEach(u => { u.style.fontSize = c + 'px'; }); put();
+    while (c > 7 && l.some(u => u.firstChild.scrollWidth > u.clientWidth - 6 || u.firstChild.offsetHeight > u.clientHeight)) { c--; put(); }
+    return;
+  }
   /* up next: each name on one line when that still gives 19px or more, else two lines */
   const names = ['l', 'r'].map(s => document.getElementById('m1-name-' + s));
   names.forEach(e => e.classList.toggle('m1-one', big));
@@ -1324,6 +1405,11 @@ function m1FitAll(d) {
   }
 }
 const m1Pics = d => {
+  if (d.br) {
+    const solo = d.br === 'solo', one = (id, n) => n ? m1Photo(id, m1BrPic(n, solo), solo ? '' : 'logo', M1_LOGO) : m1Photo(id, '');
+    if (d.pic || (d.kind === 'fact' && !d.a)) return Promise.all([m1Photo('m1-photo-l', d.pic || M1_LOGO, d.pic ? 'map' : 'logo'), m1Photo('m1-photo-r', '')]);
+    return Promise.all([one('m1-photo-l', d.a), one('m1-photo-r', d.b)]);
+  }
   const face = (n, real) => real ? m1.photos[l31Same(n)] || '' : '';
   if (d.kind === 'fact') { const f = face(d.a, d.realA); return Promise.all([m1Photo('m1-photo-l', f || d.pic || M1_LOGO, f ? '' : d.pic ? 'map' : 'logo'), m1Photo('m1-photo-r', '')]); }
   return Promise.all([m1Photo('m1-photo-l', face(d.a, d.realA)), m1Photo('m1-photo-r', face(d.b, d.realB))]);
@@ -1333,23 +1419,24 @@ const m1Wait = ms => new Promise(r => setTimeout(r, ms));
 async function m1Show(d) {
   const page = document.getElementById('m1-tag'), sig = d ? JSON.stringify(d) : '';
   if (sig === m1.sig) return;
-  const old = m1.sig ? JSON.parse(m1.sig) : null; m1.sig = sig;
+  const old = m1.drawn; m1.sig = sig;   /* what is really on screen: a change that was overtaken by the next one was never drawn */
   const my = ++m1.turn, up = page.classList.contains('lt-visible');
   if (!d) {
     page.classList.remove('lt-visible');
     await m1Wait(430); if (my === m1.turn) page.classList.remove('lt-on');
     return;
   }
-  const still = up && old && old.kind === d.kind && (d.kind === 'fact' || (old.a === d.a && old.b === d.b));
+  const still = up && old && old.kind === d.kind && old.br === d.br && !(d.br && d.kind === 'next') && (d.kind === 'fact' || (!!d.pool === !!old.pool && (!!d.pool || (old.a === d.a && old.b === d.b))));
   const [from] = await Promise.all([commentFrom(), m1Photos(d), document.fonts.load("900 40px 'Refrigerator Deluxe'").catch(() => {})]);
   if (my !== m1.turn) return;
-  if (still && d.kind === 'fact') {   /* next fact: only the words and the picture fade over */
+  if (d.pool) d.pool.forEach(n => { if (!m1.pre[n]) { m1.pre[n] = new Image(); m1.pre[n].src = m1BrPic(n, true); } });   /* the next faces are ready before their turn */
+  if (still && (d.kind === 'fact' || (d.pool && (old.a !== d.a || old.b !== d.b)))) {   /* next fact / next two players: only the words and the picture fade over */
     page.classList.add('m1-swap'); await m1Wait(230); if (my !== m1.turn) return;
     m1Paint(d); m1FitAll(d); await m1Pics(d); if (my !== m1.turn) return;
     page.classList.remove('m1-swap'); return;
   }
   page.classList.remove('m1-swap');
-  if (still) { m1Paint(d); m1FitAll(d); return; }
+  if (still) { m1Paint(d); m1FitAll(d); await m1Pics(d); return; }
   if (page.classList.contains('lt-on')) { page.classList.remove('lt-visible'); await m1Wait(430); if (my !== m1.turn) return; }
   m1Paint(d);
   await m1Pics(d);
@@ -1375,26 +1462,34 @@ async function m1Auto(conf, saved, ms, busy) {
   if (m1.point.done || busy || !l31Settings(conf).pointAuto) { if (!l31Settings(conf).pointAuto) m1.point.done = true; return; }
   m1.point.done = true;
   if ((conf.point || {}).shown === key) return;
-  await m1Save('point', { shown: key }); await m1Live('point', key, Date.now() + M1_ALERT);
+  await m1Save(l31Sel('point', l31GameMode(ms)), { shown: key }); await m1Live('point', key, Date.now() + M1_ALERT, l31GameMode(ms));
+}
+/* fan vote / player answers in BR Solo: the next ones on time, from what the last check read */
+function m1Turn(conf, saved, ms) {
+  const on = conf.live.on, step = (on === 'ask' ? l31BrAskSecs(conf) : l31BrPollSecs(conf)) * 1000, at = Number((conf.live || {}).at) || 0, left = ((at - Date.now()) % step + step) % step;
+  m1.timer = setTimeout(() => { if (h2hWant.comment) return; m1Show(l31Build(on, conf, saved, ms)); m1Turn(conf, saved, ms); }, left + 30);
 }
 async function m1Sync() {
   const my = ++m1.seq;
   try {
     await cgReady; if (!tmCg) return;
-    const [conf, ms] = await Promise.all([m1Get('/api/overlay-styles?file=' + L31_FILE), m1Get('/match/state')]);
-    let d = null, on = '';
-    if (/^MP1V1$/i.test(ms.mode || '')) {
-      const saved = (await m1Get('/api/bracket?mode=MP1V1')).saved;
+    const [raw, ms] = await Promise.all([m1Get('/api/overlay-styles?file=' + L31_FILE), m1Get('/match/state')]), mode = l31GameMode(ms), conf = l31Of(raw, mode);
+    let d = null, on = '', board = null;
+    /* BR reads the whole tally sheet: only while one is on air here, or when the alert has to come by itself */
+    if (mode === 'MP1V1' || (mode && (((conf.live || {}).on && conf.live.mode === mode) || l31Settings(conf).pointAuto))) {
+      const saved = board = await m1Saved(conf, ms);
       if (my !== m1.seq) return;
       on = l31Live(conf, saved, ms);
       if (on && !h2hWant.comment) d = l31Build(on, conf, saved, ms);
       if ((conf.live || {}).on === 'point' && !on) m1Live('');   /* its moment is over: it must not come back if the score is changed back */
-      m1Keep(conf, ms); m1Auto(conf, saved, ms, !!on || h2hWant.comment);
+      if (mode === 'MP1V1') m1Keep(conf, ms);
+      m1Auto(conf, saved, ms, !!on || h2hWant.comment);
     }
     if (my !== m1.seq) return;
     m1Show(d);
     /* on time instead of at the next 4s check: the next fact, the end of an automatic Match point */
     clearTimeout(m1.timer);
+    if (d && d.pool) { m1Turn(conf, board, ms); return; }
     const v = conf.live || {}, secs = Math.min(120, Math.max(6, Number(l31Settings(conf).factSecs) || 12)) * 1000;
     const left = on === 'fact' ? secs - (Date.now() - v.at) % secs : on === 'point' && v.until ? v.until - Date.now() : 0;
     if (left > 0 && left < 4000) m1.timer = setTimeout(m1Sync, left + 30);
@@ -1402,19 +1497,20 @@ async function m1Sync() {
 }
 /* the last one pressed wins: an L3 takes the comment down, the comment takes the L3 down */
 async function m1Slot(slot) {
-  const on = M1_SLOTS[slot]; let key = '';
+  const on = M1_SLOTS[slot]; let key = '', mode = '';
   if (on === undefined) return;
   if (on) {
     const ms = await m1Get('/match/state').catch(() => null);
-    if (!ms || !/^MP1V1$/i.test(ms.mode || '')) return;
-    if (on === 'point' || on === 'face' || on === 'road' || on === 'mode') {   /* nobody is at match point / no earlier results: leave everything as it is */
-      const [conf, br] = await Promise.all([m1Get('/api/overlay-styles?file=' + L31_FILE), m1Get('/api/bracket?mode=MP1V1')]).catch(() => []);
-      const p = br && l31Build(on, conf, br.saved, ms); if (!p) return;
-      key = p.key || '';
+    mode = l31GameMode(ms); if (!mode) return;
+    if (mode !== 'MP1V1' || on === 'point' || on === 'face' || on === 'road' || on === 'mode' || on === 'ask') {   /* nobody is at match point / no earlier results: leave everything as it is */
+      let p = null;
+      try { const conf = l31Of(await m1Get('/api/overlay-styles?file=' + L31_FILE), mode); p = l31Build(on, conf, await m1Saved(conf, ms), ms); } catch (e) {}
+      if (!p) return;
+      key = l31LiveKey(p);
     }
   }
   if (on && h2hWant.comment) await fetch('/overlay/lowerthird/comment/hide').catch(() => {});
-  await m1Live(on, key); m1Sync();
+  await m1Live(on, key, 0, mode); m1Sync();
 }
 window.showL31Demo = () => m1Show({ kind: 'vote', a: 'ASTRO Seav', b: 'eyekinsiKB.NMR', realA: true, realB: true, head: L31_DEFAULTS.question, pct: 63 });   // Edit-tab showFn
 window.showL31NextDemo = () => m1Show({ kind: 'next', a: 'ASTRO Seav', b: 'eyekinsiKB.NMR', realA: true, realB: true, head: 'Up Next · Quarter Finals (BO3)' });

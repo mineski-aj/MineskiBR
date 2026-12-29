@@ -172,9 +172,10 @@
   "mp1v1_l3": {
     "live": {
       "on": "",
-      "at": 1798472656881,
+      "at": 1798550801776,
       "key": "",
-      "until": 0
+      "until": 0,
+      "mode": "BRSOLO"
     },
     "vote:astro seav|eyekinsikb.nmr": {
       "name": "ASTRO Seav",
@@ -346,11 +347,257 @@
           "win": "PrimFL"
         }
       ]
+    },
+    "vote:lakiiii.|мƥz・rjiln": {
+      "name": "lakiiii.",
+      "pct": ""
+    },
+    "settings:BRSOLO": {
+      "question": "Who will dominate Solo BR Map 5 ?",
+      "voteMatch": "pair:lakiiii.|мƤz・RjiLN",
+      "voteList": [
+        "mPz jamesLN",
+        "LEAP DugoARC",
+        "FBK JOOJ"
+      ],
+      "voteSecs": 4,
+      "askTitle": "Meet the player",
+      "askSecs": 7,
+      "askPin": "SOU MPN 999",
+      "roadTitle": "Last 2 maps",
+      "roadMatch": "pair:X VL.AX|LEAP DugoARC",
+      "scoreTitle": "Who will be the champion Solo BR?",
+      "scoreMatch": "auto",
+      "faceTitle": "Face-off",
+      "faceMatch": "pair:BURN PandaNŁ|BPHSilvBX.OTF"
+    },
+    "vote:royal juán|x vl.ax": {
+      "name": "X VL.AX",
+      "pct": ""
+    },
+    "votes:BRSOLO:solo br grand finals": {
+      "names": [
+        "mPz jamesLN",
+        "LEAP DugoARC",
+        "FBK JOOJ"
+      ],
+      "list": [
+        2,
+        12,
+        1
+      ]
+    },
+    "answers": {
+      "list": [
+        {
+          "name": "152pol95",
+          "gun": "ISO Hemlock",
+          "prize": "Save it and give to family",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "BK AIRO",
+          "gun": "Jakjak",
+          "prize": "Use it as allowance",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "BPHSilvBX.OTF",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "BURN PandaNŁ",
+          "gun": "Hades, JAK-12",
+          "prize": "I will buy new phone, and buy anything I want",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "doofennnn",
+          "gun": "AK117",
+          "prize": "To buy needs",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "ƎRA Chin",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "FBK JOOJ",
+          "gun": "Hades",
+          "prize": "I will use it to help my family with our daily needs",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "GRDS QirnDgaf",
+          "gun": "Hades",
+          "prize": "Treat myself and friends",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "Jinro",
+          "gun": "Hades",
+          "prize": "Buy new device and PC gaming set up",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "lakiiii.",
+          "gun": "Hades",
+          "prize": "School expenses",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "LEAP DugoARC",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "LMN・D31TY VV",
+          "gun": "AK117",
+          "prize": "First I'll buy my own gaming device, that's my dream",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "mPz jamesLN",
+          "gun": "Hades",
+          "prize": "Allowance",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "REI FPS",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "RILEY PICASSO",
+          "gun": "BY15",
+          "prize": "For my 4th year college expenses",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "ROYAL Juán",
+          "gun": "SP-R 208",
+          "prize": "If I ever win, I'd rather save the money for future needs",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "SOU MPN 999",
+          "gun": "Hades, AK117",
+          "prize": "College tuition",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "Tasan",
+          "gun": "BY15",
+          "prize": "I'll save it for my future needs",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "TRDS Carl IVY",
+          "gun": "AK117",
+          "prize": "Fix or upgrade my device",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "VEEYAA",
+          "gun": "BP60",
+          "prize": "Not sure",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "VMS SLAYER",
+          "gun": "AK117 (Memento Mori)",
+          "prize": "Pay for my tuition, support my family financially",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "VRSE Cr33tASY",
+          "gun": "AK117",
+          "prize": "Buy full draw Hades",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "X VL.AX",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "мƤz・RjiLN",
+          "gun": "Fennec",
+          "prize": "Buy a new PC so I can focus on streaming",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "Ѵ Ʌ T Ʌ",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        }
+      ]
+    },
+    "champ:BRSOLO:solo br grand finals": {
+      "names": [
+        "mPz jamesLN",
+        "X VL.AX",
+        "LEAP DugoARC",
+        "BPHSilvBX.OTF",
+        "мƤz・RjiLN"
+      ],
+      "list": [
+        9,
+        8,
+        18,
+        7,
+        4
+      ]
     }
   },
   "ingame_text": {
     "mode:MP1V1": {
       "text": "FINALS (BO5)"
+    }
+  },
+  "comment_anim": {
+    "comment": {
+      "from": "bottom"
+    }
+  },
+  "ranking_timer": {
+    "live": {
+      "on": false,
+      "was": null,
+      "at": 1798549677668
     }
   }
 }

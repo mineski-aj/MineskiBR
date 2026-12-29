@@ -1,5 +1,5 @@
 /* MP 1v1 L3s: Fan vote, Guess the score, Cheer battle, Up next, Caster prediction, Did you know, Match point, Series tracker, Finalist face-off, Road to the Finals, Maps won by mode. Rules shared by LowerThirds.html (the overlay) and l3-editor.html (the L3 tab).
-   Needs bracket-1v1.js first (bk1Resolve).
+   Needs bracket-1v1.js first (bk1Resolve). BR Solo / BR Squad: l3-br.js, reached when 'saved' is l31BrSaved() instead of the bracket.
    Saved in the 'mp1v1_l3' overlay-styles bucket through POST /api/overlay-nudge (every save also sends the 'stylepatch' event):
      settings        { question, voteMatch, nextTitle, nextMatch, castTitle, castMatch, record }   ...Match = 'auto' or a match id below
      vote:<pair>     { name, pct }     pct = that player's %, '' = no votes typed yet
@@ -20,6 +20,7 @@ const l31Settings = conf => Object.assign({}, L31_DEFAULTS, (conf && conf.settin
 
 /* every match of the bracket in playing order; board = the pair on the Match Board now */
 function l31Matches(saved, ms) {
+  if (saved && saved.br) return l31BrMatches(saved);
   const d = bk1Resolve(saved, ms);
   const one = (id, name, label, m, pa, pb) => {
     const a = m.a.team || '', b = m.b.team || '';
@@ -40,6 +41,7 @@ function l31Matches(saved, ms) {
 }
 /* the match an L3 is about. next: first match without a winner that is not the one on the Match Board; an offstream match is skipped */
 function l31Pick(kind, set, mm) {
+  if (mm.br) return l31BrPick(kind, set, mm);
   const want = set[kind + 'Match'];
   if (want && want !== 'auto') {
     const m = mm.list.find(x => x.id === want);
@@ -97,6 +99,7 @@ function l31Prize(m) {
 }
 /* one player one map away = that player; both = the last map; null = nobody yet, or the match is over */
 function l31Point(conf, mm, ms) {
+  if (mm.br) return l31BrPoint(conf, mm);
   const m = mm.board; if (!m || m.win) return null;
   const need = Math.floor(l31BestOf(m, ms) / 2) + 1, x = m.sa === need - 1, y = m.sb === need - 1, prize = l31Prize(m);
   if (need < 2 || (!x && !y) || m.sa >= need || m.sb >= need) return null;
@@ -174,7 +177,7 @@ function l31Mode(conf, mm, ms) {
 /* the L3 that is really on air now: not one from yesterday, not an alert that ended or whose moment has passed */
 function l31Live(conf, saved, ms) {
   const v = (conf || {}).live || {};
-  if (!v.on || !/^MP1V1$/i.test((ms && ms.mode) || '') || Date.now() - (Number(v.at) || 0) > 6 * 3600e3) return '';
+  if (!v.on || !l31GameMode(ms) || (v.mode || 'MP1V1') !== l31GameMode(ms) || Date.now() - (Number(v.at) || 0) > 6 * 3600e3) return '';
   if (v.on === 'point') {
     if (v.until && Date.now() > v.until) return '';
     const p = l31Point(conf, l31Matches(saved, ms), ms);
@@ -205,9 +208,10 @@ const L31_MAPS = {
   'firing range': 'Firing Range comes from the first Call of Duty: Black Ops in 2010.',
   'coastal': 'Coastal was made for Search & Destroy in Call of Duty: Mobile.',
 };
-const l31MapPic = map => '/projects/community-gladiators/assets/Maps/' + l31Same(map).replace(/\s+/g, '_') + '.png';
+const l31MapPic = map => /^(alcatraz|blackout|isolated|krai|verdansk|rebirth)\b/.test(l31Same(map)) ? '/maps/' + l31Same(map).split(' ')[0] + '_waiting.png' : '/projects/community-gladiators/assets/Maps/' + l31Same(map).replace(/\s+/g, '_') + '.png';
 /* [{ id, text, who, side, map }], the ones about this match first. who = player photo, map = map picture */
 function l31Facts(conf, saved, ms) {
+  if (saved && saved.br) return l31BrFacts(saved);
   const mm = l31Matches(saved, ms), B = mm.board, out = [], add = (id, text, x) => { if (text && !out.some(f => f.id === id)) out.push(Object.assign({ id, text }, x)); };
   const rnd = m => String(m.id).split('-')[0], done = mm.list.filter(m => m.win), other = m => l31Same(m.win) === l31Same(m.a) ? m.b : m.a, res = m => Math.max(m.sa, m.sb) + '-' + Math.min(m.sa, m.sb);
   const onBoard = n => B && l31Same(n) === l31Same(B.b) ? 'b' : 'a', P = n => ({ who: n, side: onBoard(n) });
@@ -263,6 +267,8 @@ function l31FactNow(conf, saved, ms, now) {
 }
 /* everything one L3 shows, or null when there is nothing to show */
 function l31Build(kind, conf, saved, ms, now) {
+  if (saved && saved.br) return l31BrBuild(kind, conf, saved, now);
+  if (kind === 'ask') return null;   /* BR Solo only */
   const set = l31Settings(conf), mm = l31Matches(saved, ms);
   if (kind === 'fact') return l31FactNow(conf, saved, ms, now);
   if (kind === 'point') return l31Point(conf, mm, ms);

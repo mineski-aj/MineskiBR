@@ -1869,6 +1869,7 @@
   var FULLSCREEN_ACTIVE_FEATURE_MAP = {
     post_items:     'items',
     waiting_tvc:    'waiting',
+    ranking_timer:  'rankingtimer',
     waiting_timer:  'timer',
     today_schedule: 'schedule',
     tomorrow_schedule: 'tomorrow',
@@ -1935,7 +1936,7 @@
      way round, mirroring the fullscreen OVERLAYS entry's feature names. */
   var FULLSCREEN_ACTIVE_FEATURE_NAMES = {
     items: 'Postgame Items',
-    waiting: 'Waiting Screen TVC', timer: 'Waiting Timer',
+    waiting: 'Waiting Screen TVC', rankingtimer: 'Ranking + Timer', timer: 'Waiting Timer',
     schedule: "Today's Schedule", tomorrow: "Tomorrow's Schedule",
     hexagon: 'Team Hexagon', highlights: 'MVP Highlights',
     mvp: 'MVP Scene', credits: 'Credit Reel', finalteam: 'Final Team',
@@ -2069,7 +2070,11 @@
   }
 
   function loadFullscreenScene() {
-    return fetch('/overlay/fullscreen-scene').then(function(r){ return r.json(); }).then(function(d) {
+    return Promise.all([fetch('/overlay/fullscreen-scene').then(function (r) { return r.json(); }),
+      fetch('/api/overlay-styles?file=ranking_timer', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (both) {
+      /* Ranking + Timer is kept outside the server's activeFeature: same check as rktHeld in Fullscreen.html */
+      var d = both[0], l = (both[1] || {}).live;
+      if (d && l && l.on === true && (l.was || null) === (d.activeFeature || null) && Math.abs(Date.now() - l.at) < 3 * 3600e3) d.activeFeature = 'rankingtimer';
       /* leaving the caster scene: back to two casters, so a copied caster_headliner route always means that one */
       var left = fullscreenSceneState.activeFeature === 'casterheadliner' && d && d.activeFeature !== 'casterheadliner';
       fullscreenSceneState = d || fullscreenSceneState;
@@ -2092,6 +2097,13 @@
        refetch the authoritative scene snapshot the instant any of
        these routes broadcasts, so the button stays correct even when
        the change came from elsewhere (another tab, Hide All, etc). */
+    if (key === 'ranking_timer' && !feat._ok && !fullscreenFeatureShown(key)) {
+      fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
+        if (/^BR(SOLO)?$/.test(m.mode || '')) toggleFullscreenFeature(Object.assign({}, feat, { _ok: true }), key, body);
+        else alert('Ranking + Timer works in BR and BR Solo only.');
+      }).catch(function () { alert('Could not reach the server.'); });
+      return;
+    }
     var shown = !fullscreenFeatureShown(key);
     var url = shown ? feat.show : feat.hide, ready = Promise.resolve();
     if (key === 'caster_center' || key === 'caster_headliner') {
@@ -2295,6 +2307,7 @@
      than hand-decode every event's effect here, just refetch the
      authoritative /overlay/fullscreen-scene snapshot whenever any
      scene-changing event fires. */
+  dashboardSSE.addEventListener('stylepatch', function (e) { try { if (JSON.parse(e.data).file === 'ranking_timer') loadFullscreenScene(); } catch (err) {} });
   Object.keys(FULLSCREEN_ACTIVE_FEATURE_MAP).concat(FULLSCREEN_BOOL_KEYS, ['fs_hide']).forEach(function (name) {
     dashboardSSE.addEventListener(name, loadFullscreenScene);
   });
@@ -2403,6 +2416,8 @@
       features: [
         { name: 'Postgame Items', show: '/overlay/post_items/show',    hide: '/overlay/post_items/hide'    },
         { name: 'Waiting Screen TVC', show: '/overlay/waiting_tvc/show', hide: '/overlay/waiting_tvc/hide', wtvcPageSpeed: true },
+        /* BR / BR Solo only. One-word links (server's generic /overlay/:slot), see rkt* in Fullscreen.html */
+        { name: 'Ranking + Timer', show: '/overlay/ranking_timer', hide: '/overlay/ranking_timer_hide', cgOnly: true, rktSpeed: true },
         { name: 'Waiting Timer', show: '/overlay/waiting_timer/show', hide: '/overlay/waiting_timer/hide' },
         /* realButtons: pressing Show again while this is already live cycles
            a per-match "highlight" instead of a plain on/off toggle (see
@@ -3630,6 +3645,84 @@
       return wrap;
     }
 
+    /* Waiting Screen TVC — big title: automatic (follows the Match Board) or typed here. One per mode, saved in the 'waiting_text'
+       overlay-styles bucket; Fullscreen.html's wtvcOwnTitle reads it. Ticking the box starts from the automatic title, so
+       nothing changes on air until another text is saved. The row can exist twice (Favorites), every copy follows the server. */
+    function buildWtvcTitleControl() {
+      var wrap = el('div', 'mvp-select-row wtvc-title-row');
+      wrap.style.flexWrap = 'wrap';
+      var lab = document.createElement('label'), chk = document.createElement('input'), input = document.createElement('input');
+      lab.className = 'edit-ctrl-label'; lab.style.cssText = 'display:flex;align-items:center;gap:6px;cursor:pointer;width:auto;white-space:nowrap;';
+      chk.type = 'checkbox'; lab.appendChild(chk); lab.appendChild(document.createTextNode('Own title'));
+      input.type = 'text'; input.maxLength = 40; input.className = 'edit-ctrl-input'; input.style.cssText = 'flex:1;min-width:150px;width:auto;text-align:left;';
+      input.setAttribute('aria-label', 'Waiting Screen title');
+      var save = el('button', 'btn btn-copy', 'Save'), note = el('span', 'edit-ctrl-label', '');
+      note.style.cssText = 'flex-basis:100%;width:auto;white-space:normal;';
+      wrap.appendChild(lab); wrap.appendChild(input); wrap.appendChild(save); wrap.appendChild(note);
+      var mode = '', auto = '', saved = {}, dirty = false, ready = false, busy = false, seq = 0;
+
+      /* same words as Fullscreen.html's cgStageText + WTVC_STAGE_LABELS */
+      function autoTitle(ms) {
+        var s = String(ms.stage || '').trim(), n = parseInt(ms.todayMapsCount, 10) || 0;
+        if (/^grand finals - solo br$/i.test(s)) s = 'Solo BR ' + (n && (parseInt(ms.match, 10) || 1) >= n ? 'Grand Finals' : 'Playoffs');
+        if (/^groupstage$/i.test(s)) s = 'Group Stage';
+        return s.toUpperCase();
+      }
+      function paint(msg) {
+        var on = saved.on === true;
+        chk.checked = on; chk.disabled = !ready || busy;
+        input.disabled = !on || busy; save.disabled = !on || !dirty || busy || !input.value.trim();
+        if (!dirty) input.value = on ? (saved.text || '') : auto;
+        note.textContent = msg || (!ready ? 'Loading…' : dirty ? 'Not saved yet. Press Save to show it.' : on ? 'Shows your own text (this mode only). Untick to follow the mode.' : 'Follows the mode and stage.');
+      }
+      function load() {
+        var my = ++seq;
+        return Promise.all(['/match/state', '/api/overlay-styles?file=waiting_text'].map(function (u) {
+          return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+        })).then(function (d) {
+          if (my !== seq || busy) return;
+          if (mode !== d[0].mode) dirty = false; /* another mode has its own title */
+          mode = d[0].mode || ''; auto = autoTitle(d[0]); saved = d[1]['mode:' + mode] || {}; ready = !!mode;
+          if (saved.on !== true) dirty = false;
+          paint();
+        }).catch(function () { if (my === seq && !ready) paint('Could not load. Refresh the dashboard.'); });
+      }
+      function send(props) {
+        busy = true; seq++; paint('Saving…');
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'waiting_text', selector: 'mode:' + mode, props: props }) })
+          .then(function (r) { if (!r.ok) throw 0; saved = Object.assign({}, saved, props); dirty = false; busy = false; paint(); load(); })
+          .catch(function () { busy = false; paint('NOT saved. Try again.'); });
+      }
+      function saveText() { if (saved.on === true && dirty && !busy && input.value.trim()) send({ on: true, text: input.value.trim() }); }
+      chk.addEventListener('change', function () { dirty = false; send(chk.checked ? { on: true, text: auto } : { on: false }); });
+      input.addEventListener('input', function () { dirty = input.value.trim() !== (saved.text || ''); paint(); });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveText(); });
+      save.addEventListener('click', saveText);
+
+      function onEvent(e) {
+        if (!document.contains(wrap)) { setTimeout(function () { dashboardSSE.removeEventListener('match', onEvent); dashboardSSE.removeEventListener('stylepatch', onEvent); }, 0); return; } /* rows were rebuilt */
+        try { var d = JSON.parse(e.data); if (d.selector && d.file !== 'waiting_text') return; } catch (x) { return; } /* a stylepatch of something else */
+        load();
+      }
+      paint(); load();
+      setTimeout(function () { dashboardSSE.addEventListener('match', onEvent); dashboardSSE.addEventListener('stylepatch', onEvent); }, 0);
+      return wrap;
+    }
+
+    /* Ranking + Timer: seconds each page (ranking or highlight) stays up */
+    function buildRktSpeedControl() {
+      var wrap = el('div', 'mvp-select-row'), input = document.createElement('input');
+      wrap.appendChild(el('span', 'edit-ctrl-label', 'Sec/page'));
+      input.type = 'number'; input.min = '3'; input.max = '30'; input.className = 'edit-ctrl-input'; input.style.width = '50px'; input.value = 6;
+      wrap.appendChild(input);
+      fetch('/api/overlay-styles?file=ranking_timer', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { input.value = ((d || {}).settings || {}).secs || 6; }).catch(function () {});
+      input.addEventListener('change', function () {
+        input.value = Math.max(3, Math.min(30, Math.round(Number(input.value)) || 6));
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'ranking_timer', selector: 'settings', props: { secs: +input.value } }) }).catch(function () { alert('Not saved. Try again.'); });
+      });
+      return wrap;
+    }
+
     /* Waiting Screen TVC — seconds each page (scoreboard or maps) stays
        on screen before cascading to the next — see /api/wtvc-page-speed
        and Fullscreen.html's wtvcPageSpeedMs. */
@@ -3750,7 +3843,7 @@
       if (feat.show || feat.hide) {
         var featRoute = feat.show || feat.hide;
         var featParts = featRoute.split('/');
-        fb.appendChild(buildPreviewToggleBtn(featParts[featParts.length - 2]));
+        fb.appendChild(buildPreviewToggleBtn(featParts[featParts.length - 1] === 'show' ? featParts[featParts.length - 2] : featParts[featParts.length - 1]) /* one-word links: /overlay/ranking_timer */);
       }
       if (feat.nudges) {
         feat.nudges.forEach(function (n) { fb.appendChild(buildNudgeControl(n)); });
@@ -3769,7 +3862,8 @@
       }
       fr.appendChild(fb);
       if (feat.mvpPlayerSelect) fr.appendChild(buildMvpPlayerSelect());
-      if (feat.wtvcPageSpeed) fr.appendChild(buildWtvcPageSpeedControl());
+      if (feat.wtvcPageSpeed) { fr.appendChild(buildWtvcPageSpeedControl()); fr.appendChild(buildWtvcTitleControl()); }
+      if (feat.rktSpeed) fr.appendChild(buildRktSpeedControl());
       if (feat.h2hSelect) fr.appendChild(buildH2HSelect());
       if (feat.teamH2hSelect) fr.appendChild(buildTeamH2HSelect());
       if (feat.casterCenterSelect) fr.appendChild(buildCasterCenterSelect());
@@ -4377,6 +4471,7 @@
       showActiveProject(activeProjectId, activeMeta && activeMeta.name);
       if (activeProjectId === 'community-gladiators') {
         modeSwitchEl.classList.add('on');
+        useCgH2hEdit();
         fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { renderModeSwitch(d && d.mode, false); }).catch(function () {});
       }
       (data.projects || []).forEach(function (p) {
@@ -4769,6 +4864,7 @@
     '#chm-photo-8': { left: 1342, top: 401, width: 740, height: 740 },
     '#chm-solo-photo': { left: 590, top: 130, width: 740, height: 740 },
     '#chm-solo-name': { left: 740, top: 700, width: 442, height: 55, fontSize: 40 },
+    '#chm-solo-bigname': { left: 210, top: 232, width: 1500, height: 312, fontSize: 330 },
     '#chm-solo-title': { left: 424, top: 751, width: 1079, height: 274 },
     '#chm-solo-label': { left: 647, top: 948, width: 627, height: 110 },
   };
@@ -4789,6 +4885,7 @@
     { group: 'Champion Team Player photo 8', id: '#chm-photo-8', name: 'Team · Player photo 8' },
     { group: 'Champion Solo Player photo', id: '#chm-solo-photo', name: 'Solo · Player photo' },
     { group: 'Champion Solo Player name', id: '#chm-solo-name', name: 'Solo · Player name' },
+    { group: 'Champion Solo Big name', id: '#chm-solo-bigname', name: 'Solo · Big name (no photo)' },
     { group: 'Champion Solo CHAMPION title', id: '#chm-solo-title', name: 'Solo · CHAMPION title' },
     { group: 'Champion Solo Mode bar', id: '#chm-solo-label', name: 'Solo · Mode bar' },
   ];
@@ -6189,10 +6286,10 @@
 
   /* ── Comment (LowerThirds.html) — cm-* selectors (Community Gladiators code-drop style banner). ── */
   var CM_DEFAULTS = {
-    '#cm-bar':      { left: 548,  top: 837, width: 909, height: 243 },
-    '#cm-name':     { left: 950,  top: 884, width: 380, height: 46,  fontSize: 40 },
-    '#cm-platform': { left: 1345, top: 888, width: 100, height: 36,  fontSize: 22 },
-    '#cm-text':     { left: 950,  top: 934, width: 490, height: 104, fontSize: 46 },
+    '#cm-bar':      { left: 541,  top: 823, width: 957, height: 279 },
+    '#cm-name':     { left: 1000, top: 876, width: 376, height: 50,  fontSize: 44 },
+    '#cm-platform': { left: 1382, top: 881, width: 104, height: 38,  fontSize: 23 },
+    '#cm-text':     { left: 1000, top: 930, width: 486, height: 130, fontSize: 50 },
   };
   var CM_ELEMENTS = [
     { group: 'CM Banner',   id: '#cm-bar',      name: 'Banner (characters + frost)' },
@@ -6311,9 +6408,9 @@
 
   /* Community Gladiators look of Player H2H L3 (#tm-cg-style in LowerThirds.html), applied over PL_* when that project is active. */
   var PL_CG_DEFAULTS = {
-    '#pl-box': { left: 612, top: 846, width: 886, height: 224 },
-    '#pl-strip': { left: 612, top: 846, width: 886, height: 6 },
-    '#pl-title': { left: 875, top: 808, width: 360, height: 44, fontSize: 35 },
+    '#pl-box': { left: 612, top: 862, width: 886, height: 208 },
+    '#pl-strip': { left: 612, top: 862, width: 886, height: 6 },
+    '#pl-title': { left: 875, top: 824, width: 360, height: 44, fontSize: 35 },
     '#pl-photo-a': { left: 587, top: 750, width: 320, height: 320 },
     '#pl-photo-b': { left: 1203, top: 750, width: 320, height: 320 },
     '#pl-plate-a': { left: 622, top: 980, width: 250, height: 36 },
@@ -6324,31 +6421,31 @@
     '#pl-code-b': { left: 1238, top: 980, width: 202, height: 36, fontSize: 26 },
     '#pl-name-a': { left: 622, top: 1016, width: 250, height: 46, fontSize: 36 },
     '#pl-name-b': { left: 1238, top: 1016, width: 250, height: 46, fontSize: 36 },
-    '#pl-row-1': { left: 882, top: 860, width: 346, height: 62 },
-    '#pl-row-2': { left: 882, top: 930, width: 346, height: 62 },
-    '#pl-row-3': { left: 882, top: 1000, width: 346, height: 62 },
+    '#pl-row-1': { left: 882, top: 874, width: 346, height: 60 },
+    '#pl-row-2': { left: 882, top: 938, width: 346, height: 60 },
+    '#pl-row-3': { left: 882, top: 1002, width: 346, height: 60 },
     '.pl-label': { left: 76, top: 4, width: 194, height: 28, fontSize: 24 },
     '.pl-bar': { left: 84, top: 35, width: 178, height: 18 },
-    '.pl-lval': { left: 1, top: 0, width: 82, height: 62, fontSize: 42 },
-    '.pl-rval': { left: 263, top: 0, width: 82, height: 62, fontSize: 42 },
+    '.pl-lval': { left: 1, top: 0, width: 82, height: 60, fontSize: 42 },
+    '.pl-rval': { left: 263, top: 0, width: 82, height: 60, fontSize: 42 },
   };
 
   /* Community Gladiators look of the same L3 (#tm-cg-style in LowerThirds.html): applied over TM_* when that project is active. */
   var TM_CG_DEFAULTS = {
-    '#tm-box': { left: 612, top: 846, width: 886, height: 224 },
-    '#tm-strip': { left: 612, top: 846, width: 886, height: 6 },
-    '#tm-title': { left: 875, top: 808, width: 360, height: 44, fontSize: 37 },
-    '#tm-logo-a': { left: 668, top: 860, width: 138, height: 138 },
-    '#tm-logo-b': { left: 1304, top: 860, width: 138, height: 138 },
+    '#tm-box': { left: 612, top: 862, width: 886, height: 208 },
+    '#tm-strip': { left: 612, top: 862, width: 886, height: 6 },
+    '#tm-title': { left: 875, top: 824, width: 360, height: 44, fontSize: 37 },
+    '#tm-logo-a': { left: 673, top: 873, width: 128, height: 128 },
+    '#tm-logo-b': { left: 1309, top: 873, width: 128, height: 128 },
     '#tm-tag-a': { left: 622, top: 1004, width: 230, height: 58, fontSize: 40 },
     '#tm-tag-b': { left: 1258, top: 1004, width: 230, height: 58, fontSize: 40 },
-    '#tm-row-1': { left: 862, top: 860, width: 386, height: 62 },
-    '#tm-row-2': { left: 862, top: 930, width: 386, height: 62 },
-    '#tm-row-3': { left: 862, top: 1000, width: 386, height: 62 },
+    '#tm-row-1': { left: 862, top: 874, width: 386, height: 60 },
+    '#tm-row-2': { left: 862, top: 938, width: 386, height: 60 },
+    '#tm-row-3': { left: 862, top: 1002, width: 386, height: 60 },
     '.tm-label': { left: 92, top: 4, width: 202, height: 28, fontSize: 26 },
     '.tm-bar': { left: 96, top: 35, width: 194, height: 18 },
-    '.tm-lval': { left: 2, top: 0, width: 92, height: 62, fontSize: 44 },
-    '.tm-rval': { left: 292, top: 0, width: 92, height: 62, fontSize: 44 },
+    '.tm-lval': { left: 2, top: 0, width: 92, height: 60, fontSize: 44 },
+    '.tm-rval': { left: 292, top: 0, width: 92, height: 60, fontSize: 44 },
   };
   var TM_CG_ELEMENTS = [
     { group: 'TM Strip', id: '#tm-strip', name: 'Navy top line' },
@@ -6433,6 +6530,31 @@
     { group: 'Stat Label',  id: '.tmh-label', name: 'Stat Label (all rows)' },
     { group: 'Right Value', id: '.tmh-rval',  name: 'Right Value Box (all rows)' },
   ];
+
+  /* Community Gladiators draws both H2H scenes in its own layout (Fullscreen.html "Gladiators look"): the Edit tab must
+     start from those numbers, and gets the operators + stats panel as extra elements. Called once the project is known. */
+  function useCgH2hEdit() {
+    var b = function (l, t, w, h, fs) { var o = { left: l, top: t, width: w, height: h }; if (fs) o.fontSize = fs; return o; };
+    [['hh', HH_DEFAULTS, HH_ELEMENTS], ['tmh', TMH_DEFAULTS, TMH_ELEMENTS]].forEach(function (x) {
+      var p = '#' + x[0] + '-', c = '.' + x[0] + '-', d = x[1];
+      d[p + 'op-1'] = b(-125, 235, 420, 784); d[p + 'op-2'] = b(70, 40, 300, 214);
+      d[p + 'op-3'] = b(1178, 262, 430, 751); d[p + 'op-4'] = b(1645, 262, 410, 714);
+      d[p + 'panel'] = b(610, 275, 700, 755); d[p + 'vs'] = b(860, 288, 200, 96, 100);
+      d[p + 'name-a'] = b(40, 905, 540, 125, 84); d[p + 'name-b'] = b(1340, 905, 540, 125, 84);
+      for (var i = 0; i < 6; i++) d[p + 'row-' + (i + 1)] = b(632, 395 + i * 103, 656, 95);
+      /* no Maps Played row here: six rows, so the rows after it move up one */
+      var L = x[2], at = L.map(function (e) { return /Maps Played/.test(e.name); }).indexOf(true);
+      L.splice(at, 1); delete d[p + 'row-7'];
+      L.filter(function (e) { return e.id.indexOf(p + 'row-') === 0; }).forEach(function (e, k) { e.id = p + 'row-' + (k + 1); e.group = 'Row ' + (k + 1); e.name = e.name.replace(/Row \d/, 'Row ' + (k + 1)); });
+      d[c + 'lval'] = b(0, 0, 146, 95, 62); d[c + 'label'] = b(154, 0, 348, 95, 40); d[c + 'rval'] = b(510, 0, 146, 95, 62);
+      ['Crow', 'Jumper', 'Outrider', 'Soap'].forEach(function (n, k) { x[2].push({ group: 'Operator ' + n, id: p + 'op-' + (k + 1), name: 'KV Operator: ' + n }); });
+      x[2].push({ group: 'Stats Panel', id: p + 'panel', name: 'Stats Panel (background)' });
+    });
+    HH_DEFAULTS['#hh-photo-a'] = b(-55, 175, 730, 730); HH_DEFAULTS['#hh-photo-b'] = b(1245, 175, 730, 730);
+    HH_DEFAULTS['#hh-logo-a'] = b(700, 292, 96, 96); HH_DEFAULTS['#hh-logo-b'] = b(1124, 292, 96, 96);
+    TMH_DEFAULTS['#tmh-logo-a'] = b(80, 400, 460, 460); TMH_DEFAULTS['#tmh-logo-b'] = b(1380, 400, 460, 460);
+    TMH_DEFAULTS['#tmh-flag-a'] = b(632, 292, 150, 90, 80); TMH_DEFAULTS['#tmh-flag-b'] = b(1138, 292, 150, 90, 80);
+  }
 
   /* ── Total Elim Leaders (Fullscreen.html) — same 5 cards as Eliminations/Map, own selectors (tel-*), no map box. ── */
   var TEL_DEFAULTS = {
@@ -7618,7 +7740,38 @@
 
 
   /* ── Registry of editable overlays ───────────────────────────── */
+  var RKT_DEFAULTS = {
+    '#rkt-logo': { left: 102, top: 42, width: 407, height: 325 },
+    '#rkt-mode': { left: 181, top: 343, width: 250, height: 25, fontSize: 20.4 },
+    '#rkt-stage': { left: 600, top: 44, width: 760, height: 125, fontSize: 144 },
+    '#rkt-starting': { left: 1556, top: 38, width: 300, height: 28, fontSize: 28.9 },
+    '#rkt-timer': { left: 1536, top: 66, width: 320, height: 100, fontSize: 106 },
+    '#rkt-maps': { left: 73, top: 389, width: 466, height: 500 },
+    '#rkt-box': { left: 611, top: 191, width: 1237, height: 698 },
+    '#rkt-frame': { left: 575, top: 157, width: 1307, height: 766 },
+    '#rkt-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var RKT_ELEMENTS = [
+    { group: 'Logo', id: '#rkt-logo', name: 'Logo' },
+    { group: 'Mode name', id: '#rkt-mode', name: 'Mode name' },
+    { group: 'Title', id: '#rkt-stage', name: 'Title' },
+    { group: '"Starting in"', id: '#rkt-starting', name: '"Starting in"' },
+    { group: 'Countdown', id: '#rkt-timer', name: 'Countdown' },
+    { group: 'Maps list', id: '#rkt-maps', name: 'Maps list' },
+    { group: 'Ranking / highlights window', id: '#rkt-box', name: 'Ranking / highlights window' },
+    { group: 'Window frame', id: '#rkt-frame', name: 'Window frame' },
+    { group: 'Garena / CODM badge', id: '#rkt-footer', name: 'Garena / CODM badge' },
+  ];
   var EDIT_CONFIGS = {
+    fullscreen_ranking_timer: {
+      label:       'Ranking + Timer · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_ranking_timer',
+      elements:    RKT_ELEMENTS,
+      defaults:    RKT_DEFAULTS,
+      showFn:      'showRankingTimerScene',
+    },
     ingame_scoreboard: {
       label:       'Scoreboard · Ingame',
       file:        'ingame.html',

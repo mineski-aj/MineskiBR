@@ -284,6 +284,60 @@
 
 
     /* ── WAITING SCREEN TVC PAGE ── */
+    /* ── RANKING + TIMER PAGE (Community Gladiators, BR / BR Solo) — the Waiting Screen TVC layout (logo, title, countdown), but the
+       big window shows graphics from the score sheet: Overall Ranking with photos, then the highlights (leader, most kills, map
+       winners), one page at a time. Today's maps on the left. See rkt* in the script. ── */
+    #rkt-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #rkt-page.rkt-on { display: block; }
+    #rkt-page.rkt-visible { opacity: 1; }
+    #rkt-page > * { position: absolute; }
+    #rkt-page, #rkt-page div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+    #rkt-bg { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #rkt-logo { left: 102px; top: 42px; width: 407px; height: 325px; }
+    #rkt-mode { left: 181px; top: 343px; width: 250px; height: 25px; display: flex; align-items: center; justify-content: center; font-weight: 700 !important; font-size: 20.4px; letter-spacing: .1em; color: #fff; white-space: nowrap; }
+    #rkt-stage { left: 600px; top: 44px; width: 760px; height: 125px; display: flex; align-items: center; font-size: 144px; color: #071838; text-transform: uppercase; white-space: nowrap; }
+    #rkt-starting { left: 1556px; top: 38px; width: 300px; height: 28px; display: flex; align-items: center; justify-content: flex-end; font-size: 28.9px; color: #071838; white-space: nowrap; }
+    #rkt-timer { left: 1536px; top: 66px; width: 320px; height: 100px; display: flex; align-items: center; justify-content: flex-end; font-size: 106px; color: #071838; }
+    #rkt-timer span { width: .5em; text-align: center; } #rkt-timer span.c { width: .22em; }
+    #rkt-frame { left: 575px; top: 157px; width: 1307px; height: 766px; pointer-events: none; }
+    #rkt-footer { left: 1573px; top: 984px; width: 347px; height: 96px; }
+    /* left: today's maps */
+    #rkt-maps { left: 73px; top: 389px; width: 466px; height: 500px; }
+    #rkt-maps > div { position: absolute; left: 0; width: 466px; }
+    #rkt-maps > div > div { position: absolute; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+    #rkt-maps .h { top: 0; height: 40px; background: #071838; color: #fff; font-size: 26px; }
+    #rkt-maps .n { left: 0; width: 70px; justify-content: center; }
+    #rkt-maps .m { left: 78px; width: 158px; text-transform: uppercase; }
+    #rkt-maps .w { left: 244px; width: 214px; }
+    #rkt-maps .r { background: rgba(255,255,255,.62); color: #071838; }
+    #rkt-maps .r.alt { background: rgba(214,226,240,.7); }
+    #rkt-maps .r.now { background: #f6c22d; }
+    /* the window */
+    #rkt-box { left: 611px; top: 191px; width: 1237px; height: 698px; overflow: hidden; background: #0c2350; }
+    .rkt-pg { position: absolute; left: 0; top: 0; width: 1237px; height: 698px; background: linear-gradient(160deg, #15366f 0%, #0a1f47 55%, #071838 100%); opacity: 0; transition: opacity 400ms ease; }
+    .rkt-pg.in { opacity: 1; }
+    .rkt-pg div, .rkt-pg img { position: absolute; }
+    .rkt-hd { left: 0; top: 0; width: 1237px; height: 76px; background: #071838; border-bottom: 5px solid #f6c22d; box-sizing: border-box; }
+    .rkt-hd div { top: 2px; height: 69px; display: flex; align-items: center; white-space: nowrap; text-transform: uppercase; }
+    .rkt-hd .t { left: 28px; width: 780px; font-size: 52px; color: #fff; }
+    .rkt-hd .s { right: 28px; width: 400px; justify-content: flex-end; font-size: 32px; color: #f6c22d; }
+    .rkt-rise { opacity: 0; transform: translateY(26px); transition: opacity 420ms ease, transform 520ms cubic-bezier(.2,.8,.2,1); }
+    .rkt-pg.in .rkt-rise { opacity: 1; transform: none; }
+    .rkt-row { background: #e8eef7; overflow: hidden; }
+    .rkt-row > div, .rkt-card > div, .rkt-one > div { white-space: nowrap; }
+    .rkt-row .k { left: 0; top: 0; width: 74px; height: 100%; background: #1b5fc8; color: #fff; font-size: 50px; display: flex; align-items: center; justify-content: center; }
+    .rkt-row.first .k { background: #f6c22d; color: #071838; }
+    .rkt-ph { background: #a9c3e0; overflow: hidden; }
+    .rkt-ph img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    .rkt-ph.logo img { object-fit: contain; padding: 10px; box-sizing: border-box; }
+    .rkt-ph span { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #071838; opacity: .55; }
+    .rkt-row .nm { height: 100%; top: 0; display: flex; align-items: center; color: #071838; }
+    .rkt-row .p { top: 14px; right: 0; width: 116px; height: 58px; display: flex; align-items: center; justify-content: center; color: #071838; font-size: 58px; }
+    .rkt-row .pl { bottom: 14px; right: 0; width: 116px; height: 24px; display: flex; align-items: center; justify-content: center; color: #1b5fc8; font-size: 22px; }
+    .rkt-c { display: flex; align-items: center; justify-content: center; text-align: center; }
+    .rkt-card { background: #e8eef7; overflow: hidden; }
+    .rkt-one .lbl { background: #f6c22d; color: #071838; }
+
     #waiting-screen-page {
       position: absolute;
       top: 0; left: 0;
@@ -2719,6 +2773,46 @@
     #tmh-vs span, #tmh-flag-a span, #tmh-flag-b span, #tmh-name-a span, #tmh-name-b span,
     .tmh-lval span, .tmh-label span, .tmh-rval span { display: block; transform: translateY(0.12em); }
 
+    /* ── PLAYER H2H + TEAM H2H, Gladiators look: KV operators behind the players, glass name plates and glass stats panel in
+       navy / ice blue. The better value of each row is blue (.h2h-best, set in h2hMarkBest). ── */
+    .h2h-cg { display: none; }
+    body.proj-cg .h2h-cg { display: block; position: absolute; }
+    body.proj-cg #hh-op-1, body.proj-cg #tmh-op-1 { left: -125px; top: 235px; width: 420px; height: 784px; }
+    body.proj-cg #hh-op-2, body.proj-cg #tmh-op-2 { left: 70px; top: 40px; width: 300px; height: 214px; }
+    body.proj-cg #hh-op-3, body.proj-cg #tmh-op-3 { left: 1178px; top: 262px; width: 430px; height: 751px; }
+    body.proj-cg #hh-op-4, body.proj-cg #tmh-op-4 { left: 1645px; top: 262px; width: 410px; height: 714px; }
+    body.proj-cg #hh-photo-a, body.proj-cg.cg-nologo #tmh-logo-a { left: -55px; top: 175px; width: 730px; height: 730px; }
+    body.proj-cg #hh-photo-b, body.proj-cg.cg-nologo #tmh-logo-b { left: 1245px; top: 175px; width: 730px; height: 730px; }
+    body.proj-cg #hh-photo-a, body.proj-cg.cg-nologo #tmh-logo-a, body.proj-cg #hh-photo-b, body.proj-cg.cg-nologo #tmh-logo-b { filter: drop-shadow(0 0 14px rgba(10,26,69,.45)); }
+    body.proj-cg:not(.cg-nologo) #tmh-logo-a { left: 80px; top: 400px; width: 460px; height: 460px; filter: drop-shadow(0 8px 18px rgba(10,26,69,.45)); }
+    body.proj-cg:not(.cg-nologo) #tmh-logo-b { left: 1380px; top: 400px; width: 460px; height: 460px; filter: drop-shadow(0 8px 18px rgba(10,26,69,.45)); }
+    body.proj-cg #hh-panel, body.proj-cg #tmh-panel { left: 610px; top: 275px; width: 700px; height: 755px; box-sizing: border-box;
+      background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(206,221,236,.78) 55%, rgba(255,255,255,.84)); border: 2px solid rgba(255,255,255,.85);
+      box-shadow: inset 0 0 30px rgba(255,255,255,.6), 0 8px 24px rgba(10,26,69,.3); }
+    body.proj-cg #hh-vs, body.proj-cg #tmh-vs, body.proj-cg #hh-name-a, body.proj-cg #tmh-name-a, body.proj-cg #hh-name-b, body.proj-cg #tmh-name-b, body.proj-cg .hh-lval, body.proj-cg .tmh-lval, body.proj-cg .hh-label, body.proj-cg .tmh-label, body.proj-cg .hh-rval, body.proj-cg .tmh-rval { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; color: #0a1a45; box-sizing: border-box; }
+    body.proj-cg #hh-vs, body.proj-cg #tmh-vs { left: 860px; top: 288px; width: 200px; height: 96px; font-size: 100px; }
+    body.proj-cg #hh-name-a, body.proj-cg #tmh-name-a { left: 40px; top: 905px; width: 540px; height: 125px; }
+    body.proj-cg #hh-name-b, body.proj-cg #tmh-name-b { left: 1340px; top: 905px; width: 540px; height: 125px; }
+    body.proj-cg #hh-name-a, body.proj-cg #tmh-name-a, body.proj-cg #hh-name-b, body.proj-cg #tmh-name-b { padding: 0 24px; background: #0a1a45; color: #fff; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 8px 24px rgba(10,26,69,.35); }
+    body.proj-cg #hh-logo-a, body.proj-cg #hh-logo-b { top: 292px; width: 96px; height: 96px; }
+    body.proj-cg #hh-logo-a { left: 700px; } body.proj-cg #hh-logo-b { left: 1124px; }
+    body.proj-cg #tmh-flag-a, body.proj-cg #tmh-flag-b { top: 292px; width: 150px; height: 90px; color: #0a1a45; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; }
+    body.proj-cg #tmh-flag-a { left: 632px; } body.proj-cg #tmh-flag-b { left: 1138px; }
+    body.proj-cg.cg-nologo #tmh-flag-a, body.proj-cg.cg-nologo #tmh-flag-b { display: none; } /* players, no country */
+    body.proj-cg #hh-row-1, body.proj-cg #tmh-row-1 { left: 632px; top: 395px; width: 656px; height: 95px; }
+    body.proj-cg #hh-row-2, body.proj-cg #tmh-row-2 { left: 632px; top: 498px; width: 656px; height: 95px; }
+    body.proj-cg #hh-row-3, body.proj-cg #tmh-row-3 { left: 632px; top: 601px; width: 656px; height: 95px; }
+    body.proj-cg #hh-row-4, body.proj-cg #tmh-row-4 { left: 632px; top: 704px; width: 656px; height: 95px; }
+    body.proj-cg #hh-row-5, body.proj-cg #tmh-row-5 { left: 632px; top: 807px; width: 656px; height: 95px; }
+    body.proj-cg #hh-row-6, body.proj-cg #tmh-row-6 { left: 632px; top: 910px; width: 656px; height: 95px; }
+    body.proj-cg #hh-row-7, body.proj-cg #tmh-row-7 { display: none; } /* no Maps Played here: six rows */
+    body.proj-cg .hh-lval, body.proj-cg .tmh-lval, body.proj-cg .hh-label, body.proj-cg .tmh-label, body.proj-cg .hh-rval, body.proj-cg .tmh-rval { height: 95px; }
+    body.proj-cg .hh-lval, body.proj-cg .tmh-lval { left: 0; width: 146px; font-size: 62px; background: rgba(255,255,255,.82); }
+    body.proj-cg .hh-label, body.proj-cg .tmh-label { left: 154px; width: 348px; font-size: 40px; color: #fff; background: #0a1a45; padding: 0 12px; }
+    body.proj-cg .hh-rval, body.proj-cg .tmh-rval { left: 510px; width: 146px; font-size: 62px; background: rgba(255,255,255,.82); }
+    body.proj-cg .h2h-best { color: #fff; background: linear-gradient(180deg, #3f86d8, #1f57b0); }
+    body.proj-cg #hh-vs span, body.proj-cg #tmh-vs span, body.proj-cg #hh-name-a span, body.proj-cg #tmh-name-a span, body.proj-cg #hh-name-b span, body.proj-cg #tmh-name-b span, body.proj-cg #hh-flag-a span, body.proj-cg #tmh-flag-a span, body.proj-cg #hh-flag-b span, body.proj-cg #tmh-flag-b span, body.proj-cg .hh-lval span, body.proj-cg .tmh-lval span, body.proj-cg .hh-label span, body.proj-cg .tmh-label span, body.proj-cg .hh-rval span, body.proj-cg .tmh-rval span { transform: none; }
+
     /* ── TEAM POINT PERCENT PAGE — top 5 teams by total points (Overall
        scope, GET /api/team-point-percent), 5 rows stacked down the page,
        each a 1110x133 container (percentage_container.png) with team
@@ -3435,6 +3529,13 @@
     #chm-solo-name  { left: 740px; top: 700px; width: 442px; height: 55px; font-size: 40px; background: #071838; padding: 0 18px; }
     #chm-solo-title { left: 424px; top: 751px; width: 1079px; height: 274px; }
     #chm-solo-label { left: 647px; top: 948px; width: 627px; height: 110px; }
+    /* solo champion without a photo: the name itself fills the space of the photo, the small plate is not used */
+    #chm-solo-bigname { left: 210px; top: 232px; width: 1500px; height: 312px; font-size: 330px; padding: 0 20px; display: none; align-items: center; justify-content: center; text-align: center;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase; color: #071838; }
+    #chm-solo-bigname span { display: block; line-height: .92; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 26px rgba(255,255,255,.9)); }
+    #chm-solo-bigname i { display: inline-block; font-style: normal; transform: scaleY(-1); transform-origin: 50% calc(50% + .023em); }   /* a V upside down */
+    #champion-page.chm-solo.chm-nophoto > #chm-solo-bigname { display: flex; }
+    #champion-page.chm-nophoto > #chm-solo-photo, #champion-page.chm-nophoto > #chm-solo-name { display: none; }
     #chm-name, #chm-solo-name {
       display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
       color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; white-space: nowrap;
@@ -7856,8 +7957,13 @@
       </div>
     </div>
     <div id="h2h-page">
+      <img class="hh-anim h2h-cg" id="hh-op-1" src="/projects/community-gladiators/assets/H2H/crow.png" alt="">
+      <img class="hh-anim h2h-cg" id="hh-op-2" src="/projects/community-gladiators/assets/H2H/polina.png" alt="">
+      <img class="hh-anim h2h-cg" id="hh-op-3" src="/projects/community-gladiators/assets/H2H/outrider.png" alt="">
+      <img class="hh-anim h2h-cg" id="hh-op-4" src="/projects/community-gladiators/assets/H2H/soap.png" alt="">
       <img class="hh-anim" id="hh-photo-a" src="" alt="">
       <img class="hh-anim" id="hh-photo-b" src="" alt="">
+      <div class="hh-anim h2h-cg" id="hh-panel"></div>
       <img class="hh-anim" id="hh-logo-a" src="" alt="">
       <img class="hh-anim" id="hh-logo-b" src="" alt="">
       <div class="hh-anim" id="hh-vs"><span>VS</span></div>
@@ -7900,8 +8006,13 @@
       </div>
     </div>
     <div id="teamh2h-page">
+      <img class="tmh-anim h2h-cg" id="tmh-op-1" src="/projects/community-gladiators/assets/H2H/crow.png" alt="">
+      <img class="tmh-anim h2h-cg" id="tmh-op-2" src="/projects/community-gladiators/assets/H2H/polina.png" alt="">
+      <img class="tmh-anim h2h-cg" id="tmh-op-3" src="/projects/community-gladiators/assets/H2H/outrider.png" alt="">
+      <img class="tmh-anim h2h-cg" id="tmh-op-4" src="/projects/community-gladiators/assets/H2H/soap.png" alt="">
       <img class="tmh-anim" id="tmh-logo-a" src="" alt="">
       <img class="tmh-anim" id="tmh-logo-b" src="" alt="">
+      <div class="tmh-anim h2h-cg" id="tmh-panel"></div>
       <div class="tmh-anim" id="tmh-flag-a"><span></span></div>
       <div class="tmh-anim" id="tmh-flag-b"><span></span></div>
       <div class="tmh-anim" id="tmh-vs"><span>VS</span></div>
@@ -8457,6 +8568,20 @@
       <div id="pm1-games"></div>
       <img id="pm1-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
     </div>
+    <!-- Ranking + Timer (Community Gladiators BR / BR Solo) -->
+    <div id="rkt-page">
+      <video id="rkt-bg" loop muted playsinline></video>
+      <img id="rkt-logo" src="/projects/community-gladiators/assets/Waiting%20TVC/title.png" alt="">
+      <div id="rkt-mode"></div>
+      <div id="rkt-stage"></div>
+      <div id="rkt-starting">STARTING IN</div>
+      <div id="rkt-timer"></div>
+      <div id="rkt-maps"></div>
+      <div id="rkt-box"></div>
+      <img id="rkt-frame" src="/projects/community-gladiators/assets/Waiting%20TVC/frame.png" alt="">
+      <img id="rkt-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+    </div>
+
     <div id="champion-page">
       <img id="chm-bg" alt="">
       <img id="chm-operator" class="chm-t" data-src="/projects/community-gladiators/assets/Champion/team_operator.png" alt="">
@@ -8475,6 +8600,7 @@
       <div id="chm-name" class="chm-t chm-pick chm-a chm-up" style="--chm-d:500ms"><span></span></div>
       <div id="chm-solo-photo" class="chm-s chm-pick chm-a chm-up"><img alt=""></div>
       <div id="chm-solo-name" class="chm-s chm-pick chm-a chm-up" style="--chm-d:420ms"><span></span></div>
+      <div id="chm-solo-bigname" class="chm-s chm-pick chm-a chm-pop" style="--chm-d:300ms"><span></span></div>
       <img id="chm-solo-title" class="chm-s chm-a chm-pop" style="--chm-d:180ms" data-src="/projects/community-gladiators/assets/Champion/solo_title.png" alt="">
       <img id="chm-solo-label" class="chm-s chm-a chm-up" style="--chm-d:350ms" alt="">
     </div>
@@ -9424,6 +9550,17 @@
         let msg = null;
         try { msg = JSON.parse(e.data); } catch { return; }
         if (msg && msg.file === 'fullscreen' && msg.selector && msg.props) applyLiveStylePatch(msg.selector, msg.props);
+        if (msg && msg.file === 'waiting_text') wtvcLoadTitles().then(() => { if (activeFeature === 'waiting' && wtvcMs) wtvcApplyMatchState(wtvcMs); });
+      });
+
+      sseSource.addEventListener('show', (e) => {   /* one-word links: /overlay/ranking_timer, /overlay/ranking_timer_hide */
+        let slot = ''; try { slot = JSON.parse(e.data).slot; } catch (x) {}
+        if (slot === 'ranking_timer') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showRankingTimerScene, 100);
+        } else if (slot === 'ranking_timer_hide') {
+          if (activeFeature === 'rankingtimer' || requestedFeature === 'rankingtimer') hideActiveFeature(); else rktLive(false);
+        }
       });
 
       sseSource.addEventListener('waiting_tvc', (e) => {
@@ -10284,6 +10421,13 @@
       'grand finals': 'GRAND FINALS',
       showmatch: 'SHOWMATCH',
     };
+    /* Stage name as printed on screen. BR Solo is one run, "Solo BR Playoffs", and its LAST map is the "Solo BR Grand Finals".
+       Only for printing: ms.stage itself stays "Grand Finals - Solo BR" (lib/cgStageSync.js and the /playoffs/ checks use it). */
+    function cgStageText(ms) {
+      const s = String((ms && ms.stage) || '').trim(), n = parseInt(ms && ms.todayMapsCount, 10) || 0;
+      if (!/^grand finals - solo br$/i.test(s)) return s;
+      return 'Solo BR ' + (n && (parseInt(ms.match, 10) || 1) >= n ? 'Grand Finals' : 'Playoffs');
+    }
     function wtvcStageLabel(stage) {
       const key = String(stage || '').trim().toLowerCase();
       return WTVC_STAGE_LABELS[key] || String(stage || '').toUpperCase();
@@ -10534,7 +10678,7 @@
       name.textContent = mapName;
       card.appendChild(name);
 
-      const gm = String((map && map.groupMatch) || '').trim().replace(/\s*\+\s*/g, ' + ');
+      const gm = window.cgNoLogos ? '' : String((map && map.groupMatch) || '').trim().replace(/\s*\+\s*/g, ' + ');
       if (gm) {
         const tag = document.createElement('div');
         tag.className = 'wtvc-map-group';
@@ -10894,8 +11038,22 @@
       wtvcPageInt = null;
     }
 
+    /* Title typed by the operator (dashboard, Control tab > Waiting Screen TVC > "Own title"). One per Match Board mode, saved in the
+       'waiting_text' overlay-styles bucket as { 'mode:BRSOLO': { on, text } }. Off or empty = the automatic title. */
+    let wtvcTitles = {};
+    async function wtvcLoadTitles() {
+      try {
+        const r = await fetch('/api/overlay-styles?file=waiting_text', { cache: 'no-store' });
+        if (r.ok) wtvcTitles = (await r.json()) || {};
+      } catch (e) { /* keep the last known title on air */ }
+    }
+    function wtvcOwnTitle(ms) {
+      const t = wtvcTitles['mode:' + ((ms && ms.mode) || '')];
+      return t && t.on === true ? String(t.text || '').trim() : '';
+    }
+
     function wtvcApplyMatchState(ms) {
-      document.getElementById('wtvc-stage').textContent = wtvcStageLabel(ms && ms.stage);
+      document.getElementById('wtvc-stage').textContent = wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms));
       document.getElementById('wtvc-cg-mode').textContent = cgModeLabel(ms);
       wtvcCgFitStage();
       const daymapEl = document.getElementById('wtvc-daymap');
@@ -10934,7 +11092,7 @@
     function wtvcCgFitStage() {
       if (!wtvcCg) return;
       const el = document.getElementById('wtvc-stage');
-      if (el.clientWidth) ovrFitText(el, 144, 60);
+      if (el.clientWidth) ovrFitText(el, 144, wtvcOwnTitle(wtvcMs) ? 20 : 60);
     }
 
     /* Top-left countdown — same clock/rendering as Waiting Timer's own
@@ -10967,6 +11125,7 @@
         fetch('/api/waiting-tvc-standings', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch('/api/wtvc-page-speed', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        wtvcLoadTitles(),
       ]);
       /* Groupstage: instead of the current tally tab's own standings, the
          score pages list ALL group-stage teams (up to 40) ordered by
@@ -11824,7 +11983,7 @@
       const mapEl = document.getElementById('rnk-header-mapname');
       const stageEl = document.querySelector('#rnk-header-stageday .rnk-stage');
       const dayEl = document.querySelector('#rnk-header-stageday .rnk-day');
-      if (stageEl) stageEl.textContent = _rnkStage;
+      if (stageEl) stageEl.textContent = cgStageText({ stage: _rnkStage, match: _rnkMatch, todayMapsCount: _rnkTodayMapsCount });
       /* Showmatch: no country tag / region / group on any ranking (see .rnk-sm CSS). */
       ['overall-ranking-page', 'map-ranking-page', 'group-ranking-page'].forEach(id => {
         const pg = document.getElementById(id);
@@ -12285,7 +12444,7 @@
 
     function mrkIsCompactStage() {
       const stageEl = document.querySelector('#rnk-header-stageday .rnk-stage');
-      const stage = ((stageEl && stageEl.textContent) || '').trim().toUpperCase();
+      const stage = (_rnkStage || (stageEl && stageEl.textContent) || '').trim().toUpperCase(); /* the real stage: BR Solo prints another name (cgStageText) */
       /* Showmatch also drops Group (and the country tag), so it uses the compact column layout. */
       return stage === 'QUALIFIERS' || stage === 'SHOWMATCH' || /GRAND\s*FINALS/.test(stage);
     }
@@ -13172,7 +13331,7 @@
       const total = Math.max(maps.length, ...maps.map(m => parseInt(m.label, 10) || 0));
       l.textContent = ('MAP ' + num + '/' + total + (gm ? ' | GROUP ' + gm : '')).toUpperCase();
       /* any group stage ("Groupstage - B") reads just "Group Stage" here; the left tag already names the group */
-      r.textContent = (/^\s*group\s*stage/i.test(ms.stage || '') ? 'Group Stage' : String(ms.stage || '')).toUpperCase();
+      r.textContent = (/^\s*group\s*stage/i.test(ms.stage || '') ? 'Group Stage' : cgStageText(ms)).toUpperCase();
       document.getElementById('mrr-cg-tag-r').style.visibility = ms.stage ? 'visible' : 'hidden';
       ovrFitText(document.getElementById('mrr-cg-tag-l'), 34.2, 16);
       ovrFitText(document.getElementById('mrr-cg-tag-r'), 34.2, 16);
@@ -14142,6 +14301,12 @@
       { key: 'wins', label: 'TEAM WINS', fmt: v => String(Math.round(v)) },
     ];
 
+    const h2hRowOn = r => !(CG_ON() && r.key === 'maps'); /* Gladiators: no Maps Played row */
+    /* Gladiators: colour the better value of a row (lowerBetter rows: the smaller one); a draw stays plain */
+    function h2hMarkBest(l, rt, av, bv, r) {
+      const d = !CG_ON() || av == null || bv == null || r.fmt(av) === r.fmt(bv) ? 0 : (av - bv) * (r.lowerBetter ? -1 : 1);
+      l.classList.toggle('h2h-best', d > 0); rt.classList.toggle('h2h-best', d < 0);
+    }
     async function hhFetchData() {
       try {
         const res = await fetch(buildUrl('/api/player-h2h'), { cache: 'no-store' });
@@ -14167,18 +14332,19 @@
         hhSetImg(document.getElementById('hh-logo-' + side), p ? '/logos/' + encodeURIComponent(p.team) + '.png' : '');
         const nameEl = document.getElementById('hh-name-' + side);
         nameEl.querySelector('span').textContent = p ? p.name : '';
-        ovrFitText(nameEl, 52, 22);
+        ovrFitText(nameEl, CG_ON() ? 84 : 52, 22);
       });
       /* BR Solo: a player is his own squad, so no team share and no "TEAM" in the labels */
       const solo = CG_ON() && !!a && !!b && a.team === a.name && b.team === b.name;
-      HH_ROWS.map(r => !solo ? r : r.key === 'share' ? { key: 'top3', label: 'TOP 3 FINISHES', fmt: v => String(Math.round(v)) } : Object.assign({}, r, { label: r.label.replace(/^TEAM /, '') })).forEach((r, i) => {
+      HH_ROWS.filter(h2hRowOn).map(r => !solo ? r : r.key === 'share' ? { key: 'top3', label: 'TOP 3 FINISHES', fmt: v => String(Math.round(v)) } : Object.assign({}, r, { label: r.label.replace(/^TEAM /, '') })).forEach((r, i) => {
         const row = document.getElementById('hh-row-' + (i + 1));
         const l = row.querySelector('.hh-lval'), c = row.querySelector('.hh-label'), rt = row.querySelector('.hh-rval');
         const av = a ? a[r.key] : null, bv = b ? b[r.key] : null;
         l.querySelector('span').textContent = av == null ? '-' : r.fmt(av);
         rt.querySelector('span').textContent = bv == null ? '-' : r.fmt(bv);
         c.querySelector('span').textContent = r.label;
-        ovrFitText(c, 30, 16);
+        ovrFitText(c, CG_ON() ? 40 : 30, 16);
+        h2hMarkBest(l, rt, av, bv, r);
       });
     }
 
@@ -14254,7 +14420,7 @@
       { key: 'maps', label: 'MAPS PLAYED', fmt: v => String(Math.round(v)) },
       { key: 'kills', label: 'TOTAL ELIMS', fmt: v => String(Math.round(v)) },
       { key: 'perMap', label: 'ELIMS / MAP', fmt: v => v.toFixed(1) },
-      { key: 'avgPlace', label: 'AVG PLACEMENT', fmt: v => v.toFixed(1) },
+      { key: 'avgPlace', label: 'AVG PLACEMENT', fmt: v => v.toFixed(1), lowerBetter: true },
       { key: 'wins', label: 'WINS (1ST PLACE)', fmt: v => String(Math.round(v)) },
       { key: 'winRate', label: 'WIN RATE', fmt: v => Math.round(v) + '%' },
       { key: 'top3', label: 'TOP 3 FINISHES', fmt: v => String(Math.round(v)) },
@@ -14286,16 +14452,17 @@
         setFlagCode(document.getElementById('tmh-flag-' + side), t ? t.country : '', 80);
         const nameEl = document.getElementById('tmh-name-' + side);
         nameEl.querySelector('span').textContent = t ? t.name : '';
-        ovrFitText(nameEl, 52, 18);
+        ovrFitText(nameEl, CG_ON() ? 84 : 52, 18);
       });
-      TMH_ROWS.forEach((r, i) => {
+      TMH_ROWS.filter(h2hRowOn).forEach((r, i) => {
         const row = document.getElementById('tmh-row-' + (i + 1));
         const l = row.querySelector('.tmh-lval'), c = row.querySelector('.tmh-label'), rt = row.querySelector('.tmh-rval');
         const av = a ? a[r.key] : null, bv = b ? b[r.key] : null;
         l.querySelector('span').textContent = av == null ? '-' : r.fmt(av);
         rt.querySelector('span').textContent = bv == null ? '-' : r.fmt(bv);
         c.querySelector('span').textContent = r.label;
-        ovrFitText(c, 30, 16);
+        ovrFitText(c, CG_ON() ? 40 : 30, 16);
+        h2hMarkBest(l, rt, av, bv, r);
       });
     }
 
@@ -15839,6 +16006,8 @@
       chmPage.classList.toggle('chm-solo', solo);
       chmPage.classList.toggle('chm-team', !solo);
       chmPage.classList.toggle('chm-empty', !data.name);
+      const noPhoto = solo && !!data.name && data.showName !== false && !(data.photos || []).some(p => !/placeholder\.png/.test(p.url));
+      chmPage.classList.toggle('chm-nophoto', noPhoto);
       chmPage.querySelectorAll('img[data-src]').forEach(im => {
         if (im.classList.contains('chm-t') === solo) return;
         const src = im.dataset.src; im.removeAttribute('data-src'); jobs.push(chmLoad(im, src));
@@ -15848,7 +16017,12 @@
       if (data.name) {
         const PH = '/photos/placeholder.png', photos = solo ? data.photos || [] : await chmArrange((data.photos || []).slice(0, 8));
         if (stale()) return;
-        if (solo) {
+        if (noPhoto) {
+          /* letters the font does not have would come out thin in another font: draw them with its own bold V */
+          const big = chmEl('chm-solo-bigname').querySelector('span'); big.textContent = '';
+          data.name.replace(/[\u0474\u0475]/g, 'V').split(/([\u0245\u028C\u039B])/).forEach(p => { if (/^[\u0245\u028C\u039B]$/.test(p)) { const i = document.createElement('i'); i.textContent = 'V'; big.append(i); } else if (p) big.append(p); });
+          chmFit('chm-solo-bigname', false);
+        } else if (solo) {
           jobs.push(chmLoad(chmEl('chm-solo-photo').firstElementChild, photos[0] ? photos[0].url : PH, PH));
           chmEl('chm-solo-name').querySelector('span').textContent = data.name;
           chmEl('chm-solo-name').style.display = data.showName === false ? 'none' : '';
@@ -16056,11 +16230,11 @@
       try {
         const ms = await fetch(buildUrl('/match/state'), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
         if (!ms) return '';
-        const stage = String(ms.stage || '').split(/\s+-\s+/)[0].trim().toUpperCase();
+        const stage = cgStageText(ms).split(/\s+-\s+/)[0].trim().toUpperCase();
         const idx = Math.max(1, parseInt(ms.match, 10) || 1) - 1;
         const total = parseInt(ms.todayMapsCount, 10) || (ms.todayMaps || []).length || 0;
         const st = /^groupstage\s*-\s*([a-d])$/i.exec(ms.stage || ''); /* the chosen tally sheet's group, same as the header */
-        const g = st ? st[1].toUpperCase() : String(((ms.todayMaps || [])[idx] || {}).groupMatch || '').trim().toUpperCase();
+        const g = String(ms.mode).toUpperCase() === 'BRSOLO' ? '' : st ? st[1].toUpperCase() : String(((ms.todayMaps || [])[idx] || {}).groupMatch || '').trim().toUpperCase();
         let t = stage + '  MAP ' + (idx + 1) + (total ? '/' + total : '');
         if (g) t += '  |  ' + (/^[A-D]/.test(g) ? 'GROUP ' : '') + g;
         return t;
@@ -18704,6 +18878,207 @@
     }
 
     /* ════════════════════════════════════════════════
+       RANKING + TIMER — Waiting Screen TVC look with the Overall Ranking (photos) and automatic highlights in the big window.
+       Links: /overlay/ranking_timer and /overlay/ranking_timer_hide. They use the server's one-word 'show' {slot} link, so no
+       route of its own is needed; the server's activeFeature therefore doesn't know this scene. What is up is kept in the
+       'ranking_timer' overlay-styles bucket instead ({ live: { on, was, at } }, see rktHeld) for reloads and the dashboard.
+    ════════════════════════════════════════════════ */
+    const rktPage = document.getElementById('rkt-page'), rktBox = document.getElementById('rkt-box'), rktBg = document.getElementById('rkt-bg');
+    let rktData = null, rktFlipInt = null, rktPollInt = null, rktClockInt = null, rktAt = 0, rktSecs = 6, rktLiveChain = Promise.resolve();
+    const rktGet = u => fetch(buildUrl(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const rktIsBr = ms => /^BR(SOLO)?$/.test((ms && ms.mode) || '');
+    /* same scene the server knew when Ranking + Timer went up = nothing else was shown since */
+    function rktHeld(conf, serverActive) {
+      const l = conf && conf.live;
+      return !!(l && l.on === true && (l.was || null) === (serverActive || null) && Math.abs(Date.now() - l.at) < 3 * 3600e3);
+    }
+    function rktLive(on) {
+      if (isPreviewFrame) return;
+      rktLiveChain = rktLiveChain.then(async () => {
+        const was = on ? ((await rktGet('/overlay/fullscreen-scene')).activeFeature || null) : null;
+        await fetch(buildUrl('/api/overlay-nudge'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file: 'ranking_timer', selector: 'live', props: { on: on, was: was, at: Date.now() } }) });
+      }).catch(() => {});
+    }
+    function rktEl(cls, text, css, parent) {
+      const e = document.createElement('div'); e.className = cls || '';
+      if (text !== '' && text != null) e.textContent = text;
+      if (css) e.style.cssText = css;
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    /* player photo; a squad without a player = its logo; nothing on disk = the first letter */
+    function rktPhoto(who, css, parent) {
+      const box = rktEl('rkt-ph' + (who.logo ? ' logo' : ''), '', css, parent), im = document.createElement('img');
+      im.alt = '';
+      im.onerror = () => { im.remove(); const s = document.createElement('span'); s.textContent = (Array.from(String(who.name).replace(/^[^\p{L}\p{N}]+/u, ''))[0] || '?').toUpperCase(); s.style.fontSize = Math.round((box.clientHeight || 100) * .6) + 'px'; box.appendChild(s); };
+      im.src = who.logo ? '/logos/' + photoPart(who.name) + '.png' : '/photos/FRONT/' + photoPart(who.team || 'SOLO') + '/' + photoPart(who.name) + '.png';
+      box.appendChild(im);
+      return box;
+    }
+    const rktPlural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+    async function rktFetch() {
+      const [ms, st, ext, conf] = await Promise.all([rktGet('/match/state'), rktGet('/api/live-sheet-overall-standings'), rktGet('/tally/external').catch(() => null), rktGet('/api/overlay-styles?file=ranking_timer').catch(() => ({})), wtvcLoadTitles()]);
+      if (!rktIsBr(ms)) return { ms: ms };
+      const solo = ms.mode === 'BRSOLO', txt = v => String(v == null ? '' : v).trim();
+      let teams = (st.teams || []).slice();
+      if (/groupstage/i.test(ms.stage || '')) teams = await ovrFetchScoreboard();
+      const sheet = ((ext && ext.sheets) || []).find(s => s.name === st.sheet), maps = [], kills = {};
+      ((sheet && sheet.mapNames) || []).slice().sort((a, b) => a.map - b.map).forEach(m => {
+        const o = { map: m.map, name: txt(m.name), win: null, played: false }; let t = null;
+        sheet.dataRows.forEach(r => {
+          const squad = txt(r[0]), ign = txt(r[2]), c = m.startCol, k = +r[c + 1] || 0;
+          if (squad) { t = { name: squad, kills: 0, first: ign }; if (+r[c] === 1) o.win = t; if (+r[c]) o.played = true; }
+          if (!t || !ign) return;
+          t.kills += k; if (k) o.played = true;
+          const id = t.name + '|' + ign; (kills[id] = kills[id] || { name: ign, team: solo ? 'SOLO' : t.name, squad: t.name, kills: 0 }).kills += k;
+        });
+        maps.push(o);
+      });
+      const top = Object.values(kills).filter(p => p.kills > 0).sort((a, b) => b.kills - a.kills || teams.findIndex(t => t.name === a.squad) - teams.findIndex(t => t.name === b.squad));
+      return { ms, solo, teams, maps, top, secs: Math.min(30, Math.max(3, +((conf.settings || {}).secs) || 6)) };
+    }
+
+    /* every page the window goes through, from the newest data */
+    function rktPages(d) {
+      const out = [], who = t => ({ name: t.name, team: d.solo ? 'SOLO' : '', logo: !d.solo });
+      const played = d.maps.filter(m => m.played), after = played.length ? 'After map ' + played[played.length - 1].map : '';
+      for (let i = 0; i < d.teams.length; i += 10) out.push({ kind: 'rank', title: 'Overall ranking', sub: after, rows: d.teams.slice(i, i + 10), from: i, who });
+      const lead = d.teams[0];
+      if (lead && Number(lead.totalScore) > 0) out.push({ kind: 'one', title: 'Highlights', sub: after, label: 'Overall leader', who: who(lead), big: lead.totalScore, unit: Number(lead.totalScore) === 1 ? 'point' : 'points',
+        facts: [rktPlural(Number(lead.totalKills) || 0, 'kill'), rktPlural(Number(lead.wins) || 0, 'map') + ' won'] });
+      if (d.top.length) out.push({ kind: 'cards', title: 'Most kills', sub: after, cards: d.top.slice(0, 3).map(p => ({ who: p, big: rktPlural(p.kills, 'kill') })) });
+      const won = d.maps.filter(m => m.win);
+      if (won.length) out.push({ kind: 'cards', title: 'Map winners', sub: after, cards: won.slice(-6).map(m => ({ who: who(m.win), flat: true, top: 'Map ' + m.map + ' · ' + m.name, big: rktPlural(m.win.kills, 'kill') })) });
+      return out;
+    }
+
+    function rktFit(el, max, min) { ovrFitTextMeasure(el, max, min); }
+    function rktBuild(p) {
+      const pg = rktEl('rkt-pg'), hd = rktEl('rkt-hd', '', '', pg), fit = [];
+      rktEl('t', p.title, '', hd); rktEl('s', p.sub, '', hd);
+      const T = 88, H = 598;   /* content: y 88-686, x 14-1223 */
+      if (p.kind === 'rank') {
+        const one = p.rows.length <= 5, W = one ? 1209 : 598, h = 112, step = 121.5;
+        p.rows.forEach((t, i) => {
+          const c = one ? 0 : Math.floor(i / 5), r = one ? i : i % 5, rank = t.rank || p.from + i + 1;
+          const e = rktEl('rkt-row rkt-rise' + (rank === 1 && Number(t.totalScore) > 0 ? ' first' : ''), '', 'left:' + (14 + c * 611) + 'px;top:' + (T + r * step) + 'px;width:' + W + 'px;height:' + h + 'px;transition-delay:' + (120 + i * 45) + 'ms', pg);
+          rktEl('k', rank, '', e);
+          rktPhoto(p.who(t), 'left:74px;top:0;width:112px;height:112px;', e);
+          fit.push([rktEl('nm', t.name, 'left:202px;width:' + (W - 202 - 122) + 'px;overflow:hidden;', e), 54, 20]);
+          rktEl('p', t.totalScore, '', e); rktEl('pl', Number(t.totalScore) === 1 ? 'POINT' : 'POINTS', '', e);
+        });
+      } else if (p.kind === 'one') {
+        const e = rktEl('rkt-one rkt-rise', '', 'left:14px;top:' + T + 'px;width:1209px;height:' + H + 'px;background:#e8eef7;overflow:hidden;transition-delay:120ms', pg);
+        rktPhoto(p.who, 'left:0;top:0;width:560px;height:598px;', e);
+        rktEl('', '', 'left:0;bottom:0;width:560px;height:10px;background:#f6c22d', e);
+        fit.push([rktEl('lbl rkt-c', p.label.toUpperCase(), 'left:600px;top:44px;width:569px;height:64px;', e), 46, 24]);
+        fit.push([rktEl('rkt-c', p.who.name, 'left:600px;top:124px;width:569px;height:110px;color:#071838;overflow:hidden;', e), 104, 34]);
+        rktEl('rkt-c', p.big, 'left:600px;top:242px;width:569px;height:190px;color:#1b5fc8;font-size:216px;', e);
+        rktEl('rkt-c', p.unit.toUpperCase(), 'left:600px;top:434px;width:569px;height:44px;color:#071838;font-size:46px;', e);
+        p.facts.forEach((f, i) => { fit.push([rktEl('rkt-c', f.toUpperCase(), 'left:' + (600 + i * 292) + 'px;top:500px;width:277px;height:62px;background:#071838;color:#fff;', e), 38, 20]); });
+      } else {
+        const n = p.cards.length, cols = n === 4 ? 2 : Math.min(3, n), rows = Math.ceil(n / cols), GAP = 12, W = (1209 - GAP * (cols - 1)) / cols, h = (H - GAP * (rows - 1)) / rows, small = rows > 1;
+        p.cards.forEach((c, i) => {
+          const last = Math.floor(i / cols) === rows - 1 ? n - cols * (rows - 1) : cols, off = (cols - last) * (W + GAP) / 2;   /* a short last row is centred */
+          const e = rktEl('rkt-card rkt-rise', '', 'left:' + (14 + off + (i % cols) * (W + GAP)) + 'px;top:' + (T + Math.floor(i / cols) * (h + GAP)) + 'px;width:' + W + 'px;height:' + h + 'px;transition-delay:' + (120 + i * 70) + 'ms', pg);
+          if (small) {   /* photo left, words right */
+            const ph = Math.min(190, W * .47);
+            rktPhoto(c.who, 'left:0;top:44px;width:' + ph + 'px;height:' + (h - 44) + 'px;', e);
+            fit.push([rktEl('rkt-c', (c.top || '').toUpperCase(), 'left:0;top:0;width:100%;height:44px;background:#1b5fc8;color:#fff;', e), 30, 18]);
+            fit.push([rktEl('rkt-c', c.who.name, 'left:' + (ph + 14) + 'px;top:' + (h / 2 - 34) + 'px;width:' + (W - ph - 28) + 'px;height:64px;color:#071838;overflow:hidden;', e), 48, 16]);
+            fit.push([rktEl('rkt-c', c.big.toUpperCase(), 'left:' + (ph + 16) + 'px;top:' + (h / 2 + 42) + 'px;width:' + (W - ph - 32) + 'px;height:50px;background:#071838;color:#fff;', e), 34, 18]);
+          } else {
+            const top = c.top ? 50 : 0;
+            if (top) fit.push([rktEl('rkt-c', c.top.toUpperCase(), 'left:0;top:0;width:100%;height:50px;background:#1b5fc8;color:#fff;', e), 34, 18]);
+            rktPhoto(c.who, 'left:0;top:' + top + 'px;width:100%;height:' + (h - top - 180) + 'px;', e);
+            fit.push([rktEl('rkt-c', c.who.name, 'left:14px;bottom:92px;width:' + (W - 28) + 'px;height:82px;color:#071838;overflow:hidden;', e), 64, 22]);
+            fit.push([rktEl('rkt-c', c.big.toUpperCase(), 'left:0;bottom:0;width:100%;height:84px;background:' + (i || c.flat ? '#071838' : '#f6c22d') + ';color:' + (i || c.flat ? '#fff' : '#071838') + ';', e), 60, 24]);
+          }
+        });
+      }
+      rktBox.appendChild(pg);
+      fit.forEach(f => rktFit(f[0], f[1], f[2]));   /* needs layout: the page is already display:block */
+      return pg;
+    }
+    let rktShown = null, rktFlipSeq = 0;
+    async function rktFlip(first) {
+      const seq = ++rktFlipSeq, pages = rktData && rktData.teams ? rktPages(rktData) : [];
+      if (!pages.length) return;
+      rktAt = first ? 0 : (rktAt + 1) % pages.length;
+      const pg = rktBuild(pages[rktAt]), old = rktShown;
+      await preloadMedia(pg.querySelectorAll('img'), 1200);   /* never fade in with empty photo boxes */
+      if (seq !== rktFlipSeq || activeFeature !== 'rankingtimer') { pg.remove(); return; }
+      void pg.offsetWidth; pg.classList.add('in'); rktShown = pg;
+      if (old) setTimeout(() => old.remove(), 450);
+    }
+    function rktStartFlip() { clearInterval(rktFlipInt); rktFlipInt = setInterval(() => rktFlip(false), rktSecs * 1000); }
+
+    let rktSideKey = '';
+    function rktSide(d) {
+      const ms = d.ms, stage = document.getElementById('rkt-stage');
+      document.getElementById('rkt-mode').textContent = cgModeLabel(ms);
+      const own = wtvcOwnTitle(ms), title = own || wtvcStageLabel(cgStageText(ms));
+      const last = d.maps.map(m => m.played).lastIndexOf(true), next = last + 1 < d.maps.length ? d.maps[last + 1].map : 0, key = JSON.stringify([title, d.maps, next]);
+      if (key === rktSideKey) return;
+      rktSideKey = key;
+      stage.textContent = title; ovrFitText(stage, 144, own ? 20 : 60);
+      const box = document.getElementById('rkt-maps'), h = Math.min(62, Math.floor(460 / Math.max(1, d.maps.length)));
+      box.textContent = '';
+      const line = (cls, css, a, b, c) => { const r = rktEl(cls, '', css, box); return [rktEl('n', a, '', r), rktEl('m', b, '', r), rktEl('w', c, '', r)]; };
+      line('h', '', 'MAP', 'NAME', 'WINNER');
+      d.maps.forEach((m, i) => {
+        const isNext = m.map === next, e = line('r' + (i % 2 ? ' alt' : '') + (isNext ? ' now' : ''), 'top:' + (40 + i * h) + 'px;height:' + h + 'px', m.map, m.name, m.win ? m.win.name : isNext ? 'UP NEXT' : '');
+        const max = Math.min(34, h * .6); e[0].style.fontSize = max + 'px'; rktFit(e[1], max, 12); rktFit(e[2], max, 10);
+      });
+    }
+    function rktClock() {
+      const t = (rktData && rktData.ms && rktData.ms.timer) || WS_TIMER_DEFAULT;
+      const left = t.running && t.endAt ? Math.max(0, Math.round((t.endAt - (Date.now() + clockOffset)) / 1000)) : Math.max(0, t.remaining || 0);
+      const s = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'), el = document.getElementById('rkt-timer');
+      if (el.dataset.t === s) return;
+      el.dataset.t = s; el.textContent = '';
+      s.split('').forEach(c => { const x = document.createElement('span'); if (c === ':') x.className = 'c'; x.textContent = c; el.appendChild(x); });
+    }
+    function rktApply(d) {
+      rktData = d; rktSide(d); rktClock();
+      if (d.secs !== rktSecs) { rktSecs = d.secs; rktStartFlip(); }
+    }
+    async function showRankingTimerScene() {
+      if (activeFeature === 'rankingtimer') { rktLive(true); return; }
+      let d; try { d = await rktFetch(); } catch (e) { return; }
+      if (!d.teams || !d.teams.length) return;   /* MP modes have no ranking: leave what is on air */
+      cgApplyModeFlags(d.ms);
+      await transitionTo('rankingtimer');
+      if (activeFeature !== 'rankingtimer') return;
+      rktLive(true);
+      if (!rktBg.getAttribute('src')) rktBg.src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
+      await Promise.all([preloadMedia(rktPage.querySelectorAll('#rkt-bg, :scope > img'), 1500), document.fonts.load("900 60px 'Refrigerator Deluxe'"), document.fonts.load("700 20px 'Refrigerator Deluxe'")].map(p => Promise.resolve(p).catch(() => {})));
+      if (activeFeature !== 'rankingtimer') return;
+      rktBg.play().catch(() => {});
+      rktPage.classList.add('rkt-on'); rktSideKey = ''; rktBox.textContent = ''; rktShown = null;
+      rktSecs = d.secs; rktApply(d);
+      await rktFlip(true);
+      if (activeFeature !== 'rankingtimer') return;
+      void rktPage.offsetWidth; rktPage.classList.add('rkt-visible');
+      rktStartFlip();
+      clearInterval(rktClockInt); rktClockInt = setInterval(rktClock, 250);
+      clearInterval(rktPollInt);
+      rktPollInt = setInterval(() => { rktFetch().then(x => { if (activeFeature === 'rankingtimer' && x.teams && x.teams.length) rktApply(x); }).catch(() => {}); }, 4000);
+    }
+    function hideRankingTimerScene() {
+      activeFeature = null;
+      clearInterval(rktFlipInt); clearInterval(rktPollInt); rktFlipSeq++;
+      rktLive(false);
+      rktPage.classList.remove('rkt-visible');
+      return new Promise(resolve => setTimeout(() => {
+        rktPage.classList.remove('rkt-on'); clearInterval(rktClockInt); rktBg.pause(); rktBox.textContent = ''; rktShown = null;
+        resolve();
+      }, 420));
+    }
+
+    /* ════════════════════════════════════════════════
        FEATURE SWITCHER — only one feature live at a time
     ════════════════════════════════════════════════ */
     let activeFeature = null;
@@ -18818,6 +19193,7 @@
       activeFeature = null;
       requestedFeature = null;
       if (prev === 'waiting')  return hideWaitingScreen();
+      if (prev === 'rankingtimer') return hideRankingTimerScene();
       if (prev === 'timer')    return hideWaitingTimer();
       if (prev === 'hexagon')  return hideTeamHexagon();
       if (prev === 'overallranking' || prev === 'overallranking2') return hideOverallRankingScene();
@@ -19829,12 +20205,15 @@
       try {
         const r = await fetch(buildUrl('/overlay/fullscreen-scene'));
         const scene = await r.json();
+        /* Ranking + Timer is not in the server's activeFeature: see rktHeld */
+        try { if (rktHeld(await rktGet('/api/overlay-styles?file=ranking_timer'), scene.activeFeature)) scene.activeFeature = 'rankingtimer'; } catch (e) {}
         if (!isReconnect || scene.activeFeature !== requestedFeature) {
           if      (scene.activeFeature === 'items')    showPostgameItems();
           else if (scene.activeFeature === 'postqualified') showPostQualifiedScene();
           else if (scene.activeFeature === 'maphighlights') showMapHighlightsScene();
           else if (scene.activeFeature === 'postmapscene') showPostMapScene();
           else if (scene.activeFeature === 'waiting')  showWaitingScreen();
+          else if (scene.activeFeature === 'rankingtimer') showRankingTimerScene();
           else if (scene.activeFeature === 'timer')    showWaitingTimer();
           else if (scene.activeFeature === 'hexagon')  showTeamHexagon();
           else if (scene.activeFeature === 'overallranking') showOverallRankingScene();
@@ -19915,6 +20294,7 @@
       } else {
         btn.classList.add('active');
         if (feature === 'waiting')  showWaitingScreen();
+        if (feature === 'rankingtimer') showRankingTimerScene();
         if (feature === 'timer')    showWaitingTimer();
         if (feature === 'hexagon')  showTeamHexagon();
         if (feature === 'overallranking') showOverallRankingScene();
@@ -19989,6 +20369,7 @@
       }
       if (action === 'show') {
         if (event === 'waiting_tvc')   showWaitingScreen();
+        if (event === 'ranking_timer') showRankingTimerScene();
         if (event === 'waiting_timer') showWaitingTimer();
         if (event === 'team_hexagon') showTeamHexagon();
         if (event === 'overall_ranking') showOverallRankingScene();

@@ -30,7 +30,7 @@
   "swapped": false,
   "official": true,
   "week": 1,
-  "day": 1,
+  "day": 4,
   "patch": " ",
   "hosts": [
     "Denisse",
@@ -132,9 +132,9 @@
   "match": 1,
   "countdownLabelAuto": true,
   "timer": {
-    "running": true,
-    "endAt": 1798468433389,
-    "remaining": 600
+    "running": false,
+    "endAt": null,
+    "remaining": 0
   },
   "map": "Isolated",
   "enCasters": [
@@ -142,29 +142,26 @@
     "Naisou",
     "Wolf"
   ],
-  "stage": "Grand Finals - Solo BR",
+  "stage": "Grand Finals - Group BR",
   "todayMapsCount": 6,
   "todayMaps": [
     {
-      "time": " ",
-      "groupMatch": "A",
-      "winner": "",
+      "time": "",
       "mapName": "Isolated",
-      "done": false
+      "groupMatch": "",
+      "winner": ""
     },
     {
-      "time": "                                           ",
-      "groupMatch": "A",
-      "winner": "",
+      "time": "",
       "mapName": "Blackout",
-      "done": false
+      "groupMatch": "",
+      "winner": ""
     },
     {
-      "time": " ",
-      "groupMatch": "A",
-      "winner": "",
+      "time": "",
       "mapName": "Verdansk",
-      "done": false
+      "groupMatch": "",
+      "winner": ""
     },
     {
       "time": "",
@@ -221,7 +218,7 @@
       "winner": ""
     }
   ],
-  "mode": "BRSOLO",
+  "mode": "BR",
   "games": [
     {
       "mode": "Team Death Match",
@@ -561,8 +558,8 @@
   },
   "casterCenter": 0,
   "brSync": {
-    "tab": "",
-    "mapsKey": "BRSOLO",
+    "tab": "Group BR Finals",
+    "mapsKey": "BRFINALS",
     "maps": {
       "BRGROUPS": {
         "todayMaps": [
@@ -643,6 +640,93 @@
           }
         ],
         "todayMapsCount": 12,
+        "match": 1
+      },
+      "BRSOLO": {
+        "todayMaps": [
+          {
+            "time": " ",
+            "groupMatch": "A",
+            "winner": "LEAP DugoARC",
+            "mapName": "Isolated",
+            "done": false
+          },
+          {
+            "time": "                                           ",
+            "groupMatch": "A",
+            "winner": "мƤz・RjiLN",
+            "mapName": "Blackout",
+            "done": false
+          },
+          {
+            "time": " ",
+            "groupMatch": "A",
+            "winner": "mPz jamesLN",
+            "mapName": "Verdansk",
+            "done": false
+          },
+          {
+            "time": "",
+            "mapName": "Isolated",
+            "groupMatch": "",
+            "winner": "mPz jamesLN"
+          },
+          {
+            "time": "",
+            "mapName": "Blackout",
+            "groupMatch": "",
+            "winner": "X VL.AX"
+          },
+          {
+            "time": "",
+            "mapName": "Verdansk",
+            "groupMatch": "",
+            "winner": "TRDS Carl IVY"
+          }
+        ],
+        "todayMapsCount": 6,
+        "match": 6
+      },
+      "BRFINALS": {
+        "todayMaps": [
+          {
+            "time": "",
+            "mapName": "Isolated",
+            "groupMatch": "",
+            "winner": ""
+          },
+          {
+            "time": "",
+            "mapName": "Blackout",
+            "groupMatch": "",
+            "winner": ""
+          },
+          {
+            "time": "",
+            "mapName": "Verdansk",
+            "groupMatch": "",
+            "winner": ""
+          },
+          {
+            "time": "",
+            "mapName": "Isolated",
+            "groupMatch": "",
+            "winner": ""
+          },
+          {
+            "time": "",
+            "mapName": "Blackout",
+            "groupMatch": "",
+            "winner": ""
+          },
+          {
+            "time": "",
+            "mapName": "Verdansk",
+            "groupMatch": "",
+            "winner": ""
+          }
+        ],
+        "todayMapsCount": 6,
         "match": 1
       }
     }
