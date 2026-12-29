@@ -515,7 +515,7 @@
     /* the saved pick may not be on this sheet/map any more */
     const cur = document.getElementById('mvp-current');
     if (!teams.length && !mvpSaved.player) cur.textContent = 'No players in this list yet' + (live && live.mp ? ' — pick the two teams on the Match Board.' : ' — the ' + ((live && live.sheet) || 'tally') + ' tab has no players.');
-    else if (!mvpSaved.player) cur.textContent = 'No player picked — the scene shows only its header.';
+    else if (!mvpSaved.player) cur.textContent = live && live.mp ? 'No player picked — the scene shows only its header.' : 'No player picked — the scene shows the top killer.';
     else {
       const t = teams.find(x => x.name === mvpSaved.team);
       const p = t && t.players.find(x => x.name === mvpSaved.player);

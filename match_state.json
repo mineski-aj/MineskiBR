@@ -148,22 +148,22 @@
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "REI FPS",
+      "winner": "",
       "mapName": "Isolated",
       "done": false
     },
     {
       "time": "                                           ",
       "groupMatch": "A",
-      "winner": "AVX DELTA FOC",
+      "winner": "",
       "mapName": "Blackout",
       "done": false
     },
     {
       "time": " ",
       "groupMatch": "A",
-      "winner": "UNBOTHERED RAKUZA CC",
-      "mapName": "Isolated",
+      "winner": "",
+      "mapName": "Verdansk",
       "done": false
     },
     {
@@ -183,12 +183,6 @@
       "mapName": "Verdansk",
       "groupMatch": "",
       "winner": ""
-    },
-    {
-      "time": "",
-      "mapName": "Isolated",
-      "groupMatch": "B",
-      "winner": "YOKOBOMU SHOGUN JA"
     }
   ],
   "tomorrowMapsCount": 6,

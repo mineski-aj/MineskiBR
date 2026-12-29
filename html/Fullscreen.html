@@ -16482,6 +16482,31 @@
       const i = SM.indexOf((String(name || '').trim().toLowerCase().match(/^(?:team\s+)?([a-z]+)$/) || [])[1]);
       return i >= 0 ? 'ABCDEFGH'[i] : '';
     }
+    /* Gladiators BR: scores of map `cur` read from the sheet; when NOTHING is typed for it yet (the Match Board is
+       already on the next map) the last map before it that has scores. { map, teams: [{ name, region, place, ps,
+       kills, players: [{ name, kills }] }] } or null. Map columns are P, K, TKP, PS. */
+    async function cgMapScores(sheetName, cur) {
+      try {
+        const res = await fetch(buildUrl('/tally/external'), { cache: 'no-store' });
+        const d = res.ok ? await res.json() : null;
+        const sheet = ((d && d.sheets) || []).find(s => s.name === sheetName);
+        const txt = v => String(v == null ? '' : v).trim();
+        const maps = ((sheet && sheet.mapNames) || []).filter(m => m.map <= cur).sort((a, b) => b.map - a.map);
+        for (const m of maps) {
+          const teams = [];
+          let t = null;
+          sheet.dataRows.forEach(r => {
+            const squad = txt(r[0]), ign = txt(r[2]), c = m.startCol, reg = txt(r[1]).toUpperCase();
+            if (squad) teams.push(t = { name: squad, region: reg === 'TW' ? 'TWHK' : reg, place: +r[c] || 0, ps: +r[c + 3] || 0, kills: 0, players: [] });
+            if (!t || !ign) return;
+            const k = +r[c + 1] || 0;
+            t.kills += k; t.players.push({ name: ign, kills: k });
+          });
+          if (teams.some(x => x.place || x.kills)) return { map: m.map, teams: teams };
+        }
+      } catch (e) { /* no scores */ }
+      return null;
+    }
     async function mwnFetchData() {
       try {
         const [msRes, qRes, cmRes] = await Promise.all([
@@ -16507,6 +16532,11 @@
         if (!top && teams.length && !(CG_ON() && ms && /^BR(SOLO)?$/.test(ms.mode || ''))) { /* Gladiators BR: a real 1st place only */
           top = teams.slice().sort((a, b) => b.placementPoints - a.placementPoints || b.totalScore - a.totalScore)[0];
           if (!(top.placementPoints > 0)) top = null;
+        }
+        /* the map on the Match Board has no scores at all yet: show the last map played */
+        if (!top && cm && cm.sheet && CG_ON() && ms && /^BR(SOLO)?$/.test(ms.mode || '') && !teams.some(t => t.totalKills || t.placementPoints || t.wins)) {
+          const sc = await cgMapScores(cm.sheet, cm.map), w = sc && sc.teams.find(t => t.place === 1);
+          if (w) top = { name: w.name, region: w.region, totalScore: w.kills + w.ps, placementPoints: w.ps, totalKills: w.kills };
         }
         const stats = top ? { total: top.totalScore, rp: top.placementPoints, kp: top.totalKills } : null;
         /* No Winner picked in Match Board → default the team plate to the
@@ -16944,7 +16974,23 @@
     async function mmvpFetchData() {
       try {
         const res = await fetch(buildUrl('/api/map-mvp'), { cache: 'no-store' });
-        return res.ok ? await res.json() : { player: null };
+        const d = res.ok ? await res.json() : { player: null };
+        /* Gladiators BR: nobody picked in the Dynamic tab = the map's top killer (same kills: the better placement);
+           map without scores yet = the last map played (cgMapScores). */
+        if (CG_ON() && !d.mp && d.sheet && d.map) {
+          const sc = await cgMapScores(d.sheet, d.map);
+          if (sc) {
+            const p = d.player;
+            let t = null, who = null;
+            if (p) { t = sc.teams.find(x => x.name === p.team); who = t && t.players.find(x => x.name === p.name); }
+            else sc.teams.forEach(x => x.players.forEach(y => {
+              if (y.kills > (who ? who.kills : 0) || (who && y.kills === who.kills && (x.place || 99) < (t.place || 99))) { t = x; who = y; }
+            }));
+            if (who && (!p || sc.map !== d.map)) d.player = { name: who.name, team: t.name, region: t.region, solo: /^solo/i.test(d.sheet),
+              kills: who.kills, teamKills: t.kills, kp: t.kills > 0 ? Math.round(who.kills / t.kills * 100) : 0 };
+          }
+        }
+        return d;
       } catch (e) { return { player: null }; }
     }
 
