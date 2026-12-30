@@ -1,15 +1,16 @@
 /* BR Solo + BR Squad version of the L3 tab's L3s (rules of MP 1v1: l3-1v1.js, load that one first). Used by LowerThirds.html and l3-editor.html.
    Everything comes from the live tally sheet, so there is nothing to type except votes and caster picks:
      vote / cheer / cast / face / road / mode   two players (solo) or two squads: 'auto' = 1st vs 2nd, 'h2h' = the pair of the Team H2H, or a fixed pair
-     vote in BR Solo: up to 10 players, two at a time, changing by itself (l31BrPoll)
+     vote: up to 10 players or squads (a TikTok poll takes 10), two at a time, changing by itself (l31BrPoll)
+     face / mode with faceMatch 'switch': #1 vs #2, #3 vs #4 ... #9 vs #10, changing by itself (l31BrFaceTwo)
      ask  in BR Solo: what the players answered in the form, one player at a time (l31BrAsk)
-     score   Guess the champion: the top 5          next    the next map          point   Final map alert: the leader before the last map
+     score   Guess the champion: BR Solo the top 5, BR Squad up to 10, five at a time          next    the next map          point   Final map alert: the leader before the last map
      series  Map winners                            fact    facts from the scores
    Saved in the same 'mp1v1_l3' bucket; settings / fact / point have their own copy per mode ('settings:BRSOLO'...), so MP 1v1 never changes.
    l31BrSaved() makes the object that takes the place of the bracket ("saved") everywhere. */
 const L31_BR_BASE = { voteMatch: 'auto', nextTitle: 'Up next', nextMatch: 'auto', castTitle: 'Caster prediction', castMatch: 'auto', record: false, scoreTitle: 'Who will be the champion?', cheerTitle: 'Cheer battle', cheerMatch: 'auto',
-  factTitle: 'Did you know?', factSecs: 12, pointTitle: 'Final map', pointAuto: false, seriesTitle: 'Map winners', faceTitle: 'Face-off', faceMatch: 'auto', roadTitle: 'Last 2 maps', roadMatch: 'auto', modeTitle: 'Points breakdown' };
-const L31_BR = { BRSOLO: Object.assign({ question: 'Who will win BR Solo?', voteList: 'auto', voteSecs: 4, askTitle: 'Meet the player', askSecs: 7, askPin: '' }, L31_BR_BASE), BR: Object.assign({ question: 'Who will win BR Squad?' }, L31_BR_BASE) };
+  factTitle: 'Did you know?', factSecs: 12, pointTitle: 'Final map', pointAuto: false, seriesTitle: 'Map winners', faceTitle: 'Face-off', faceMatch: 'auto', faceSecs: 6, roadTitle: 'Last 2 maps', roadMatch: 'auto', modeTitle: 'Points breakdown' };
+const L31_BR = { BRSOLO: Object.assign({ question: 'Who will win BR Solo?', voteList: 'auto', voteSecs: 4, askTitle: 'Meet the player', askSecs: 7, askPin: '' }, L31_BR_BASE), BR: Object.assign({ question: 'Who will win BR Squad?', voteList: 'auto', voteSecs: 4, scoreList: 'auto', scoreSecs: 6 }, L31_BR_BASE) };
 /* 'MP1V1' | 'BRSOLO' | 'BR' = the modes with L3s in the L3 tab, '' = none */
 const l31GameMode = ms => { const m = String((ms && ms.mode) || '').toUpperCase(); return m === 'MP1V1' || L31_BR[m] ? m : ''; };
 const l31Sel = (sel, mode) => L31_BR[mode] && /^(settings|fact|point)$/.test(sel) ? sel + ':' + mode : sel;
@@ -77,34 +78,47 @@ function l31BrNextMap(s, want) {
   if (w && s.maps[w[1] - 1]) return s.maps[w[1] - 1];
   return !c ? null : c.played ? s.maps[s.cur + 1] || null : c;
 }
-/* Guess the champion: the top 5. Once votes are typed the five names stay, until the votes are cleared. */
+/* Guess the champion in BR Solo: the top 5. Once votes are typed the five names stay, until the votes are cleared. */
 const l31BrChampKey = s => 'champ:' + s.mode + ':' + l31Same(s.tab);
 function l31BrChamp(conf, s) {
   const v = (conf || {})[l31BrChampKey(s)] || {}, typed = Array.isArray(v.list) && v.list.some(x => x !== '' && x != null);
   if (typed && Array.isArray(v.names) && v.names.length === v.list.length && v.names.every(n => s.teams.some(t => t.name === n))) return { names: v.names.slice(), list: v.list.slice() };
   const names = s.teams.slice(0, 5).map(t => t.name); return { names, list: names.map(() => '') };
 }
-/* Fan vote in BR Solo: the players of the poll (a TikTok poll takes up to 10). settings.voteList = 'auto' (top 10 of the ranking) or the picked names.
+/* Fan vote, and Guess the champion in BR Squad (kind 'score', settings.scoreList): the players / squads of the poll (a TikTok poll takes up to 10). settings.voteList = 'auto' (top 10 of the ranking) or the picked names.
    With 'auto' the names stay while votes are typed or while it is on air. Votes: 'votes:<mode>:<tab>' { names, list }. */
 const L31_POLL = 10;
 const l31BrPollKey = s => 'votes:' + s.mode + ':' + l31Same(s.tab);
-function l31BrPoll(conf, s) {
-  const set = l31Settings(conf), v = (conf || {})[l31BrPollKey(s)] || {}, old = Array.isArray(v.names) && Array.isArray(v.list) ? v : { names: [], list: [] }, here = l => l.filter(n => s.teams.some(t => t.name === n)).slice(0, L31_POLL);
+function l31BrPoll(conf, s, kind) {
+  kind = kind || 'vote';
+  const set = l31Settings(conf), pick = set[kind + 'List'], v = (conf || {})[kind === 'score' ? l31BrChampKey(s) : l31BrPollKey(s)] || {}, old = Array.isArray(v.names) && Array.isArray(v.list) ? v : { names: [], list: [] }, here = l => l.filter(n => s.teams.some(t => t.name === n)).slice(0, L31_POLL);
   let names;
-  if (Array.isArray(set.voteList)) names = here(set.voteList);
+  if (Array.isArray(pick)) names = here(pick);
   else {
-    let lock = []; try { lock = JSON.parse((/^list:(.*)$/.exec(s.lock.vote || '') || [])[1] || '[]'); } catch (e) {}
+    let lock = []; try { lock = JSON.parse((/^list:(.*)$/.exec(s.lock[kind] || '') || [])[1] || '[]'); } catch (e) {}
     names = old.list.some(x => x !== '' && x != null) && here(old.names).length === old.names.length ? old.names.slice() : here(lock);
     if (names.length < 2) names = s.teams.slice(0, L31_POLL).map(t => t.name);
   }
   return { names, list: names.map(n => { const i = old.names.indexOf(n); return i < 0 || old.list[i] == null ? '' : old.list[i]; }) };
 }
 const l31BrPollSecs = conf => Math.min(20, Math.max(3, Number(l31Settings(conf).voteSecs) || 4));
+/* seconds of one turn of the L3s that change by themselves (score: BR Squad, face / mode: only with 'switch') */
+const l31BrTurnSecs = (conf, kind) => kind === 'ask' ? l31BrAskSecs(conf) : kind === 'vote' ? l31BrPollSecs(conf) : Math.min(20, Math.max(3, Number(l31Settings(conf)[(kind === 'score' ? 'score' : 'face') + 'Secs']) || 6));
+/* which turn it is now, counted from the moment Show was pressed */
+function l31BrTurn(conf, kind, pages, now) {
+  const live = (conf || {}).live || {}, from = live.on === kind ? Number(live.at) || 0 : 0;
+  return ((Math.floor(((now || Date.now()) - from) / (l31BrTurnSecs(conf, kind) * 1000)) % pages) + pages) % pages;
+}
+/* Guess the champion in BR Squad: five boxes at a time, the % and the highest one are counted over the whole poll */
+function l31BrChampPoll(conf, mm, now) {
+  const p = l31BrPoll(conf, mm.br, 'score'), n = p.names.length; if (n < 2) return null;
+  const pages = Math.ceil(n / 5), at = l31BrTurn(conf, 'score', pages, now), i = Math.floor(at * n / pages), j = Math.floor((at + 1) * n / pages), pcts = l31ScorePct({ name: '', list: p.list }, '', n);
+  return l31BrOut(mm, { kind: 'score', head: l31Settings(conf).scoreTitle, names: p.names.slice(i, j), pcts: pcts && pcts.slice(i, j), top: pcts ? Math.max(...pcts) : 0, pool: p.names, id: 'list:' + JSON.stringify(p.names) });
+}
 /* the two on screen now, worked out from the time Show was pressed. An odd number: the last one is shown with the first. */
 function l31BrVote(conf, mm, now) {
   const p = l31BrPoll(conf, mm.br), n = p.names.length; if (n < 2) return null;
-  const live = (conf || {}).live || {}, from = live.on === 'vote' ? Number(live.at) || 0 : 0, pages = Math.ceil(n / 2);
-  const at = ((Math.floor(((now || Date.now()) - from) / (l31BrPollSecs(conf) * 1000)) % pages) + pages) % pages, i = at * 2, j = (i + 1) % n, pcts = l31ScorePct({ name: '', list: p.list }, '', n);
+  const at = l31BrTurn(conf, 'vote', Math.ceil(n / 2), now), i = at * 2, j = (i + 1) % n, pcts = l31ScorePct({ name: '', list: p.list }, '', n);
   return l31BrOut(mm, { kind: 'vote', head: l31Settings(conf).question, a: p.names[i], b: p.names[j], pool: p.names, pct: pcts ? pcts[i] : null, pctB: pcts ? pcts[j] : null, id: 'list:' + JSON.stringify(p.names) });
 }
 /* Player answers in BR Solo: [IGN as in the tally sheet, favorite gun, plan for the prize money, 1 = the answer was cut off where it was copied from].
@@ -154,10 +168,17 @@ function l31BrSeries(conf, mm) {
   const s = mm.br; if (!s.maps.length) return null;
   return l31BrOut(mm, { kind: 'series', head: l31Settings(conf).seriesTitle, sa: 0, sb: 0, bo: 0, maps: s.maps.map((m, i) => ({ mode: 'Map ' + m.n, map: m.name, who: m.win, win: m.win ? 'a' : '', now: !m.win && i === s.cur })) });
 }
-function l31BrFace(conf, mm) {
-  const set = l31Settings(conf), m = l31BrPick('face', set, mm); if (!m || !mm.br.maps.some(x => x.played)) return null;
+/* the two of the Face-off and of the Points breakdown: a pair, or the top 10 two by two */
+function l31BrFaceTwo(conf, mm, kind, now) {
+  const set = l31Settings(conf), top = mm.br.teams.slice(0, L31_POLL), pages = Math.floor(top.length / 2);
+  if (set.faceMatch !== 'switch' || pages < 2) return { m: l31BrPick('face', set, mm) };
+  const i = l31BrTurn(conf, kind, pages, now) * 2;
+  return { m: mm.find('pair:' + top[i].name + '|' + top[i + 1].name), pool: top.slice(0, pages * 2).map(t => t.name) };
+}
+function l31BrFace(conf, mm, now) {
+  const set = l31Settings(conf), { m, pool } = l31BrFaceTwo(conf, mm, 'face', now); if (!m || !mm.br.maps.some(x => x.played)) return null;
   const [x, y] = l31BrTwo(mm, m);
-  return l31BrOut(mm, { kind: 'face', head: set.faceTitle, a: m.a, b: m.b, rows: [['Total points', [x.total, y.total], 1], ['Total kills', [x.kills, y.kills], 1]] });
+  return l31BrOut(mm, { kind: 'face', head: set.faceTitle, a: m.a, b: m.b, pool, rows: [['Total points', [x.total, y.total], 1], ['Total kills', [x.kills, y.kills], 1]] });
 }
 function l31BrRoad(conf, mm) {
   const set = l31Settings(conf), m = l31BrPick('road', set, mm); if (!m) return null;
@@ -165,10 +186,10 @@ function l31BrRoad(conf, mm) {
   const side = (t, g, o) => { const r = t.maps[g.n - 1]; return { big: String(r.tp), name: (r.p ? '#' + r.p + ' · ' : '') + r.k + (r.k === 1 ? ' kill' : ' kills'), less: r.tp < o.maps[g.n - 1].tp }; };
   return l31BrOut(mm, { kind: 'road', head: set.roadTitle, a: m.a, b: m.b, rows: done.map(g => ({ short: 'M' + g.n, a: side(x, g, y), b: side(y, g, x) })) });
 }
-function l31BrMode(conf, mm) {   /* the same two as the Face-off */
-  const set = l31Settings(conf), m = l31BrPick('face', set, mm); if (!m || !mm.br.maps.some(x => x.played)) return null;
+function l31BrMode(conf, mm, now) {   /* the same two as the Face-off */
+  const set = l31Settings(conf), { m, pool } = l31BrFaceTwo(conf, mm, 'mode', now); if (!m || !mm.br.maps.some(x => x.played)) return null;
   const [x, y] = l31BrTwo(mm, m);
-  return l31BrOut(mm, { kind: 'mode', head: set.modeTitle, a: m.a, b: m.b, modes: [['Kills', 'kills'], ['Placing', 'place'], ['Map wins', 'wins']].map(([name, k]) => ({ name, a: x[k], b: y[k] })), rounds: [], missing: [] });
+  return l31BrOut(mm, { kind: 'mode', head: set.modeTitle, a: m.a, b: m.b, pool, modes: [['Kills', 'kills'], ['Placing', 'place'], ['Map wins', 'wins']].map(([name, k]) => ({ name, a: x[k], b: y[k] })), rounds: [], missing: [] });
 }
 /* only facts the sheet proves; map history: Call of Duty blog */
 const L31_BR_MAPS = { blackout: 'Blackout comes from Call of Duty: Black Ops 4.', verdansk: 'Verdansk comes from Call of Duty: Warzone.' };
@@ -198,23 +219,23 @@ function l31BrBuild(kind, conf, s, now) {
   const mm = l31BrMatches(s), set = l31Settings(conf);
   if (kind === 'point') return l31BrPoint(conf, mm);
   if (kind === 'series') return l31BrSeries(conf, mm);
-  if (kind === 'face') return l31BrFace(conf, mm);
+  if (kind === 'face') return l31BrFace(conf, mm, now);
   if (kind === 'road') return l31BrRoad(conf, mm);
-  if (kind === 'mode') return l31BrMode(conf, mm);
+  if (kind === 'mode') return l31BrMode(conf, mm, now);
   if (kind === 'fact') { const f = l31FactNow(conf, s, {}, now); return f && l31BrOut(mm, f); }
   if (kind === 'next') {
     const m = l31BrNextMap(s, set.nextMatch); if (!m) return null;
     return l31BrOut(mm, { kind, head: set.nextTitle, big: m.name, text: m.n === s.maps.length ? 'Final map' : 'Map ' + m.n + ' of ' + s.maps.length, pic: l31MapPic(m.name), id: 'map:' + m.n });
   }
+  if (kind === 'score' && !s.solo) return l31BrChampPoll(conf, mm, now);
   if (kind === 'score') {
     const c = l31BrChamp(conf, s); if (c.names.length < 2) return null;
     return l31BrOut(mm, { kind, head: set.scoreTitle, names: c.names, pcts: l31ScorePct({ name: '', list: c.list }, '', c.names.length) });
   }
   if (kind === 'ask') return s.solo ? l31BrAsk(conf, mm, now) : null;
-  if (kind === 'vote' && s.solo) return l31BrVote(conf, mm, now);
+  if (kind === 'vote') return l31BrVote(conf, mm, now);
   const m = l31BrPick(kind, set, mm); if (!m) return null;
   const out = l31BrOut(mm, { kind, a: m.a, b: m.b, id: m.pair });
-  if (kind === 'vote') { out.head = set.question; out.pct = l31Pct((conf || {})['vote:' + l31Key(m.a, m.b)], m.a); }
   if (kind === 'cheer') { out.head = set.cheerTitle; out.cheer = l31Cheer((conf || {})['cheer:' + l31Key(m.a, m.b)], m.a); }
   if (kind === 'cast') {
     const list = (((conf || {})['picks:' + l31Key(m.a, m.b)] || {}).list || []).filter(p => p.caster && p.pick), side = n => list.filter(p => l31Same(p.pick) === l31Same(n)).map(p => ({ caster: p.caster, rec: '' }));
@@ -223,4 +244,4 @@ function l31BrBuild(kind, conf, s, now) {
   return out;
 }
 /* 'live' key: the alert's own key, or the pair to keep while it is on air */
-const l31LiveKey = d => (d && (d.key || (d.br && /^(vote|cheer|cast)$/.test(d.kind) && d.id))) || '';
+const l31LiveKey = d => (d && (d.key || (d.br && /^(vote|score|cheer|cast)$/.test(d.kind) && d.id))) || '';

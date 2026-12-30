@@ -1870,6 +1870,10 @@
     post_items:     'items',
     waiting_tvc:    'waiting',
     ranking_timer:  'rankingtimer',
+    br_lineup:      'brlineup',
+    team_interview: 'teaminterview',
+    end_credit:     'endcredit',
+    top_three:      'topthree',
     waiting_timer:  'timer',
     today_schedule: 'schedule',
     tomorrow_schedule: 'tomorrow',
@@ -1936,7 +1940,7 @@
      way round, mirroring the fullscreen OVERLAYS entry's feature names. */
   var FULLSCREEN_ACTIVE_FEATURE_NAMES = {
     items: 'Postgame Items',
-    waiting: 'Waiting Screen TVC', rankingtimer: 'Ranking + Timer', timer: 'Waiting Timer',
+    waiting: 'Waiting Screen TVC', rankingtimer: 'Ranking + Timer', brlineup: 'BR Squad Team Line-Up', teaminterview: 'Team Interview', endcredit: 'End Credit', topthree: 'Top 3 Squads', timer: 'Waiting Timer',
     schedule: "Today's Schedule", tomorrow: "Tomorrow's Schedule",
     hexagon: 'Team Hexagon', highlights: 'MVP Highlights',
     mvp: 'MVP Scene', credits: 'Credit Reel', finalteam: 'Final Team',
@@ -2074,7 +2078,7 @@
       fetch('/api/overlay-styles?file=ranking_timer', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (both) {
       /* Ranking + Timer is kept outside the server's activeFeature: same check as rktHeld in Fullscreen.html */
       var d = both[0], l = (both[1] || {}).live;
-      if (d && l && l.on === true && (l.was || null) === (d.activeFeature || null) && Math.abs(Date.now() - l.at) < 3 * 3600e3) d.activeFeature = 'rankingtimer';
+      if (d && l && l.on === true && (l.was || null) === (d.activeFeature || null) && Math.abs(Date.now() - l.at) < 3 * 3600e3) d.activeFeature = l.scene || 'rankingtimer';
       /* leaving the caster scene: back to two casters, so a copied caster_headliner route always means that one */
       var left = fullscreenSceneState.activeFeature === 'casterheadliner' && d && d.activeFeature !== 'casterheadliner';
       fullscreenSceneState = d || fullscreenSceneState;
@@ -2418,6 +2422,11 @@
         { name: 'Waiting Screen TVC', show: '/overlay/waiting_tvc/show', hide: '/overlay/waiting_tvc/hide', wtvcPageSpeed: true },
         /* BR / BR Solo only. One-word links (server's generic /overlay/:slot), see rkt* in Fullscreen.html */
         { name: 'Ranking + Timer', show: '/overlay/ranking_timer', hide: '/overlay/ranking_timer_hide', cgOnly: true, rktSpeed: true },
+        /* finalists of the sheet's Group BR Finals tab, any game mode; see brl* in Fullscreen.html */
+        { name: 'BR Squad Team Line-Up', show: '/overlay/br_lineup', hide: '/overlay/br_lineup_hide', cgOnly: true, brlSpeed: true },
+        { name: 'Team Interview', show: '/overlay/team_interview', hide: '/overlay/team_interview_hide', cgOnly: true, interviewTeam: true },
+        { name: 'Top 3 Squads', show: '/overlay/top_three', hide: '/overlay/top_three_hide', cgOnly: true, topThreeTag: true },
+        { name: 'End Credit', show: '/overlay/end_credit', hide: '/overlay/end_credit_hide', cgOnly: true, endCreditText: true },
         { name: 'Waiting Timer', show: '/overlay/waiting_timer/show', hide: '/overlay/waiting_timer/hide' },
         /* realButtons: pressing Show again while this is already live cycles
            a per-match "highlight" instead of a plain on/off toggle (see
@@ -2456,8 +2465,8 @@
         { name: 'Group Elim Leaders', show: '/overlay/group_elim_leaders/show', hide: '/overlay/group_elim_leaders/hide' },
         { name: 'Playoffs Elim Leaders', show: '/overlay/playoffs_elim_leaders/show', hide: '/overlay/playoffs_elim_leaders/hide' },
         { name: 'Team Map Elims', show: '/overlay/team_map_elims/show', hide: '/overlay/team_map_elims/hide', elimsMapSelect: 'team_map_elims' },
-        { name: 'Team H2H', show: '/overlay/team_h2h/show', hide: '/overlay/team_h2h/hide', teamH2hSelect: true },
-        { name: 'Player H2H', show: '/overlay/player_h2h/show', hide: '/overlay/player_h2h/hide', h2hSelect: true },
+        { name: 'Team H2H', show: '/overlay/team_h2h/show', hide: '/overlay/team_h2h/hide', h2hAuto: 'team_h2h', teamH2hSelect: true },
+        { name: 'Player H2H', show: '/overlay/player_h2h/show', hide: '/overlay/player_h2h/hide', h2hAuto: 'player_h2h', h2hSelect: true },
         { name: 'Map Placement AVG', show: '/overlay/map_placement_avg/show', hide: '/overlay/map_placement_avg/hide', elimsMapSelect: 'map_placement_avg' },
         { name: 'Average Placement', show: '/overlay/average_placement/show', hide: '/overlay/average_placement/hide' },
         { name: 'Zowned Rate', show: '/overlay/zowned_rate/show', hide: '/overlay/zowned_rate/hide', elimsMapSelect: 'zowned_rate' },
@@ -3709,16 +3718,108 @@
       return wrap;
     }
 
-    /* Ranking + Timer: seconds each page (ranking or highlight) stays up */
-    function buildRktSpeedControl() {
+    /* Team H2H / Player H2H scene in BR Squad: rank pairs that switch by themselves, or the picked pair (h2n* / p2n* in Fullscreen.html). file = its settings bucket */
+    function buildH2hAutoControl(file) {
+      var who = file === 'player_h2h' ? 'Player' : 'Team';
+      var wrap = el('div', 'mvp-select-row'), lab = document.createElement('label'), chk = document.createElement('input'), top = document.createElement('select'), secs = document.createElement('input'), hint = el('div', '', '');
+      wrap.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px';
+      chk.type = 'checkbox'; chk.checked = true; lab.style.cssText = 'display:flex;align-items:center;gap:6px;cursor:pointer';
+      lab.className = 'edit-ctrl-label'; lab.appendChild(chk); lab.appendChild(document.createTextNode('Auto: rank vs rank'));
+      top.className = secs.className = 'edit-ctrl-input'; top.style.width = 'auto'; secs.style.width = '50px';
+      [8, 16, 24].forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = 'Top ' + n; top.appendChild(o); });
+      secs.type = 'number'; secs.min = '4'; secs.max = '30'; secs.value = 8;
+      hint.style.cssText = 'flex-basis:100%;font-size:11px;opacity:.7';
+      wrap.appendChild(lab); wrap.appendChild(top); wrap.appendChild(el('span', 'edit-ctrl-label', 'Sec/pair')); wrap.appendChild(secs); wrap.appendChild(hint);
+      function paint() { top.disabled = secs.disabled = !chk.checked; hint.textContent = chk.checked ? 'BR Squad: #1 vs #2, #3 vs #4...' + (who === 'Player' ? ' by kills. ' : ' ') + who + ' A / ' + who + ' B below are not used by this scene.' : 'BR Squad: shows ' + who + ' A vs ' + who + ' B picked below.'; }
+      function load() { fetch('/api/overlay-styles?file=' + file, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var s = (d || {}).settings || {}; chk.checked = s.auto !== false; top.value = s.top || 8; secs.value = s.secs || 8; paint(); }).catch(function () {}); }
+      function save() {
+        secs.value = Math.max(4, Math.min(30, Math.round(Number(secs.value)) || 8)); paint();
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: file, selector: 'settings', props: { auto: chk.checked, top: +top.value, secs: +secs.value } }) })
+          .then(function (r) { if (!r.ok) throw 0; }).catch(function () { alert('Not saved. Try again.'); load(); });
+      }
+      [chk, top, secs].forEach(function (e) { e.addEventListener('change', save); });
+      paint(); load();
+      return wrap;
+    }
+
+    /* Top 3 Squads: the big line on top. Saved in the 'top_three' bucket; on air within a second. */
+    function buildTopThreeControl() {
+      var wrap = el('div', 'mvp-select-row'), input = document.createElement('input'), hint = el('div', '', 'Top 3 after Map 5. Before Map 5 is scored: the top 3 so far. Map 6 never counts.'), saved = '';
+      wrap.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px';
+      hint.style.cssText = 'flex-basis:100%;font-size:11px;opacity:.7';
+      input.className = 'edit-ctrl-input'; input.style.width = '210px'; input.style.textAlign = 'left'; input.placeholder = 'THREE FOR THE CROWN'; input.maxLength = 40;
+      wrap.appendChild(el('span', 'edit-ctrl-label', 'Tag')); wrap.appendChild(input); wrap.appendChild(hint);
+      fetch('/api/overlay-styles?file=top_three', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { saved = ((d || {}).settings || {}).tag || ''; if (document.activeElement !== input) input.value = saved; }).catch(function () {});
+      input.addEventListener('change', function () {
+        input.value = input.value.trim();
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'top_three', selector: 'settings', props: { tag: input.value } }) })
+          .then(function (r) { if (!r.ok) throw 0; saved = input.value; }).catch(function () { input.value = saved; alert('Not saved. Try again.'); });
+      });
+      return wrap;
+    }
+
+    /* End Credit: the list of roles and names, speed, size, direction. Saved in the 'end_credit' bucket; on air within 3s. */
+    function buildEndCreditControl() {
+      var wrap = el('div', ''), hint = el('div', '', ''), ta = document.createElement('textarea'), row = el('div', 'mvp-select-row'), speed = document.createElement('input'), size = document.createElement('input'), dir = document.createElement('select'), save = document.createElement('button'), msg = el('span', 'edit-ctrl-label', '');
+      wrap.style.cssText = 'flex-basis:100%;width:100%;margin-top:6px';
+      hint.style.cssText = 'font-size:11px;opacity:.7;margin-bottom:4px';
+      ta.id = 'ecr-text'; ta.spellcheck = false; ta.rows = 8; ta.placeholder = '# SHOW DIRECTOR\nName\n\n# CASTERS\nName\nName';
+      ta.style.cssText = 'width:100%;box-sizing:border-box;resize:vertical;background:rgba(255,255,255,.05);border:1px solid #333344;border-radius:5px;color:#eee;padding:8px;font:12px/1.5 Consolas,monospace';
+      row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px';
+      speed.type = size.type = 'number'; speed.min = 20; speed.max = 400; speed.step = 5; size.min = 24; size.max = 90;
+      speed.className = size.className = dir.className = 'edit-ctrl-input'; speed.style.width = size.style.width = '60px'; dir.style.width = 'auto';
+      [['up', 'Move up'], ['down', 'Move down']].forEach(function (d) { var o = document.createElement('option'); o.value = d[0]; o.textContent = d[1]; dir.appendChild(o); });
+      save.className = 'edit-btn'; save.textContent = 'Save list'; msg.style.width = 'auto';
+      row.appendChild(el('span', 'edit-ctrl-label', 'Speed')); row.appendChild(speed); row.appendChild(el('span', 'edit-ctrl-label', 'Text size')); row.appendChild(size); row.appendChild(dir); row.appendChild(save); row.appendChild(msg);
+      wrap.appendChild(hint); wrap.appendChild(ta); wrap.appendChild(row);
+      function paint() { hint.textContent = ta.value.trim() ? '# in front = role. One name per line. Empty line between roles.' : 'EMPTY: the scene shows example text. Type "# ROLE", then one name per line.'; }
+      ta.addEventListener('input', function () { paint(); msg.textContent = 'Not saved yet'; });
+      /* rows in folders can be dragged: not while the mouse is selecting text in the list */
+      ta.addEventListener('mouseenter', function () { var r = ta.closest('[draggable="true"]'); if (r) { r.draggable = false; ta._row = r; } });
+      ta.addEventListener('mouseleave', function () { if (ta._row) { ta._row.draggable = true; ta._row = null; } });
+      [speed, size, dir].forEach(function (e) { e.addEventListener('change', function () { msg.textContent = 'Not saved yet'; }); });
+      speed.value = 90; size.value = 54; paint();
+      save.disabled = true;   /* never save over a list that has not loaded */
+      fetch('/api/overlay-styles?file=end_credit', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var s = (d || {}).settings || {}; if (!ta.value) ta.value = s.text || ''; speed.value = s.speed || 90; size.value = s.size || 54; dir.value = s.dir || 'up'; save.disabled = false; paint();
+      }).catch(function () { msg.textContent = 'Could not load the list. Refresh the page.'; });
+      save.addEventListener('click', function () {
+        speed.value = Math.max(20, Math.min(400, Math.round(+speed.value) || 90)); size.value = Math.max(24, Math.min(90, Math.round(+size.value) || 54));
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'end_credit', selector: 'settings', props: { text: ta.value.trim(), speed: +speed.value, size: +size.value, dir: dir.value } }) })
+          .then(function (r) { if (!r.ok) throw 0; msg.textContent = 'Saved'; }).catch(function () { msg.textContent = 'Not saved. Try again.'; });
+      });
+      return wrap;
+    }
+
+    /* Team Interview: which team is in the right window. Empty = the map winner. Saved in the 'ranking_timer' bucket. */
+    function buildInterviewTeamControl() {
+      var wrap = el('div', 'mvp-select-row'), input = document.createElement('input'), list = document.createElement('datalist'), saved = '';
+      list.id = 'ti-team-list';
+      input.className = 'edit-ctrl-input'; input.style.width = '230px'; input.placeholder = 'Auto: map winner'; input.maxLength = 40;
+      input.setAttribute('list', list.id);
+      wrap.appendChild(el('span', 'edit-ctrl-label', 'Team')); wrap.appendChild(input); wrap.appendChild(list);
+      fetch('/api/overlay-styles?file=ranking_timer', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { saved = ((d || {}).interview || {}).team || ''; if (document.activeElement !== input) input.value = saved; }).catch(function () {});
+      fetch('/api/tally-roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        ((d && d.teams) || []).map(function (t) { return t.name; }).sort().forEach(function (n) { var o = document.createElement('option'); o.value = n; list.appendChild(o); });
+      }).catch(function () {});
+      input.addEventListener('change', function () {
+        input.value = input.value.trim();
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'ranking_timer', selector: 'interview', props: { team: input.value } }) })
+          .then(function (r) { if (!r.ok) throw 0; saved = input.value; }).catch(function () { input.value = saved; alert('Not saved. Try again.'); });
+      });
+      return wrap;
+    }
+
+    /* Ranking + Timer / BR Squad Team Line-Up: seconds each page stays up */
+    function buildRktSpeedControl(sel, min, def) {
       var wrap = el('div', 'mvp-select-row'), input = document.createElement('input');
       wrap.appendChild(el('span', 'edit-ctrl-label', 'Sec/page'));
-      input.type = 'number'; input.min = '3'; input.max = '30'; input.className = 'edit-ctrl-input'; input.style.width = '50px'; input.value = 6;
+      input.type = 'number'; input.min = min; input.max = '30'; input.className = 'edit-ctrl-input'; input.style.width = '50px'; input.value = def;
       wrap.appendChild(input);
-      fetch('/api/overlay-styles?file=ranking_timer', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { input.value = ((d || {}).settings || {}).secs || 6; }).catch(function () {});
+      fetch('/api/overlay-styles?file=ranking_timer', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { input.value = ((d || {})[sel] || {}).secs || def; }).catch(function () {});
       input.addEventListener('change', function () {
-        input.value = Math.max(3, Math.min(30, Math.round(Number(input.value)) || 6));
-        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'ranking_timer', selector: 'settings', props: { secs: +input.value } }) }).catch(function () { alert('Not saved. Try again.'); });
+        input.value = Math.max(min, Math.min(30, Math.round(Number(input.value)) || def));
+        fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'ranking_timer', selector: sel, props: { secs: +input.value } }) }).catch(function () { alert('Not saved. Try again.'); });
       });
       return wrap;
     }
@@ -3863,7 +3964,12 @@
       fr.appendChild(fb);
       if (feat.mvpPlayerSelect) fr.appendChild(buildMvpPlayerSelect());
       if (feat.wtvcPageSpeed) { fr.appendChild(buildWtvcPageSpeedControl()); fr.appendChild(buildWtvcTitleControl()); }
-      if (feat.rktSpeed) fr.appendChild(buildRktSpeedControl());
+      if (feat.rktSpeed) fr.appendChild(buildRktSpeedControl('settings', 3, 6));
+      if (feat.brlSpeed) fr.appendChild(buildRktSpeedControl('lineup', 4, 8));
+      if (feat.interviewTeam) fr.appendChild(buildInterviewTeamControl());
+      if (feat.topThreeTag) fr.appendChild(buildTopThreeControl());
+      if (feat.endCreditText) fr.appendChild(buildEndCreditControl());
+      if (feat.h2hAuto && cgProjectActive) fr.appendChild(buildH2hAutoControl(feat.h2hAuto));
       if (feat.h2hSelect) fr.appendChild(buildH2HSelect());
       if (feat.teamH2hSelect) fr.appendChild(buildTeamH2HSelect());
       if (feat.casterCenterSelect) fr.appendChild(buildCasterCenterSelect());
@@ -7762,7 +7868,187 @@
     { group: 'Window frame', id: '#rkt-frame', name: 'Window frame' },
     { group: 'Garena / CODM badge', id: '#rkt-footer', name: 'Garena / CODM badge' },
   ];
+  var ECR_DEFAULTS = {
+    '#ecr-sheet': { left: 820, top: 0, width: 1100, height: 1080 },
+    '#ecr-logo': { left: 1305, top: 30, width: 206, height: 188 },
+    '#ecr-list': { left: 988, top: 232, width: 840, height: 420 },
+    '#ecr-chars': { left: 940, top: 580, width: 980, height: 500 },
+    '#ecr-logobar': { left: 1173, top: 956, width: 470, height: 100 },
+    '#ecr-garena': { left: 1207, top: 983, width: 176, height: 46 },
+    '#ecr-line': { left: 1412, top: 980, width: 3, height: 52 },
+    '#ecr-codm': { left: 1445, top: 980, width: 159, height: 53 },
+  };
+  var ECR_ELEMENTS = [
+    { group: 'Ice sheet', id: '#ecr-sheet', name: 'Ice sheet' },
+    { group: 'Winter Cup logo', id: '#ecr-logo', name: 'Winter Cup logo' },
+    { group: 'Characters', id: '#ecr-chars', name: 'Characters' },
+    { group: 'Roles and names', id: '#ecr-list', name: 'Roles and names' },
+    { group: 'Logo bar', id: '#ecr-logobar', name: 'Logo bar' },
+    { group: 'Garena logo', id: '#ecr-garena', name: 'Garena logo' },
+    { group: 'Line between logos', id: '#ecr-line', name: 'Line between logos' },
+    { group: 'CODM logo', id: '#ecr-codm', name: 'CODM logo' },
+  ];
+  var TI_DEFAULTS = {
+    '#ti-badge': { left: 0, top: 0, width: 350, height: 98 },
+    '#ti-logo': { left: 1750, top: 39, width: 134, height: 127 },
+    '#ti-card-l': { left: 31, top: 167, width: 528, height: 614 },
+    '#ti-name-l': { left: 85, top: 658, width: 420, height: 54, fontSize: 54 },
+    '#ti-handle-l': { left: 85, top: 707, width: 420, height: 24, fontSize: 22.4 },
+    '#ti-card-r': { left: 501, top: 167, width: 528, height: 614 },
+    '#ti-name-r': { left: 555, top: 658, width: 420, height: 54, fontSize: 54 },
+    '#ti-handle-r': { left: 555, top: 707, width: 420, height: 24, fontSize: 22.4 },
+    '#ti-card-t': { left: 1005, top: 165, width: 865, height: 616 },
+    '#ti-team': { left: 1072, top: 655, width: 732, height: 68, fontSize: 66 },
+    '#ti-bar': { left: 12, top: 779, width: 1896, height: 283 },
+    '#ti-headline': { left: 68, top: 848, width: 1780, height: 94, fontSize: 105 },
+    '#ti-ticker': { left: 70, top: 963, width: 1780, height: 44 },
+  };
+  var TI_ELEMENTS = [
+    { group: 'Garena / CODM badge', id: '#ti-badge', name: 'Garena / CODM badge' },
+    { group: 'Tournament logo', id: '#ti-logo', name: 'Tournament logo' },
+    { group: 'Host 1 frame', id: '#ti-card-l', name: 'Host 1 frame' },
+    { group: 'Host 1 name', id: '#ti-name-l', name: 'Host 1 name' },
+    { group: 'Host 1 handle', id: '#ti-handle-l', name: 'Host 1 handle' },
+    { group: 'Host 2 frame', id: '#ti-card-r', name: 'Host 2 frame' },
+    { group: 'Host 2 name', id: '#ti-name-r', name: 'Host 2 name' },
+    { group: 'Host 2 handle', id: '#ti-handle-r', name: 'Host 2 handle' },
+    { group: 'Team frame', id: '#ti-card-t', name: 'Team frame' },
+    { group: 'Team name', id: '#ti-team', name: 'Team name' },
+    { group: 'Headline bar', id: '#ti-bar', name: 'Headline bar' },
+    { group: 'Headline', id: '#ti-headline', name: 'Headline' },
+    { group: 'Ticker', id: '#ti-ticker', name: 'Ticker' },
+  ];
+  var BRL_DEFAULTS = {
+    '#brl-logo': { left: 60, top: 10, width: 176, height: 141 },
+    '#brl-title': { left: 510, top: 28, width: 900, height: 112, fontSize: 124 },
+    '#brl-sub': { left: 1430, top: 50, width: 430, height: 72, fontSize: 34 },
+    '#brl-box': { left: 60, top: 158, width: 1800, height: 810 },
+    '#brl-note': { left: 60, top: 996, width: 900, height: 60, fontSize: 32 },
+    '#brl-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var BRL_ELEMENTS = [
+    { group: 'Logo', id: '#brl-logo', name: 'Logo' },
+    { group: 'Title', id: '#brl-title', name: 'Title' },
+    { group: 'Stage text', id: '#brl-sub', name: 'Stage text' },
+    { group: 'Teams grid', id: '#brl-box', name: 'Teams grid' },
+    { group: 'Note', id: '#brl-note', name: 'Note (kill points)' },
+    { group: 'Garena / CODM badge', id: '#brl-footer', name: 'Garena / CODM badge' },
+  ];
+  var H2N_DEFAULTS = {
+    '#h2n-logo': { left: 66, top: 8, width: 160, height: 128 },
+    '#h2n-title': { left: 372, top: 26, width: 1176, height: 100, fontSize: 88 },
+    '#h2n-sub': { left: 1562, top: 44, width: 298, height: 64, fontSize: 30 },
+    '#h2n-left': { left: 60, top: 150, width: 290, height: 818 },
+    '#h2n-panel': { left: 372, top: 150, width: 1176, height: 818 },
+    '#h2n-right': { left: 1570, top: 150, width: 290, height: 818 },
+    '#h2n-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var H2N_ELEMENTS = [
+    { group: 'Logo', id: '#h2n-logo', name: 'Tournament logo' },
+    { group: 'Title', id: '#h2n-title', name: 'Title' },
+    { group: 'Stage text', id: '#h2n-sub', name: 'Stage text' },
+    { group: 'Left logos', id: '#h2n-left', name: 'Left logos' },
+    { group: 'Stats panel', id: '#h2n-panel', name: 'Stats panel' },
+    { group: 'Right logos', id: '#h2n-right', name: 'Right logos' },
+    { group: 'Garena / CODM badge', id: '#h2n-footer', name: 'Garena / CODM badge' },
+  ];
+  var T3S_DEFAULTS = {
+    '#t3s-logo': { left: 66, top: 8, width: 160, height: 128 },
+    '#t3s-title': { left: 460, top: 18, width: 1000, height: 124, fontSize: 132 },
+    '#t3s-sub': { left: 660, top: 146, width: 600, height: 52, fontSize: 36 },
+    '#t3s-op-l': { left: 250, top: 150, width: 268, height: 500 },
+    '#t3s-op-r': { left: 1440, top: 150, width: 287, height: 500 },
+    '#t3s-1': { left: 645, top: 214, width: 630, height: 746 },
+    '#t3s-2': { left: 50, top: 290, width: 580, height: 670 },
+    '#t3s-3': { left: 1290, top: 290, width: 580, height: 670 },
+    '#t3s-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var T3S_ELEMENTS = [
+    { group: 'Tournament logo', id: '#t3s-logo', name: 'Tournament logo' },
+    { group: 'Tag line', id: '#t3s-title', name: 'Tag line' },
+    { group: 'Small bar', id: '#t3s-sub', name: 'Small bar' },
+    { group: 'Left operator', id: '#t3s-op-l', name: 'Left operator' },
+    { group: 'Right operator', id: '#t3s-op-r', name: 'Right operator' },
+    { group: 'Squad #1', id: '#t3s-1', name: 'Squad #1' },
+    { group: 'Squad #2', id: '#t3s-2', name: 'Squad #2' },
+    { group: 'Squad #3', id: '#t3s-3', name: 'Squad #3' },
+    { group: 'Garena / CODM badge', id: '#t3s-footer', name: 'Garena / CODM badge' },
+  ];
+  var P2N_DEFAULTS = {
+    '#p2n-logo': { left: 66, top: 8, width: 160, height: 128 },
+    '#p2n-title': { left: 372, top: 26, width: 1176, height: 100, fontSize: 88 },
+    '#p2n-sub': { left: 1562, top: 44, width: 298, height: 64, fontSize: 30 },
+    '#p2n-a': { left: 60, top: 150, width: 550, height: 818 },
+    '#p2n-panel': { left: 626, top: 150, width: 668, height: 818 },
+    '#p2n-b': { left: 1310, top: 150, width: 550, height: 818 },
+    '#p2n-dots': { left: 626, top: 992, width: 668, height: 12 },
+    '#p2n-footer': { left: 1573, top: 984, width: 347, height: 96 },
+  };
+  var P2N_ELEMENTS = [
+    { group: 'Logo', id: '#p2n-logo', name: 'Tournament logo' },
+    { group: 'Title', id: '#p2n-title', name: 'Title' },
+    { group: 'Stage text', id: '#p2n-sub', name: 'Stage text' },
+    { group: 'Left player', id: '#p2n-a', name: 'Left player' },
+    { group: 'Stats panel', id: '#p2n-panel', name: 'Stats panel' },
+    { group: 'Right player', id: '#p2n-b', name: 'Right player' },
+    { group: 'Pair bar', id: '#p2n-dots', name: 'Pair bar' },
+    { group: 'Garena / CODM badge', id: '#p2n-footer', name: 'Garena / CODM badge' },
+  ];
   var EDIT_CONFIGS = {
+    fullscreen_top_three: {
+      label:       'Top 3 Squads · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_top_three',
+      elements:    T3S_ELEMENTS,
+      defaults:    T3S_DEFAULTS,
+      showFn:      'showTopThreeScene',
+    },
+    fullscreen_playerh2h_squad: {
+      label:       'Player Head to Head (BR Squad) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_playerh2h_squad',
+      elements:    P2N_ELEMENTS,
+      defaults:    P2N_DEFAULTS,
+      showFn:      'showPlayerH2HScene',
+    },
+    fullscreen_teamh2h_squad: {
+      label:       'Team Head to Head (BR Squad) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_teamh2h_squad',
+      elements:    H2N_ELEMENTS,
+      defaults:    H2N_DEFAULTS,
+      showFn:      'showTeamH2HScene',
+    },
+    fullscreen_end_credit: {
+      label:       'End Credit · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_end_credit',
+      elements:    ECR_ELEMENTS,
+      defaults:    ECR_DEFAULTS,
+      showFn:      'showEndCreditScene',
+    },
+    fullscreen_team_interview: {
+      label:       'Team Interview · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_team_interview',
+      elements:    TI_ELEMENTS,
+      defaults:    TI_DEFAULTS,
+      showFn:      'showTeamInterviewScene',
+    },
+    fullscreen_br_lineup: {
+      label:       'BR Squad Team Line-Up · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_br_lineup',
+      elements:    BRL_ELEMENTS,
+      defaults:    BRL_DEFAULTS,
+      showFn:      'showBrLineupScene',
+    },
     fullscreen_ranking_timer: {
       label:       'Ranking + Timer · Fullscreen',
       file:        'Fullscreen.html',

@@ -30,7 +30,7 @@
   "swapped": false,
   "official": true,
   "week": 1,
-  "day": 4,
+  "day": 5,
   "patch": " ",
   "hosts": [
     "Denisse",
@@ -38,9 +38,9 @@
     "None"
   ],
   "casters": [
-    "WARDEN",
+    "Pica",
     "Super Clark",
-    "WARDEN"
+    "Pica"
   ],
   "todayMatches": [
     {
@@ -127,16 +127,16 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 1,
+  "match": 6,
   "countdownLabelAuto": true,
   "timer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 0
+    "running": true,
+    "endAt": 1798640183149,
+    "remaining": 900
   },
-  "map": "Isolated",
+  "map": "Verdansk",
   "enCasters": [
     "Leo",
     "Naisou",
@@ -149,37 +149,37 @@
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "",
-      "winner": ""
+      "winner": "UNBOTHERED RAKUZA CC"
     },
     {
       "time": "",
       "mapName": "Blackout",
       "groupMatch": "",
-      "winner": ""
+      "winner": "ADAMANTEM ESPORTS"
     },
     {
       "time": "",
       "mapName": "Verdansk",
       "groupMatch": "",
-      "winner": ""
+      "winner": "LEAP UNBOUND"
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "",
-      "winner": ""
+      "winner": "UNBOTHERED TYRANT"
     },
     {
       "time": "",
       "mapName": "Blackout",
       "groupMatch": "",
-      "winner": ""
+      "winner": "LEAP UNBOUND"
     },
     {
       "time": "",
       "mapName": "Verdansk",
       "groupMatch": "",
-      "winner": ""
+      "winner": "4KINGS"
     }
   ],
   "tomorrowMapsCount": 6,
@@ -640,7 +640,7 @@
           }
         ],
         "todayMapsCount": 12,
-        "match": 1
+        "match": 4
       },
       "BRSOLO": {
         "todayMaps": [

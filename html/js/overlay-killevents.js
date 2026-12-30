@@ -3,11 +3,12 @@
    kills (ULTIMATE MERCENARY!) on the CURRENT map. Kills come from the live
    Tally sheet (/api/map-mvp-players = lib/tallyRoster.js getMapPlayerKills:
    every squad on the live tab with each player's K on the current map),
-   polled here; the sheet itself refreshes every ~3.5s server-side.
+   polled here twice a second; the sheet itself is read by lib/externalTally.js (POLL_MS).
 
    Detection rules:
    - The first poll on a page / on a new map only seeds a baseline — a page
-     (re)loaded mid-map never replays old milestones.
+     (re)loaded mid-map never replays old milestones. Gladiators: when the Match Board moves on to the next map while the page
+     is open, kills already typed for that map do play (the board is often moved late), each one once.
    - Only the HIGHEST tier newly crossed fires (4→10 in one poll = ULTIMATE
      only), and a tier fires once per player per map even if the sheet
      briefly dips and recovers.
@@ -19,7 +20,9 @@
      an HTML name/kills strip + photo timed to the webm (playV2, ingame.css "killevents V2").
    - 'ingame_event' SSE { action:'kill_test', tier, name, team, country } is the
      Control tab's "on air" test; keTest(tier) is the local-only preview.
-   - Community Gladiators: same detection and queue, drawn by overlay-killevents-cg.js (RISING 3-4 / RAGING 5-9 / SUPREME 10+).
+   - Community Gladiators: EVERY new kill from 3 up pops up again, also for the same player (3, 4, 5, 6 ...), with the level of that
+     number. One player has at most one popup waiting: more kills meanwhile only raise its number, so the line never piles up.
+     A number that goes down plays nothing; when it stays down (LOW_MS) it counts from there. Drawn by overlay-killevents-cg.js (RISING 3-4 / RAGING 5-9 / SUPREME 10+).
      It also has FIRST BLOOD (tier 3), once per map: the player with the first kill typed on a map that had none. If kills of
      several players arrive together the sheet cannot tell who was first, so nothing plays: use the Control tab's player
      picker ('ingame_event' SSE { action:'first_blood' }). A page loaded while the only kill on the map is that first 1 still
@@ -37,7 +40,7 @@
   ];
   var CG_TIERS = TIERS.concat({ tier: 0.5, kills: 3 });   /* Gladiators only: RISING GLADIATOR */
   var IN_MS = 900, HOLD_MS = 3000, OUT_MS = 500;
-  var POLL_MS = 2000, CLEAR_POLLS = 1, GAP_MS = 400;   /* GAP_MS: clear screen between two Gladiators popups */
+  var POLL_MS = 500, CLEAR_POLLS = 1, GAP_MS = 400;   /* GAP_MS: clear screen between two Gladiators popups */
 
   /* ── DOM (every piece independently positionable — see ingame.css) ── */
   var root = document.createElement('div');
@@ -196,10 +199,14 @@
     playing = false;
     if (queue.length) play(queue.shift());
   }
+  function cgLevel(k) { return CG_TIERS.filter(function (tr) { return k >= tr.kills; })[0]; }
   function isCg() { return !!window.cgKill && document.body.classList.contains('proj-cg'); }
   function enqueue(item) {
-    /* still waiting with his lower level when he reaches the higher one: only the higher one plays */
-    if (isCg()) queue = queue.filter(function (q) { return !(q.name === item.name && q.team === item.team && item.tier !== 3 && q.tier < item.tier); });
+    /* the same player is still waiting: his popup keeps its place and gets the new number */
+    if (isCg() && item.tier !== 3 && !item.test) {
+      var w = queue.filter(function (q) { return q.name === item.name && q.team === item.team && q.tier !== 3 && !q.test; })[0];
+      if (w) { w.kills = item.kills; w.tier = item.tier; return; }
+    }
     if (playing) queue.push(item); else play(item);
   }
 
@@ -209,50 +216,71 @@
     .then(function (d) { enabled = !(d && d.killevents === false); v2 = !!(d && d.killevents_v2 === true); }).catch(function () {});
 
   /* ── milestone detection ── */
+  var baseSheet = null, baseNo = 0, shownOn = {}, shown = {}, low = {}, LOW_MS = 3000;   /* shownOn: what was shown on each map, so moving back and forth never plays it again */
   var baseMap = null, last = {}, fired = {}, fbDone = true, zeroPolls = 0, hadKills = false, memFb = '';   /* hadKills: only a map that had kills can be "cleared" */
   /* the map whose first blood this browser already showed: survives a page reload */
   function fbSeen(v) {
     if (v != null) { memFb = v; try { localStorage.setItem('ke_first_blood', v); } catch (e) {} }
     try { return localStorage.getItem('ke_first_blood') || memFb; } catch (e) { return memFb; }
   }
+  var pollSeq = 0, pollBusy = 0;   /* one request at a time, so a late answer can never overwrite a newer one; a hung one is given up after 3s */
   function poll() {
+    if (pollBusy && Date.now() - pollBusy < 3000) return;
+    var seq = ++pollSeq; pollBusy = Date.now();
     fetch('/api/map-mvp-players', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (seq !== pollSeq) return;
+      pollBusy = 0;
       if (!d || !d.teams || !d.teams.length) return;
       var mapKey = (d.sheet || '') + '|' + (d.map || '');
       var seeding = baseMap !== mapKey;
-      if (seeding) { baseMap = mapKey; last = {}; fired = {}; if (isCg()) queue = []; }
+      var onward = seeding && isCg() && baseSheet === d.sheet && baseNo > 0 && Number(d.map) === baseNo + 1, back = !!shownOn[mapKey];
+      if (seeding) { baseMap = mapKey; baseSheet = d.sheet; baseNo = Number(d.map) || 0; last = {}; low = {}; fired = {}; shown = shownOn[mapKey] = (onward && shownOn[mapKey]) || {}; if (isCg()) queue = []; }
       {   /* first blood: followed from the first poll (the project may not be known yet), only plays in Gladiators */
         var scorers = [];
         d.teams.forEach(function (t) { t.players.forEach(function (p) { if (p.kills > 0) scorers.push({ t: t, p: p }); }); });
         zeroPolls = scorers.length ? 0 : zeroPolls + 1;
         if (scorers.length || seeding) hadKills = scorers.length > 0;
         /* page (re)loaded while the very first kill is the only one on the map: still play it (next poll), unless it was shown already */
-        if (seeding) fbDone = !!d.mp || (scorers.length > 0 && !(scorers.length === 1 && scorers[0].p.kills === 1 && fbSeen() !== mapKey));
-        else if (zeroPolls >= CLEAR_POLLS && hadKills && !d.mp && isCg()) { hadKills = false; last = {}; fired = {}; fbDone = false; fbSeen(''); }   /* map cleared in the sheet (tests): start over */
+        if (onward && !d.mp && !back && fbSeen() !== mapKey) fbDone = false;   /* looked at on the next poll */
+        else if (seeding) fbDone = !!d.mp || (scorers.length > 0 && !(scorers.length === 1 && scorers[0].p.kills === 1 && fbSeen() !== mapKey));
+        else if (zeroPolls >= CLEAR_POLLS && hadKills && !d.mp && isCg()) { hadKills = false; last = {}; fired = {}; low = {}; shown = shownOn[mapKey] = {}; fbDone = false; fbSeen(''); }   /* map cleared in the sheet (tests): start over */
         else if (!fbDone && scorers.length) {
           fbDone = true;
           if (scorers.length > 1) console.warn('[killevents] first blood unclear:', scorers.length, 'players got kills at once');
           else if (enabled && isCg()) { fbSeen(mapKey); enqueue({ tier: 3, name: scorers[0].p.name, team: scorers[0].t.name, country: scorers[0].t.region, kills: 1, solo: /solo/i.test(d.sheet || '') }); }
         }
       }
+      var cg = isCg() && !d.mp;
       d.teams.forEach(function (t) {
         t.players.forEach(function (p) {
           var key = t.name + '||' + p.name, prev = last[key], k = p.kills || 0;
           last[key] = k;
-          if (seeding || prev == null) {
+          if ((seeding && !onward) || (prev == null && !onward)) {
             // baseline: whatever tier they're already past counts as "seen"
-            CG_TIERS.forEach(function (tr) { if (k >= tr.kills) fired[key] = Math.max(fired[key] || 0, tr.tier); });
+            shown[key] = Math.max(shown[key] || 0, k);
+            TIERS.forEach(function (tr) { if (k >= tr.kills) fired[key] = Math.max(fired[key] || 0, tr.tier); });
             return;
           }
-          if (isCg()) queue = queue.filter(function (q) {
-            if (q.tier === 3 || q.test || q.name !== p.name || q.team !== t.name) return true;
-            var need = CG_TIERS.filter(function (tr) { return tr.tier === q.tier; })[0].kills;
-            if (k >= need) { q.kills = k; return true; }
-            var now = CG_TIERS.filter(function (tr) { return k >= tr.kills; })[0];
-            fired[key] = now ? now.tier : 0;   /* never shown: may still play when he really gets there */
-            return false;
-          });
-          var hit = (isCg() ? CG_TIERS : TIERS).filter(function (tr) { return k >= tr.kills && tr.tier > (fired[key] || 0); })[0];
+          if (cg) {   /* shown = the highest number that already had its popup */
+            queue = queue.filter(function (q) {
+              if (q.tier === 3 || q.test || q.name !== p.name || q.team !== t.name || k >= q.kills) return true;
+              shown[key] = k;   /* corrected in the sheet before it was shown */
+              if (!cgLevel(k)) return false;
+              q.kills = k; q.tier = cgLevel(k).tier; return true;
+            });
+            if (k > 0 && k < (shown[key] || 0)) {
+              if (!low[key] || low[key].k !== k) low[key] = { k: k, at: Date.now() };
+              else if (Date.now() - low[key].at >= LOW_MS) { shown[key] = k; delete low[key]; }
+            } else delete low[key];
+            var level = cgLevel(k);
+            if (!level || k <= (shown[key] || 0)) return;
+            shown[key] = k;
+            if (!enabled) return;
+            console.log('[killevents] kill', k, t.name, p.name);
+            enqueue({ tier: level.tier, name: p.name, team: t.name, country: t.region, kills: k, solo: /solo/i.test(d.sheet || '') });
+            return;
+          }
+          var hit = TIERS.filter(function (tr) { return k >= tr.kills && tr.tier > (fired[key] || 0); })[0];
           if (!hit) return;
           fired[key] = hit.tier;
           if (!enabled) return;
@@ -260,7 +288,7 @@
           enqueue({ tier: hit.tier, name: p.name, team: t.name, country: t.region, kills: k, solo: /solo/i.test(d.sheet || '') });
         });
       });
-    }).catch(function (e) { console.warn('[killevents] poll failed', e); });
+    }).catch(function (e) { if (seq === pollSeq) pollBusy = 0; console.warn('[killevents] poll failed', e); });
   }
   if (!isPreviewFrame) { setInterval(poll, POLL_MS); poll(); }
 

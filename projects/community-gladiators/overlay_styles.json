@@ -172,10 +172,10 @@
   "mp1v1_l3": {
     "live": {
       "on": "",
-      "at": 1798550801776,
+      "at": 1798641801001,
       "key": "",
       "until": 0,
-      "mode": "BRSOLO"
+      "mode": "BR"
     },
     "vote:astro seav|eyekinsikb.nmr": {
       "name": "ASTRO Seav",
@@ -581,6 +581,89 @@
         7,
         4
       ]
+    },
+    "settings:BR": {
+      "roadTitle": "Last 2 maps",
+      "roadMatch": "pair:LEAP UNBOUND|ADAMANTEM ESPORTS",
+      "factTitle": "Match alert",
+      "factSecs": 12,
+      "cheerTitle": "Cheer battle",
+      "cheerMatch": "pair:UNBOTHERED RAKUZA CC|KM2 NEKROS CAP",
+      "faceTitle": "Face-off",
+      "faceMatch": "switch",
+      "question": "Who will win BR Squad Map 4?",
+      "voteList": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "UNBOTHERED RAKUZA CC",
+        "4KINGS"
+      ],
+      "voteSecs": 4,
+      "faceSecs": 6,
+      "scoreTitle": "Who will be the champion?",
+      "scoreList": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "4KINGS",
+        "UNBOTHERED RAKUZA CC"
+      ],
+      "scoreSecs": 6
+    },
+    "fact:BR": {
+      "skip": [
+        "rule",
+        "left",
+        "won-1",
+        "place",
+        "best",
+        "kills",
+        "gap",
+        "start",
+        "won-2",
+        "won-3",
+        "won-4",
+        "map-blackout",
+        "wins-leap unbound"
+      ],
+      "pin": "lead"
+    },
+    "cheer:unbothered rakuza cc|ykbm main": {
+      "name": "YKBM MAIN",
+      "l": "",
+      "r": ""
+    },
+    "cheer:km2 nekros cap|unbothered rakuza cc": {
+      "name": "UNBOTHERED RAKUZA CC",
+      "l": "",
+      "r": ""
+    },
+    "votes:BR:group br finals": {
+      "names": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "UNBOTHERED RAKUZA CC",
+        "4KINGS"
+      ],
+      "list": [
+        9,
+        2,
+        1,
+        21
+      ]
+    },
+    "champ:BR:group br finals": {
+      "names": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "4KINGS",
+        "UNBOTHERED RAKUZA CC"
+      ],
+      "list": [
+        13,
+        2,
+        51,
+        1
+      ]
     }
   },
   "ingame_text": {
@@ -597,7 +680,25 @@
     "live": {
       "on": false,
       "was": null,
-      "at": 1798549677668
+      "at": 1798643724720,
+      "scene": "rankingtimer"
+    },
+    "interview": {
+      "team": "LEAP UNBOUND"
+    }
+  },
+  "end_credit": {
+    "settings": {
+      "text": "#Operations Manager\nAlfonso “Kuya EYYY” Alonso De Leon\n\n#Operations Manager\nFrances Arreglado\n\n\n#Account Manager\nCarla Crespo\n#Project Manager\nSandra Boado\n\n#Broadcast Leadership\nAndrew James Sarmiento\n\n#Broadcast Manager & Technical Director\nJohn Radilh Mancao\n\n#Show Producer\nCaisam Nopueto\n\n#Show Director & CG Operator\nRyou Kinoshita\n\n#Stream Engineer\nAnnejeleeka \"LOVER\" Cherrell Ho\n\n#Game Director\nJeremy Alix\n\n#Game Observer\nCarl Vincent Rubio\nBrainier Garcia\nGian Rosario\n\n#Highlights Operator\nHans Jim Dela Cruz\nAvin Francis Kais\n\n#Head League Operation\nAllan “Kingmaker” Rigates\n\n#Referees\nMichael Joseph Ibarra\nJairard Proverbs Palon\nBrian Angelo Rollo\nRainer Padlan\n\n#Statsman\nMelvin John Sabidor\n\n#Motion Graphic Designer\nDohn Paolo Sardes\n\n#Graphics Designer\nJonnell \"Sadboi\" Medrano\n\n#Social Media Manager\nKC Calajate\n\n#Graphics Editor\nCarlo Barrantes\n\n#Video Editor\nZiegfred Domingo\n\n#Casters\nPica\nBlackenBlue\nWarden\nSuperClark\n\n\nThank You",
+      "speed": 50,
+      "size": 50,
+      "dir": "up"
+    }
+  },
+  "waiting_text": {
+    "mode:BR": {
+      "on": true,
+      "text": "GRAND FINALS"
     }
   }
 }

@@ -233,10 +233,20 @@ function sbUpdateMh1Tally() {
   sbFitText(tallyEl, SB_MH1_TEXT_WIDTH, SB_MH1_TALLY_MAXSIZE);
 }
 
+/* Checked every second; an unchanged answer only repaints every 3.5s (as before), a changed one right away. */
+var _sbSeen = {};
+function sbFresh(key, d) {
+  var s = JSON.stringify(d, function(k, v) { return k === 'serverNow' || k === 'fetchedAt' ? undefined : v; }) || '', o = _sbSeen[key], now = Date.now();
+  if (o && o.s === s && now - o.t < 3400) return false;
+  _sbSeen[key] = { s: s, t: now };
+  return true;
+}
+
 function sbPollTallyState() {
   fetch('/tally/state', { cache: 'no-store' })
     .then(function(r) { return r.json(); })
     .then(function(t) {
+      if (!sbFresh('tally', t && t.liveTallyTab)) return;
       _sbLiveTallyTab = (t && t.liveTallyTab) || '';
       sbUpdateMh1Tally();
     })
@@ -244,12 +254,13 @@ function sbPollTallyState() {
 }
 
 sbPollTallyState();
-setInterval(sbPollTallyState, 3500);
+setInterval(sbPollTallyState, 1000);
 
 function sbPollMatchState() {
   fetch('/match/state', { cache: 'no-store' })
     .then(function(r) { return r.json(); })
     .then(function(s) {
+      if (!sbFresh('match', s)) return;
       var nameEl = document.querySelector('.sb-mh1-name-text');
       if (nameEl) {
         /* BR Solo: Playoffs, and Grand Finals on the last map (cgStageText in Fullscreen.html) */
@@ -270,7 +281,7 @@ function sbPollMatchState() {
 }
 
 sbPollMatchState();
-setInterval(sbPollMatchState, 3000);
+setInterval(sbPollMatchState, 1000);
 
 /* ── Team scoreboard rows — one .sb-score-row per team on the live Tally
    sheet (capped at 20). The plate itself (#sb-scoreboard-back) NEVER
@@ -539,7 +550,7 @@ function sbPollZone() {
     .catch(function() {});
 }
 sbPollZone();
-setInterval(sbPollZone, 3500);
+setInterval(sbPollZone, 1000);
 
 /* Elim Tracker (dashboard tab / /html/elim-tracker.html): eliminated squads get
    the darkened row (.ssr-out). Re-applied on every render too, since rows are
@@ -562,7 +573,7 @@ function sbPollElim() {
     .catch(function() {});
 }
 sbPollElim();
-setInterval(sbPollElim, 2500);
+setInterval(sbPollElim, 1000);
 
 function sbRenderScoreboard() {
   var back = document.getElementById('sb-scoreboard-back');
@@ -642,6 +653,7 @@ function sbPollTeamScores() {
   fetch('/api/live-tally-standings', { cache: 'no-store' })
     .then(function(r) { return r.json(); })
     .then(function(d) {
+      if (!sbFresh('teams', d)) return;
       _sbTeams = (d && d.teams) || [];
       /* Groupstage: PTS is the team's overall score across every group-stage
          sheet (overallScore, see getLiveSheetStandings), so rank by that
@@ -662,7 +674,7 @@ function sbPollTeamScores() {
 }
 
 sbPollTeamScores();
-setInterval(sbPollTeamScores, 3500);
+setInterval(sbPollTeamScores, 1000);
 
 
 /* ── Sponsor bar — logos loop right to left. Source: /api/sponsors?ingame=1

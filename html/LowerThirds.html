@@ -199,6 +199,8 @@
   /* fan vote in BR Solo: two players at a time; each one's own % of all the votes on the bar */
   #m1-tag .m1-name > span, #m1-tag .m1-pct > span { transition: opacity 220ms ease; }
   #m1-tag.m1-swap .m1-name > span, #m1-tag.m1-swap .m1-pct > span { opacity: 0; }
+  #m1-face b, #m1-modes b, #m1-tag.m1-champ #m1-scores div > * { transition: opacity .2s; }
+  #m1-tag.m1-swap #m1-face b, #m1-tag.m1-swap #m1-modes b, #m1-tag.m1-champ.m1-swap #m1-scores div > * { opacity: 0; }
   #m1-tag.m1-pool #m1-bar { background: #dfe9f5; }
   #m1-fill-r { display: none; position: absolute; right: 0; top: 0; height: 100%; background: #f4c22e; transition: width .7s cubic-bezier(.2,.8,.2,1); }
   #m1-tag.m1-pool #m1-fill-r { display: block; }
@@ -737,7 +739,7 @@
 <script src="/html/js/overlay-sse-shim.js"></script>
 <script src="/html/js/bracket-1v1.js"></script>
 <script src="/html/js/l3-1v1.js?v=3"></script>
-<script src="/html/js/l3-br.js?v=3"></script>
+<script src="/html/js/l3-br.js?v=4"></script>
 <script>
 const isPreviewFrame = new URLSearchParams(location.search).get('preview') === '1';
 
@@ -1310,7 +1312,7 @@ function m1Paint(d) {
     if (c) { txt('m1-pct-l', c[0].toLocaleString('en-US')); txt('m1-pct-r', c[1].toLocaleString('en-US')); p = c[0] + c[1] ? c[0] / (c[0] + c[1]) * 100 : 50; }
   }
   if (d.kind === 'score') {
-    const box = document.getElementById('m1-scores'), top = d.pcts ? Math.max(...d.pcts) : 0; box.textContent = '';
+    const box = document.getElementById('m1-scores'), top = d.top || (d.pcts ? Math.max(...d.pcts) : 0); box.textContent = '';
     box.classList.toggle('wait', !d.pcts && !d.br); box.classList.toggle('pct', !!d.pcts); box.classList.toggle('top', !!d.pcts && !d.br);
     (d.names || []).forEach((n, i) => {
       const o = document.createElement('div'), im = document.createElement('img'), b = document.createElement('b'), s = document.createElement('span'); im.alt = ''; s.textContent = n; b.append(s);
@@ -1429,8 +1431,8 @@ async function m1Show(d) {
   const still = up && old && old.kind === d.kind && old.br === d.br && !(d.br && d.kind === 'next') && (d.kind === 'fact' || (!!d.pool === !!old.pool && (!!d.pool || (old.a === d.a && old.b === d.b))));
   const [from] = await Promise.all([commentFrom(), m1Photos(d), document.fonts.load("900 40px 'Refrigerator Deluxe'").catch(() => {})]);
   if (my !== m1.turn) return;
-  if (d.pool) d.pool.forEach(n => { if (!m1.pre[n]) { m1.pre[n] = new Image(); m1.pre[n].src = m1BrPic(n, true); } });   /* the next faces are ready before their turn */
-  if (still && (d.kind === 'fact' || (d.pool && (old.a !== d.a || old.b !== d.b)))) {   /* next fact / next two players: only the words and the picture fade over */
+  if (d.pool) d.pool.forEach(n => { if (!m1.pre[n]) { m1.pre[n] = new Image(); m1.pre[n].src = m1BrPic(n, d.br === 'solo'); } });   /* the next faces are ready before their turn */
+  if (still && (d.kind === 'fact' || (d.pool && (old.a !== d.a || old.b !== d.b || String(old.names) !== String(d.names))))) {   /* next fact / next two players: only the words and the picture fade over */
     page.classList.add('m1-swap'); await m1Wait(230); if (my !== m1.turn) return;
     m1Paint(d); m1FitAll(d); await m1Pics(d); if (my !== m1.turn) return;
     page.classList.remove('m1-swap'); return;
@@ -1464,9 +1466,9 @@ async function m1Auto(conf, saved, ms, busy) {
   if ((conf.point || {}).shown === key) return;
   await m1Save(l31Sel('point', l31GameMode(ms)), { shown: key }); await m1Live('point', key, Date.now() + M1_ALERT, l31GameMode(ms));
 }
-/* fan vote / player answers in BR Solo: the next ones on time, from what the last check read */
+/* fan vote, player answers, guess the champion, face-off, points breakdown in BR: the next ones on time, from what the last check read */
 function m1Turn(conf, saved, ms) {
-  const on = conf.live.on, step = (on === 'ask' ? l31BrAskSecs(conf) : l31BrPollSecs(conf)) * 1000, at = Number((conf.live || {}).at) || 0, left = ((at - Date.now()) % step + step) % step;
+  const on = conf.live.on, step = l31BrTurnSecs(conf, on) * 1000, at = Number((conf.live || {}).at) || 0, left = ((at - Date.now()) % step + step) % step;
   m1.timer = setTimeout(() => { if (h2hWant.comment) return; m1Show(l31Build(on, conf, saved, ms)); m1Turn(conf, saved, ms); }, left + 30);
 }
 async function m1Sync() {

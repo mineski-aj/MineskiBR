@@ -33,9 +33,9 @@
   input[type=text], input[type=number], select { width: 100%; height: 38px; padding: 0 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
   .note { font-size: 13px; color: var(--dim); margin: 0; } .note.warn { color: var(--warn); }
   .votes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
-  #v-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; max-height: 400px; overflow-y: auto; padding-right: 6px; }
-  #v-names > div { display: flex; align-items: center; gap: 8px; height: 34px; min-width: 0; } #v-names label { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; } #v-names label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #v-names input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: var(--accent); } #v-names input[type=number] { width: 74px; height: 30px; flex: none; } #v-names .off { color: var(--dim); } #v-names label { cursor: pointer; } #v-names label i, #v-names label em { font-style: normal; color: var(--dim); flex: none; } #v-names label i { width: 30px; text-align: right; font-size: 13px; } #v-names label b { margin-left: auto; flex: none; font-weight: 600; font-variant-numeric: tabular-nums; } #v-names label em { width: 74px; font-size: 12px; } #v-names .in span { font-weight: 600; } #v-names > div:not(.in) label { margin-right: 82px; }
+  .plist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; max-height: 400px; overflow-y: auto; padding-right: 6px; }
+  .plist > div { display: flex; align-items: center; gap: 8px; height: 34px; min-width: 0; } .plist label { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; } .plist label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plist input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: var(--accent); } .plist input[type=number] { width: 74px; height: 30px; flex: none; } .plist .off { color: var(--dim); } .plist label { cursor: pointer; } .plist label i, .plist label em { font-style: normal; color: var(--dim); flex: none; } .plist label i { width: 30px; text-align: right; font-size: 13px; } .plist label b { margin-left: auto; flex: none; font-weight: 600; font-variant-numeric: tabular-nums; } .plist label em { width: 74px; font-size: 12px; } .plist .in span { font-weight: 600; } .plist > div:not(.in) label { margin-right: 82px; }
   .ask { display: grid; grid-template-columns: 190px 200px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 0; } .ask label { display: flex; align-items: center; gap: 8px; min-width: 0; } .ask label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ask input[type=checkbox] { width: 16px; height: 16px; flex: none; accent-color: var(--accent); } .ask input[type=text] { height: 32px; } .ask input.cut { border-color: var(--warn); } .ask .btn { padding: 5px 10px; font-size: 13px; } .ask.skip label { color: var(--dim); } .ask.now label span { color: var(--win); font-weight: 600; }
   #k-list { max-height: 420px; overflow-y: auto; padding-right: 6px; } #k-paste { width: 100%; height: 74px; padding: 8px 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
@@ -87,10 +87,10 @@
     </div>
     <p class="note" id="v-two">Type one side and the other fills in. Leave both empty to show VOTE NOW.</p>
     <div id="v-poll" hidden>
-      <div class="f"><span id="v-count"></span><div id="v-names"></div></div>
+      <div class="f"><span id="v-count"></span><div id="v-names" class="plist"></div></div>
       <div class="row" style="margin-bottom:12px"><button class="btn" id="v-auto">Use the top 10</button><button class="btn" id="v-none">Untick all</button><button class="btn" id="v-clear">Clear votes</button></div>
-      <label class="f"><span>Seconds for each two players</span><input type="number" id="v-s" min="3" max="20" style="width:110px"></label>
-      <p class="note">Sorted by total points, from the score sheet. Two players show at a time, in the order you tick them (In poll: 1, 2, 3...). Type votes or percentages beside the names, the total becomes 100%. Leave them empty to show VOTE NOW.</p>
+      <label class="f"><span id="v-sl"></span><input type="number" id="v-s" min="3" max="20" style="width:110px"></label>
+      <p class="note" id="v-pn"></p>
     </div>
   </div>
 
@@ -101,6 +101,12 @@
     <label class="f"><span>Match</span><select id="s-m"></select></label>
     <div class="f"><span>Votes for each score</span><div id="s-list"></div></div>
     <p class="note" id="s-note"></p>
+    <div id="s-poll" hidden>
+      <div class="f"><span id="s-count"></span><div id="s-names" class="plist"></div></div>
+      <div class="row" style="margin-bottom:12px"><button class="btn" id="s-auto">Use the top 10</button><button class="btn" id="s-none">Untick all</button><button class="btn" id="s-clear">Clear votes</button></div>
+      <label class="f"><span id="s-sl"></span><input type="number" id="s-s" min="3" max="20" style="width:110px"></label>
+      <p class="note" id="s-pn"></p>
+    </div>
   </div>
 
   <div class="card wide solo" data-kind="ask" hidden>
@@ -173,6 +179,7 @@
       <button class="btn" data-act="save">Save</button><button class="btn" data-act="pv">Preview</button><button class="btn primary" data-act="show">Show</button><button class="btn" data-act="hide">Hide</button></div>
     <label class="f"><span>Title</span><input type="text" id="o-t" maxlength="50"></label>
     <label class="f"><span>Match</span><select id="o-m"></select></label>
+    <label class="f" id="o-sf" hidden><span>Seconds for each two</span><input type="number" id="o-s" min="3" max="20" style="width:110px"></label>
     <p class="note" id="o-note"></p>
   </div>
 
@@ -213,7 +220,7 @@
 </div>
 <script src="js/bracket-1v1.js"></script>
 <script src="js/l3-1v1.js?v=3"></script>
-<script src="js/l3-br.js?v=3"></script>
+<script src="js/l3-br.js?v=4"></script>
 <script>
   const $ = id => document.getElementById(id), PH = '/photos/placeholder.png', KINDS = { vote: 'Fan vote', score: 'Guess the score', cheer: 'Cheer battle', next: 'Up next', cast: 'Caster prediction', fact: 'Did you know?', point: 'Match point', series: 'Series tracker', face: 'Finalist face-off', road: 'Road to the Finals', mode: 'Maps won by mode', ask: 'Player answers' };
   const get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
@@ -226,8 +233,9 @@
   let conf = {}, ms = {}, saved = null, comments = [], picked = {}, commentOn = false, photos = {}, photosAsked = 0, pvKind = 'vote', pvComment = '', busy = 0;
   const dirty = {}; Object.keys(KINDS).forEach(k => { dirty[k] = false; });
   let vote = { a: '', b: '' }, score = { a: '', b: '', scores: [], list: [] }, cheer = { a: '', b: '' }, facts = { skip: [], pin: '' }, casts = { a: '', b: '', rows: [] };   /* the pair on each card; a card with unsaved typing keeps its pair */
-  let poll = { auto: true, names: [], votes: {} };   /* fan vote in BR Solo: who is in the poll, votes by name */
-  const isPoll = () => l31GameMode(ms) === 'BRSOLO';
+  /* BR polls: who is in the poll, votes by name. vote = Fan vote, score = Guess the champion (BR Squad) */
+  const polls = { vote: { auto: true, names: [], votes: {} }, score: { auto: true, names: [], votes: {} } }, PID = { vote: 'v', score: 's' };
+  const isPoll = () => isBr(), isAsk = () => l31GameMode(ms) === 'BRSOLO', isChamp = () => l31GameMode(ms) === 'BR';
   let ask = { rows: [], pin: '' };   /* player answers, BR Solo */
   let cmtTouched = false, stTimer;
   function status(t, cls, ms2) { clearTimeout(stTimer); $('status').textContent = t; $('status').className = cls || ''; if (ms2) stTimer = setTimeout(() => status(''), ms2); }
@@ -238,7 +246,7 @@
   function options(sel, kind, mm) {
     if (mm.br && kind === 'next') return mapOptions(sel, mm);
     const auto = l31Pick(kind, { [kind + 'Match']: 'auto' }, mm), name = m => m.showA + ' vs ' + m.showB;
-    const list = [['auto', 'Auto: ' + (auto ? name(auto) : 'none')]].concat(mm.list.map(m => [m.id, m.name + ': ' + name(m) + (m.win ? ' (done)' : '')]));
+    const list = [['auto', 'Auto: ' + (auto ? name(auto) : 'none')]].concat(mm.br && kind === 'face' && mm.br.teams.length > 3 ? [['switch', 'Switching: the top ' + Math.min(L31_POLL, mm.br.teams.length - mm.br.teams.length % 2) + ', two at a time']] : [], mm.list.map(m => [m.id, m.name + ': ' + name(m) + (m.win ? ' (done)' : '')]));
     /* BR: a fixed pair stays in the list also when the ranking has moved */
     if (mm.br) [sel.value, l31Settings(conf)[kind + 'Match']].forEach(v => { if (v && !list.some(l => l[0] === v)) { const m = mm.find(v); if (m) list.push([v, 'Picked: ' + name(m)]); } });
     const sig = JSON.stringify(list);
@@ -263,11 +271,14 @@
                    factTitle: $('f-t').value.trim(), factSecs: Math.min(120, Math.max(6, Math.round(Number($('f-s').value) || 12))), pointTitle: $('p-t').value.trim(), pointAuto: $('p-a').checked,
                    seriesTitle: $('t-t').value.trim(), faceTitle: $('o-t').value.trim(), faceMatch: $('o-m').value || 'auto', roadTitle: $('r-t').value.trim(), roadMatch: $('r-m').value || 'auto', modeTitle: $('d-t').value.trim() };
     const num = v => v === '' ? '' : Math.max(0, Math.round(Number(v) || 0));
-    if (score.key) c[score.key] = { names: score.names, list: score.list.map(num) };
+    const votes = p => ({ names: p.names.slice(), list: p.names.map(n => num(p.votes[n] == null ? '' : p.votes[n])) }), secs = (id, no) => Math.min(20, Math.max(3, Math.round(Number($(id).value) || no)));
+    c.settings.faceSecs = secs('o-s', 6);
+    if (isChamp()) { const p = polls.score; c.settings.scoreList = p.auto ? 'auto' : p.names.slice(); c.settings.scoreSecs = secs('s-s', 6); c[l31BrChampKey(saved)] = votes(p); }
+    else if (score.key) c[score.key] = { names: score.names, list: score.list.map(num) };
     else if (score.a && score.b) c['score:' + l31Key(score.a, score.b)] = { name: score.a, list: score.list.map(num) };
     if (cheer.a && cheer.b) c['cheer:' + l31Key(cheer.a, cheer.b)] = { name: cheer.a, l: num($('h-pa').value), r: num($('h-pb').value) };
-    if (isPoll()) { c.settings.voteList = poll.auto ? 'auto' : poll.names.slice(); c.settings.voteSecs = Math.min(20, Math.max(3, Math.round(Number($('v-s').value) || 4))); c[l31BrPollKey(saved)] = { names: poll.names.slice(), list: poll.names.map(n => num(poll.votes[n] == null ? '' : poll.votes[n])) }; }
-    if (isPoll()) { c.settings.askTitle = $('k-t').value.trim(); c.settings.askSecs = Math.min(30, Math.max(4, Math.round(Number($('k-s').value) || 7))); c.settings.askPin = ask.pin; c.answers = { list: ask.rows.map(r => ({ name: r.name, gun: r.gun.trim(), prize: r.prize.trim(), off: r.off, cut: r.cut })) }; }
+    if (isPoll()) { const p = polls.vote; c.settings.voteList = p.auto ? 'auto' : p.names.slice(); c.settings.voteSecs = secs('v-s', 4); c[l31BrPollKey(saved)] = votes(p); }
+    if (isAsk()) { c.settings.askTitle = $('k-t').value.trim(); c.settings.askSecs = Math.min(30, Math.max(4, Math.round(Number($('k-s').value) || 7))); c.settings.askPin = ask.pin; c.answers = { list: ask.rows.map(r => ({ name: r.name, gun: r.gun.trim(), prize: r.prize.trim(), off: r.off, cut: r.cut })) }; }
     c.fact = { skip: facts.skip.slice(), pin: facts.pin };
     if (!isPoll() && vote.a && vote.b) c['vote:' + l31Key(vote.a, vote.b)] = { name: vote.a, pct: $('v-pa').value === '' ? '' : Number($('v-pa').value) };
     if (casts.a && casts.b) c['picks:' + l31Key(casts.a, casts.b)] = { list: casts.rows.filter(r => r.caster.trim()).map(r => ({ caster: r.caster.trim(), pick: r.pick })) };
@@ -295,20 +306,20 @@
     const none = ask.rows.filter(r => !r.gun.trim() && !r.prize.trim()).map(r => r.name), cut = ask.rows.some(r => r.cut);
     $('k-note').textContent = (none.length ? 'No answers yet, so not shown: ' + none.join(', ') + '. ' : '') + (cut ? 'Yellow boxes: the answer was cut off in the screenshot, please check them.' : '');
   }
-  function fillPoll() {
-    const p = l31BrPoll(conf, saved); poll = { auto: !Array.isArray(l31Settings(conf).voteList), names: p.names, votes: {} };
-    p.names.forEach((n, i) => { poll.votes[n] = p.list[i]; }); setVal($('v-s'), l31BrPollSecs(conf));
+  function fillPoll(kind) {
+    const p = l31BrPoll(conf, saved, kind), poll = polls[kind]; Object.assign(poll, { auto: !Array.isArray(l31Settings(conf)[kind + 'List']), names: p.names, votes: {} });
+    p.names.forEach((n, i) => { poll.votes[n] = p.list[i]; }); setVal($(PID[kind] + '-s'), l31BrTurnSecs(conf, kind));
   }
-  function paintPoll() {
-    const box = $('v-names'), all = saved.teams.map(t => t.name), sig = JSON.stringify(all);   /* same order as the Overall Ranking */
+  function paintPoll(kind) {
+    const poll = polls[kind], id = PID[kind], many = isAsk() ? 'Players' : 'Squads', box = $(id + '-names'), all = saved.teams.map(t => t.name), sig = JSON.stringify(all);   /* same order as the Overall Ranking */
     const typing = box.contains(document.activeElement) && document.activeElement.type === 'number' && box.children.length === all.length;   /* no reorder under the fingers */
     if (box.dataset.sig !== sig && !typing) {
       box.dataset.sig = sig; box.textContent = '';
       all.forEach(n => {
         const r = document.createElement('div'), l = document.createElement('label'), c = document.createElement('input'), t = document.createElement('span'), v = document.createElement('input'), k = document.createElement('i'), p = document.createElement('b'), o = document.createElement('em');
         r.dataset.n = n; c.type = 'checkbox'; t.textContent = n; v.type = 'number'; v.min = 0; v.placeholder = 'votes'; v.setAttribute('aria-label', 'Votes for ' + n); t.title = n;
-        c.addEventListener('change', () => { poll.auto = false; poll.names = poll.names.filter(x => x !== n); if (c.checked && poll.names.length < L31_POLL) poll.names.push(n); touch('vote'); });
-        v.addEventListener('input', () => { poll.votes[n] = v.value; touch('vote'); });
+        c.addEventListener('change', () => { poll.auto = false; poll.names = poll.names.filter(x => x !== n); if (c.checked && poll.names.length < L31_POLL) poll.names.push(n); touch(kind); });
+        v.addEventListener('input', () => { poll.votes[n] = v.value; touch(kind); });
         l.append(c, k, t, p, o); r.append(l, v); box.append(r);
       });
     }
@@ -319,17 +330,20 @@
       r.querySelector('i').textContent = at < 0 ? '' : '#' + (at + 1); r.querySelector('b').textContent = at < 0 ? '' : saved.teams[at].total + (saved.teams[at].total === 1 ? ' pt' : ' pts'); r.querySelector('em').textContent = i < 0 ? '' : 'In poll: ' + (i + 1);
       v.hidden = i < 0; setVal(v, i < 0 || poll.votes[n] == null ? '' : poll.votes[n]);
     });
-    $('v-count').textContent = 'Players in the poll: ' + poll.names.length + ' of ' + L31_POLL + (poll.auto ? ' (auto: top of the ranking)' : poll.names.length < 2 ? '. Tick at least 2.' : '');
-    $('v-auto').classList.toggle('sel', poll.auto); $('v-auto').setAttribute('aria-pressed', poll.auto);
+    $(id + '-sl').textContent = 'Seconds for each ' + (kind === 'vote' ? 'two ' : 'five ') + many.toLowerCase();
+    $(id + '-pn').textContent = 'Sorted by total points, from the score sheet. ' + (kind === 'vote' ? 'Two ' : 'Five ') + many.toLowerCase() + ' show at a time, in the order you tick them (In poll: 1, 2, 3...). Type votes or percentages beside the names, the total becomes 100%.' + (kind === 'vote' ? ' Leave them empty to show VOTE NOW.' : ' Leave them empty to show only the names.');
+    $(id + '-count').textContent = many + ' in the poll: ' + poll.names.length + ' of ' + L31_POLL + (poll.auto ? ' (auto: top of the ranking)' : poll.names.length < 2 ? '. Tick at least 2.' : '');
+    $(id + '-auto').classList.toggle('sel', poll.auto); $(id + '-auto').setAttribute('aria-pressed', poll.auto);
   }
   function fillVote(mm) {
-    if (isPoll()) return fillPoll();
+    if (isPoll()) return fillPoll('vote');
     const m = l31Pick('vote', { voteMatch: $('v-m').value }, mm) || {}, a = m.a || '', b = m.b || '';
     vote = { a, b };
     const p = a && b ? l31Pct(conf['vote:' + l31Key(a, b)], a) : null;
     setVal($('v-pa'), p == null ? '' : p); setVal($('v-pb'), p == null ? '' : 100 - p);
   }
   function fillScore(mm) {
+    if (isChamp()) { score = { key: l31BrChampKey(mm.br), names: [], a: '', b: '', scores: [], list: [] }; return fillPoll('score'); }
     if (mm.br) { const c = l31BrChamp(conf, mm.br); score = { key: l31BrChampKey(mm.br), names: c.names, a: '', b: '', scores: c.names, list: c.list }; return; }
     const m = l31Pick('score', { scoreMatch: $('s-m').value }, mm) || {}, a = m.a || '', b = m.b || '', scores = a && b ? l31Scores(l31BestOf(m, ms)) : [];
     const old = a && b ? conf['score:' + l31Key(a, b)] : null;
@@ -338,6 +352,7 @@
     score = { a, b, scores, list };
   }
   function paintScore() {
+    if (isChamp()) return paintPoll('score');
     const box = $('s-list'), sig = JSON.stringify(score.scores);
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig; box.textContent = '';
@@ -437,7 +452,7 @@
     const br = isBr(), mode = l31GameMode(ms); if (wordsFor === mode) return; wordsFor = mode;
     Object.keys(KINDS).forEach(k => { card(k).querySelector('h2').textContent = kindName(k); });
     ['v-m', 'h-m', 'c-m', 'o-m', 'r-m'].forEach(id => { $(id).closest('.f').querySelector('span').textContent = !br ? 'Match' : mode === 'BRSOLO' ? 'Players' : 'Squads'; });
-    const pl = mode === 'BRSOLO'; $('v-poll').hidden = !pl; $('v-two').hidden = pl; $('v-m').closest('.f').hidden = pl; $('v-pa').closest('.votes').style.display = pl ? 'none' : '';
+    const pl = br, ch = isChamp(); $('s-poll').hidden = !ch; $('s-list').closest('.f').hidden = $('s-note').hidden = ch; $('v-poll').hidden = !pl; $('v-two').hidden = pl; $('v-m').closest('.f').hidden = pl; $('v-pa').closest('.votes').style.display = pl ? 'none' : '';
     $('n-m').closest('.f').querySelector('span').textContent = br ? 'Map' : 'Match';
     $('s-m').closest('.f').hidden = br; $('s-list').closest('.f').querySelector('span').textContent = !br ? 'Votes for each score' : mode === 'BRSOLO' ? 'Votes for each player' : 'Votes for each squad'; $('c-r').closest('.chk').hidden = br; $('c-note').hidden = br;
     $('p-a').parentNode.lastChild.textContent = br ? ' Show it by itself when the last map starts' : ' Show it by itself when a player reaches match point';
@@ -450,7 +465,7 @@
     if (l31GameMode(ms)) words();
     const on = solo() && !!saved;
     document.querySelectorAll('.solo').forEach(e => { e.hidden = !on; });
-    card('ask').hidden = !(on && isPoll()); document.querySelector('#links .link[data-kind=ask]').hidden = !isPoll();
+    card('ask').hidden = !(on && isAsk()); document.querySelector('#links .link[data-kind=ask]').hidden = !isAsk();
     const air = commentOn ? 'comment' : on ? l31Live(conf, saved, ms) : '';
     $('air').textContent = air ? '● On air: ' + (kindName(air) || 'Dynamic comment') : '○ Nothing on air'; $('air').classList.toggle('on', !!air);
     $('hideall').disabled = !air; $('hideall').dataset.air = air;
@@ -464,21 +479,22 @@
     if (!dirty.cheer) { setVal($('h-t'), set.cheerTitle); pick('h-m', set.cheerMatch); fillCheer(mm); }
     if (!dirty.fact) { setVal($('f-t'), set.factTitle); setVal($('f-s'), set.factSecs); facts = { skip: ((conf.fact || {}).skip || []).slice(), pin: (conf.fact || {}).pin || '' }; }
     if (!dirty.series) setVal($('t-t'), set.seriesTitle);
-    if (!dirty.face) { setVal($('o-t'), set.faceTitle); pick('o-m', set.faceMatch); }
+    if (!dirty.face) { setVal($('o-t'), set.faceTitle); pick('o-m', set.faceMatch); setVal($('o-s'), l31BrTurnSecs(conf, 'face')); }
+    $('o-sf').hidden = !(mm.br && $('o-m').value === 'switch');
     if (!dirty.road) { setVal($('r-t'), set.roadTitle); pick('r-m', set.roadMatch); }
     if (!dirty.mode) setVal($('d-t'), set.modeTitle);
     if (!dirty.point) { setVal($('p-t'), set.pointTitle); $('p-a').checked = !!set.pointAuto; }
     if (!dirty.vote) { setVal($('v-q'), set.question); $('v-m').value = set.voteMatch; if (!$('v-m').value) $('v-m').value = 'auto'; fillVote(mm); }
-    if (isPoll() && !dirty.ask) fillAsk();
+    if (isAsk() && !dirty.ask) fillAsk();
     if (!dirty.next) { setVal($('n-t'), set.nextTitle); $('n-m').value = set.nextMatch; if (!$('n-m').value) $('n-m').value = 'auto'; }
     if (!dirty.cast) { setVal($('c-t'), set.castTitle); $('c-m').value = set.castMatch; if (!$('c-m').value) $('c-m').value = 'auto'; $('c-r').checked = !!set.record; fillCast(mm); }
     if (mm.br) mm.br.teams.forEach(t => { const f = encodeURIComponent(t.name.replace(/[<>:"|?*]/g, '')); photos[l31Same(t.name)] = mm.br.solo ? '/photos/FRONT/' + f + '/' + f + '.png' : '/logos/' + f + '.png'; });
     $('v-na').textContent = vote.a || 'No player'; $('v-nb').textContent = vote.b || 'No player'; setPhoto($('v-ia'), vote.a); setPhoto($('v-ib'), vote.b);
     $('v-pa').disabled = $('v-pb').disabled = !(vote.a && vote.b);
-    paintTwo(mm); paintCast(); paintScore(); if (isPoll()) paintPoll();
+    paintTwo(mm); paintCast(); paintScore(); if (isPoll()) paintPoll('vote');
     $('h-na').textContent = cheer.a || 'No player'; $('h-nb').textContent = cheer.b || 'No player'; setPhoto($('h-ia'), cheer.a); setPhoto($('h-ib'), cheer.b);
     $('h-pa').disabled = $('h-pb').disabled = !(cheer.a && cheer.b);
-    const d = draft(); paintFacts(d); if (isPoll()) paintAsk(d);
+    const d = draft(); paintFacts(d); if (isAsk()) paintAsk(d);
     if (mm.br) brNotes(d, mm); else {
     const pt = l31Point(d, mm, ms);
     $('p-note').textContent = (pt ? 'Now: ' + pt.big + '. ' + pt.text + '.' : 'Nobody is at match point right now, so Show is off.') + ' It comes from the Match Board score and hides when the match ends. By itself it stays 12 seconds, and it waits if another L3 is on air.';
@@ -503,7 +519,7 @@
     preview(d);
   }
   function brNotes(d, mm) {
-    const s = mm.br, by = ' It follows the score sheet by itself.', none = 'No scores in the tally sheet yet.', two = v => v.a + ' and ' + v.b + '.' + by;
+    const s = mm.br, by = ' It follows the score sheet by itself.', none = 'No scores in the tally sheet yet.', two = v => (v.pool ? 'Switching: ' + v.pool.map((n, i) => (i % 2 ? ' vs ' : i ? ', ' : '') + n).join('') : v.a + ' and ' + v.b) + '.' + by;
     const pt = l31BrPoint(d, mm), nx = l31BrNextMap(s, d.settings.nextMatch), f = l31BrFace(d, mm), r = l31BrRoad(d, mm), won = s.maps.filter(m => m.win);
     $('p-note').textContent = (pt ? 'Now: ' + pt.big + '. ' + pt.text + '.' : 'Works on the last map only, so Show is off.') + ' It hides when the winner of that map is typed. By itself it stays 12 seconds, and it waits if another L3 is on air.';
     $('t-note').textContent = s.maps.length ? (won.length ? won.map(m => 'Map ' + m.n + ': ' + m.win).join(', ') + '.' : 'No map winner yet.') + ' The winner is the one with 1 in the P column.' : none;
@@ -544,8 +560,8 @@
   function touch(kind) { dirty[kind] = true; pvKind = kind; render(); }
   async function save(kind) {
     const d = draft(), s = d.settings, own = { vote: isPoll() ? { question: s.question, voteList: s.voteList, voteSecs: s.voteSecs } : { question: s.question, voteMatch: s.voteMatch }, next: { nextTitle: s.nextTitle, nextMatch: s.nextMatch }, cast: { castTitle: s.castTitle, castMatch: s.castMatch, record: s.record },
-      score: { scoreTitle: s.scoreTitle, scoreMatch: s.scoreMatch }, cheer: { cheerTitle: s.cheerTitle, cheerMatch: s.cheerMatch }, fact: { factTitle: s.factTitle, factSecs: s.factSecs }, point: { pointTitle: s.pointTitle, pointAuto: s.pointAuto },
-      series: { seriesTitle: s.seriesTitle }, face: { faceTitle: s.faceTitle, faceMatch: s.faceMatch }, road: { roadTitle: s.roadTitle, roadMatch: s.roadMatch }, mode: { modeTitle: s.modeTitle }, ask: { askTitle: s.askTitle, askSecs: s.askSecs, askPin: s.askPin } }[kind];
+      score: isChamp() ? { scoreTitle: s.scoreTitle, scoreList: s.scoreList, scoreSecs: s.scoreSecs } : { scoreTitle: s.scoreTitle, scoreMatch: s.scoreMatch }, cheer: { cheerTitle: s.cheerTitle, cheerMatch: s.cheerMatch }, fact: { factTitle: s.factTitle, factSecs: s.factSecs }, point: { pointTitle: s.pointTitle, pointAuto: s.pointAuto },
+      series: { seriesTitle: s.seriesTitle }, face: isBr() ? { faceTitle: s.faceTitle, faceMatch: s.faceMatch, faceSecs: s.faceSecs } : { faceTitle: s.faceTitle, faceMatch: s.faceMatch }, road: { roadTitle: s.roadTitle, roadMatch: s.roadMatch }, mode: { modeTitle: s.modeTitle }, ask: { askTitle: s.askTitle, askSecs: s.askSecs, askPin: s.askPin } }[kind];
     if (kind === 'ask') { await patch('answers', d.answers); conf.answers = d.answers; }
     const pair = { vote: isPoll() ? { key: l31BrPollKey(saved) } : vote, score, cheer, cast: casts }[kind], key = kind === 'fact' ? 'fact' : pair && pair.key ? pair.key : pair ? ({ cast: 'picks' }[kind] || kind) + ':' + l31Key(pair.a, pair.b) : '';
     if (key && (kind === 'fact' || pair.key || (pair.a && pair.b))) { await patch(key, d[key]); conf[key] = d[key]; }
@@ -575,12 +591,16 @@
   $('pv-show').onclick = () => (pvKind === 'comment' ? $('cmt-show') : card(pvKind).querySelector('[data-act=show]')).click();
   $('hideall').onclick = () => run(() => $('hideall').dataset.air === 'comment' ? get('/overlay/lowerthird/comment/hide') : live(''), 'Hidden');
   $('v-q').addEventListener('input', () => touch('vote'));
-  $('v-s').addEventListener('input', () => touch('vote'));
-  $('v-auto').onclick = () => { poll.auto = true; poll.names = saved.teams.slice(0, L31_POLL).map(t => t.name); poll.votes = {}; touch('vote'); };
-  $('v-none').onclick = () => { poll.auto = false; poll.names = []; poll.votes = {}; touch('vote'); };
-  $('v-clear').onclick = () => { poll.votes = {}; touch('vote'); };
-  /* the preview changes players at the same speed as on air */
-  setInterval(() => { if (window.innerWidth && (pvKind === 'vote' || pvKind === 'ask') && saved && isPoll()) { const d = draft(); preview(d); paintAsk(d); } }, 500);
+  $('o-s').addEventListener('input', () => touch('face'));
+  Object.keys(polls).forEach(k => {
+    const poll = polls[k], id = PID[k];
+    $(id + '-s').addEventListener('input', () => touch(k));
+    $(id + '-auto').onclick = () => { poll.auto = true; poll.names = saved.teams.slice(0, L31_POLL).map(t => t.name); poll.votes = {}; touch(k); };
+    $(id + '-none').onclick = () => { poll.auto = false; poll.names = []; poll.votes = {}; touch(k); };
+    $(id + '-clear').onclick = () => { poll.votes = {}; touch(k); };
+  });
+  /* the preview changes at the same speed as on air */
+  setInterval(() => { if (window.innerWidth && /^(vote|ask|score|face|mode)$/.test(pvKind) && saved && isPoll()) { const d = draft(); preview(d); if (isAsk()) paintAsk(d); } }, 500);
   ['k-t', 'k-s'].forEach(id => $(id).addEventListener('input', () => touch('ask')));
   $('k-paste').addEventListener('input', () => {
     const names = ask.rows.map(r => r.name), miss = []; let n = 0;

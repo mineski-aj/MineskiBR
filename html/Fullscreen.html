@@ -337,6 +337,36 @@
     .rkt-c { display: flex; align-items: center; justify-content: center; text-align: center; }
     .rkt-card { background: #e8eef7; overflow: hidden; }
     .rkt-one .lbl { background: #f6c22d; color: #071838; }
+    /* ── BR Squad Team Line-Up (Community Gladiators): the 25 finalists, up to 9 squads a page. See brl* in the script. ── */
+    #brl-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #brl-page.brl-on { display: block; }
+    #brl-page.brl-visible { opacity: 1; }
+    #brl-page > * { position: absolute; }
+    #brl-page, #brl-page div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+    #brl-bg { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #brl-logo { left: 60px; top: 10px; width: 176px; height: 141px; }
+    #brl-title { left: 510px; top: 28px; width: 900px; height: 112px; display: flex; align-items: center; justify-content: center; font-size: 124px; color: #071838; white-space: nowrap; }
+    #brl-sub { left: 1430px; top: 50px; width: 430px; height: 72px; display: flex; align-items: center; justify-content: flex-end; font-size: 34px; color: #071838; text-align: right; white-space: pre-line; }
+    #brl-box { left: 60px; top: 158px; width: 1800px; height: 810px; }
+    #brl-note { white-space: pre; left: 60px; top: 996px; width: 900px; height: 60px; display: flex; align-items: center; font-size: 32px; color: #071838; }
+    #brl-footer { left: 1573px; top: 984px; width: 347px; height: 96px; }
+    .brl-pg { position: absolute; left: 0; top: 0; width: 1800px; height: 810px; opacity: 0; transition: opacity 400ms ease; }
+    .brl-pg.in { opacity: 1; }
+    .brl-pg div, .brl-pg img { position: absolute; }
+    .brl-card { width: 588px; height: 260px; background: #0c2350; overflow: hidden; opacity: 0; transform: translateY(26px); transition: opacity 420ms ease, transform 520ms cubic-bezier(.2,.8,.2,1); }
+    .brl-pg.in .brl-card { opacity: 1; transform: none; }
+    .brl-card div { display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+    .brl-card .hd { left: 0; top: 0; width: 588px; height: 46px; background: #071838; }
+    .brl-card .tn { left: 14px; top: 1px; width: 418px; height: 44px; color: #fff; }
+    .brl-card .tk { right: 0; top: 0; width: 142px; height: 46px; justify-content: center; background: #f6c22d; color: #071838; font-size: 30px; }
+    .brl-card .lg { left: 0; top: 46px; width: 196px; height: 214px; justify-content: center; background: #15366f; }
+    .brl-card .lg img { left: 12px; top: 21px; width: 172px; height: 172px; object-fit: contain; }
+    .brl-card .pr { left: 200px; width: 388px; background: #e8eef7; }
+    .brl-card .ph { left: 0; top: 0; width: 62px; height: 100%; justify-content: center; background: #a9c3e0; color: #071838; font-size: 30px; }
+    .brl-card .ph img { width: 112px; height: 112px; left: -26px; top: -15px; }
+    .brl-card .nm { left: 74px; top: 1px; width: 224px; height: 100%; color: #071838; }
+    .brl-card .kp { right: 0; top: 0; width: 84px; height: 100%; justify-content: center; background: #1b5fc8; color: #fff; font-size: 34px; }
+    .brl-card .kp b { font-weight: 900; } .brl-card .kp i { font-style: normal; font-size: 20px; margin-left: 5px; }
 
     #waiting-screen-page {
       position: absolute;
@@ -2773,6 +2803,123 @@
     #tmh-vs span, #tmh-flag-a span, #tmh-flag-b span, #tmh-name-a span, #tmh-name-b span,
     .tmh-lval span, .tmh-label span, .tmh-rval span { display: block; transform: translateY(0.12em); }
 
+    /* ── TEAM HEAD TO HEAD, BR Squad (Community Gladiators): ranked pairs (#1 vs #2, #3 vs #4...) that switch by themselves. See h2n* in the script. ── */
+    #h2n-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #h2n-page.h2n-on { display: block; }
+    #h2n-page.h2n-visible { opacity: 1; }
+    #h2n-page > * { position: absolute; }
+    #h2n-page, #h2n-page div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+    #h2n-logo { left: 66px; top: 8px; width: 160px; height: 128px; }
+    #h2n-title { left: 372px; top: 26px; width: 1176px; height: 100px; display: flex; align-items: center; justify-content: center; background: #071838; color: #fff; font-size: 88px; white-space: nowrap; }
+    #h2n-sub { left: 1562px; top: 44px; width: 298px; height: 64px; display: flex; align-items: center; justify-content: flex-end; text-align: right; color: #071838; font-size: 30px; white-space: pre-line; }
+    #h2n-left { left: 60px; top: 150px; width: 290px; height: 818px; }
+    #h2n-right { left: 1570px; top: 150px; width: 290px; height: 818px; }
+    #h2n-panel { left: 372px; top: 150px; width: 1176px; height: 818px; overflow: hidden; background: rgba(255,255,255,.72); }
+    #h2n-footer { left: 1573px; top: 984px; width: 347px; height: 96px; }
+    .h2n-rail { position: absolute; left: 0; top: 0; width: 290px; height: 818px; transition: opacity 400ms ease; }
+    .h2n-lg { position: absolute; left: 0; width: 290px; background: #e8eef7; opacity: .5; transition: opacity 400ms ease, box-shadow 400ms ease; box-shadow: 0 0 0 0 #f6c22d; }
+    .h2n-lg.on { opacity: 1; box-shadow: 0 0 0 7px #f6c22d; }
+    .h2n-lg .rk { position: absolute; top: 0; width: 76px; height: 100%; display: flex; align-items: center; justify-content: center; background: #071838; color: #fff; font-size: 52px; transition: background 400ms ease, color 400ms ease; }
+    .h2n-lg.on .rk { background: #f6c22d; color: #071838; }
+    #h2n-left .rk { right: 0; } #h2n-right .rk { left: 0; }
+    .h2n-lg .nm { position: absolute; bottom: 0; width: 214px; height: 38px; display: flex; align-items: center; justify-content: center; background: #15366f; color: #fff; white-space: nowrap; overflow: hidden; }
+    #h2n-left .nm { left: 0; } #h2n-right .nm { right: 0; }
+    .h2n-lg .im { position: absolute; top: 0; width: 214px; height: calc(100% - 38px); display: flex; align-items: center; justify-content: center; }
+    #h2n-left .im { left: 0; } #h2n-right .im { right: 0; }
+    .h2n-lg .im img { width: 140px; height: 140px; object-fit: contain; }
+    .h2n-src { position: absolute; left: 0; top: 0; width: 1176px; height: 58px; display: flex; align-items: center; justify-content: center; background: #f6c22d; color: #071838; font-size: 38px; white-space: nowrap; }
+    .h2n-pair { position: absolute; left: 0; top: 58px; width: 1176px; height: 760px; opacity: 0; transition: opacity 350ms ease; }
+    .h2n-pair.in { opacity: 1; }
+    .h2n-pair div { position: absolute; display: flex; align-items: center; white-space: nowrap; }
+    .h2n-tm { top: 12px; width: 500px; height: 112px; background: #071838; color: #fff; transition: transform 550ms cubic-bezier(.2,.8,.2,1); }
+    .h2n-tm.a { left: 12px; transform: translateX(-60px); } .h2n-tm.b { right: 12px; transform: translateX(60px); }
+    .h2n-pair.in .h2n-tm { transform: none; }
+    .h2n-tm .r { top: 0; width: 104px; height: 112px; justify-content: center; background: #1b5fc8; font-size: 68px; }
+    .h2n-tm .n { top: 0; width: 372px; height: 112px; justify-content: center; text-align: center; overflow: hidden; }
+    .h2n-tm.a .r { left: 0; } .h2n-tm.a .n { left: 116px; } .h2n-tm.b .r { right: 0; } .h2n-tm.b .n { right: 116px; }
+    .h2n-vs { left: 512px; top: 12px; width: 152px; height: 736px; justify-content: center; font-size: 132px; color: #071838; }
+    .h2n-st { width: 500px; height: 94px; background: #cfdcec; color: #071838; transition: transform 550ms cubic-bezier(.2,.8,.2,1); }
+    .h2n-st.a { left: 12px; transform: translateX(-60px); } .h2n-st.b { right: 12px; transform: translateX(60px); }
+    .h2n-pair.in .h2n-st { transform: none; }
+    .h2n-st .l { top: 0; width: 318px; height: 94px; font-size: 38px; }
+    .h2n-st .v { top: 0; width: 150px; height: 94px; justify-content: center; font-size: 66px; background: #b3c6de; }
+    .h2n-st.a .l { left: 20px; } .h2n-st.a .v { right: 0; } .h2n-st.b .l { right: 20px; justify-content: flex-end; } .h2n-st.b .v { left: 0; }
+    .h2n-st.best { background: #1b5fc8; color: #fff; } .h2n-st.best .v { background: #071838; color: #f6c22d; }
+
+    /* ── TOP 3 SQUADS after Map 5 (Community Gladiators): torn ice cards, #1 in the middle. No stats. See t3s* in the script. ── */
+    #top3-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #top3-page.t3s-on { display: block; }
+    #top3-page.t3s-visible { opacity: 1; }
+    #top3-page > * { position: absolute; }
+    #top3-page, #top3-page div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+    #t3s-logo { left: 66px; top: 8px; width: 160px; height: 128px; }
+    #t3s-title { left: 460px; top: 18px; width: 1000px; height: 124px; display: flex; align-items: center; justify-content: center; color: #071838; font-size: 132px; white-space: nowrap; text-transform: uppercase; }
+    #t3s-sub { left: 660px; top: 146px; width: 600px; height: 52px; display: flex; align-items: center; justify-content: center; background: #071838; color: #fff; font-size: 36px; white-space: nowrap; }
+    #t3s-op-l { left: 250px; top: 150px; width: 268px; height: 500px; }
+    #t3s-op-r { left: 1440px; top: 150px; width: 287px; height: 500px; }
+    #t3s-2 { left: 50px; top: 290px; width: 580px; height: 670px; }
+    #t3s-1 { left: 645px; top: 214px; width: 630px; height: 746px; }
+    #t3s-3 { left: 1290px; top: 290px; width: 580px; height: 670px; }
+    #t3s-footer { left: 1573px; top: 984px; width: 347px; height: 96px; }
+    .t3s-card { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transform: translateY(90px); transition: opacity 420ms ease, transform 760ms cubic-bezier(.16,1,.3,1); }
+    .t3s-card.in { opacity: 1; transform: none; }
+    .t3s-card.out { opacity: 0; transition: opacity 260ms ease; }
+    .t3s-card > * { position: absolute; }
+    .t3s-bg { left: 0; top: 0; width: 100%; height: 100%; }
+    .t3s-team { left: 30px; right: 30px; top: 0; overflow: hidden; }
+    .t3s-p { position: absolute; opacity: 0; transform: translateY(50px); transition: opacity 380ms ease, transform 640ms cubic-bezier(.16,1,.3,1); filter: drop-shadow(0 0 10px rgba(7,24,56,.5)); }
+    .t3s-card.in .t3s-p { opacity: 1; transform: none; }
+    .t3s-plate { left: 28px; right: 28px; bottom: 28px; background: url('/projects/community-gladiators/assets/TopThree/plate.png?v=2') top center / 100% auto no-repeat; }
+    .t3s-plate > * { position: absolute; }
+    .t3s-lg { object-fit: contain; }
+    .t3s-nm { display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; text-transform: uppercase; white-space: pre; }
+    .t3s-rk { left: 26px; top: 24px; display: flex; align-items: center; justify-content: center; background: #071838; color: #fff; }
+    #t3s-1 .t3s-rk { background: #f6c22d; color: #071838; }
+
+    /* ── PLAYER HEAD TO HEAD, BR Squad (Community Gladiators): #1 vs #2, #3 vs #4... by kills, switching by themselves. See p2n* in the script. ── */
+    #p2n-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #p2n-page.p2n-on { display: block; }
+    #p2n-page.p2n-visible { opacity: 1; }
+    #p2n-page > * { position: absolute; }
+    #p2n-page, #p2n-page div { font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
+    #p2n-page div div { position: absolute; }
+    #p2n-logo { left: 66px; top: 8px; width: 160px; height: 128px; }
+    #p2n-title { left: 372px; top: 26px; width: 1176px; height: 100px; display: flex; align-items: center; justify-content: center; background: #071838; color: #fff; font-size: 88px; white-space: nowrap; }
+    #p2n-sub { left: 1562px; top: 44px; width: 298px; height: 64px; display: flex; align-items: center; justify-content: flex-end; text-align: right; color: #071838; font-size: 30px; white-space: pre-line; }
+    #p2n-a, #p2n-b { top: 150px; width: 550px; height: 818px; overflow: hidden; background: linear-gradient(180deg, #f3f7fc 0%, #b9cde6 55%, #3d6db4 100%); }
+    #p2n-a { left: 60px; } #p2n-b { left: 1310px; }
+    .p2n-op { position: absolute; height: 690px; top: 10px; opacity: .3; }
+    #p2n-a .p2n-op { left: -20px; } #p2n-b .p2n-op { right: -10px; height: 620px; top: 40px; }
+    .p2n-in { left: 0; top: 0; width: 100%; height: 100%; }
+    .p2n-ph { position: absolute; left: -55px; top: 0; width: 660px; height: 660px; opacity: 0; transition: opacity 320ms ease, transform 620ms cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 14px rgba(7,24,56,.45)); }
+    .p2n-ph.logo { left: 95px; top: 170px; width: 360px; height: 360px; object-fit: contain; }
+    #p2n-a .p2n-ph { transform: translateX(-120px); } #p2n-b .p2n-ph { transform: translateX(120px); }
+    .p2n-pl { left: 0; top: 660px; width: 550px; height: 158px; background: #071838; }
+    .p2n-pl div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; opacity: 0; transition: opacity 280ms ease 120ms; }
+    .p2n-rk { top: 0; width: 126px; height: 158px; background: #f6c22d; color: #071838; font-size: 82px; }
+    .p2n-nm { top: 0; width: 404px; height: 106px; color: #fff; text-transform: uppercase; }
+    .p2n-tm { top: 106px; width: 424px; height: 52px; background: #1b5fc8; color: #fff; }
+    #p2n-a .p2n-rk { left: 0; } #p2n-a .p2n-nm { left: 136px; } #p2n-a .p2n-tm { left: 126px; }
+    #p2n-b .p2n-rk { right: 0; } #p2n-b .p2n-nm { right: 136px; } #p2n-b .p2n-tm { right: 126px; }
+    #p2n-panel { left: 626px; top: 150px; width: 668px; height: 818px; overflow: hidden; background: rgba(255,255,255,.78); }
+    .p2n-src { left: 0; top: 0; width: 668px; height: 58px; display: flex; align-items: center; justify-content: center; background: #f6c22d; color: #071838; white-space: pre; }
+    .p2n-vs { left: 234px; top: 62px; width: 200px; height: 94px; display: flex; align-items: center; justify-content: center; font-size: 104px; color: #071838; }
+    .p2n-lb, .p2n-v { height: 99px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .p2n-lb { left: 164px; width: 340px; background: #071838; color: #fff; }
+    .p2n-v { width: 144px; font-size: 68px; color: #071838; }
+    .p2n-v.a { left: 12px; } .p2n-v.b { right: 12px; }
+    .p2n-v.base { background: #cfdcec; }
+    .p2n-in .p2n-v { opacity: 0; transition: opacity 240ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); transform: translateY(26px); }
+    .p2n-in .p2n-v.best { background: #1b5fc8; color: #fff; transform: none; }
+    .p2n-lg { position: absolute; top: 66px; width: 86px; height: 86px; object-fit: contain; opacity: 0; transition: opacity 280ms ease; }
+    .p2n-lg.a { left: 41px; } .p2n-lg.b { right: 41px; }
+    .p2n-in.in .p2n-ph, .p2n-in.in .p2n-v, .p2n-in.in .p2n-lg, .p2n-pl.in div { opacity: 1; transform: none !important; }
+    .p2n-in.out .p2n-ph, .p2n-in.out .p2n-v, .p2n-in.out .p2n-lg, .p2n-pl.out div { opacity: 0; transition: opacity 220ms ease !important; transition-delay: 0ms !important; }
+    #p2n-dots { left: 626px; top: 992px; width: 668px; height: 12px; display: flex; }
+    #p2n-page #p2n-dots div { position: relative; flex: 1 1 0; height: 12px; margin: 0 4px; background: rgba(7,24,56,.35); transition: background 300ms ease; }
+    #p2n-page #p2n-dots div.on { background: #f6c22d; }
+    #p2n-footer { left: 1573px; top: 984px; width: 347px; height: 96px; }
+
     /* ── PLAYER H2H + TEAM H2H, Gladiators look: KV operators behind the players, glass name plates and glass stats panel in
        navy / ice blue. The better value of each row is blue (.h2h-best, set in h2hMarkBest). ── */
     .h2h-cg { display: none; }
@@ -3430,6 +3577,72 @@
       display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1; white-space: nowrap; overflow: hidden;
     }
     #rp-label span { display: block; transform: translateY(.06em); }
+
+    /* ── TEAM INTERVIEW (Community Gladiators) — two host cameras (left) + the team's camera window (right), all transparent;
+       vMix layers the cameras underneath. The shared background loop is cut out of the three windows. See ti* in the script. ── */
+    #team-interview-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #071838;
+    }
+    #team-interview-page.ti-on { display: block; }
+    #team-interview-page.ti-visible { opacity: 1; }
+    #team-interview-page > * { position: absolute; box-sizing: border-box; }
+    #team-interview-page img { pointer-events: none; }
+    body.cut-ti #bg-video { clip-path: polygon(evenodd, 0px 0px, 1920px 0px, 1920px 1080px, 0px 1080px, 0px 0px, 76px 213px, 515px 213px, 515px 700px, 76px 700px, 76px 213px, 0px 0px, 546px 213px, 985px 213px, 985px 700px, 546px 700px, 546px 213px, 0px 0px, 1051px 212px, 1822px 212px, 1822px 690px, 1051px 690px, 1051px 212px, 0px 0px); }
+    #ti-badge  { left: 0;      top: 0;     width: 350px;  height: 98px; }
+    #ti-logo   { left: 1750px; top: 39px;  width: 134px;  height: 127px; }
+    #ti-card-l { left: 31px;   top: 167px; width: 528px;  height: 614px; }
+    #ti-card-r { left: 501px;  top: 167px; width: 528px;  height: 614px; }
+    #ti-card-t { left: 1005px; top: 165px; width: 865px;  height: 616px; }
+    #ti-bar    { left: 12px;   top: 779px; width: 1896px; height: 283px; }
+    #team-interview-page .ch-t {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      line-height: 1; white-space: nowrap; overflow: visible;
+    }
+    #team-interview-page .ch-t span { display: block; transform: translateY(-.03em); }
+    #team-interview-page #ti-headline span { transform: none; }
+    #ti-name-l, #ti-name-r { top: 658px; width: 420px; height: 54px; font-size: 54px; font-weight: 900; }
+    #ti-name-l { left: 85px; } #ti-name-r { left: 555px; }
+    #ti-handle-l, #ti-handle-r { top: 707px; width: 420px; height: 24px; font-size: 22.4px; font-weight: 500; }
+    #ti-handle-l { left: 85px; } #ti-handle-r { left: 555px; }
+    #ti-team { left: 1072px; top: 655px; width: 732px; height: 68px; font-size: 66px; font-weight: 900; }
+    #ti-headline { left: 68px; top: 848px; width: 1780px; height: 94px; font-size: 105px; font-weight: 900; }
+    #team-interview-page #ti-headline { justify-content: flex-start; text-align: left; }
+    #ti-ticker { left: 70px; top: 963px; width: 1780px; height: 44px; overflow: hidden; }
+    #ti-ticker-track {
+      position: absolute; left: 0; top: 0; height: 44px; display: flex; align-items: center;
+      white-space: nowrap; font-size: 42.8px; font-weight: 500; line-height: 1;
+    }
+
+    /* ── END CREDIT (Community Gladiators) — transparent left side (vMix video underneath); right side = one frosted ice sheet with
+       a torn navy edge over the KV loop: Winter Cup logo, rolling roles and names coming up from behind the KV characters, Garena | CODM. See ecr* in the script.
+       The polygon is the sheet's torn edge: the loop never shows left of it. ── */
+    #end-credit-page {
+      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+      display: none; overflow: hidden; background: transparent;
+      opacity: 0; transition: opacity 400ms ease;
+      font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; color: #071838;
+    }
+    #end-credit-page.ecr-on { display: block; }
+    #end-credit-page.ecr-visible { opacity: 1; }
+    #end-credit-page > * { position: absolute; box-sizing: border-box; }
+    #end-credit-page img { pointer-events: none; }
+    body.cut-ecr #bg-video { clip-path: polygon(911px 0px, 915px 12px, 917px 24px, 916px 36px, 915px 48px, 916px 60px, 917px 72px, 918px 84px, 917px 96px, 914px 108px, 911px 120px, 909px 132px, 909px 144px, 909px 156px, 909px 168px, 909px 180px, 909px 192px, 909px 204px, 911px 216px, 913px 228px, 914px 240px, 914px 252px, 920px 264px, 927px 276px, 924px 288px, 922px 300px, 919px 312px, 916px 324px, 911px 336px, 909px 348px, 909px 360px, 909px 372px, 909px 384px, 910px 396px, 915px 408px, 920px 420px, 919px 432px, 919px 444px, 918px 456px, 919px 468px, 920px 480px, 922px 492px, 923px 504px, 924px 516px, 925px 528px, 915px 540px, 909px 552px, 909px 564px, 912px 576px, 917px 588px, 916px 600px, 916px 612px, 915px 624px, 922px 636px, 929px 648px, 928px 660px, 924px 672px, 920px 684px, 912px 696px, 909px 708px, 909px 720px, 909px 732px, 909px 744px, 909px 756px, 909px 768px, 909px 780px, 910px 792px, 914px 804px, 914px 816px, 912px 828px, 915px 840px, 918px 852px, 921px 864px, 924px 876px, 926px 888px, 921px 900px, 915px 912px, 910px 924px, 909px 936px, 909px 948px, 909px 960px, 912px 972px, 918px 984px, 916px 996px, 913px 1008px, 915px 1020px, 916px 1032px, 918px 1044px, 918px 1056px, 915px 1068px, 913px 1080px, 1920px 1080px, 1920px 0px); }
+    #ecr-sheet   { left: 820px;  top: 0;     width: 1100px; height: 1080px; }
+    #ecr-logo    { left: 1305px; top: 30px;  width: 206px;  height: 188px; }
+    #ecr-list    { left: 988px;  top: 232px; width: 840px;  height: 420px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 82%, transparent); }
+    #ecr-chars   { left: 940px;  top: 580px; width: 980px;  height: 500px; }
+    #ecr-logobar { left: 1173px; top: 956px; width: 470px;  height: 100px; }
+    #ecr-garena  { left: 1207px; top: 983px; width: 176px;  height: 46px; }
+    #ecr-line    { left: 1412px; top: 980px; width: 3px;    height: 52px; background: #071838; opacity: .35; }
+    #ecr-codm    { left: 1445px; top: 980px; width: 159px;  height: 53px; }
+    .ecr-b { position: absolute; left: 0; top: 0; width: 100%; padding-bottom: 1.15em; text-align: center; will-change: transform; }
+    .ecr-role { display: flex; align-items: center; justify-content: center; margin-bottom: .22em; color: #1b5fc8; font-weight: 700; font-size: .6em; line-height: 1.1; letter-spacing: .1em; text-transform: uppercase; }
+    .ecr-role::before, .ecr-role::after { content: ''; width: 46px; height: 3px; margin: 0 16px; background: #071838; flex: none; }
+    .ecr-name { font-weight: 900; line-height: 1.1; text-transform: uppercase; }
 
     /* ── MAP SPLIT (Community Gladiators) — game feed window (left) + map window (right), both transparent;
        vMix layers the live game feed and the map underneath. The shared background loop is cut out of both windows. ── */
@@ -8005,6 +8218,39 @@
         <div class="hh-rval"><span></span></div>
       </div>
     </div>
+    <!-- Top 3 squads after Map 5 (Community Gladiators) -->
+    <div id="top3-page">
+      <img id="t3s-op-l" src="/projects/community-gladiators/assets/H2H/crow.png" alt="">
+      <img id="t3s-op-r" src="/projects/community-gladiators/assets/H2H/outrider.png" alt="">
+      <img id="t3s-logo" src="/projects/community-gladiators/assets/Waiting%20TVC/title.png" alt="">
+      <div id="t3s-title"></div>
+      <div id="t3s-sub"></div>
+      <div id="t3s-2"></div>
+      <div id="t3s-3"></div>
+      <div id="t3s-1"></div>
+      <img id="t3s-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
+    </div>
+    <!-- Player Head to Head, BR Squad (Community Gladiators) -->
+    <div id="p2n-page">
+      <img id="p2n-logo" src="/projects/community-gladiators/assets/Waiting%20TVC/title.png" alt="">
+      <div id="p2n-title">PLAYER HEAD TO HEAD</div>
+      <div id="p2n-sub"></div>
+      <div id="p2n-a"><img class="p2n-op" src="/projects/community-gladiators/assets/H2H/crow.png" alt=""><div class="p2n-pl"></div></div>
+      <div id="p2n-b"><img class="p2n-op" src="/projects/community-gladiators/assets/H2H/soap.png" alt=""><div class="p2n-pl"></div></div>
+      <div id="p2n-panel"></div>
+      <div id="p2n-dots"></div>
+      <img id="p2n-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
+    </div>
+    <!-- Team Head to Head, BR Squad (Community Gladiators) -->
+    <div id="h2n-page">
+      <img id="h2n-logo" src="/projects/community-gladiators/assets/Waiting%20TVC/title.png" alt="">
+      <div id="h2n-title">TEAM HEAD TO HEAD</div>
+      <div id="h2n-sub"></div>
+      <div id="h2n-left"></div>
+      <div id="h2n-right"></div>
+      <div id="h2n-panel"></div>
+      <img id="h2n-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
+    </div>
     <div id="teamh2h-page">
       <img class="tmh-anim h2h-cg" id="tmh-op-1" src="/projects/community-gladiators/assets/H2H/crow.png" alt="">
       <img class="tmh-anim h2h-cg" id="tmh-op-2" src="/projects/community-gladiators/assets/H2H/polina.png" alt="">
@@ -8543,6 +8789,31 @@
       <img id="rp-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
       <div id="rp-label"><span></span></div>
     </div>
+    <div id="team-interview-page">
+      <img id="ti-badge" src="/projects/community-gladiators/assets/TeamInterview/badge.png?v=2" alt="">
+      <img id="ti-logo" src="/projects/community-gladiators/assets/TeamInterview/logo.png" alt="">
+      <img id="ti-card-l" src="/projects/community-gladiators/assets/TeamInterview/card.png" alt="">
+      <img id="ti-card-r" src="/projects/community-gladiators/assets/TeamInterview/card.png" alt="">
+      <img id="ti-card-t" src="/projects/community-gladiators/assets/TeamInterview/team.png" alt="">
+      <div id="ti-name-l" class="ch-t"><span></span></div>
+      <div id="ti-handle-l" class="ch-t"><span></span></div>
+      <div id="ti-name-r" class="ch-t"><span></span></div>
+      <div id="ti-handle-r" class="ch-t"><span></span></div>
+      <div id="ti-team" class="ch-t"><span></span></div>
+      <img id="ti-bar" src="/projects/community-gladiators/assets/TeamInterview/bar.png" alt="">
+      <div id="ti-headline" class="ch-t"><span></span></div>
+      <div id="ti-ticker"><div id="ti-ticker-track"></div></div>
+    </div>
+    <div id="end-credit-page">
+      <img id="ecr-sheet" src="/projects/community-gladiators/assets/EndCredit/sheet.png?v=2" alt="">
+      <img id="ecr-logo" src="/projects/community-gladiators/assets/Casters/logo.png" alt="">
+      <div id="ecr-list"></div>
+      <img id="ecr-chars" src="/projects/community-gladiators/assets/EndCredit/characters.png" alt="">
+      <img id="ecr-logobar" src="/projects/community-gladiators/assets/EndCredit/logobar.png" alt="">
+      <img id="ecr-garena" src="/projects/community-gladiators/assets/EndCredit/garena.png?v=3" alt="">
+      <div id="ecr-line"></div>
+      <img id="ecr-codm" src="/projects/community-gladiators/assets/EndCredit/codm.png?v=3" alt="">
+    </div>
     <div id="mapsplit-page">
       <img id="ms-logo" alt="">
       <img id="ms-frame-l" alt="">
@@ -8568,6 +8839,18 @@
       <div id="pm1-games"></div>
       <img id="pm1-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
     </div>
+    <!-- BR Squad Team Line-Up (Community Gladiators) -->
+    <div id="brl-page">
+      <video id="brl-bg" loop muted playsinline></video>
+      <img id="brl-logo" src="/projects/community-gladiators/assets/Waiting%20TVC/title.png" alt="">
+      <div id="brl-title">TEAM LINE-UP</div>
+      <div id="brl-sub">BATTLE ROYALE SQUAD
+GRAND FINALS</div>
+      <div id="brl-box"></div>
+      <div id="brl-note">KP = TOTAL KILL POINTS   |   PS = TOTAL PLACEMENT SCORE</div>
+      <img id="brl-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
+    </div>
+
     <!-- Ranking + Timer (Community Gladiators BR / BR Solo) -->
     <div id="rkt-page">
       <video id="rkt-bg" loop muted playsinline></video>
@@ -8579,7 +8862,7 @@
       <div id="rkt-maps"></div>
       <div id="rkt-box"></div>
       <img id="rkt-frame" src="/projects/community-gladiators/assets/Waiting%20TVC/frame.png" alt="">
-      <img id="rkt-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png" alt="">
+      <img id="rkt-footer" src="/projects/community-gladiators/assets/Scenes/footer_white.png?v=2" alt="">
     </div>
 
     <div id="champion-page">
@@ -9559,7 +9842,27 @@
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showRankingTimerScene, 100);
         } else if (slot === 'ranking_timer_hide') {
-          if (activeFeature === 'rankingtimer' || requestedFeature === 'rankingtimer') hideActiveFeature(); else rktLive(false);
+          if (activeFeature === 'rankingtimer' || requestedFeature === 'rankingtimer') hideActiveFeature(); else if (!RKT_LINK_SCENES.includes(activeFeature)) rktLive(false);
+        } else if (slot === 'br_lineup') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showBrLineupScene, 100);
+        } else if (slot === 'br_lineup_hide') {
+          if (activeFeature === 'brlineup' || requestedFeature === 'brlineup') hideActiveFeature(); else if (!RKT_LINK_SCENES.includes(activeFeature)) rktLive(false);
+        } else if (slot === 'team_interview') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showTeamInterviewScene, 100);
+        } else if (slot === 'top_three') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showTopThreeScene, 100);
+        } else if (slot === 'top_three_hide') {
+          if (activeFeature === 'topthree' || requestedFeature === 'topthree') hideActiveFeature(); else if (!RKT_LINK_SCENES.includes(activeFeature)) rktLive(false);
+        } else if (slot === 'end_credit') {
+          document.getElementById('config-bar').classList.remove('debug-open');
+          setTimeout(showEndCreditScene, 100);
+        } else if (slot === 'end_credit_hide') {
+          if (activeFeature === 'endcredit' || requestedFeature === 'endcredit') hideActiveFeature(); else if (!RKT_LINK_SCENES.includes(activeFeature)) rktLive(false);
+        } else if (slot === 'team_interview_hide') {
+          if (activeFeature === 'teaminterview' || requestedFeature === 'teaminterview') hideActiveFeature(); else if (!RKT_LINK_SCENES.includes(activeFeature)) rktLive(false);
         }
       });
 
@@ -10498,6 +10801,43 @@
     /* A team with a real crest shows Logo > Flag > Name > Points (the
        flag stays, shifted right of the logo — see .wtvc-has-logo CSS);
        no crest = flag then name, as before. */
+    /* Small copies of the logos. The files are up to 6250px / 10MB and never cached by the browser, so a row that loads the
+       file itself pops in late on every page turn. Each logo is opened once, four at a time, and kept as a 126px picture. */
+    const wtvcLogos = new Map(); /* team name -> { url, bare, tag } ready, or the Promise that makes it */
+    let wtvcLogoRun = 0; const wtvcLogoWait = [];
+    async function wtvcMakeLogo(name) {
+      if (wtvcLogoRun >= 4) await new Promise(r => wtvcLogoWait.push(r)); else wtvcLogoRun++;
+      try {
+        const r = await fetch('/logos/' + encodeURIComponent(name) + '.png', { cache: 'no-store' });
+        if (!r.ok) throw new Error('no logo');
+        const bmp = await createImageBitmap(await r.blob(), { resizeHeight: 126, resizeQuality: 'high' });
+        const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0); bmp.close();
+        const x = c.getContext('2d'), W = c.width - 1, H = c.height - 1; /* same rule as logoLacksBacker, on the small copy */
+        const bare = [[0, 0], [W, 0], [0, H], [W, H]].every(p => x.getImageData(p[0], p[1], 1, 1).data[3] < 128);
+        const out = { url: c.toDataURL('image/png'), bare, tag: r.headers.get('last-modified') };
+        wtvcLogos.set(name, out); return out;
+      } catch (e) { wtvcLogos.delete(name); return null; } /* asked again at the next rebuild */
+      finally { const next = wtvcLogoWait.shift(); if (next) next(); else wtvcLogoRun--; }
+    }
+    function wtvcLogo(name) {
+      if (!wtvcLogos.has(name)) wtvcLogos.set(name, wtvcMakeLogo(name));
+      return wtvcLogos.get(name);
+    }
+    /* before the scene comes up: all the logos ready, but never waits longer than ms */
+    function wtvcLogosReady(teams, ms) {
+      if (window.cgNoLogos) return Promise.resolve();
+      return Promise.race([Promise.all((teams || []).filter(t => t && t.name).map(t => wtvcLogo(t.name))), new Promise(r => setTimeout(r, ms))]);
+    }
+    /* a logo file that was replaced since: make it again, then redraw the list */
+    async function wtvcLogosCheck() {
+      let changed = false;
+      for (const [name, l] of [...wtvcLogos]) {
+        if (!l.url) continue;
+        try { const r = await fetch('/logos/' + encodeURIComponent(name) + '.png', { method: 'HEAD', cache: 'no-store' }); if (r.ok && r.headers.get('last-modified') !== l.tag) { if (await wtvcMakeLogo(name)) changed = true; else wtvcLogos.set(name, l); } } catch (e) {}
+      }
+      if (changed) wtvcTeamsKey = null;
+    }
     function wtvcBuildRow(team, rank) {
       const row = document.createElement('div');
       row.className = 'wtvc-row wtvc-anim-item';
@@ -10550,20 +10890,19 @@
       name.textContent = (team && team.name) || '';
       row.appendChild(name);
 
-      logoImg.onload = () => {
-        if (logoLacksBacker(logoImg)) logo.classList.add('mrr-logo-backed');
+      const showLogo = l => {
+        if (!l) return; /* no logo file: the row stays without one */
+        logoImg.src = l.url;
+        if (l.bare) logo.classList.add('mrr-logo-backed');
         logo.style.display = 'flex';
         row.classList.add('wtvc-has-logo');
         name.className = 'wtvc-row-name wtvc-name-haslogo';
         wtvcFitName(name); /* box width just changed — refit (no-op if the page is still hidden) */
       };
-      logoImg.onerror = () => {
-        logo.style.display = 'none';
-        row.classList.remove('wtvc-has-logo');
-        name.className = 'wtvc-row-name wtvc-name-nologo';
-        wtvcFitName(name);
-      };
-      if (team && team.name && !window.cgNoLogos) logoImg.src = '/logos/' + encodeURIComponent(team.name) + '.png';
+      if (team && team.name && !window.cgNoLogos) {
+        const l = wtvcLogo(team.name);
+        if (l.url) showLogo(l); else l.then(showLogo); /* ready: in the row from the start */
+      }
 
       const pts = document.createElement('div');
       pts.className = 'wtvc-row-points';
@@ -10798,9 +11137,9 @@
         pages.forEach(p => root.appendChild(wtvcBuildPage(p.teams || [], 1, (p.sheet || '').toUpperCase())));
         return;
       }
-      /* Solo BR Grand Finals tally: every player is listed (25 = pages of 10 / 10 / 5). */
+      /* Solo BR Grand Finals tally, and every list of Community Gladiators: all of them are listed (25 = pages of 10 / 10 / 5). */
       const soloFinals = /^solo\s+br\s+grand\s+finals$/i.test(String((wtvcStandings && wtvcStandings.sheet) || '').trim());
-      const maxTeams = soloFinals ? Infinity : WTVC_ROWS_PER_PAGE * (wtvcStandings && wtvcStandings.mode === 'groupstage' ? 4 : 2);
+      const maxTeams = soloFinals || wtvcCg ? Infinity : WTVC_ROWS_PER_PAGE * (wtvcStandings && wtvcStandings.mode === 'groupstage' ? 4 : 2);
       const teams = ((wtvcStandings && wtvcStandings.teams) || []).slice(0, maxTeams);
       const pages = [];
       for (let i = 0; i < teams.length; i += WTVC_ROWS_PER_PAGE) pages.push(teams.slice(i, i + WTVC_ROWS_PER_PAGE));
@@ -11206,8 +11545,8 @@
     function startWtvcPoll() {
       clearInterval(wtvcPollInt);
       wtvcPollInt = setInterval(() => {
-        wtvcFetchData().then(data => { if (activeFeature === 'waiting') wtvcApply(data); });
-      }, 3500);
+        wtvcFetchData().then(data => { if (activeFeature === 'waiting' && freshData('wtvc', data)) wtvcApply(data); });
+      }, 1000);
     }
     function stopWtvcPoll() {
       clearInterval(wtvcPollInt);
@@ -11310,6 +11649,9 @@
           document.querySelector('#mwn-stats-rp-label .mwn-fit').textContent = 'PLACING POINTS';
           /* the project's `asset` override fills #wtvc-cg-card-tpl's src (see overlay_styles); rows use it as a CSS background */
           wtvcCgSetCard(); setTimeout(wtvcCgSetCard, 1500);
+          /* BR: the logos are made ready while the page is idle, before the scene is first shown */
+          fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).then(ms => cgModeFamily(ms) === 'BR' && !window.cgNoLogos && String(ms.mode).toUpperCase() === 'BR'
+            ? fetch('/api/waiting-tvc-standings', { cache: 'no-store' }).then(r => r.json()).then(d => wtvcLogosReady(d.teams, 0)) : null).catch(() => {});
         })
         .catch(() => {});
     })();
@@ -11319,6 +11661,9 @@
       await transitionTo('waiting');
       const data = await dataPromise;
       if (activeFeature !== 'waiting') return; /* superseded while awaiting data */
+      if (!(wtvcCg && cgModeFamily(data.ms) === '5v5')) await wtvcLogosReady(data.standings && data.standings.teams, 3000);
+      if (activeFeature !== 'waiting') return;
+      wtvcLogosCheck();
       wtvcApply(data);
       wtvcBgVideo.play().catch(() => {});
       startWtvcPageCycle();
@@ -12033,11 +12378,19 @@
       }
     }
 
+    /* Scenes check their data every second; an unchanged answer only repaints every 3.4s (as before), a changed one right away. */
+    const _seen = {};
+    function freshData(key, d) {
+      const s = JSON.stringify(d, (k, v) => k === 'serverNow' || k === 'fetchedAt' ? undefined : v), o = _seen[key], now = Date.now();
+      if (o && o.s === s && now - o.t < 3400) return false;
+      _seen[key] = { s, t: now };
+      return true;
+    }
     function rnkPollMatchState() {
       fetch(buildUrl('/match/state'), { cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
         .then(s => {
-          if (!s) return;
+          if (!s || !freshData('rnkMatch', s)) return;
           _rnkStage = s.stage || '';
           _rnkDay = s.day || 1;
           _rnkMatch = s.match || 1;
@@ -12051,6 +12404,7 @@
       fetch('/tally/state', { cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
         .then(t => {
+          if (!freshData('rnkTally', t && t.liveTallyTab)) return;
           _rnkLiveTallyTab = (t && t.liveTallyTab) || '';
           rnkApplyMapStage();
         })
@@ -12058,8 +12412,8 @@
     }
     rnkPollMatchState();
     rnkPollTallyState();
-    setInterval(rnkPollMatchState, 3000);
-    setInterval(rnkPollTallyState, 3500);
+    setInterval(rnkPollMatchState, 1000);
+    setInterval(rnkPollTallyState, 1000);
 
     const RNK_LABEL_SWAP_MS = 220;
     function rnkShowHeader(label) {
@@ -14368,6 +14722,7 @@
     let hhRefreshSeq = 0;
     async function hhRefresh() {
       if (activeFeature !== 'playerh2h') return;
+      if (p2nPage.classList.contains('p2n-on')) { p2nReload(true); return; }
       const seq = ++hhRefreshSeq; /* a newer pick supersedes this one */
       const dataPromise = hhFetchData();
       hhPage.querySelectorAll('.hh-anim').forEach(e => e.classList.remove('hh-in'));
@@ -14379,8 +14734,12 @@
 
     async function showPlayerH2HScene() {
       const dataPromise = hhFetchData();
+      const newPromise = !CG_ON() ? Promise.resolve(null) : rktGet('/match/state').then(async ms => ms.mode === 'BR' ? { ms: ms, d: await p2nFetch() } : null).catch(() => null);
       await transitionTo('playerh2h');
       if (activeFeature !== 'playerh2h') return; /* superseded mid-await */
+      const n = await newPromise;   /* BR Squad: the ranked, switching design */
+      if (activeFeature !== 'playerh2h') return;
+      if (n && n.d && n.d.pairs.length) return p2nShow(n.d, n.ms);
       rnkShowHeader('Player H2H');
       rnkShowBgVideo();
       hhPage.classList.add('hh-on');
@@ -14393,6 +14752,7 @@
 
     function hidePlayerH2HScene() {
       activeFeature = null;
+      p2nHide();
       hhPage.classList.remove('hh-visible');
       const headerP = duringRankTransition ? Promise.resolve() : rnkHideHeader();
       return Promise.all([
@@ -14486,6 +14846,7 @@
     let tmhRefreshSeq = 0;
     async function tmhRefresh() {
       if (activeFeature !== 'teamh2h') return;
+      if (h2nPage.classList.contains('h2n-on')) { h2nReload(true); return; }
       const seq = ++tmhRefreshSeq; /* a newer pick supersedes this one */
       const dataPromise = tmhFetchData();
       tmhPage.querySelectorAll('.tmh-anim').forEach(e => e.classList.remove('tmh-in'));
@@ -14497,8 +14858,12 @@
 
     async function showTeamH2HScene() {
       const dataPromise = tmhFetchData();
+      const newPromise = !CG_ON() ? Promise.resolve(null) : rktGet('/match/state').then(async ms => ms.mode === 'BR' ? { ms: ms, d: await h2nFetch() } : null).catch(() => null);
       await transitionTo('teamh2h');
       if (activeFeature !== 'teamh2h') return; /* superseded mid-await */
+      const n = await newPromise;   /* BR Squad: the ranked, switching design */
+      if (activeFeature !== 'teamh2h') return;
+      if (n && n.d && n.d.pairs.length) return h2nShow(n.d, n.ms);
       rnkShowHeader(CG_ON() && window.cgBrSolo ? 'Player H2H' : 'Team H2H');
       rnkShowBgVideo();
       tmhPage.classList.add('tmh-on');
@@ -14511,6 +14876,7 @@
 
     function hideTeamH2HScene() {
       activeFeature = null;
+      h2nHide();
       tmhPage.classList.remove('tmh-visible');
       const headerP = duringRankTransition ? Promise.resolve() : rnkHideHeader();
       return Promise.all([
@@ -14524,6 +14890,274 @@
           }, 420);
         }),
       ]);
+    }
+
+    /* ════════════════════════════════════════════════
+       TEAM HEAD TO HEAD, BR Squad design (Community Gladiators) — takes the place of the old Team H2H layout in BR mode (same
+       button, links and activeFeature 'teamh2h'; BR Solo and other modes keep the old one). Auto: #1 vs #2, #3 vs #4 ... of the
+       finalists, switching by itself; Auto off: the Team A / Team B picked in the dashboard. Settings: overlay-styles bucket 'team_h2h'.
+       DATA, synced to the Match Board map (N): finals maps before N as soon as they have scores, plus map N once it is finished; maps after N
+       never count. None of those yet (before Map 1 is played) = Group stage. The yellow strip says which.
+    ════════════════════════════════════════════════ */
+    const h2nPage = document.getElementById('h2n-page'), h2nPanel = document.getElementById('h2n-panel');
+    let h2nData = null, h2nAt = -1, h2nSeq = 0, h2nFlipInt = null, h2nPollInt = null, h2nSecs = 8, h2nRailKey = '', h2nPairEl = null;
+    const h2nTxt = v => String(v == null ? '' : v).trim();
+    /* finished = somebody is 1st and most squads have a placement, so a map still being typed in never shows early */
+    function h2nDone(s, now) {
+      const rows = s.dataRows || [], lead = rows.filter(r => h2nTxt(r[0])), maps = (s.mapNames || []).slice().sort((a, b) => a.map - b.map);
+      const places = m => lead.map(r => +r[m.startCol] || 0).filter(x => x > 0);
+      const any = m => places(m).length > 0 || rows.some(r => +r[m.startCol + 1] > 0);
+      const finished = m => { const p = places(m); return p.includes(1) && p.length >= lead.length * .6; };
+      if (now >= 1) return maps.filter(m => m.map < now ? any(m) : m.map === now && finished(m));
+      let last = -1; maps.forEach((m, i) => { if (finished(m)) last = i; });   /* Match Board not on the finals */
+      return maps.slice(0, last + 1);
+    }
+    function h2nStats(tabs) {   /* [[sheet, maps to count]] -> squad name -> stats */
+      const out = {};
+      tabs.forEach(([s, maps]) => {
+        let t = null, lead = null;
+        (s.dataRows || []).forEach(r => {
+          if (h2nTxt(r[0])) {
+            lead = r; const n = h2nTxt(r[0]);
+            t = out[n] = out[n] || { name: n, maps: 0, kills: 0, ps: 0, places: 0, wins: 0 };
+            maps.forEach(m => { const p = +r[m.startCol] || 0; t.ps += +r[m.startCol + 3] || 0; if (p > 0) { t.maps++; t.places += p; if (p === 1) t.wins++; } });
+          }
+          if (t && h2nTxt(r[2])) maps.forEach(m => { t.kills += +r[m.startCol + 1] || 0; });
+        });
+      });
+      Object.values(out).forEach(t => { t.points = t.kills + t.ps; t.perMap = t.maps ? t.kills / t.maps : null; t.avgPlace = t.maps ? t.places / t.maps : null; });
+      return out;
+    }
+    async function h2nFetch() {
+      const [ms, ext, conf, sel] = await Promise.all([rktGet('/match/state'), rktGet('/tally/external'), rktGet('/api/overlay-styles?file=team_h2h').catch(() => ({})), rktGet('/overlay/team_h2h/selection').catch(() => ({}))]);
+      const sheets = (ext && ext.sheets) || [], set = (conf || {}).settings || {}, finals = sheets.find(s => /finals/i.test(s.name) && !/solo/i.test(s.name));
+      if (!finals) return null;
+      const seeds = finals.dataRows.map(r => h2nTxt(r[0])).filter(Boolean), done = h2nDone(finals, /finals/i.test(ms.stage || '') ? +ms.match : 0), isFinal = done.length > 0;
+      const stats = h2nStats(isFinal ? [[finals, done]] : sheets.filter(s => /^group [a-z]$/i.test(h2nTxt(s.name))).map(s => [s, s.mapNames || []]));
+      const none = n => ({ name: n, maps: 0, kills: 0, ps: 0, places: 0, wins: 0, points: 0, perMap: null, avgPlace: null });
+      /* same order as Overall Ranking; Group stage ties keep the finals tab's order (the official seeding) */
+      const teams = seeds.map((n, i) => Object.assign({ seed: i }, stats[n] || none(n)));
+      teams.sort((a, b) => b.points - a.points || (isFinal ? b.wins - a.wins || b.kills - a.kills || a.name.localeCompare(b.name) : a.seed - b.seed));
+      teams.forEach((t, i) => { t.rank = i + 1; });
+      const auto = set.auto !== false, top = [8, 16, 24].includes(+set.top) ? +set.top : 8; let pairs = [];
+      if (!auto) { const a = teams.find(t => t.name === (sel || {}).a), b = teams.find(t => t.name === (sel || {}).b); if (a && b) pairs = [[a, b]]; }
+      if (!pairs.length) for (let i = 0; i + 1 < Math.min(top, teams.length); i += 2) pairs.push([teams[i], teams[i + 1]]);
+      const last = done.length ? done[done.length - 1].map : 0;
+      return { pairs, secs: Math.min(30, Math.max(4, +set.secs || 8)), final: isFinal,
+        src: isFinal ? 'GRAND FINALS DATA  |  ' + (done.length > 1 ? 'MAP ' + done[0].map + ' TO ' + last : 'MAP ' + last + ' ONLY') : 'GROUP STAGE DATA  |  FINALS DATA STARTS AFTER MAP 1' };
+    }
+    const H2N_ROWS = [['TOTAL POINTS', 'points'], ['KILL POINTS', 'kills'], ['PLACEMENT SCORE', 'ps'], ['KILLS PER MAP', 'perMap', 1], ['AVG PLACEMENT', 'avgPlace', 1, true], ['MAP WINS', 'wins']];
+    function h2nBuild(a, b) {
+      const pg = rktEl('h2n-pair', '', '', h2nPanel), fit = [];
+      [['a', a], ['b', b]].forEach(([s, t]) => {
+        const e = rktEl('h2n-tm ' + s, '', '', pg);
+        rktEl('r', '#' + t.rank, t.rank > 9 ? 'font-size:52px' : '', e); fit.push([rktEl('n', t.name, '', e), 62, 24]);
+      });
+      rktEl('h2n-vs', 'VS', '', pg);
+      H2N_ROWS.forEach(([label, key, dec, low], i) => {
+        const show = v => v == null ? '-' : dec ? v.toFixed(dec) : String(v), va = show(a[key]), vb = show(b[key]), better = va !== vb && va !== '-' && vb !== '-' ? (low ? +va < +vb : +va > +vb) ? 'a' : 'b' : '';
+        [['a', va], ['b', vb]].forEach(([s, v]) => {
+          const e = rktEl('h2n-st ' + s + (better === s ? ' best' : ''), '', 'top:' + (136 + i * 103) + 'px;transition-delay:' + (80 + i * 45) + 'ms', pg);
+          rktEl('l', label, '', e); rktEl('v', v, '', e);
+        });
+      });
+      fit.forEach(f => rktFit(f[0], f[1], f[2]));   /* needs layout: the page is already display:block */
+      return pg;
+    }
+    /* logo columns: the 4 pairs around the one on screen; rebuilt only when the squads or ranks in it change */
+    function h2nRails(pairs, at) {
+      const from = Math.floor(at / 4) * 4, list = pairs.slice(from, from + 4), key = JSON.stringify(list.map(p => p.map(t => [t.rank, t.name]))), n = list.length, GAP = 18, h = n === 1 ? 300 : Math.min(191, (818 - GAP * (n - 1)) / n), y0 = (818 - n * h - GAP * (n - 1)) / 2;
+      ['left', 'right'].forEach((side, s) => {
+        const box = document.getElementById('h2n-' + side);
+        if (key !== h2nRailKey) {
+          const rail = rktEl('h2n-rail', '', 'opacity:0'), old = Array.from(box.children);
+          list.forEach((p, i) => {
+            const c = rktEl('h2n-lg', '', 'top:' + (y0 + i * (h + GAP)) + 'px;height:' + h + 'px', rail), im = document.createElement('img');
+            rktEl('rk', '#' + p[s].rank, p[s].rank > 9 ? 'font-size:40px' : '', c);
+            im.alt = ''; im.onerror = () => im.remove(); im.src = '/logos/' + photoPart(p[s].name) + '.png'; rktEl('im', '', '', c).appendChild(im); rktEl('nm', p[s].name, '', c);
+          });
+          box.appendChild(rail);
+          rail.querySelectorAll('.nm').forEach(e => rktFit(e, 27, 14));
+          old.forEach(o => { o.style.opacity = '0'; setTimeout(() => o.remove(), 420); });
+          preloadMedia(rail.querySelectorAll('img'), 1200).then(() => { rail.style.opacity = '1'; });
+        }
+        Array.from(box.lastChild.children).forEach((c, i) => c.classList.toggle('on', from + i === at));
+      });
+      h2nRailKey = key;
+    }
+    function h2nSource() {
+      let e = h2nPanel.querySelector('.h2n-src'); if (!e) e = rktEl('h2n-src', '', 'white-space:pre', h2nPanel);
+      e.textContent = h2nData.src;
+    }
+    async function h2nFlip(step) {
+      const seq = ++h2nSeq; if (!h2nData || !h2nData.pairs.length) return;
+      h2nAt = (h2nAt + step) % h2nData.pairs.length;
+      const old = h2nPairEl;
+      if (old) { old.classList.remove('in'); await new Promise(r => setTimeout(r, 330)); old.remove(); if (h2nPairEl === old) h2nPairEl = null; }
+      if (seq !== h2nSeq || activeFeature !== 'teamh2h') return;
+      h2nSource(); h2nRails(h2nData.pairs, h2nAt);   /* label, ranks and numbers always change together */
+      const pg = h2nPairEl = h2nBuild(h2nData.pairs[h2nAt][0], h2nData.pairs[h2nAt][1]);
+      void pg.offsetWidth; pg.classList.add('in');
+    }
+    const h2nKey = d => JSON.stringify([d.src, d.pairs]);
+    function h2nStart() { clearInterval(h2nFlipInt); h2nFlipInt = setInterval(() => { if (h2nData.pairs.length > 1) h2nFlip(1); }, h2nSecs * 1000); }
+    /* new numbers wait for the next switch; a new data source, other pairs count, or a single pair repaints at once */
+    async function h2nReload(now) {
+      let d; try { d = await h2nFetch(); } catch (e) { return; }
+      if (activeFeature !== 'teamh2h' || !h2nPage.classList.contains('h2n-on') || !d || !d.pairs.length) return;
+      const old = h2nData, changed = h2nKey(old) !== h2nKey(d), restart = old.src !== d.src || old.pairs.length !== d.pairs.length;
+      h2nData = d;
+      if (d.secs !== h2nSecs) { h2nSecs = d.secs; h2nStart(); }
+      if (restart) { h2nAt = 0; h2nStart(); h2nFlip(0); } else if (changed && (now || d.pairs.length === 1)) h2nFlip(0);
+    }
+    function h2nSub(ms) { document.getElementById('h2n-sub').textContent = 'BATTLE ROYALE SQUAD\n' + (/finals/i.test(ms.stage || '') ? 'GRAND FINALS' : 'GROUP STAGE'); }
+    async function h2nShow(d, ms) {
+      if (document.getElementById('rnk-header').classList.contains('rnk-on')) rnkHideHeader();   /* left up when coming from a ranking scene */
+      rnkShowBgVideo();
+      h2nData = d; h2nAt = 0; h2nSecs = d.secs; h2nRailKey = ''; h2nPairEl = null;
+      h2nPanel.textContent = ''; document.getElementById('h2n-left').textContent = ''; document.getElementById('h2n-right').textContent = '';
+      h2nSub(ms);
+      await Promise.all([preloadMedia(h2nPage.querySelectorAll(':scope > img'), 1200), document.fonts.load("900 60px 'Refrigerator Deluxe'")].map(p => Promise.resolve(p).catch(() => {})));
+      if (activeFeature !== 'teamh2h') return;
+      h2nPage.classList.add('h2n-on'); void h2nPage.offsetWidth; h2nPage.classList.add('h2n-visible');
+      h2nFlip(0); h2nStart();
+      clearInterval(h2nPollInt); h2nPollInt = setInterval(() => h2nReload(false), 1000);
+    }
+    function h2nHide() {
+      clearInterval(h2nFlipInt); clearInterval(h2nPollInt); h2nSeq++;
+      h2nPage.classList.remove('h2n-visible');
+      setTimeout(() => { if (!h2nPage.classList.contains('h2n-visible')) h2nPage.classList.remove('h2n-on'); }, 410);
+    }
+
+    /* ════════════════════════════════════════════════
+       PLAYER HEAD TO HEAD, BR Squad design (Community Gladiators) — same button, links and activeFeature 'playerh2h' as Player H2H; BR Solo
+       and other modes keep the old one. Auto: #1 vs #2, #3 vs #4 ... by kills, switching by itself; Auto off: the Player A / Player B picked
+       in the dashboard. Settings: overlay-styles bucket 'player_h2h'. DATA: exactly the Team Head to Head rule (h2nDone), named in the yellow strip.
+       Both photos and logos are loaded before a switch starts, so a pair is never shown half loaded.
+    ════════════════════════════════════════════════ */
+    const p2nPage = document.getElementById('p2n-page'), p2nPanel = document.getElementById('p2n-panel');
+    let p2nData = null, p2nAt = 0, p2nSeq = 0, p2nFlipInt = null, p2nPollInt = null, p2nSecs = 8, p2nImgs = {};
+    const p2nId = (team, name) => team + '||' + name;
+    function p2nStats(tabs) {   /* [[sheet, maps to count]] -> squad||player -> stats; a map counts when the squad has a placement, kills always */
+      const out = {}, teams = h2nStats(tabs);
+      tabs.forEach(([s, maps]) => {
+        let team = '';
+        (s.dataRows || []).forEach(r => {
+          team = h2nTxt(r[0]) || team; const name = h2nTxt(r[2]); if (!team || !name) return;
+          const p = out[p2nId(team, name)] = out[p2nId(team, name)] || { name, team, kills: 0, best: 0 };
+          maps.forEach(m => { const k = +r[m.startCol + 1] || 0; p.kills += k; p.best = Math.max(p.best, k); });
+        });
+      });
+      Object.values(out).forEach(p => { const t = teams[p.team] || {}; p.perMap = t.maps ? p.kills / t.maps : null; p.share = t.kills ? p.kills / t.kills * 100 : null; p.avgPlace = t.avgPlace; p.wins = t.wins || 0; });
+      return out;
+    }
+    async function p2nFetch() {
+      const [ms, ext, conf, sel] = await Promise.all([rktGet('/match/state'), rktGet('/tally/external'), rktGet('/api/overlay-styles?file=player_h2h').catch(() => ({})), rktGet('/overlay/player_h2h/selection').catch(() => ({}))]);
+      const sheets = (ext && ext.sheets) || [], set = (conf || {}).settings || {}, finals = sheets.find(s => /finals/i.test(s.name) && !/solo/i.test(s.name));
+      if (!finals) return null;
+      const done = h2nDone(finals, /finals/i.test(ms.stage || '') ? +ms.match : 0), isFinal = done.length > 0;
+      const stats = p2nStats(isFinal ? [[finals, done]] : sheets.filter(s => /^group [a-z]$/i.test(h2nTxt(s.name))).map(s => [s, s.mapNames || []]));
+      let team = ''; const list = [];   /* only the finalists, whatever the data */
+      finals.dataRows.forEach(r => { team = h2nTxt(r[0]) || team; const name = h2nTxt(r[2]); if (team && name) list.push(Object.assign({}, stats[p2nId(team, name)] || { name, team, kills: 0, best: 0, perMap: null, share: null, avgPlace: null, wins: 0 })); });
+      list.sort((a, b) => b.kills - a.kills || b.best - a.best || a.name.localeCompare(b.name));
+      list.forEach((p, i) => { p.rank = i + 1; });
+      const find = x => x && list.find(p => p.team === x.team && p.name === x.name), top = [8, 16, 24].includes(+set.top) ? +set.top : 8; let pairs = [];
+      if (set.auto === false) { const a = find((sel || {}).a), b = find((sel || {}).b); if (a && b) pairs = [[a, b]]; }
+      if (!pairs.length) for (let i = 0; i + 1 < Math.min(top, list.length); i += 2) pairs.push([list[i], list[i + 1]]);
+      const last = done.length ? done[done.length - 1].map : 0;
+      return { pairs, secs: Math.min(30, Math.max(4, +set.secs || 8)),
+        src: isFinal ? 'GRAND FINALS DATA  |  ' + (done.length > 1 ? 'MAP ' + done[0].map + ' TO ' + last : 'MAP ' + last + ' ONLY') : 'GROUP STAGE DATA  |  BEFORE FINALS MAP 1' };
+    }
+    const P2N_ROWS = [['TOTAL KILLS', 'kills'], ['KILLS PER MAP', 'perMap', 1], ['BEST MAP KILLS', 'best'], ['TEAM KILL SHARE', 'share', 0, '%'], ['TEAM AVG PLACE', 'avgPlace', 1, '', true], ['TEAM MAP WINS', 'wins']];
+    const p2nY = i => 160 + i * 108;
+    /* url that really loads (first of the list), ready to paint; '' = none */
+    function p2nImg(urls) {
+      const k = urls[0];
+      return p2nImgs[k] = p2nImgs[k] || urls.reduce((p, u) => p.then(ok => ok || new Promise(r => {
+        const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => r(im)); im.onerror = () => r(null); im.src = u;
+      })), Promise.resolve(null));
+    }
+    const p2nPhoto = p => p2nImg(['/photos/FRONT/' + photoPart(p.team) + '/' + photoPart(p.name) + '.png', '/logos/' + photoPart(p.team) + '.png']);   /* no photo: big squad logo */
+    const p2nLogo = p => p2nImg(['/logos/' + photoPart(p.team) + '.png']);
+    const p2nReady = pair => pair ? Promise.race([Promise.all(pair.flatMap(p => [p2nPhoto(p), p2nLogo(p)])), new Promise(r => setTimeout(() => r(null), 3000))]) : null;
+    function p2nFrame() {   /* the parts that never move: labels, empty value boxes, VS */
+      p2nPanel.textContent = ''; rktEl('p2n-src', '', '', p2nPanel); rktEl('p2n-vs', 'VS', '', p2nPanel);
+      P2N_ROWS.forEach(([label], i) => {
+        rktEl('p2n-v base a', '', 'top:' + p2nY(i) + 'px', p2nPanel); rktEl('p2n-v base b', '', 'top:' + p2nY(i) + 'px', p2nPanel);
+        rktFit(rktEl('p2n-lb', label, 'top:' + p2nY(i) + 'px', p2nPanel), 46, 24);
+      });
+    }
+    /* the font has no Ǝ: a mirrored E, like the kill events */
+    function p2nName(name, el) {
+      el.dataset.name = name; const w = document.createElement('span');
+      name.split(/([Ǝǝ])/).forEach(t => {
+        if (!/^[Ǝǝ]$/.test(t)) { w.appendChild(document.createTextNode(t)); return; }
+        const b = document.createElement('span'); b.textContent = 'E'; b.style.cssText = 'display:inline-block;transform:scaleX(-1)'; w.appendChild(b);
+      });
+      el.appendChild(w); return el;
+    }
+    function p2nPaint(pair, imgs) {
+      const els = [];
+      const copy = (im, cls, box) => { if (!im) return; const e = document.createElement('img'); e.className = cls; e.alt = ''; e.src = im.src; box.appendChild(e); };
+      const mid = rktEl('p2n-in', '', '', p2nPanel); els.push(mid);
+      ['a', 'b'].forEach((s, n) => {
+        const p = pair[n], card = document.getElementById('p2n-' + s), plate = card.querySelector('.p2n-pl');
+        const pic = document.createElement('div'); pic.className = 'p2n-in'; card.insertBefore(pic, plate); copy(imgs && imgs[n * 2], 'p2n-ph' + (imgs && imgs[n * 2] && imgs[n * 2].src.includes('/logos/') ? ' logo' : ''), pic);
+        const tx = rktEl('p2n-in p2n-pl', '', 'top:660px;height:158px;background:none', card);
+        rktEl('p2n-rk', '#' + p.rank, p.rank > 99 ? 'font-size:52px' : p.rank > 9 ? 'font-size:64px' : '', tx);
+        rktFit(p2nName(p.name, rktEl('p2n-nm', '', '', tx)), 72, 24); rktFit(rktEl('p2n-tm', p.team, '', tx), 36, 16);
+        copy(imgs && imgs[n * 2 + 1], 'p2n-lg ' + s, mid); els.push(pic, tx);
+      });
+      P2N_ROWS.forEach(([, key, dec, unit, low], i) => {
+        const show = v => v == null ? '-' : v.toFixed(dec || 0), v = pair.map(p => show(p[key])), d = v[0] === v[1] || v.includes('-') ? 0 : (+v[0] - +v[1]) * (low ? -1 : 1);
+        ['a', 'b'].forEach((s, n) => rktFit(rktEl('p2n-v ' + s + ((n ? d < 0 : d > 0) ? ' best' : ''), v[n] + (v[n] === '-' ? '' : unit || ''), 'top:' + p2nY(i) + 'px;transition-delay:' + (60 + i * 45) + 'ms', mid), 68, 30));
+      });
+      void p2nPage.offsetWidth; els.forEach(e => e.classList.add('in'));
+      const src = p2nPanel.querySelector('.p2n-src'); if (src.textContent !== p2nData.src) { src.textContent = p2nData.src; rktFit(src, 38, 20); }
+      const dots = document.getElementById('p2n-dots'), n = p2nData.pairs.length;
+      if (dots.children.length !== (n > 1 ? n : 0)) { dots.textContent = ''; if (n > 1) for (let i = 0; i < n; i++) rktEl('', '', '', dots); }
+      Array.from(dots.children).forEach((e, i) => e.classList.toggle('on', i === p2nAt));
+    }
+    async function p2nFlip(step) {
+      const seq = ++p2nSeq; if (!p2nData || !p2nData.pairs.length) return;
+      p2nAt = (p2nAt + step) % p2nData.pairs.length;
+      const pair = p2nData.pairs[p2nAt], imgs = await p2nReady(pair);   /* the pair on screen stays until the new one is complete */
+      if (seq !== p2nSeq || activeFeature !== 'playerh2h') return;
+      const old = Array.from(p2nPage.querySelectorAll('.p2n-in'));
+      if (old.length) { old.forEach(e => e.classList.add('out')); await new Promise(r => setTimeout(r, 240)); }
+      if (seq !== p2nSeq) return;   /* a newer switch takes over, it removes these */
+      p2nPage.querySelectorAll('.p2n-in').forEach(e => e.remove());
+      if (activeFeature !== 'playerh2h') return;
+      p2nPaint(pair, imgs);
+      p2nReady(p2nData.pairs[(p2nAt + 1) % p2nData.pairs.length]);   /* next one in advance */
+    }
+    const p2nKey = d => JSON.stringify([d.src, d.pairs]);
+    function p2nStart() { clearInterval(p2nFlipInt); p2nFlipInt = setInterval(() => { if (p2nData.pairs.length > 1) p2nFlip(1); }, p2nSecs * 1000); }
+    /* new numbers wait for the next switch; a new data source, other pairs count, or a single pair repaints at once */
+    async function p2nReload(now) {
+      let d; try { d = await p2nFetch(); } catch (e) { return; }
+      if (activeFeature !== 'playerh2h' || !p2nPage.classList.contains('p2n-visible') || !d || !d.pairs.length) return;
+      const old = p2nData, changed = p2nKey(old) !== p2nKey(d), restart = old.src !== d.src || old.pairs.length !== d.pairs.length;
+      p2nData = d;
+      if (d.secs !== p2nSecs) { p2nSecs = d.secs; p2nStart(); }
+      if (restart) { p2nAt = 0; p2nStart(); p2nFlip(0); } else if (changed && (now || d.pairs.length === 1)) p2nFlip(0);
+    }
+    async function p2nShow(d, ms) {
+      if (document.getElementById('rnk-header').classList.contains('rnk-on')) rnkHideHeader();   /* left up when coming from a ranking scene */
+      rnkShowBgVideo();
+      p2nData = d; p2nAt = 0; p2nSecs = d.secs; p2nImgs = {};
+      p2nPage.querySelectorAll('.p2n-in').forEach(e => e.remove());
+      document.getElementById('p2n-sub').textContent = 'BATTLE ROYALE SQUAD\n' + (/finals/i.test(ms.stage || '') ? 'GRAND FINALS' : 'GROUP STAGE');
+      await Promise.all([preloadMedia(p2nPage.querySelectorAll('img'), 1200), p2nReady(d.pairs[0]), document.fonts.load("900 60px 'Refrigerator Deluxe'")].map(p => Promise.resolve(p).catch(() => {})));
+      if (activeFeature !== 'playerh2h') return;
+      p2nPage.classList.add('p2n-on'); p2nFrame(); void p2nPage.offsetWidth; p2nPage.classList.add('p2n-visible');
+      p2nFlip(0); p2nStart();
+      clearInterval(p2nPollInt); p2nPollInt = setInterval(() => p2nReload(false), 1000);
+    }
+    function p2nHide() {
+      clearInterval(p2nFlipInt); clearInterval(p2nPollInt); p2nSeq++;
+      p2nPage.classList.remove('p2n-visible');
+      setTimeout(() => { if (!p2nPage.classList.contains('p2n-visible')) p2nPage.classList.remove('p2n-on'); }, 410);
     }
 
     /* ════════════════════════════════════════════════
@@ -18886,18 +19520,19 @@
     const rktPage = document.getElementById('rkt-page'), rktBox = document.getElementById('rkt-box'), rktBg = document.getElementById('rkt-bg');
     let rktData = null, rktFlipInt = null, rktPollInt = null, rktClockInt = null, rktAt = 0, rktSecs = 6, rktLiveChain = Promise.resolve();
     const rktGet = u => fetch(buildUrl(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const RKT_LINK_SCENES = ['rankingtimer', 'brlineup', 'teaminterview', 'endcredit', 'topthree'];   /* scenes whose on-air state lives in this bucket */
     const rktIsBr = ms => /^BR(SOLO)?$/.test((ms && ms.mode) || '');
     /* same scene the server knew when Ranking + Timer went up = nothing else was shown since */
     function rktHeld(conf, serverActive) {
       const l = conf && conf.live;
       return !!(l && l.on === true && (l.was || null) === (serverActive || null) && Math.abs(Date.now() - l.at) < 3 * 3600e3);
     }
-    function rktLive(on) {
+    function rktLive(on, scene) {   /* scene: which one-word-link scene is up (default Ranking + Timer) */
       if (isPreviewFrame) return;
       rktLiveChain = rktLiveChain.then(async () => {
         const was = on ? ((await rktGet('/overlay/fullscreen-scene')).activeFeature || null) : null;
         await fetch(buildUrl('/api/overlay-nudge'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ file: 'ranking_timer', selector: 'live', props: { on: on, was: was, at: Date.now() } }) });
+          body: JSON.stringify({ file: 'ranking_timer', selector: 'live', props: { on: on, was: was, at: Date.now(), scene: scene || 'rankingtimer' } }) });
       }).catch(() => {});
     }
     function rktEl(cls, text, css, parent) {
@@ -19065,7 +19700,7 @@
       rktStartFlip();
       clearInterval(rktClockInt); rktClockInt = setInterval(rktClock, 250);
       clearInterval(rktPollInt);
-      rktPollInt = setInterval(() => { rktFetch().then(x => { if (activeFeature === 'rankingtimer' && x.teams && x.teams.length) rktApply(x); }).catch(() => {}); }, 4000);
+      rktPollInt = setInterval(() => { rktFetch().then(x => { if (activeFeature === 'rankingtimer' && x.teams && x.teams.length && freshData('rkt', x)) rktApply(x); }).catch(() => {}); }, 1000);
     }
     function hideRankingTimerScene() {
       activeFeature = null;
@@ -19074,6 +19709,381 @@
       rktPage.classList.remove('rkt-visible');
       return new Promise(resolve => setTimeout(() => {
         rktPage.classList.remove('rkt-on'); clearInterval(rktClockInt); rktBg.pause(); rktBox.textContent = ''; rktShown = null;
+        resolve();
+      }, 420));
+    }
+
+    /* ════════════════════════════════════════════════
+       BR SQUAD TEAM LINE-UP — the finalists listed in the sheet's "Group BR Finals" tab: logo, players (photo + IGN) and their
+       total kill points (KP), and the squad's placement score (PS): the finals maps only, all 0 until Map 1 is scored. Works in any game mode, switches pages by itself.
+       Links: /overlay/br_lineup and /overlay/br_lineup_hide (one-word links, kept in the 'ranking_timer' bucket like Ranking + Timer).
+    ════════════════════════════════════════════════ */
+    const brlPage = document.getElementById('brl-page'), brlBox = document.getElementById('brl-box'), brlBg = document.getElementById('brl-bg');
+    let brlTeams = [], brlSecs = 8, brlAt = 0, brlSeq = 0, brlShown = null, brlFlipInt = null, brlPollInt = null;
+    async function brlFetch() {
+      const [ext, conf] = await Promise.all([rktGet('/tally/external'), rktGet('/api/overlay-styles?file=ranking_timer').catch(() => ({}))]);
+      const txt = v => String(v == null ? '' : v).trim(), finals = ((ext && ext.sheets) || []).find(s => /finals/i.test(s.name) && !/solo/i.test(s.name));
+      const kills = {}, teams = [];
+      (finals ? [finals] : []).forEach(s => {
+        let team = '';
+        (s.dataRows || []).forEach(r => {
+          if (txt(r[0])) {
+            team = txt(r[0]); teams.push({ name: team, players: [] });
+            const q = kills[team] = kills[team] || { ps: 0, by: {} };   /* PS sits on the squad's first row, one per map */
+            (s.mapNames || []).forEach(m => { if (typeof r[m.startCol + 3] === 'number') q.ps += r[m.startCol + 3]; });
+          }
+          const ign = txt(r[2]); if (!team || !ign) return;
+          teams[teams.length - 1].players.push({ name: ign });
+          const k = (s.mapNames || []).reduce((n, m) => n + (typeof r[m.startCol + 1] === 'number' ? r[m.startCol + 1] : 0), 0);
+          const t = kills[team];
+          t.by[ign] = (t.by[ign] || 0) + k;
+        });
+      });
+      teams.forEach(t => { t.ps = kills[t.name].ps; t.players.forEach(p => { p.kills = kills[t.name].by[p.name] || 0; }); });
+      return { teams: teams, secs: Math.min(30, Math.max(4, +((conf.lineup || {}).secs) || 8)) };
+    }
+    /* 25 squads = 9 + 8 + 8, never one lonely squad on the last page */
+    function brlPages(teams) {
+      const n = Math.max(1, Math.ceil(teams.length / 9)), out = []; let at = 0;
+      for (let i = 0; i < n; i++) { const c = Math.ceil((teams.length - at) / (n - i)); out.push(teams.slice(at, at + c)); at += c; }
+      return out;
+    }
+    const brlPhotoUrl = (t, p) => mwnPhotoUrl(t.name, p.name, 'FRONT');
+    function brlBuild(teams) {
+      const pg = rktEl('brl-pg'), fit = [], rows = Math.ceil(teams.length / 3);
+      teams.forEach((t, i) => {
+        const r = Math.floor(i / 3), inRow = r === rows - 1 ? teams.length - 3 * r : 3;   /* a short last row is centred */
+        const c = rktEl('brl-card', '', 'left:' + ((i % 3) * 606 + (3 - inRow) * 303) + 'px;top:' + (r * 275) + 'px;transition-delay:' + (100 + i * 60) + 'ms', pg);
+        rktEl('hd', '', '', c);
+        fit.push([rktEl('tn', t.name, '', c), 36, 18]);
+        rktEl('tk', t.ps + ' PS', '', c);
+        const lg = rktEl('lg', '', '', c), im = document.createElement('img');
+        im.alt = ''; im.onerror = () => im.remove(); im.src = '/logos/' + photoPart(t.name) + '.png'; lg.appendChild(im);
+        const n = Math.max(1, t.players.length), GAP = 3, h = (214 - GAP * n) / n;
+        t.players.forEach((p, k) => {
+          const e = rktEl('pr', '', 'top:' + (46 + GAP + k * (h + GAP)) + 'px;height:' + h + 'px', c), ph = rktEl('ph', '', '', e), pic = document.createElement('img');
+          pic.alt = ''; pic.onerror = () => { ph.innerHTML = '<svg width="40" height="40" viewBox="0 0 40 40"><path fill="#5f7fa8" d="M20 7a8 8 0 1 1 0 16a8 8 0 1 1 0-16zM4 40c0-9 6-14 16-14s16 5 16 14z"/></svg>';   /* no photo on disk */ };
+          pic.src = brlPhotoUrl(t, p); ph.appendChild(pic);
+          fit.push([rktEl('nm', p.name, '', e), 32, 14]);
+          const kp = rktEl('kp', '', '', e); kp.innerHTML = '<b>' + p.kills + '</b><i>KP</i>';
+        });
+      });
+      brlBox.appendChild(pg);
+      fit.forEach(f => rktFit(f[0], f[1], f[2]));   /* needs layout: the page is already display:block */
+      return pg;
+    }
+    async function brlFlip(first) {
+      const seq = ++brlSeq, pages = brlPages(brlTeams);
+      if (!first && pages.length < 2) return;
+      brlAt = first ? 0 : (brlAt + 1) % pages.length;
+      const pg = brlBuild(pages[brlAt]), old = brlShown;
+      await preloadMedia(pg.querySelectorAll('img'), first ? 2500 : 1500);   /* never fade in with empty photo boxes */
+      if (seq !== brlSeq || activeFeature !== 'brlineup') { pg.remove(); return; }
+      void pg.offsetWidth; pg.classList.add('in'); brlShown = pg;
+      if (old) { old.classList.remove('in'); setTimeout(() => old.remove(), 450); }
+      const next = pages[(brlAt + 1) % pages.length];   /* load the next page's photos while this one is up */
+      setTimeout(() => { if (seq === brlSeq && activeFeature === 'brlineup') next.forEach(t => t.players.forEach(p => { new Image().src = brlPhotoUrl(t, p); })); }, 1500);
+    }
+    function brlStartFlip() { clearInterval(brlFlipInt); brlFlipInt = setInterval(() => brlFlip(false), brlSecs * 1000); }
+    async function showBrLineupScene() {
+      if (activeFeature === 'brlineup') { rktLive(true, 'brlineup'); return; }
+      let d; try { d = await brlFetch(); } catch (e) { return; }
+      if (!d.teams.length) return;   /* sheet not loaded: leave what is on air */
+      await transitionTo('brlineup');
+      if (activeFeature !== 'brlineup') return;
+      rktLive(true, 'brlineup');
+      if (!brlBg.getAttribute('src')) brlBg.src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm';
+      await Promise.all([preloadMedia(brlPage.querySelectorAll('#brl-bg, :scope > img'), 1500), document.fonts.load("900 60px 'Refrigerator Deluxe'")].map(p => Promise.resolve(p).catch(() => {})));
+      if (activeFeature !== 'brlineup') return;
+      brlBg.play().catch(() => {});
+      brlPage.classList.add('brl-on'); brlBox.textContent = ''; brlShown = null;
+      brlTeams = d.teams; brlSecs = d.secs;
+      await brlFlip(true);
+      if (activeFeature !== 'brlineup') return;
+      void brlPage.offsetWidth; brlPage.classList.add('brl-visible');
+      brlStartFlip();
+      clearInterval(brlPollInt);
+      brlPollInt = setInterval(() => { brlFetch().then(x => {
+        if (activeFeature !== 'brlineup' || !x.teams.length) return;
+        brlTeams = x.teams;   /* new numbers appear with the next page */
+        if (x.secs !== brlSecs) { brlSecs = x.secs; brlStartFlip(); }
+      }).catch(() => {}); }, 1000);
+    }
+    function hideBrLineupScene() {
+      activeFeature = null;
+      clearInterval(brlFlipInt); clearInterval(brlPollInt); brlSeq++;
+      rktLive(false);
+      brlPage.classList.remove('brl-visible');
+      return new Promise(resolve => setTimeout(() => {
+        brlPage.classList.remove('brl-on'); brlBg.pause(); brlBox.textContent = ''; brlShown = null;
+        resolve();
+      }, 420));
+    }
+
+    /* ════════════════════════════════════════════════
+       TEAM INTERVIEW — two host windows + the team window, all transparent. Hosts = Match Board casters 1 and 2 (like Casters +
+       Headliner), headline + ticker = the same Dynamic tab texts, team = typed on the dashboard ('ranking_timer' bucket,
+       interview.team) or, when empty, the map winner. Links: /overlay/team_interview and /overlay/team_interview_hide
+       (one-word links, kept in the 'ranking_timer' bucket like Ranking + Timer).
+    ════════════════════════════════════════════════ */
+    const tiPage = document.getElementById('team-interview-page');
+    let tiPollTimer = null, tiShown = '';
+    async function tiLoad() {
+      const [d, conf] = await Promise.all([chLoad(), rktGet('/api/overlay-styles?file=ranking_timer').catch(() => null)]);
+      d.ok = d.ok && !!conf;
+      d.team = String((((conf || {}).interview || {}).team) || '').trim();
+      if (!d.team) { const w = await mwnFetchData(); d.team = (w && w.winner && w.winner.name) || ''; }
+      return d;
+    }
+    const tiKey = d => JSON.stringify([(d.ms.casters || []).slice(0, 2), d.handles, d.team, d.dc.ph_headline]);
+    function tiApply(d) {
+      ['l', 'r'].forEach((side, i) => {
+        const n = String((d.ms.casters || [])[i] || '').trim(), ok = n && n.toLowerCase() !== 'none';
+        chSet('ti-name-' + side, ok ? n.toUpperCase() : '');
+        chSet('ti-handle-' + side, ok ? String(d.handles[n.toLowerCase()] || '@' + n.replace(/\s+/g, '')).toUpperCase() : '');
+      });
+      chSet('ti-team', d.team.toUpperCase());
+      chSet('ti-headline', String(d.dc.ph_headline || '').trim().toUpperCase());
+      [['name', 54, 26], ['handle', 22.4, 12]].forEach(([k, max, min]) => {   /* both hosts share one size */
+        const els = ['l', 'r'].map(s => document.getElementById('ti-' + k + '-' + s));
+        els.forEach(el => chFit(el, max, min));
+        const sz = Math.min(...els.map(el => parseFloat(el.style.fontSize)));
+        els.forEach(el => { el.style.fontSize = sz + 'px'; });
+      });
+      chFit(document.getElementById('ti-team'), 66, 26);
+      chFit(document.getElementById('ti-headline'), 105, 44);
+      tiShown = tiKey(d);
+    }
+    async function showTeamInterviewScene() {
+      if (activeFeature === 'teaminterview') { rktLive(true, 'teaminterview'); return; }
+      const dataPromise = tiLoad();
+      await transitionTo('teaminterview');
+      if (activeFeature !== 'teaminterview') return; /* superseded mid-await */
+      rktLive(true, 'teaminterview');
+      const d = await dataPromise;
+      if (activeFeature !== 'teaminterview') return;
+      const stop = () => { if (activeFeature === 'teaminterview') return false; tiPage.classList.remove('ti-on'); document.body.classList.remove('cut-ti'); return true; };
+      showBgVideo();
+      document.body.classList.add('cut-ti');
+      tiPage.classList.add('ti-on'); /* display:block so fit can measure, still opacity 0 */
+      try { await Promise.all(['900', '500'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"'))); } catch (e) {}
+      if (stop()) return;
+      tiApply(d);
+      chTickerText = String(d.dc.ph_ticker || '').replace(/\s+/g, ' ').trim().toUpperCase();
+      chStartTicker('ti-ticker-track');
+      await preloadMedia(tiPage.querySelectorAll(':scope > img'), 1500);
+      if (stop()) return;
+      void tiPage.offsetWidth; /* force reflow so the opacity transition runs */
+      tiPage.classList.add('ti-visible');
+      /* on screen: hosts, team and headline follow changes within 3s */
+      clearInterval(tiPollTimer);
+      tiPollTimer = setInterval(async () => {
+        const n = await tiLoad();
+        if (activeFeature === 'teaminterview' && n.ok && tiKey(n) !== tiShown) tiApply(n);
+      }, 3000);
+    }
+    function hideTeamInterviewScene() {
+      activeFeature = null;
+      clearInterval(tiPollTimer);
+      rktLive(false);
+      tiPage.classList.remove('ti-visible');
+      return new Promise(resolve => setTimeout(() => {
+        tiPage.classList.remove('ti-on'); document.body.classList.remove('cut-ti');
+        if (chTickerAnim) { chTickerAnim.cancel(); chTickerAnim = null; }
+        hideBgVideo();
+        resolve();
+      }, 420));
+    }
+
+    /* ════════════════════════════════════════════════
+       END CREDIT — rolling roles and names. List, speed, size and direction are edited on the dashboard and kept in the
+       'end_credit' overlay-styles bucket (settings); same text format as Credit Reel: "# ROLE", then one name per line.
+       Links: /overlay/end_credit and /overlay/end_credit_hide (one-word links, kept in the 'ranking_timer' bucket).
+    ════════════════════════════════════════════════ */
+    const ecrPage = document.getElementById('end-credit-page'), ecrList = document.getElementById('ecr-list');
+    const ECR_EXAMPLE = '# ROLE\nNAME HERE\n\n# ROLE\nNAME HERE\nNAME HERE\n\n# ROLE\nNAME HERE\nNAME HERE\nNAME HERE\n\n# THANK YOU FOR WATCHING!';
+    let ecrAnims = [], ecrPollInt = null, ecrKey = '';
+    async function ecrLoad() {
+      const c = ((await rktGet('/api/overlay-styles?file=end_credit')) || {}).settings || {};
+      return { text: String(c.text || '').trim() || ECR_EXAMPLE, speed: Math.max(20, Math.min(400, +c.speed || 90)), size: Math.max(24, Math.min(90, +c.size || 54)), down: c.dir === 'down' };
+    }
+    /* one block = a role and its names */
+    function ecrBlocks(text) {
+      const out = []; let b = null;
+      text.split(/\r?\n/).forEach(raw => {
+        const line = raw.trim();
+        if (!line) { if (b && b.names.length) b = null; return; }
+        if (line[0] === '#') { b = { role: line.slice(1).trim(), names: [] }; out.push(b); return; }
+        if (!b) { b = { role: '', names: [] }; out.push(b); }
+        b.names.push(line);
+      });
+      /* a very long list of names is cut in pieces: one taller than a graphics texture would drop out */
+      return out.reduce((all, x) => {
+        for (let i = 0; i < Math.max(1, x.names.length); i += 20) all.push({ role: i ? '' : x.role, names: x.names.slice(i, i + 20), more: i + 20 < x.names.length });
+        return all;
+      }, []);
+    }
+    function ecrStop() { ecrAnims.forEach(a => a.cancel()); ecrAnims = []; ecrList.textContent = ''; }
+    /* Endless roll. Every block runs its own transform loop on one shared clock, so nothing drifts and no huge layer is made. */
+    function ecrStart(c) {
+      ecrStop(); ecrKey = JSON.stringify(c);
+      ecrList.style.fontSize = c.size + 'px';
+      const W = ecrList.clientWidth - 40, view = ecrList.clientHeight;
+      const els = ecrBlocks(c.text).map(b => {
+        const e = document.createElement('div'); e.className = 'ecr-b';
+        if (b.more) e.style.paddingBottom = '0';
+        const add = (cls, t) => { const d = document.createElement('div'); d.className = cls; d.textContent = t; d.style.maxWidth = '100%'; e.appendChild(d); return d; };
+        if (b.role) add('ecr-role', b.role);
+        b.names.forEach(n => add('ecr-name', n));
+        ecrList.appendChild(e);
+        [...e.children].forEach(d => {   /* one line each, long ones shrink */
+          d.style.whiteSpace = 'nowrap'; d.style.maxWidth = 'none';
+          const r = document.createRange(); r.selectNodeContents(d);
+          const w = r.getBoundingClientRect().width, pad = d.className === 'ecr-role' ? 156 : 0;   /* lines beside a role */
+          if (w + pad > W) d.style.fontSize = Math.floor(parseFloat(getComputedStyle(d).fontSize) * (W - pad) / w) + 'px';
+        });
+        return e;
+      });
+      if (!els.length) return;
+      const hs = els.map(e => e.offsetHeight + 1), content = hs.reduce((x, y) => x + y, 0), total = Math.max(content + 160, view + Math.max(...hs)), ms = total / c.speed * 1000;   /* the list starts again right behind its end */
+      let y = 0;
+      const t0 = document.timeline.currentTime - Math.min(view * .55, content) / c.speed * 1000;   /* the first role is already on screen at Show */
+      ecrAnims = els.map((e, i) => {
+        /* same loop for all, each block sets off when the one before it has made room; it waits outside the window until then */
+        const k = c.down ? [-hs[i], total - hs[i]] : [view, view - total];
+        const lead = y; y += hs[i];
+        const a = e.animate([{ transform: 'translateY(' + k[0] + 'px)' }, { transform: 'translateY(' + k[1] + 'px)' }], { duration: ms, delay: lead / c.speed * 1000, fill: 'backwards', iterations: Infinity, easing: 'linear' });
+        a.startTime = t0;
+        return a;
+      });
+    }
+    async function showEndCreditScene() {
+      if (activeFeature === 'endcredit') { rktLive(true, 'endcredit'); return; }
+      const dataPromise = ecrLoad().catch(() => ({ text: ECR_EXAMPLE, speed: 90, size: 54, down: false }));
+      await transitionTo('endcredit');
+      if (activeFeature !== 'endcredit') return; /* superseded mid-await */
+      rktLive(true, 'endcredit');
+      const c = await dataPromise;
+      if (activeFeature !== 'endcredit') return;
+      const stop = () => { if (activeFeature === 'endcredit') return false; ecrPage.classList.remove('ecr-on'); document.body.classList.remove('cut-ecr'); ecrStop(); return true; };
+      showBgVideo();
+      document.body.classList.add('cut-ecr');
+      ecrPage.classList.add('ecr-on'); /* display:block so sizes can be measured, still opacity 0 */
+      try { await Promise.all(['900', '700'].map(w => document.fonts.load(w + ' 40px "Refrigerator Deluxe"'))); } catch (e) {}
+      await preloadMedia(ecrPage.querySelectorAll('img'), 1500);
+      if (stop()) return;
+      ecrStart(c);
+      void ecrPage.offsetWidth; /* force reflow so the opacity transition runs */
+      ecrPage.classList.add('ecr-visible');
+      clearInterval(ecrPollInt);   /* a saved change restarts the roll with the new list */
+      ecrPollInt = setInterval(() => { ecrLoad().then(n => { if (activeFeature === 'endcredit' && JSON.stringify(n) !== ecrKey) ecrStart(n); }).catch(() => {}); }, 3000);
+    }
+    function hideEndCreditScene() {
+      activeFeature = null;
+      clearInterval(ecrPollInt);
+      rktLive(false);
+      ecrPage.classList.remove('ecr-visible');
+      return new Promise(resolve => setTimeout(() => {
+        ecrPage.classList.remove('ecr-on'); document.body.classList.remove('cut-ecr');
+        ecrStop(); hideBgVideo();
+        resolve();
+      }, 420));
+    }
+
+    /* ════════════════════════════════════════════════
+       TOP 3 SQUADS — the three best squads of the Grand Finals after Map 5 (Group BR Finals tab, same order as Overall Ranking): squad photos,
+       logo, name. Maps after Map 5 never count; before Map 5 is scored it is the top 3 so far and the small bar says after which map (h2nDone
+       decides when a map counts). Tag line: dashboard, 'top_three' overlay-styles bucket. Links: /overlay/top_three and /overlay/top_three_hide
+       (one-word links, kept in the 'ranking_timer' bucket).
+       WHO STANDS WHERE: assets/TopThree/layout.json, made from the FRONT photos so that no hand or head covers a face: { skip: ['squad|player'],
+       teams: { squad: [{ n: player, x, y, s, z }] } } in units of the photo width, y up from the floor. skip = a player who is also listed in
+       another squad and plays there. A squad whose players differ from the file gets the general two-row places.
+    ════════════════════════════════════════════════ */
+    const T3S_TAG = 'THREE FOR THE CROWN', T3S_LAST = 5, t3sPage = document.getElementById('top3-page');
+    let t3sPlaces = { skip: [], teams: {} }, t3sKey = '', t3sPollInt = null, t3sSeq = 0;
+    async function t3sFetch() {
+      const [ms, ext, conf] = await Promise.all([rktGet('/match/state'), rktGet('/tally/external'), rktGet('/api/overlay-styles?file=top_three').catch(() => ({}))]);
+      if (!Object.keys(t3sPlaces.teams).length) t3sPlaces = await rktGet('/projects/community-gladiators/assets/TopThree/layout.json').catch(() => t3sPlaces);
+      const finals = ((ext && ext.sheets) || []).find(s => /finals/i.test(s.name) && !/solo/i.test(s.name)); if (!finals) return null;
+      const done = h2nDone(finals, /^BR$/.test(ms.mode || '') && /finals/i.test(ms.stage || '') ? +ms.match : 0).filter(m => m.map <= T3S_LAST); if (!done.length) return null;
+      const teams = Object.values(h2nStats([[finals, done]])), kills = p2nStats([[finals, done]]); let team = ''; const list = {};
+      teams.sort((a, b) => b.points - a.points || b.wins - a.wins || b.kills - a.kills || a.name.localeCompare(b.name));
+      finals.dataRows.forEach(r => { team = h2nTxt(r[0]) || team; const n = h2nTxt(r[2]); if (team && n && !t3sPlaces.skip.includes(team + '|' + n)) (list[team] = list[team] || []).push(n); });
+      const by = (t, n) => (kills[p2nId(t, n)] || {}).kills || 0;
+      return { tag: h2nTxt(((conf || {}).settings || {}).tag) || T3S_TAG, map: done[done.length - 1].map,
+        teams: teams.slice(0, 3).map(t => ({ name: t.name, players: (list[t.name] || []).map((n, i) => [n, i]).sort((a, b) => by(t.name, b[0]) - by(t.name, a[0]) || a[1] - b[1]).map(x => x[0]) })) };
+    }
+    /* kill order never repaints a card by itself: only squads and names count */
+    const t3sKeyOf = d => JSON.stringify([d.map, d.teams.map(t => [t.name, t.players.slice().sort()])]);
+    const t3sImgs = t => Promise.race([Promise.all([p2nImg(['/logos/' + photoPart(t.name) + '.png'])].concat(t.players.map(n => p2nImg(['/photos/FRONT/' + photoPart(t.name) + '/' + photoPart(n) + '.png'])))), new Promise(r => setTimeout(() => r([]), 4000))]);
+    /* biggest name on one or two lines */
+    function t3sName(el, name, max) {
+      const w = name.split(' '); let best = null;
+      for (let i = w.length; i > 0; i--) { const e = p2nName(i === w.length ? name : w.slice(0, i).join(' ') + '\n' + w.slice(i).join(' '), el); rktFit(el, i === w.length ? max : Math.round(max * .72), 16); const z = parseFloat(el.style.fontSize) * (i === w.length ? 1 : 1.25); if (!best || z > best.z) best = { z, i, s: el.style.fontSize }; el.textContent = ''; }
+      p2nName(best.i === w.length ? name : w.slice(0, best.i).join(' ') + '\n' + w.slice(best.i).join(' '), el); el.style.fontSize = best.s; el.dataset.name = name;
+    }
+    function t3sBuild(t, rank, imgs) {
+      const box = document.getElementById('t3s-' + rank), W = box.clientWidth, H = box.clientHeight, card = rktEl('t3s-card', '', '', box), P = Math.round(H * .25);
+      const img = (src, cls, css, to) => { const e = document.createElement('img'); e.alt = ''; e.className = cls; e.style.cssText = css || ''; e.src = src; to.appendChild(e); return e; };
+      img('/projects/community-gladiators/assets/TopThree/card.png?v=2', 't3s-bg', '', card);
+      /* squad photo: every face free, see layout.json */
+      const area = rktEl('t3s-team', '', 'height:' + (H - 28 - P + 18) + 'px', card), aw = W - 60, ph = t.players.map((n, i) => [n, imgs[i + 1]]).filter(x => x[1]), n = ph.length;
+      const saved = t3sPlaces.teams[t.name] || [], known = saved.length === n && ph.every(x => saved.some(q => q.n === x[0]));
+      const slot = { 1: [[0, 0, .95]], 2: [[-.2, 0, .85], [.2, 0, .85]], 3: [[-.31, 0, .74], [0, 0, .76], [.31, 0, .74]], 4: [[-.31, 0, .74], [0, 0, .76], [.31, 0, .74], [.157, .255, .74]], 5: [[-.31, 0, .72], [0, 0, .74], [.31, 0, .72], [-.157, .255, .72], [.157, .255, .72]] }[Math.min(n, 5)];
+      ph.slice(0, 5).forEach(([name, im], i) => {
+        const u = slot[i], c = known ? saved.find(q => q.n === name) : { x: .5 + u[0] - u[2] / 2, y: u[1], s: u[2], z: 9 - i }, px = v => Math.round(v * aw) + 'px';
+        img(im.src, 't3s-p', 'width:' + px(c.s) + ';height:' + px(c.s) + ';bottom:' + px(c.y) + ';left:' + px(c.x) + ';z-index:' + c.z + ';transition-delay:' + (100 + (9 - c.z) * 70) + 'ms', area).dataset.name = name;
+      });
+      if (!n && imgs[0]) img(imgs[0].src, 't3s-p', 'width:50%;left:25%;bottom:22%', area);
+      const plate = rktEl('t3s-plate', '', 'height:' + P + 'px', card), L = Math.round(P * .62), top = Math.round(P * .27), has = !!imgs[0];
+      if (has) img(imgs[0].src, 't3s-lg', 'left:20px;top:' + top + 'px;width:' + L + 'px;height:' + L + 'px', plate);
+      const x = has ? L + 34 : 20; t3sName(rktEl('t3s-nm', '', 'left:' + x + 'px;top:' + top + 'px;width:' + (W - 56 - x - 18) + 'px;height:' + L + 'px', plate), t.name, rank === 1 ? 76 : 68);
+      const r = rank === 1 ? 112 : 92; rktEl('t3s-rk', '#' + rank, 'width:' + r + 'px;height:' + r + 'px;font-size:' + Math.round(r * .62) + 'px;z-index:12', card);
+      return card;
+    }
+    function t3sText(d) {
+      const t = document.getElementById('t3s-title'), s = document.getElementById('t3s-sub');
+      if (t.textContent !== d.tag) { t.textContent = d.tag; rktFit(t, 132, 40); }
+      s.textContent = 'GRAND FINALS  |  TOP 3 AFTER MAP ' + d.map;
+    }
+    async function t3sPaint(d, imgs, first) {
+      const seq = ++t3sSeq; t3sKey = t3sKeyOf(d);
+      const all = imgs || await Promise.all(d.teams.map(t3sImgs));
+      if (seq !== t3sSeq || activeFeature !== 'topthree') return;
+      const old = Array.from(t3sPage.querySelectorAll('.t3s-card'));
+      if (old.length && !first) { old.forEach(e => e.classList.add('out')); await new Promise(r => setTimeout(r, 280)); if (seq !== t3sSeq || activeFeature !== 'topthree') return; }
+      t3sPage.querySelectorAll('.t3s-card').forEach(e => e.remove());
+      t3sText(d);
+      const cards = d.teams.map((t, i) => t3sBuild(t, i + 1, all[i])); void t3sPage.offsetWidth;
+      [2, 1, 0].forEach((i, k) => { if (cards[i]) setTimeout(() => cards[i].classList.add('in'), (first ? 250 : 0) + k * 380); });   /* #3, #2, #1 */
+    }
+    async function showTopThreeScene() {
+      if (activeFeature === 'topthree') { rktLive(true, 'topthree'); return; }
+      let d; try { d = await t3sFetch(); } catch (e) { return; }
+      if (!d || d.teams.length < 3) return;   /* no finals map scored yet: leave what is on air */
+      p2nImgs = {}; const loading = Promise.all(d.teams.map(t3sImgs));
+      await transitionTo('topthree');
+      if (activeFeature !== 'topthree') return;
+      rktLive(true, 'topthree');
+      const imgs = (await Promise.all([loading, preloadMedia(t3sPage.querySelectorAll(':scope > img'), 1500), p2nImg(['/projects/community-gladiators/assets/TopThree/card.png?v=2']), p2nImg(['/projects/community-gladiators/assets/TopThree/plate.png?v=2']), document.fonts.load("900 60px 'Refrigerator Deluxe'").catch(() => {})]))[0];
+      if (activeFeature !== 'topthree') return;
+      rnkShowBgVideo();
+      t3sPage.classList.add('t3s-on'); t3sPaint(d, imgs, true);
+      void t3sPage.offsetWidth; t3sPage.classList.add('t3s-visible');
+      clearInterval(t3sPollInt);
+      t3sPollInt = setInterval(() => { t3sFetch().then(x => {
+        if (activeFeature !== 'topthree' || !x || x.teams.length < 3) return;
+        if (t3sKeyOf(x) !== t3sKey) t3sPaint(x); else t3sText(x);
+      }).catch(() => {}); }, 1000);
+    }
+    function hideTopThreeScene() {
+      activeFeature = null;
+      clearInterval(t3sPollInt); t3sSeq++;
+      rktLive(false);
+      t3sPage.classList.remove('t3s-visible');
+      return new Promise(resolve => setTimeout(() => {
+        t3sPage.classList.remove('t3s-on'); t3sPage.querySelectorAll('.t3s-card').forEach(e => e.remove());
+        rnkHideBgVideo();
         resolve();
       }, 420));
     }
@@ -19194,6 +20204,10 @@
       requestedFeature = null;
       if (prev === 'waiting')  return hideWaitingScreen();
       if (prev === 'rankingtimer') return hideRankingTimerScene();
+      if (prev === 'brlineup') return hideBrLineupScene();
+      if (prev === 'teaminterview') return hideTeamInterviewScene();
+      if (prev === 'endcredit') return hideEndCreditScene();
+      if (prev === 'topthree') return hideTopThreeScene();
       if (prev === 'timer')    return hideWaitingTimer();
       if (prev === 'hexagon')  return hideTeamHexagon();
       if (prev === 'overallranking' || prev === 'overallranking2') return hideOverallRankingScene();
@@ -20206,7 +21220,7 @@
         const r = await fetch(buildUrl('/overlay/fullscreen-scene'));
         const scene = await r.json();
         /* Ranking + Timer is not in the server's activeFeature: see rktHeld */
-        try { if (rktHeld(await rktGet('/api/overlay-styles?file=ranking_timer'), scene.activeFeature)) scene.activeFeature = 'rankingtimer'; } catch (e) {}
+        try { const held = await rktGet('/api/overlay-styles?file=ranking_timer'); if (rktHeld(held, scene.activeFeature)) scene.activeFeature = held.live.scene || 'rankingtimer'; } catch (e) {}
         if (!isReconnect || scene.activeFeature !== requestedFeature) {
           if      (scene.activeFeature === 'items')    showPostgameItems();
           else if (scene.activeFeature === 'postqualified') showPostQualifiedScene();
@@ -20214,6 +21228,10 @@
           else if (scene.activeFeature === 'postmapscene') showPostMapScene();
           else if (scene.activeFeature === 'waiting')  showWaitingScreen();
           else if (scene.activeFeature === 'rankingtimer') showRankingTimerScene();
+          else if (scene.activeFeature === 'brlineup') showBrLineupScene();
+          else if (scene.activeFeature === 'teaminterview') showTeamInterviewScene();
+          else if (scene.activeFeature === 'endcredit') showEndCreditScene();
+          else if (scene.activeFeature === 'topthree') showTopThreeScene();
           else if (scene.activeFeature === 'timer')    showWaitingTimer();
           else if (scene.activeFeature === 'hexagon')  showTeamHexagon();
           else if (scene.activeFeature === 'overallranking') showOverallRankingScene();
@@ -20295,6 +21313,10 @@
         btn.classList.add('active');
         if (feature === 'waiting')  showWaitingScreen();
         if (feature === 'rankingtimer') showRankingTimerScene();
+        if (feature === 'brlineup') showBrLineupScene();
+        if (feature === 'teaminterview') showTeamInterviewScene();
+        if (feature === 'endcredit') showEndCreditScene();
+        if (feature === 'topthree') showTopThreeScene();
         if (feature === 'timer')    showWaitingTimer();
         if (feature === 'hexagon')  showTeamHexagon();
         if (feature === 'overallranking') showOverallRankingScene();
@@ -20370,6 +21392,10 @@
       if (action === 'show') {
         if (event === 'waiting_tvc')   showWaitingScreen();
         if (event === 'ranking_timer') showRankingTimerScene();
+        if (event === 'br_lineup') showBrLineupScene();
+        if (event === 'team_interview') showTeamInterviewScene();
+        if (event === 'end_credit') showEndCreditScene();
+        if (event === 'top_three') showTopThreeScene();
         if (event === 'waiting_timer') showWaitingTimer();
         if (event === 'team_hexagon') showTeamHexagon();
         if (event === 'overall_ranking') showOverallRankingScene();
