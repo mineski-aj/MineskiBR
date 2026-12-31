@@ -22,10 +22,10 @@
   },
   "fullscreen": {
     "#bg-video": {
-      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
+      "asset": "/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2"
     },
     "#rnk-bg-video": {
-      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
+      "asset": "/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2"
     },
     "#wtvc-bg-video": {
       "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
@@ -172,10 +172,10 @@
   "mp1v1_l3": {
     "live": {
       "on": "",
-      "at": 1798641801001,
+      "at": 1798737779645,
       "key": "",
       "until": 0,
-      "mode": "BR"
+      "mode": "MP1V1"
     },
     "vote:astro seav|eyekinsikb.nmr": {
       "name": "ASTRO Seav",
@@ -678,10 +678,10 @@
   },
   "ranking_timer": {
     "live": {
-      "on": false,
+      "on": true,
       "was": null,
-      "at": 1798643724720,
-      "scene": "rankingtimer"
+      "at": 1798737667183,
+      "scene": "rk_tvc"
     },
     "interview": {
       "team": "LEAP UNBOUND"
@@ -699,6 +699,11 @@
     "mode:BR": {
       "on": true,
       "text": "GRAND FINALS"
+    }
+  },
+  "rk_prize": {
+    "settings": {
+      "foot": false
     }
   }
 }

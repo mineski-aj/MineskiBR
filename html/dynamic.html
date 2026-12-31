@@ -15,6 +15,8 @@
   html { color-scheme: dark; background: var(--bg); }
   body { font: 14px/1.5 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px 24px 32px; overflow-y: auto;
          scrollbar-color: #3a3a4c transparent; }
+  /* ?l3=1: only the two head to heads, inside the L3 page (l3-editor.html) */
+  .only-l3 { padding: 0; overflow: hidden; background: transparent; } .only-l3 .page-title, .only-l3 .panel:not(#h2h-panel):not(#p2p-panel), .only-l3 .row:not(#h2h-row) { display: none !important; } .only-l3 .row { margin: 0; align-items: flex-start; } .only-l3.solo #h2h-panel { display: none !important; }
   .page-title { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 16px; }
 
   /* ── Layout: rows of cards. A card that is switched off (style="display:none") leaves its space to the one beside it. ── */
@@ -25,12 +27,12 @@
   .row > .panel.short { align-self: flex-start; }
 
   /* ── Card ── */
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .panel-header { display: flex; align-items: flex-start; gap: 8px; }
   .panel-heading { flex: 1; min-width: 0; }
   .panel-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: #fff; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .panel-label-sub { display: block; font-size: 12px; color: var(--muted); }
-  .mvp-mode { font-size: 11px; font-weight: 600; line-height: 1.5; color: var(--green); border: 1px solid #24523f; border-radius: 4px; padding: 0 7px; }
+  .mvp-mode { font-size: 11px; font-weight: 600; line-height: 1.5; color: var(--green); border: 1px solid #24523f; border-radius: 0; padding: 0 7px; }
 
   /* ── Save state: only shown when there is something to say (the script adds one of these four classes) ── */
   .panel-save-status { display: none; align-self: center; margin-right: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -41,7 +43,7 @@
 
   /* ── Buttons (the Show / On air buttons are styled by id: the script rewrites their class) ── */
   .panel-save-btn { font: inherit; font-size: 13px; font-weight: 600; line-height: 18px; min-width: 72px; padding: 6px 14px; color: var(--text); background: transparent; border: 1px solid var(--line-2);
-                    border-radius: 6px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+                    border-radius: 0; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
   .panel-save-btn:hover { background: #22222e; border-color: #4a4a60; }
   .panel-save-btn.primary { color: #fff; background: var(--blue); border-color: var(--blue); }
   .panel-save-btn.primary:hover { background: var(--blue-2); border-color: var(--blue-2); }
@@ -54,7 +56,7 @@
   .fields-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field-label { font-size: 12px; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  textarea, select, .soc-input { width: 100%; font: inherit; color: var(--text); background-color: var(--field); border: 1px solid var(--line); border-radius: 6px; outline: none; transition: border-color .15s; }
+  textarea, select, .soc-input { width: 100%; font: inherit; color: var(--text); background-color: var(--field); border: 1px solid var(--line); border-radius: 0; outline: none; transition: border-color .15s; }
   textarea { padding: 9px 12px; resize: vertical; min-height: 62px; }
   #ph-ticker { min-height: 150px; }
   select, .soc-input { height: 38px; padding: 0 12px; }
@@ -72,25 +74,25 @@
   .mvp-current b, .chm-note b { color: #fff; font-weight: 600; }
 
   /* ── Champion picker ── */
-  .chm-modes { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
-  .chm-modes button { flex: 1 1 auto; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 5px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  .chm-modes { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; }
+  .chm-modes button { flex: 1 1 auto; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-radius: 0; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
   .chm-modes button:hover { color: #fff; }
   .chm-modes button.on { background: #2a2a3a; color: #fff; }
   .chm-modes button .live { color: var(--green); font-size: 11px; margin-left: 6px; }
   .chm-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
   .chm-photos:empty { display: none; }
-  .chm-photos label { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 6px; font-size: 12px; cursor: pointer; text-align: center; }
+  .chm-photos label { min-width: 0; border: 1px solid var(--line); border-radius: 0; padding: 6px; font-size: 12px; cursor: pointer; text-align: center; }
   .chm-photos label:hover { border-color: var(--line-2); }
   .chm-photos label.off { opacity: .45; }
-  .chm-photos img { display: block; width: 100%; height: 92px; object-fit: contain; background: #24334a; border-radius: 5px; margin-bottom: 6px; }
+  .chm-photos img { display: block; width: 100%; height: 92px; object-fit: contain; background: #24334a; border-radius: 0; margin-bottom: 6px; }
   .chm-photos span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chm-check { font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
   /* ── Head to head pickers ── */
   .h2h-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; }
   .h2h-pick > .panel-save-btn { height: 38px; }
-  .h2h-card { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-  .h2h-card img { width: 84px; height: 84px; object-fit: contain; background: #24334a; border-radius: 6px; }
+  .h2h-card { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 14px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 12px; }
+  .h2h-card img { width: 84px; height: 84px; object-fit: contain; background: #24334a; border-radius: 0; }
   .h2h-card table { width: 100%; max-width: 520px; margin: 0 auto; border-collapse: collapse; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
   .h2h-card td { padding: 3px 6px; width: 30%; color: var(--muted); }
   .h2h-card td:nth-child(2) { width: 40%; font-size: 12px; }
@@ -107,11 +109,11 @@
   .h2h-auto-btn.on:hover { background: var(--green); }
 
   /* ── Comment picker ── */
-  .cmt-preview { font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 46px; }
+  .cmt-preview { font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 46px; }
   .cmt-preview .cmt-meta { font-size: 12px; margin-bottom: 4px; }
   .cmt-preview .cmt-meta b { color: #fff; font-weight: 600; }
   .cmt-from { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cmt-platform { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #fff; background: #555; }
+  .cmt-platform { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 0; font-size: 11px; font-weight: 600; color: #fff; background: #555; }
   .cmt-platform.facebook  { background: #1f4fa8; }
   .cmt-platform.youtube   { background: #a82219; }
   .cmt-platform.tiktok    { background: #111; border: 1px solid #444; }
@@ -121,6 +123,8 @@
 
   @media (max-width: 620px) { .fields-2 { grid-template-columns: minmax(0, 1fr); } .panel-header { flex-wrap: wrap; } .panel-heading { flex-basis: 100%; } }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 
@@ -200,16 +204,17 @@
 
 </div>
 
-<div class="row">
+<div class="row" id="h2h-row">
 
   <!-- Team Head to Head L3 (LowerThirds.html): the two teams, their stats, and Show/Hide. Community Gladiators only. -->
-  <div class="panel" id="h2h-panel" style="display:none">
+  <div class="panel l3-panel" id="h2h-panel" style="display:none">
     <div class="panel-header">
       <div class="panel-heading">
         <h2 class="panel-title">Team Head to Head</h2>
         <span class="panel-label-sub">Lower third. Stats come from the BR stat sheet.</span>
       </div>
       <span id="h2h-status" class="panel-save-status">—</span>
+      <button id="h2h-pv-btn" class="panel-save-btn" type="button" aria-pressed="false" hidden>Preview</button>
       <button id="h2h-air-btn" class="panel-save-btn" onclick="toggleH2H()">Show</button>
       <button id="h2h-apply-btn" class="panel-save-btn primary" onclick="applyH2H()">Apply</button>
     </div>
@@ -249,13 +254,14 @@
   </div>
 
   <!-- Player Head to Head L3 (LowerThirds.html): team then player on each side, their stats, and Show/Hide. Community Gladiators only. -->
-  <div class="panel" id="p2p-panel" style="display:none">
+  <div class="panel l3-panel" id="p2p-panel" style="display:none">
     <div class="panel-header">
       <div class="panel-heading">
         <h2 class="panel-title">Player Head to Head</h2>
         <span class="panel-label-sub">Lower third. Stats come from the BR stat sheet.</span>
       </div>
       <span id="p2p-status" class="panel-save-status">—</span>
+      <button id="p2p-pv-btn" class="panel-save-btn" type="button" aria-pressed="false" hidden>Preview</button>
       <button id="p2p-air-btn" class="panel-save-btn">Show</button>
       <button id="p2p-apply-btn" class="panel-save-btn primary">Apply</button>
     </div>
@@ -322,13 +328,14 @@
   </div>
 
   <!-- Comment: pick from the tally sheet's "Dynamic Comments" tab -->
-  <div class="panel short">
+  <div class="panel short l3-panel" id="cmt-panel">
     <div class="panel-header">
       <div class="panel-heading">
         <h2 class="panel-title">Comment</h2>
         <span class="panel-label-sub" id="cmt-count">Loading comments…</span>
       </div>
       <span id="cmt-status" class="panel-save-status">—</span>
+      <button id="cmt-pv-btn" class="panel-save-btn" type="button" aria-pressed="false" hidden>Preview</button>
       <button class="panel-save-btn" onclick="clearComment()">Clear</button>
       <button id="cmt-apply-btn" class="panel-save-btn primary" onclick="applyComment()">Apply</button>
     </div>
@@ -351,6 +358,7 @@
 </div>
 
 <script>
+  if (/[?&]l3=1(?:&|$)/.test(location.search)) document.body.classList.add('only-l3');
   const FIELDS = ['ph_ticker', 'ph_headline', 'ch_mode'];
   const ID_MAP  = {
     ph_ticker:   'ph-ticker',
@@ -584,7 +592,49 @@
     el.className = 'panel-save-status ' + s;
     el.textContent = s === 'saving' ? 'Saving…' : s === 'saved' ? 'Saved' : s === 'error' ? 'Error' : s === 'dirty' ? 'Not applied' : '—';
   }
+  /* Inside the dashboard the comment is previewed in the big PREVIEW, as it looks on air; the text box below it is for this page on its own. */
+  const cmtDash = (() => { try { return window.parent !== window && window.parent.pagePreview || null; } catch (e) { return null; } })(), cmtPvBtn = document.getElementById('cmt-pv-btn');
+  let cmtPvNow = null, cmtPvSig = '';
+  const cmtPv = { ov: 'lowerthirds', row: 'Dynamic Comments', name: 'Dynamic Comments', note: '', can: false,
+    draw() { cmtPvSig = ''; drawCmtPv(); },
+    clear(w) { cmtPvSig = ''; w.previewTrigger('lowerthird_comment', 'hide'); },
+    ended() { cmtPvBtn.classList.remove('on'); cmtPvBtn.setAttribute('aria-pressed', 'false'); } };
+  function drawCmtPv() {
+    const c = cmtPvNow, has = !!(c && c.comment), w = cmtDash.win(cmtPv), sig = has ? JSON.stringify(c) : '';
+    cmtPv.note = !has ? 'Select a comment first.' : cmtSame(c, cmtSaved) ? '' : 'Press Apply to use this comment on air.'; cmtPv.can = has && !cmtPv.note;
+    if (w && !cmtPv.wait && sig !== cmtPvSig) { cmtPvSig = sig; if (has) w.showLowerThird('comment', c); else w.previewTrigger('lowerthird_comment', 'hide'); }
+    cmtDash.paint(cmtPv);
+  }
+  if (cmtDash) {
+    document.getElementById('cmt-preview').hidden = true; cmtPvBtn.hidden = false;
+    cmtPvBtn.onclick = () => {
+      if (cmtPvBtn.classList.contains('on')) return cmtDash.close(cmtPv);
+      cmtPvBtn.classList.add('on'); cmtPvBtn.setAttribute('aria-pressed', 'true'); cmtDash.open(cmtPv); drawCmtPv();
+    };
+    addEventListener('pagehide', () => cmtDash.close(cmtPv));
+  }
+  /* Head to Head L3s: the saved pair plays in the big PREVIEW; TAKE there is the panel's own Show */
+  function h2hPreview(id, ev, name, state) {
+    const btn = document.getElementById(id + '-pv-btn'); let was = '';
+    if (!cmtDash) return { paint() {} };
+    const on = () => btn.classList.contains('on');
+    const o = { ov: 'lowerthirds', row: name, name, note: '', can: false,
+      draw() { was = ''; paint(); }, clear(w) { was = ''; w.previewTrigger(ev, 'hide'); }, take() { document.getElementById(id + '-air-btn').click(); },
+      ended() { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); } };
+    function paint() {
+      if (!on()) return;
+      const s = state(), w = cmtDash.win(o);
+      o.note = !s.saved ? 'Pick both sides first.' : s.touched ? 'Press Apply to see the new pair.' : ''; o.can = !!s.saved && !s.touched && !s.onAir;
+      if (w && !o.wait && s.saved !== was) { was = s.saved; w.previewTrigger(ev, s.saved ? 'show' : 'hide'); }
+      cmtDash.paint(o);
+    }
+    btn.hidden = false;
+    btn.onclick = () => { if (on()) return cmtDash.close(o); btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); cmtDash.open(o); paint(); };
+    addEventListener('pagehide', () => cmtDash.close(o));
+    return { paint };
+  }
   function showCmtPreview(c) {
+    cmtPvNow = c; if (cmtDash && cmtPvBtn.classList.contains('on')) drawCmtPv();
     const box = document.getElementById('cmt-preview');
     if (!c || !c.comment) { box.textContent = 'No comment picked.'; return; }
     const pcls = (c.platform || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -795,7 +845,9 @@
       if (sel.selectedIndex < 0) sel.value = '';
     });
   }
+  let h2hPv = null;
   async function drawH2H() {
+    if (h2hPv) h2hPv.paint();
     const a = h2hA.value, b = h2hB.value, both = !!(a && b), req = ++h2hReq;
     document.getElementById('h2h-apply-btn').disabled = !both;
     const air = document.getElementById('h2h-air-btn');
@@ -876,6 +928,7 @@
   h2hB.addEventListener('change', () => { if (h2hB.value && h2hB.value === h2hA.value) h2hA.value = h2hPrev.b; touchH2H(); });
   h2hAuto = makeAuto({ id: 'h2h', pairs: () => teamPairs(h2hTeams, h2hLive), cur: () => pairKey(h2hA.value, h2hB.value),
     set: x => { h2hA.value = x.a; h2hB.value = x.b; touchH2H(true); }, apply: applyH2H, refresh: refreshH2H, onAir: () => h2hOnAir });
+  h2hPv = h2hPreview('h2h', 'team_h2h', 'Team H2H L3', () => ({ saved: h2hSaved.a && h2hSaved.b ? JSON.stringify(h2hSaved) : '', touched: h2hTouched, onAir: h2hOnAir }));
   refreshH2H();
   setInterval(refreshH2H, 5000);
 
@@ -917,8 +970,11 @@
         setSide(s, keep);
       });
     }
+    let savedPair = '';
+    const pv = h2hPreview('p2p', 'player_h2h', 'Player H2H L3', () => ({ saved: savedPair, touched, onAir }));
     async function draw() {
       const ok = ready(), my = ++req, air = $('air-btn');
+      pv.paint();
       $('apply-btn').disabled = !ok;
       air.disabled = !ok && !onAir;
       air.className = 'panel-save-btn' + (onAir ? ' air' : '');
@@ -955,7 +1011,7 @@
         rank = roster.teams || []; live = tab.tab || '';
         fillTeams(rank, live);
 
-        onAir = !!chk.lowerthird_player_h2h;
+        onAir = !!chk.lowerthird_player_h2h; savedPair = S.every(s => sel[s] && sel[s].name) ? JSON.stringify([sel.a, sel.b]) : '';
         if (!touched && S.some(s => cur(s).team !== sel[s].team || cur(s).name !== sel[s].name)) S.forEach(s => setSide(s, sel[s]));
         draw(); auto.sync();
       } catch (e) {}
@@ -1022,9 +1078,9 @@
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label; b.className = m === chmMode ? 'on' : '';
       if (m === chmLive) { const s = document.createElement('span'); s.className = 'live'; s.textContent = '● current mode'; b.appendChild(s); }
-      b.addEventListener('click', () => {
+      b.addEventListener('click', async () => {
         if (m === chmMode) return;
-        if (chmTouched && !confirm('The ' + chmLabel(chmMode) + ' champion is not applied yet. Leave without applying?')) return;
+        if (chmTouched && !await gfxConfirm('Leave without applying?\n\nThe ' + chmLabel(chmMode) + ' champion is not applied yet.', { tag: 'Champion', ok: 'Leave' })) return;
         loadChampion(m);
       });
       modes.appendChild(b);

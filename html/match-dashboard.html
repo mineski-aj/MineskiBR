@@ -12,8 +12,8 @@
 
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #0d0d12;
-      color: #d0d0d8;
+      background: #14171b;
+      color: #eceef0;
       height: 100vh;
       overflow: hidden;
       display: flex;
@@ -25,15 +25,15 @@
     /* ── Login ── */
     #login-wrap {
       width: 320px;
-      background: #16161f;
-      border: 1px solid #222232;
-      border-radius: 12px;
+      background: #181b1f;
+      border: 1px solid #2b3037;
+      border-radius: 0;
       padding: 32px;
       text-align: center;
       margin-top: 80px;
     }
     #login-wrap h2 { color: #fff; font-size: 18px; margin-bottom: 8px; }
-    #login-wrap p  { font-size: 13px; color: #555; margin-bottom: 24px; }
+    #login-wrap p  { font-size: 13px; color: #929aa3; margin-bottom: 24px; }
 
     /* ── App ── */
     #app { display: none; width: 100%; flex-direction: column; gap: 10px; height: 100%; }
@@ -45,119 +45,125 @@
 
     header {
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid #1e1e2e; flex-shrink: 0;
+      padding-bottom: 10px; border-bottom: 1px solid #2b3037; flex-shrink: 0;
     }
     header h1 { font-size: 17px; font-weight: 600; color: #fff; }
     #sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #333; display: inline-block; margin-right: 6px; transition: background .3s; }
     #sync-dot.ok  { background: #00cc88; box-shadow: 0 0 5px #00cc88aa; }
     #sync-dot.err { background: #ff4455; box-shadow: 0 0 5px #ff4455aa; }
-    #sync-label { font-size: 12px; color: #555; }
+    #sync-label { font-size: 12px; color: #929aa3; }
 
     /* ── Panels ── */
-    .panel { background: #16161f; border: 1px solid #1e1e2e; border-radius: 10px; padding: 14px 18px; }
-    .panel-title { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #444; margin-bottom: 14px; }
+    .panel { background: #181b1f; border: 1px solid #2b3037; border-radius: 0; padding: 14px 18px; }
+    .panel-title { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #929aa3; margin-bottom: 14px; }
     .match-picker-row { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-    .match-picker-label { font-size:11px; color:#666; white-space:nowrap; }
+    .match-picker-label { font-size:11px; color:#a0a7ae; white-space:nowrap; }
 
     /* ── Inputs / selects ── */
     input[type="text"], input[type="password"], select {
-      width: 100%; background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px;
-      color: #e0e0f0; font-size: 13px; padding: 7px 10px; outline: none; transition: border-color .2s;
+      width: 100%; background: #0c0e11; border: 1px solid #343a41; border-radius: 0;
+      color: #eceef0; font-size: 13px; padding: 7px 10px; outline: none; transition: border-color .2s;
     }
-    input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: #5566cc; }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: #ffc420; }
 
     /* ── Buttons ── */
-    .btn { padding: 6px 14px; border-radius: 6px; border: 1px solid transparent; font-size: 13px; font-weight: 500; cursor: pointer; transition: filter .15s; line-height: 20px; }
+    .btn { padding: 6px 14px; border-radius: 0; border: 1px solid transparent; font-size: 13px; font-weight: 500; cursor: pointer; transition: filter .15s; line-height: 20px; }
     .btn:hover  { filter: brightness(1.2); }
     .btn:active { filter: brightness(.85); }
-    .btn-reset  { background: #222230; border-color: #33334a; color: #9090c0; }
-    .btn-login  { background: #1e2a4a; border-color: #2a3a6a; color: #7aabff; width: 100%; padding: 10px; font-size: 14px; margin-top: 4px; }
-    .btn-logout { background: transparent; border-color: #333; color: #555; font-size: 12px; }
+    .btn-reset  { background: #262b31; border-color: #454c55; color: #ccd0d5; }
+    .btn-login  { background: #3a300f; border-color: #6b5718; color: #ffd863; width: 100%; padding: 10px; font-size: 14px; margin-top: 4px; }
+    .btn-logout { background: transparent; border-color: #333; color: #929aa3; font-size: 12px; }
     .err { color: #ff6677; font-size: 12px; margin-top: 8px; min-height: 18px; }
 
     /* ── Match Info row ── */
     .meta-row { display: flex; gap: 14px; align-items: flex-end; }
     .meta-field { display: flex; flex-direction: column; gap: 5px; }
     .meta-field.grow { flex: 1; }
-    .meta-label { font-size: 11px; color: #555; }
+    /* beside the scene list this page is narrow: the fields go to a second line instead of being squeezed */
+    #tab-content-details > .meta-row { flex-wrap: wrap; row-gap: 10px; }
+    #tab-content-details > .meta-row > .meta-field.grow { min-width: 170px; }
+    #reset-btn { white-space: nowrap; }
+    .meta-label { font-size: 11px; color: #929aa3; }
     /* Casters grouped by the scene that shows them (Community Gladiators, see cgTalentLayout) */
     .cg-casters { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 14px; }
-    .cg-caster-group { min-width: 0; padding: 12px 14px 14px; background: #13131c; border: 1px solid #24243a; border-radius: 8px; }
-    .cg-caster-title { font-size: 13px; font-weight: 700; color: #aabbff; margin-bottom: 10px; }
-    .cg-caster-group .meta-label, .cg-talent-more .meta-label { color: #8a8aa8; }
+    .cg-caster-group { min-width: 0; padding: 12px 14px 14px; background: #181b1f; border: 1px solid #2b3037; border-radius: 0; }
+    .cg-caster-title { font-size: 13px; font-weight: 700; color: #f4f5f6; margin-bottom: 10px; }
+    .cg-caster-group .meta-label, .cg-talent-more .meta-label { color: #a5abb2; }
     .cg-caster-group .meta-field { min-width: 0; }
     .cg-talent-more { margin-top: 10px; }
-    .cg-talent-more summary { font-size: 12px; color: #8a8aa8; cursor: pointer; padding: 4px 0; }
-    .cg-talent-more summary:hover { color: #aabbff; }
+    .cg-talent-more summary { font-size: 12px; color: #a5abb2; cursor: pointer; padding: 4px 0; }
+    .cg-talent-more summary:hover { color: #f4f5f6; }
     @media (max-width: 620px) { .cg-casters { grid-template-columns: 1fr; } }
     .game-display {
-      background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px;
-      color: #aabbff; font-size: 15px; font-weight: 600; padding: 6px 16px;
+      background: #0c0e11; border: 1px solid #343a41; border-radius: 0;
+      color: #f4f5f6; font-size: 15px; font-weight: 600; padding: 6px 16px;
       text-align: center; white-space: nowrap;
     }
     .official-wrap {
       display: flex; align-items: center; gap: 8px;
-      padding: 7px 12px; border-radius: 6px; border: 1px solid #2a2a3a;
-      background: #0f0f18; cursor: pointer; user-select: none;
+      padding: 7px 12px; border-radius: 0; border: 1px solid #343a41;
+      background: #0c0e11; cursor: pointer; user-select: none;
       transition: border-color .2s, background .2s;
     }
     .official-wrap.on { border-color: #22aa66; background: #0a1a10; }
     .official-wrap input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: #22cc77; }
-    .official-wrap span { font-size: 12px; font-weight: 600; color: #555; letter-spacing: .04em; text-transform: uppercase; transition: color .2s; }
+    .official-wrap span { font-size: 12px; font-weight: 600; color: #929aa3; letter-spacing: .04em; text-transform: uppercase; transition: color .2s; }
     .official-wrap.on span { color: #33dd88; }
 
     /* ── Preview ── */
-    .preview-meta { font-size: 11px; color: #444; text-align: center; margin-top: 14px; }
+    .preview-meta { font-size: 11px; color: #929aa3; text-align: center; margin-top: 14px; }
     .preview-status-row { display: flex; gap: 16px; }
     .preview-status-item {
       flex: 1; min-width: 0; text-align: center;
-      background: #0a0a14; border-radius: 8px; padding: 18px 14px;
+      background: #0c0e11; border-radius: 0; padding: 18px 14px;
     }
+    .preview-status-item:first-child { flex: 1.8; }
+    @media (max-width: 1300px) { .preview-status-row .preview-status-val { font-size: 21px; } .v5-preview .v5-pv-short { font-size: 17px; } }
     .preview-status-label {
-      font-size: 11px; color: #555; text-transform: uppercase;
+      font-size: 11px; color: #929aa3; text-transform: uppercase;
       letter-spacing: .08em; margin-bottom: 10px;
     }
     .preview-status-val {
-      color: #aabbff; font-size: 28px; font-weight: 800; line-height: 1.1;
+      color: #f4f5f6; font-size: 28px; font-weight: 800; line-height: 1.1;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* ── Teams (live tally standings) ── */
-    .teams-meta { font-size: 11px; color: #555; text-align: center; margin-bottom: 12px; }
+    .teams-meta { font-size: 11px; color: #929aa3; text-align: center; margin-bottom: 12px; }
     .teams-list { display: flex; flex-direction: column; gap: 6px; max-height: 560px; overflow-y: auto; }
     .teams-row {
       display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: 6px;
-      background: #0f0f18; border: 1px solid #1e1e2e;
+      padding: 9px 12px; border-radius: 0;
+      background: #0c0e11; border: 1px solid #2b3037;
     }
-    .teams-rank { width: 22px; flex: none; text-align: center; font-size: 12px; font-weight: 700; color: #555; }
+    .teams-rank { width: 22px; flex: none; text-align: center; font-size: 12px; font-weight: 700; color: #929aa3; }
     .teams-row.rank-1 .teams-rank { color: #e0b84a; }
-    .teams-row.rank-2 .teams-rank { color: #b9c2d0; }
+    .teams-row.rank-2 .teams-rank { color: #bcc2c8; }
     .teams-row.rank-3 .teams-rank { color: #c08a52; }
     .teams-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: #ddd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .teams-region { width: 42px; flex: none; text-align: center; font-size: 11px; font-weight: 600; color: #7788aa; text-transform: uppercase; letter-spacing: .04em; }
-    .teams-score { width: 46px; flex: none; text-align: right; font-size: 15px; font-weight: 800; color: #aabbff; }
-    .teams-empty { font-size: 12px; color: #444; text-align: center; padding: 24px 0; }
+    .teams-score { width: 46px; flex: none; text-align: right; font-size: 15px; font-weight: 800; color: #f4f5f6; }
+    .teams-empty { font-size: 12px; color: #929aa3; text-align: center; padding: 24px 0; }
 
     /* ── Panel tabs ── */
-    .panel-tab-bar { display: flex; margin: -4px 0 14px; border-bottom: 1px solid #1e1e2e; }
-    .panel-tab { padding: 7px 16px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; border: none; background: transparent; color: #444; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
-    .panel-tab:hover { color: #888; }
-    .panel-tab.active { color: #aabbff; border-bottom-color: #5566cc; }
+    .panel-tab-bar { display: flex; margin: -4px 0 14px; border-bottom: 1px solid #2b3037; }
+    .panel-tab { padding: 7px 16px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; border: none; background: transparent; color: #929aa3; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+    .panel-tab:hover { color: #aeb4ba; }
+    .panel-tab.active { color: #f4f5f6; border-bottom-color: #ffc420; }
 
     /* ── Show label ── */
-    .show-label-wrap { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #1e1e2e; }
-    .show-label-key { font-size: 10px; color: #444; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
-    .show-label-val { flex: 1; background: #0a0a14; border: 1px solid #2a2a3a; border-radius: 6px; color: #aabbff; font-size: 11px; font-weight: 700; padding: 6px 10px; text-align: center; letter-spacing: .08em; cursor: default; outline: none; }
+    .show-label-wrap { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #2b3037; }
+    .show-label-key { font-size: 10px; color: #929aa3; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    .show-label-val { flex: 1; background: #0c0e11; border: 1px solid #343a41; border-radius: 0; color: #f4f5f6; font-size: 11px; font-weight: 700; padding: 6px 10px; text-align: center; letter-spacing: .08em; cursor: default; outline: none; }
     .timer-input-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; gap: 6px; }
     .timer-input-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .timer-input { width: 52px; background: #0a0a14; border: 1px solid #2a2a3a; border-radius: 6px; color: #aabbff; font-size: 13px; font-weight: 700; padding: 6px 4px; text-align: center; letter-spacing: .04em; outline: none; -moz-appearance: textfield; }
+    .timer-input { width: 52px; background: #0c0e11; border: 1px solid #343a41; border-radius: 0; color: #f4f5f6; font-size: 13px; font-weight: 700; padding: 6px 4px; text-align: center; letter-spacing: .04em; outline: none; -moz-appearance: textfield; }
     .timer-input::-webkit-outer-spin-button, .timer-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .timer-input:focus { border-color: #4a5aff; }
-    .timer-input-sep { color: #444; font-weight: 700; padding-top: 6px; }
-    .timer-input-label { font-size: 9px; color: #444; text-transform: uppercase; letter-spacing: .06em; }
+    .timer-input:focus { border-color: #ffc420; }
+    .timer-input-sep { color: #929aa3; font-weight: 700; padding-top: 6px; }
+    .timer-input-label { font-size: 9px; color: #929aa3; text-transform: uppercase; letter-spacing: .06em; }
     .timer-btn-group { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-left: 4px; }
-    .timer-btn { width: 62px; border: none; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 7px 0; cursor: pointer; }
+    .timer-btn { width: 62px; border: none; border-radius: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 7px 0; cursor: pointer; }
     .timer-btn:disabled { opacity: .35; cursor: default; }
     .timer-btn-start { background: #1e7a3f; color: #d7ffe4; }
     .timer-btn-start:not(:disabled):hover { background: #23964c; }
@@ -165,13 +171,13 @@
     .timer-btn-pause:not(:disabled):hover { background: #964923; }
     .timer-btn-reset { background: #3a1e1e; color: #ffd7d7; }
     .timer-btn-reset:not(:disabled):hover { background: #5a2323; }
-    .timer-status { font-size: 9px; color: #444; text-transform: uppercase; letter-spacing: .06em; }
+    .timer-status { font-size: 9px; color: #929aa3; text-transform: uppercase; letter-spacing: .06em; }
     .timer-status.on { color: #23c463; }
 
     /* ── Spinners ── */
     .spinner-row { display: flex; align-items: center; gap: 4px; }
-    .spinner-val { min-width: 36px; text-align: center; font-size: 14px; font-weight: 600; color: #aabbff; background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px; padding: 6px 10px; }
-    .btn-spin { background: #1a1a2a; border-color: #2a2a3a; color: #8899cc; font-size: 16px; padding: 2px 9px; line-height: 1.4; }
+    .spinner-val { min-width: 36px; text-align: center; font-size: 14px; font-weight: 600; color: #f4f5f6; background: #0c0e11; border: 1px solid #343a41; border-radius: 0; padding: 6px 10px; }
+    .btn-spin { background: #1f2328; border-color: #343a41; color: #ffd863; font-size: 16px; padding: 2px 9px; line-height: 1.4; }
 
     /* ── 5v5 MODE (Community Gladiators, Mode = 5v5) ──
        body.v5 is toggled by applyModeUi(). .br-only = Battle Royale UI,
@@ -180,57 +186,57 @@
     body.v5 .br-only { display: none !important; }
 
     .v5-preview { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
-    .v5-pv-team { display: flex; align-items: center; gap: 12px; min-width: 0; background: #0a0a14; border-radius: 8px; padding: 14px; }
+    .v5-pv-team { display: flex; align-items: center; gap: 12px; min-width: 0; background: #0c0e11; border-radius: 0; padding: 14px; }
     .v5-pv-team.right { flex-direction: row-reverse; text-align: right; }
     .v5-pv-logo { width: 54px; height: 54px; object-fit: contain; flex: none; }
     .v5-pv-info { flex: 1; min-width: 0; }
     .v5-pv-side { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .v5-pv-side.blue { color: #4d8dff; } .v5-pv-side.red { color: #ff5566; }
     .v5-pv-short { font-size: 22px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .v5-pv-name { font-size: 11px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .v5-pv-score { font-size: 40px; font-weight: 900; color: #aabbff; min-width: 40px; text-align: center; }
+    .v5-pv-name { font-size: 11px; color: #a0a7ae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v5-pv-score { font-size: 40px; font-weight: 900; color: #f4f5f6; min-width: 40px; text-align: center; }
     .v5-pv-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .v5-pv-vs { font-size: 12px; color: #444; font-weight: 700; letter-spacing: .1em; }
-    .btn-swap { background: #1a1a2a; border-color: #2a2a3a; color: #8899cc; font-size: 12px; padding: 4px 10px; }
+    .v5-pv-vs { font-size: 12px; color: #929aa3; font-weight: 700; letter-spacing: .1em; }
+    .btn-swap { background: #1f2328; border-color: #343a41; color: #ffd863; font-size: 12px; padding: 4px 10px; }
 
     .v5-teams-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .v5-team-col { background: #0f0f18; border: 1px solid #1e1e2e; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .v5-team-col { background: #0c0e11; border: 1px solid #2b3037; border-radius: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .v5-team-col.blue { border-top: 3px solid #3366dd; }
     .v5-team-col.red  { border-top: 3px solid #dd3344; }
     .v5-team-hdr { display: flex; align-items: center; gap: 10px; }
-    .v5-team-logo { width: 44px; height: 44px; object-fit: contain; flex: none; background: #0a0a14; border-radius: 6px; }
+    .v5-team-logo { width: 44px; height: 44px; object-fit: contain; flex: none; background: #0c0e11; border-radius: 0; }
     .v5-team-hdr .v5-pv-side { flex: 1; }
     .v5-short-row { display: flex; gap: 8px; align-items: flex-end; }
     .v5-short-row .meta-field:first-child { flex: 1; }
     .v5-short-input { width: 90px !important; text-transform: uppercase; font-weight: 700; text-align: center; }
     .v5-score-ctrl { display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .v5-score-val { font-size: 26px; font-weight: 800; color: #aabbff; min-width: 44px; text-align: center; }
-    .v5-players-hdr { display: flex; justify-content: space-between; font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: .08em; }
+    .v5-score-val { font-size: 26px; font-weight: 800; color: #f4f5f6; min-width: 44px; text-align: center; }
+    .v5-players-hdr { display: flex; justify-content: space-between; font-size: 10px; color: #929aa3; text-transform: uppercase; letter-spacing: .08em; }
     .v5-players-hdr .count.full { color: #33dd88; }
     .v5-players-hdr .count.over, .v5-players-hdr .count.under { color: #e0b84a; }
-    .v5-player { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #13131c; border: 1px solid #1e1e2e; cursor: pointer; user-select: none; font-size: 13px; }
-    .v5-player input { width: 15px; height: 15px; accent-color: #5566cc; cursor: pointer; flex: none; }
+    .v5-player { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 0; background: #181b1f; border: 1px solid #2b3037; cursor: pointer; user-select: none; font-size: 13px; }
+    .v5-player input { width: 15px; height: 15px; accent-color: #ffc420; cursor: pointer; flex: none; }
     .v5-player .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ddd; }
-    .v5-player .tag { font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 2px 6px; border-radius: 4px; }
+    .v5-player .tag { font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 2px 6px; border-radius: 0; }
     .v5-player.starter { border-color: #2f3a66; }
-    .v5-player.starter .tag { background: #1e2a4a; color: #7aabff; }
-    .v5-player:not(.starter) .tag { background: #1a1a22; color: #555; }
-    .v5-player:not(.starter) .nm { color: #777; }
+    .v5-player.starter .tag { background: #3a300f; color: #ffd863; }
+    .v5-player:not(.starter) .tag { background: #1f2328; color: #929aa3; }
+    .v5-player:not(.starter) .nm { color: #a5abb2; }
     .v5-player.locked { opacity: .45; cursor: not-allowed; }
-    .v5-empty { font-size: 12px; color: #444; text-align: center; padding: 12px 0; }
+    .v5-empty { font-size: 12px; color: #929aa3; text-align: center; padding: 12px 0; }
 
     .v5-games { display: flex; flex-direction: column; gap: 6px; }
-    .v5-game { display: grid; grid-template-columns: 64px 1fr 1fr 190px; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 6px; background: #0f0f18; border: 1px solid #1e1e2e; }
-    .v5-game.current { border-color: #5566cc; background: #12142a; }
+    .v5-game { display: grid; grid-template-columns: 64px 1fr 1fr 190px; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 0; background: #0c0e11; border: 1px solid #2b3037; }
+    .v5-game.current { border-color: #ffc420; background: #211d10; }
     .v5-game.unneeded { opacity: .4; }
-    .v5-game-no { font-size: 12px; font-weight: 700; color: #8899cc; cursor: pointer; }
+    .v5-game-no { font-size: 12px; font-weight: 700; color: #ffd863; cursor: pointer; }
     .v5-game.current .v5-game-no { color: #fff; }
     .v5-game select { padding: 5px 8px; font-size: 12px; }
     .v5-win { display: flex; gap: 4px; }
-    .v5-win button { flex: 1; min-width: 0; padding: 5px 4px; font-size: 11px; font-weight: 700; border-radius: 5px; border: 1px solid #2a2a3a; background: #13131c; color: #666; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .v5-win button.on.home { background: #16285a; border-color: #3366dd; color: #cfe0ff; }
+    .v5-win button { flex: 1; min-width: 0; padding: 5px 4px; font-size: 11px; font-weight: 700; border-radius: 0; border: 1px solid #343a41; background: #181b1f; color: #a0a7ae; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v5-win button.on.home { background: #16285a; border-color: #3366dd; color: #f4f5f6; }
     .v5-win button.on.away { background: #4a1620; border-color: #dd3344; color: #ffd0d6; }
-    .v5-series-status { font-size: 11px; color: #666; text-align: center; margin-top: 10px; }
+    .v5-series-status { font-size: 11px; color: #a0a7ae; text-align: center; margin-top: 10px; }
     .v5-series-status.done { color: #33dd88; font-weight: 700; }
 
     /* ── Saved toast ── */
@@ -242,7 +248,7 @@
       font-size: 13px;
       font-weight: 600;
       padding: 9px 16px;
-      border-radius: 8px;
+      border-radius: 0;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       opacity: 0;
       transform: translateY(10px);
@@ -255,8 +261,10 @@
   /* Dropdown popups: force dark scheme + explicit option colours so the list never renders
      light-on-light in browsers that ignore the select's own styling. */
   select { color-scheme: dark; }
-  select option, select optgroup { background: #13131c; color: #ddd; }
+  select option, select optgroup { background: #181b1f; color: #ddd; }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 
@@ -477,7 +485,7 @@
       </div>
     </div>
     <datalist id="talent-list"></datalist>
-    <div class="show-label-wrap">
+    <div id="mb-timer" class="show-label-wrap">
       <span class="show-label-key">Timer</span>
       <div class="timer-input-wrap">
         <div class="timer-input-group">
@@ -610,7 +618,7 @@
           token = pw;
           sessionStorage.setItem('match_token', token);
           document.getElementById('login-err').textContent = '';
-          loadRoster().then(function () { showApp(); connectSSE(); startTimerTick(); startLiveStandingsPoll(); });
+          loadRoster().then(function () { showApp(); connectSSE(); sendWaiting(); startTimerTick(); startLiveStandingsPoll(); });
         } else {
           document.getElementById('login-err').textContent = pw ? 'Incorrect password.' : '';
         }
@@ -805,13 +813,14 @@
         swapped: s.blueTeam === 'B',
       };
     }
-    localState = s;
+    localState = withUnsaved(s);
     gotServerState = true;
     syncClockOffset(s);
     renderAll();
   }
 
   function renderAll() {
+    if (redrawLater(true)) return;
     var s = localState;
     (function () { var sel = document.getElementById('stage'), v = s.stage || 'Qualifiers';
       if (![].some.call(sel.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); }
@@ -872,16 +881,101 @@
     _toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1600);
   }
 
-  function push(patch) {
+  /* Every change goes out at once, one request at a time. What the server has not confirmed stays in `waiting` / `sending`: it is
+     sent again every 3 s until it is in, and it stays on this page meanwhile (withUnsaved). All values are absolute, so
+     sending one twice is harmless. */
+  var waiting = null, sending = null, saveFailed = false, retryTimer = null, savedAt = 0;
+  function mergePatch(a, b) {   /* same rule as deepMerge in lib/matchState.js */
+    var out = Object.assign({}, a), obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v); };
+    Object.keys(b || {}).forEach(function (k) { out[k] = obj(b[k]) && obj(out[k]) ? Object.assign({}, out[k], b[k]) : b[k]; });
+    return out;
+  }
+  function withUnsaved(s) { return mergePatch(mergePatch(s, sending), waiting); }
+  function push(patch) { waiting = mergePatch(waiting || {}, patch); sendWaiting(); paintSave(); }
+  function sendWaiting() {
+    clearTimeout(retryTimer);
+    if (sending || !waiting) return;
+    sending = waiting; waiting = null;
+    var ctl = new AbortController(), late = setTimeout(function () { ctl.abort(); }, 8000);
     fetch('/match/state', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign({ token: token }, patch)),
+      body: JSON.stringify(Object.assign({ token: token }, sending)),
+      signal: ctl.signal,
     }).then(function (r) {
-      setSyncStatus(r.ok);
-      if (r.ok) showSavedToast();
+      clearTimeout(late);
       if (r.status === 401) { token = ''; sessionStorage.removeItem('match_token'); showLogin(); }
-    }).catch(function () { setSyncStatus(false); });
+      if (!r.ok) throw new Error(r.status);
+      sending = null; saveFailed = false; savedAt = Date.now();
+      setSyncStatus(true); showSavedToast(); paintSave(); sendWaiting();
+    }).catch(function () {
+      clearTimeout(late);
+      waiting = mergePatch(sending || {}, waiting); sending = null; saveFailed = true;
+      setSyncStatus(false); paintSave();
+      retryTimer = setTimeout(sendWaiting, 3000);
+    });
+  }
+  /* the status and the SAVE button are in the dashboard's tab row (dashboard.html, #mb-save) */
+  function paintSave() {
+    if (window.parent === window) return;
+    window.parent.postMessage({ type: 'mb-save', state: saveFailed ? 'failed' : typing ? 'typing' : sending || waiting ? 'saving' : 'saved', at: savedAt }, window.location.origin);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== window.location.origin || !e.data || e.data.type !== 'mb-save-now') return;
+    if (typing) typing.blur();   /* leaving a box saves it */
+    sendWaiting(); paintSave();
+  });
+  window.addEventListener('beforeunload', function (e) { if (saveFailed || typing) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* Redrawing waits while somebody types, holds the mouse button down or has a dropdown open: it would wipe the text or take
+     the button away under the mouse. It is done as soon as they are finished. */
+  var typing = null, mouseDown = false, openSelect = null, openTimer = null, upTimer = null, heldAll = false, heldV5 = false;
+  function redrawLater(all) {
+    if (!typing && !mouseDown && !openSelect) return false;
+    if (all) heldAll = true; else heldV5 = true;
+    return true;
+  }
+  function redrawNow() {
+    setTimeout(function () {
+      if (typing || mouseDown || openSelect) return;
+      var all = heldAll, v5 = heldV5;
+      heldAll = heldV5 = false;
+      if (all) renderAll(); else if (v5) renderV5();
+    }, 0);
+  }
+  function isTextBox(el) { return el && el.tagName === 'INPUT' && /^(text|number)$/.test(el.type) && el.id !== 'countdown-min' && el.id !== 'countdown-sec'; }
+  document.addEventListener('input', function (e) { if (isTextBox(e.target)) { typing = e.target; paintSave(); } }, true);
+  function doneTyping(e) {
+    if (e.target === openSelect) openSelect = null;
+    /* after this event, so a redraw cannot take the box away while the cursor is still moving to the next one */
+    if (e.target === typing) setTimeout(function () { if (typing === e.target) { typing = null; paintSave(); } }, 0);
+    redrawNow();
+  }
+  document.addEventListener('change', doneTyping, true);
+  document.addEventListener('focusout', doneTyping, true);
+  document.addEventListener('keydown', function (e) { if (openSelect && /^(Escape|Enter|Tab)$/.test(e.key)) { openSelect = null; redrawNow(); } }, true);
+  document.addEventListener('pointerdown', function (e) {
+    mouseDown = true; clearTimeout(upTimer);   /* an older release must not end this press */
+    openSelect = e.target.tagName === 'SELECT' && e.target !== openSelect ? e.target : null;
+    clearTimeout(openTimer);
+    if (openSelect) openTimer = setTimeout(function () { openSelect = null; redrawNow(); }, 10000);
+  }, true);
+  function mouseUp() { if (mouseDown) { clearTimeout(upTimer); upTimer = setTimeout(function () { mouseDown = false; redrawNow(); }, 0); } }
+  ['pointerup', 'pointercancel', 'dragend'].forEach(function (n) { document.addEventListener(n, mouseUp, true); });
+  document.addEventListener('pointermove', function (e) { if (!e.buttons) mouseUp(); }, true);
+  window.addEventListener('blur', mouseUp);
+  /* the box or button that has the cursor is replaced by a redraw: give the cursor back to the new one */
+  function keepCursor(draw) {
+    var a = document.activeElement, d = a && a.dataset, start = null, end = null;
+    if (!a || a === document.body || !a.classList.length) { draw(); return; }
+    try { start = a.selectionStart; end = a.selectionEnd; } catch (x) {}
+    draw();
+    if (document.contains(a)) return;
+    var same = [].filter.call(document.getElementsByClassName(a.classList[0]), function (n) { return n.tagName === a.tagName && ['i', 't', 'w', 'side', 'ign', 'game'].every(function (k) { return n.dataset[k] === d[k]; }); })[0]
+      || (a.tagName === 'INPUT' && d.ign && [].filter.call(document.querySelectorAll('input[data-ign]'), function (n) { return n.dataset.ign === d.ign && n.dataset.side === d.side; })[0]);
+    if (!same || same.disabled) return;
+    same.focus({ preventScroll: true });
+    if (start != null) try { same.setSelectionRange(start, end); } catch (x) {}
   }
 
   /* ── MAP PICKER ── (labeled "Map" — was "Match" before the BR redesign;
@@ -1072,17 +1166,16 @@
   }
 
   /* ── RESET ── */
-  function resetScores() {
+  async function resetScores() {
     if (isV5()) {
-      if (!window.confirm('Reset the series? This clears every game winner and goes back to Game 1.')) return;
-      var cleared = v5Games().map(function (g) { return Object.assign({}, g, { winner: '' }); });
+      if (!await gfxConfirm('Reset the series?\n\nThis clears every game winner and goes back to Game 1.', { tag: 'Match Board', ok: 'Reset', danger: true })) return;
       var row = v5SeriesRow(), m = row < 0 ? null : localState.todayMatches[row], opt = { game: 1 };
       if (m && m.result) {
         /* the result is what the bracket shows: ask, because Reset is also used just to start the next match */
-        var del = window.confirm('Match ' + (row + 1) + ' has the result ' + m.team1Name + ' ' + m.result + ' ' + m.team2Name + '.\n\nOK = delete this result too (the bracket goes back)\nCancel = keep this result on the bracket');
+        var del = await gfxConfirm('Delete the saved result too?\n\nMatch ' + (row + 1) + ' has the result ' + m.team1Name + ' ' + m.result + ' ' + m.team2Name + '. If you delete it, the bracket goes back.', { tag: 'Match Board', ok: 'Delete result', cancel: 'Keep result', danger: true });
         opt.todayMatches = del ? v5WithResult(row, '') : localState.todayMatches;
       }
-      v5PushGames(cleared, opt);
+      v5PushGames(v5Games().map(function (g) { return Object.assign({}, g, { winner: '' }); }), opt);
       return;
     }
     localState.home.score = 0;
@@ -1125,7 +1218,7 @@
   /* ── PATCH ── */
   (function () {
     var pi = document.getElementById('patch-input');
-    function pushPatch() { localState.patch = pi.value; push({ patch: pi.value }); }
+    function pushPatch() { if (pi.value === localState.patch) return; localState.patch = pi.value; push({ patch: pi.value }); }
     pi.addEventListener('blur', pushPatch);
     pi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { pushPatch(); pi.blur(); } });
   })();
@@ -1395,7 +1488,7 @@
     var timeInput = document.createElement('input');
     timeInput.type = 'text'; timeInput.style.width = '100%'; timeInput.className = 'br-map-time'; timeInput.placeholder = '2:30 PM';
     timeInput.value = m.time || '';
-    timeInput.addEventListener('blur', function () { commitMapField(key, idx, 'time', timeInput.value); });
+    timeInput.addEventListener('blur', function () { if (timeInput.value !== ((getMapsList(key)[idx] || {}).time || '')) commitMapField(key, idx, 'time', timeInput.value); });
     timeInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') timeInput.blur(); });
     timeField.appendChild(timeInput);
     row.appendChild(timeField);
@@ -1604,18 +1697,21 @@
   [0, 1, 2].forEach(function (i) {
     bindTalentInput(document.getElementById('host-' + i), function (val) {
       var hosts = (localState.hosts || ['None','None','None']).slice();
+      if (hosts[i] === val) return;
       hosts[i] = val;
       localState.hosts = hosts;
       push({ hosts: hosts });
     });
     bindTalentInput(document.getElementById('caster-' + i), function (val) {
       var casters = (localState.casters || ['None','None','None']).slice();
+      if (casters[i] === val) return;
       casters[i] = val;
       localState.casters = casters;
       push({ casters: casters });
     });
     bindTalentInput(document.getElementById('en-caster-' + i), function (val) {
       var enCasters = (localState.enCasters || ['None','None','None']).slice();
+      if (enCasters[i] === val) return;
       enCasters[i] = val;
       localState.enCasters = enCasters;
       push({ enCasters: enCasters });
@@ -1775,7 +1871,10 @@
   function v5Side(side) { return localState[side] || {}; }
 
   function renderV5() {
-    if (!isV5()) return;
+    if (!isV5() || redrawLater(false)) return;
+    keepCursor(drawV5);
+  }
+  function drawV5() {
     syncStarters();
     v5SetTeamsForMode();
     var games  = v5Games();

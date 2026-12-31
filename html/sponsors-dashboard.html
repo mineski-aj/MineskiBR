@@ -9,8 +9,8 @@
 
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #0d0d12;
-      color: #d0d0d8;
+      background: #14171b;
+      color: #eceef0;
       height: 100vh;
       overflow: hidden;
       display: flex;
@@ -22,15 +22,15 @@
     /* ── Login ── */
     #login-wrap {
       width: 320px;
-      background: #16161f;
-      border: 1px solid #222232;
-      border-radius: 12px;
+      background: #181b1f;
+      border: 1px solid #2b3037;
+      border-radius: 0;
       padding: 32px;
       text-align: center;
       margin-top: 80px;
     }
     #login-wrap h2 { color: #fff; font-size: 18px; margin-bottom: 8px; }
-    #login-wrap p  { font-size: 13px; color: #555; margin-bottom: 24px; }
+    #login-wrap p  { font-size: 13px; color: #929aa3; margin-bottom: 24px; }
 
     /* ── App ── */
     #app { display: none; width: 100%; max-width: 1200px; flex-direction: column; gap: 10px; height: 100%; }
@@ -38,62 +38,62 @@
 
     header {
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid #1e1e2e; flex-shrink: 0;
+      padding-bottom: 10px; border-bottom: 1px solid #2b3037; flex-shrink: 0;
     }
     header h1 { font-size: 17px; font-weight: 600; color: #fff; }
-    #save-status { font-size: 12px; color: #555; }
+    #save-status { font-size: 12px; color: #929aa3; }
 
     #scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 
     /* ── Panels ── */
-    .panel { background: #16161f; border: 1px solid #1e1e2e; border-radius: 10px; padding: 14px 18px; }
-    .panel-title { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #444; margin-bottom: 14px; }
-    .panel-hint { font-size: 11px; color: #555; margin: -8px 0 12px; }
+    .panel { background: #181b1f; border: 1px solid #2b3037; border-radius: 0; padding: 14px 18px; }
+    .panel-title { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #929aa3; margin-bottom: 14px; }
+    .panel-hint { font-size: 11px; color: #929aa3; margin: -8px 0 12px; }
 
     /* ── Inputs ── */
     input[type="text"], input[type="number"] {
-      background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px;
-      color: #e0e0f0; font-size: 13px; padding: 7px 10px; outline: none; transition: border-color .2s;
+      background: #0c0e11; border: 1px solid #343a41; border-radius: 0;
+      color: #eceef0; font-size: 13px; padding: 7px 10px; outline: none; transition: border-color .2s;
     }
-    input:focus { border-color: #5566cc; }
+    input:focus { border-color: #ffc420; }
     input[type="number"] { width: 64px; text-align: center; }
 
     /* ── Buttons ── */
-    .btn { padding: 6px 14px; border-radius: 6px; border: 1px solid transparent; font-size: 13px; font-weight: 500; cursor: pointer; transition: filter .15s; line-height: 20px; }
+    .btn { padding: 6px 14px; border-radius: 0; border: 1px solid transparent; font-size: 13px; font-weight: 500; cursor: pointer; transition: filter .15s; line-height: 20px; }
     .btn:hover  { filter: brightness(1.2); }
     .btn:active { filter: brightness(.85); }
     .btn:disabled { opacity: .3; cursor: default; filter: none; }
-    .btn-login  { background: #1e2a4a; border-color: #2a3a6a; color: #7aabff; width: 100%; padding: 10px; font-size: 14px; margin-top: 4px; }
-    .btn-logout { background: transparent; border-color: #333; color: #555; font-size: 12px; }
+    .btn-login  { background: #3a300f; border-color: #6b5718; color: #ffd863; width: 100%; padding: 10px; font-size: 14px; margin-top: 4px; }
+    .btn-logout { background: transparent; border-color: #333; color: #929aa3; font-size: 12px; }
     .btn-save   { background: #143a24; border-color: #1e5a36; color: #44cc88; font-weight: 600; padding: 8px 22px; }
     .btn-save.attn { background: #3a2a10; border-color: #7a5a20; color: #ffbb44; }
-    .btn-add-cat { background: #1a2030; border-color: #2a3050; color: #88aaff; }
+    .btn-add-cat { background: #1d2126; border-color: #4d3f14; color: #ffd863; }
     .btn-danger { background: #2a1218; border-color: #5a2030; color: #ff6677; font-size: 12px; padding: 5px 10px; }
-    .btn-order  { background: #14141e; border-color: #2a2a3a; color: #889; font-size: 11px; padding: 3px 8px; line-height: 16px; }
+    .btn-order  { background: #181b1f; border-color: #343a41; color: #aeb4ba; font-size: 11px; padding: 3px 8px; line-height: 16px; }
     .err { color: #ff6677; font-size: 12px; margin-top: 8px; min-height: 18px; }
 
     /* ── Bench (unassigned logos) ── */
     #bench-zone {
       display: flex; flex-wrap: wrap; gap: 10px; min-height: 76px;
-      border: 1px dashed #2a2a3a; border-radius: 8px; padding: 10px;
+      border: 1px dashed #343a41; border-radius: 0; padding: 10px;
       transition: border-color .15s, background .15s;
     }
-    #bench-zone.drag-over { border-color: #5566cc; background: #12121e; }
-    #bench-empty { font-size: 12px; color: #444; padding: 8px; }
+    #bench-zone.drag-over { border-color: #ffc420; background: #181b1f; }
+    #bench-empty { font-size: 12px; color: #929aa3; padding: 8px; }
 
     /* ── Sponsor chip ── */
     .sponsor-chip {
       position: relative;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       width: 84px; padding: 8px 6px 6px;
-      background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 8px;
+      background: #0c0e11; border: 1px solid #343a41; border-radius: 0;
       cursor: grab; user-select: none;
     }
     .sponsor-chip:active { cursor: grabbing; }
     .sponsor-chip.dragging { opacity: .35; }
     .sponsor-chip img { width: 60px; height: 40px; object-fit: contain; }
     .sponsor-chip .chip-label {
-      font-size: 9px; color: #778; text-align: center; line-height: 1.2;
+      font-size: 9px; color: #a5abb2; text-align: center; line-height: 1.2;
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .chip-remove {
@@ -105,35 +105,35 @@
       position: absolute; top: -6px; left: -6px; width: 18px; height: 18px;
       border-radius: 50%; font-size: 10px; line-height: 16px; text-align: center;
       cursor: pointer; padding: 0;
-      background: #14141e; border: 1px solid #2a2a3a; color: #444;
+      background: #181b1f; border: 1px solid #343a41; color: #929aa3;
     }
     .chip-ingame-toggle.active {
       background: #3a2a10; border-color: #7a5a20; color: #ffbb44;
     }
-    .chip-drop-marker { width: 3px; align-self: stretch; background: #5566cc; border-radius: 2px; }
+    .chip-drop-marker { width: 3px; align-self: stretch; background: #ffc420; border-radius: 0; }
 
     /* ── Category card ── */
-    .cat-card { border: 1px solid #1e1e2e; border-radius: 10px; overflow: hidden; }
+    .cat-card { border: 1px solid #2b3037; border-radius: 0; overflow: hidden; }
     .cat-hdr {
       display: flex; align-items: center; gap: 10px;
-      background: #12121a; padding: 10px 12px; border-bottom: 1px solid #1e1e2e;
+      background: #12121a; padding: 10px 12px; border-bottom: 1px solid #2b3037;
     }
     .cat-order { display: flex; flex-direction: column; gap: 2px; }
-    .cat-index { font-size: 10px; color: #444; width: 18px; text-align: center; flex-shrink: 0; }
+    .cat-index { font-size: 10px; color: #929aa3; width: 18px; text-align: center; flex-shrink: 0; }
     .cat-name-input { flex: 1; font-weight: 600; font-size: 14px; }
-    .cat-duration-wrap { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #667; white-space: nowrap; }
+    .cat-duration-wrap { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #a0a7ae; white-space: nowrap; }
     .cat-body {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
       min-height: 76px; padding: 12px; transition: background .15s;
     }
-    .cat-body.drag-over { background: #12121e; }
-    .cat-body-empty { font-size: 12px; color: #444; }
+    .cat-body.drag-over { background: #181b1f; }
+    .cat-body-empty { font-size: 12px; color: #929aa3; }
 
     #categories-list { display: flex; flex-direction: column; gap: 12px; }
 
     #actions-row {
       display: flex; align-items: center; gap: 10px;
-      padding-top: 12px; border-top: 1px solid #1e1e2e; flex-shrink: 0;
+      padding-top: 12px; border-top: 1px solid #2b3037; flex-shrink: 0;
     }
     #dirty-hint { font-size: 12px; color: #ffbb44; }
 
@@ -146,7 +146,7 @@
       font-size: 13px;
       font-weight: 600;
       padding: 9px 16px;
-      border-radius: 8px;
+      border-radius: 0;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       opacity: 0;
       transform: translateY(10px);
@@ -158,8 +158,10 @@
   /* Dropdown popups: force dark scheme + explicit option colours so the list never renders
      light-on-light in browsers that ignore the select's own styling. */
   select { color-scheme: dark; }
-  select option, select optgroup { background: #13131c; color: #ddd; }
+  select option, select optgroup { background: #181b1f; color: #ddd; }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 
@@ -483,9 +485,9 @@
     var delBtn = document.createElement('button');
     delBtn.className = 'btn btn-danger';
     delBtn.textContent = 'Delete';
-    delBtn.addEventListener('click', function () {
+    delBtn.addEventListener('click', async function () {
       var n = (cat.logos || []).length;
-      if (!confirm('Delete "' + (cat.name || 'this category') + '"?' + (n ? ' Its ' + n + ' logo(s) will become unassigned.' : ''))) return;
+      if (!await gfxConfirm('Delete "' + (cat.name || 'this category') + '"?' + (n ? '\n\nIts ' + n + ' logo(s) will become unassigned.' : ''), { tag: 'Sponsors', ok: 'Delete', danger: true }) || config.categories[index] !== cat) return;
       config.categories.splice(index, 1);
       setDirty(true);
       render();

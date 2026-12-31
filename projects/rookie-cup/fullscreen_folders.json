@@ -1,18 +1,9 @@
 {
   "folders": [
     {
-      "id": "fmv6rnuld",
-      "name": "Waiting",
-      "open": true,
-      "keys": [
-        "waiting_tvc",
-        "waiting_timer"
-      ]
-    },
-    {
       "id": "fmw1j0yxg",
       "name": "Pre Show",
-      "open": true,
+      "open": false,
       "keys": [
         "points_system",
         "zone_rush",
@@ -22,6 +13,15 @@
         "tournament_schedule",
         "map_rotation",
         "team_lineup"
+      ]
+    },
+    {
+      "id": "fmv6rnuld",
+      "name": "Waiting",
+      "open": true,
+      "keys": [
+        "waiting_timer",
+        "waiting_tvc"
       ]
     },
     {
@@ -48,7 +48,7 @@
     {
       "id": "fmw1jvi9s",
       "name": "Ranking",
-      "open": true,
+      "open": false,
       "keys": [
         "map_ranking",
         "overall_ranking",

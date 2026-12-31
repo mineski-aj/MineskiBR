@@ -9,59 +9,61 @@
   html, body { height: 100%; }
   body {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    background: #0d0d12; color: #d0d0d8;
+    background: #14171b; color: #eceef0;
     display: flex; flex-direction: column; padding: 20px 24px; gap: 16px; overflow-y: auto;
   }
   .page-header {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding-bottom: 14px; border-bottom: 1px solid #222232; flex-shrink: 0; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid #2b3037; flex-shrink: 0; flex-wrap: wrap;
   }
   .page-title { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; }
   .actions { display: flex; align-items: center; gap: 8px; }
   .btn {
     font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-    color: #ddd; background: #2a2a3e; border: 1px solid #3a3a52; border-radius: 5px;
+    color: #ddd; background: #272c32; border: 1px solid #454c55; border-radius: 0;
     padding: 6px 14px; cursor: pointer;
   }
-  .btn:hover { background: #34344a; }
+  .btn:hover { background: #3a4149; }
   .btn:disabled { opacity: 0.4; cursor: default; }
-  .btn.primary { background: #2c4f9e; border-color: #3a64c4; color: #fff; }
-  .status { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #444; min-width: 90px; }
-  .status.saving { color: #5577cc; } .status.saved { color: #00cc88; }
+  .btn.primary { background: #ffc420; border-color: #ffc420; color: #fff; }
+  .status { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #929aa3; min-width: 90px; }
+  .status.saving { color: #ffd863; } .status.saved { color: #00cc88; }
   .status.error { color: #ff4455; }  .status.dirty { color: #ddaa33; }
 
   .now {
-    background: #13131c; border: 1px solid #1e1e2c; border-radius: 10px;
+    background: #181b1f; border: 1px solid #2b3037; border-radius: 0;
     padding: 12px 16px; font-size: 13px; color: #aaa; line-height: 1.5;
   }
   .now b { color: #fff; }
-  .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 4px; margin-left: 6px; color: #fff; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 0; margin-left: 6px; color: #fff; }
   .chip.A { background: #3a5aa0; } .chip.B { background: #b5622a; } .chip.all { background: #444; }
 
   .lobbies { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 760px) { .lobbies { grid-template-columns: 1fr; } }
-  .lobby { background: #13131c; border: 1px solid #1e1e2c; border-radius: 10px; overflow: hidden; }
+  .lobby { background: #181b1f; border: 1px solid #2b3037; border-radius: 0; overflow: hidden; }
   .lobby-head { padding: 10px 16px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #fff; display: flex; justify-content: space-between; }
   .lobby.A .lobby-head { background: #3a5aa0; }
   .lobby.B .lobby-head { background: #b5622a; }
   .lobby-head small { font-weight: 600; opacity: 0.85; letter-spacing: 0.04em; }
   .slots { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 7px; }
   .slot { display: flex; align-items: center; gap: 10px; }
-  .slot-n { width: 22px; text-align: right; font-size: 12px; font-weight: 700; color: #666; flex-shrink: 0; }
+  .slot-n { width: 22px; text-align: right; font-size: 12px; font-weight: 700; color: #a0a7ae; flex-shrink: 0; }
   select {
-    flex: 1; min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid #252535; border-radius: 6px;
+    flex: 1; min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid #343a41; border-radius: 0;
     color: #ddd; padding: 7px 10px; font-family: inherit; font-size: 13px; outline: none;
   }
-  select:focus { border-color: #4455aa; }
-  select option { background: #13131c; color: #ddd; }
-  select option:disabled { color: #555; }
-  .note { font-size: 11px; color: #555; line-height: 1.6; }
+  select:focus { border-color: #ffc420; }
+  select option { background: #181b1f; color: #ddd; }
+  select option:disabled { color: #929aa3; }
+  .note { font-size: 11px; color: #929aa3; line-height: 1.6; }
 
   /* Dropdown popups: force dark scheme + explicit option colours so the list never renders
      light-on-light in browsers that ignore the select's own styling. */
   select { color-scheme: dark; }
-  select option, select optgroup { background: #13131c; color: #ddd; }
+  select option, select optgroup { background: #181b1f; color: #ddd; }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 
@@ -97,12 +99,12 @@
   var SLOTS = 10;
   var teams = [];                       /* every squad on the Playoffs sheet */
   var saved = { lobbyA: [], lobbyB: [] };
-  var dirty = false;
+  var dirty = false, edits = 0, busy = false, autoTimer = null;   /* every change saves itself; SAVE does it at once */
 
   function el(id) { return document.getElementById(id); }
   function setStatus(s) {
     var e = el('status'); e.className = 'status ' + s;
-    e.textContent = s === 'saving' ? 'Saving…' : s === 'saved' ? 'Saved' : s === 'error' ? 'Error' : s === 'dirty' ? 'Unsaved changes' : '—';
+    e.textContent = s === 'saving' ? 'Saving…' : s === 'saved' ? 'Saved' : s === 'error' ? 'NOT SAVED. Trying again…' : s === 'dirty' ? 'Not saved yet' : 'Changes save by themselves';
   }
 
   function selects(lobby) { return Array.prototype.slice.call(el('slots-' + lobby).querySelectorAll('select')); }
@@ -137,7 +139,7 @@
       row.innerHTML = '<span class="slot-n">' + (i + 1) + '</span>';
       var s = document.createElement('select');
       s.dataset.value = list[i] || '';
-      s.addEventListener('change', function () { dirty = true; setStatus('dirty'); refreshOptions(); });
+      s.addEventListener('change', function () { dirty = true; edits++; setStatus('dirty'); refreshOptions(); queueSave(700); });
       row.appendChild(s); box.appendChild(row);
     }
     selects(L).forEach(function (s) {
@@ -151,7 +153,7 @@
     buildSlots('A', lobbies.lobbyA);
     buildSlots('B', lobbies.lobbyB);
     refreshOptions();
-    dirty = false; setStatus('');
+    dirty = false; edits++; setStatus('');
   }
 
   function load() {
@@ -163,20 +165,29 @@
     }).catch(function () { el('now').textContent = 'Could not load the Playoffs sheet / lobbies.'; });
   }
 
+  function queueSave(ms) { clearTimeout(autoTimer); autoTimer = setTimeout(saveSlots, ms); }
+  function saveSlots() { if (dirty) save({ lobbyA: values('A'), lobbyB: values('B') }); }
   function save(body) {
+    if (busy) { setTimeout(function () { save(body.reset ? body : { lobbyA: values('A'), lobbyB: values('B') }); }, 150); return; }
+    clearTimeout(autoTimer); busy = true;
+    var at = edits;
     setStatus('saving');
     return fetch('/api/playoffs/lobbies', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
-      render({ lobbyA: d.lobbyA, lobbyB: d.lobbyB });
+      busy = false;
+      /* the slots stay as they are on screen, so an empty one can still be filled */
+      if (body.reset) render({ lobbyA: d.lobbyA, lobbyB: d.lobbyB }); else saved = { lobbyA: d.lobbyA, lobbyB: d.lobbyB };
+      if (at !== edits && !body.reset) { queueSave(300); return; }
+      dirty = false;
       setStatus('saved'); setTimeout(function () { if (!dirty) setStatus(''); }, 2000);
       refreshNow();
-    }).catch(function () { setStatus('error'); });
+    }).catch(function () { busy = false; setStatus('error'); if (dirty) queueSave(3000); });
   }
 
   el('btn-save').addEventListener('click', function () { save({ lobbyA: values('A'), lobbyB: values('B') }); });
   el('btn-reset').addEventListener('click', function () {
-    if (confirm('Reset Lobby A and Lobby B to the original seeding? Your manual changes will be lost.')) save({ reset: true });
+    gfxConfirm('Reset Lobby A and Lobby B?\n\nThey go back to the original seeding. Your manual changes will be lost.', { tag: 'Playoffs', ok: 'Reset', danger: true }).then(function (y) { if (y) save({ reset: true }); });
   });
 
   /* What the broadcast is on right now, per Match Board. */
@@ -200,7 +211,15 @@
   }
 
   load().then(refreshNow);
-  setInterval(refreshNow, 5000);
+  /* another dashboard changed the lobbies: show that, but not under somebody's hands */
+  function follow() {
+    var idle = function () { return !dirty && !busy && document.activeElement.tagName !== 'SELECT'; }, at = edits;
+    if (!idle() || !teams.length) return;
+    fetch('/api/playoffs/lobbies', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (idle() && at === edits && JSON.stringify([d.lobbyA, d.lobbyB]) !== JSON.stringify([saved.lobbyA, saved.lobbyB])) render({ lobbyA: d.lobbyA, lobbyB: d.lobbyB });
+    }).catch(function () {});
+  }
+  setInterval(function () { refreshNow(); follow(); }, 5000);
 </script>
 </body>
 </html>

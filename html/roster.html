@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/html/js/gfx-idle.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roster</title>
@@ -16,10 +17,10 @@
   .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
   .seg { display: flex; flex-wrap: wrap; }
   .seg button { background: var(--panel); border: 1px solid var(--line); padding: 7px 14px; }
-  .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; } .seg button + button { border-left: 0; }
-  .seg button.sel { background: #22305a; border-color: var(--accent); }
+  .seg button:first-child { border-radius: 0 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; } .seg button + button { border-left: 0; }
+  .seg button.sel { background: #3a300f; border-color: var(--accent); }
   .seg i { font-style: normal; font-size: 12px; color: var(--warn); margin-left: 7px; } .seg i:empty { display: none; }
-  .in { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+  .in { background: var(--panel2); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; min-width: 0; }
   .card .in { border-color: var(--accent); }
   select.in option { background: var(--panel2); }
   #find { width: 220px; }
@@ -32,18 +33,18 @@
   .bar .btn { margin-left: auto; }
   .help { color: var(--dim); font-size: 13px; line-height: 1.5; margin: 0 0 16px; max-width: 820px; }
   #groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; align-items: start; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; }
   .card.live { border-color: var(--win); } .card.new { border-color: var(--accent); }
   .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .head h2, .card.new h2 { font-size: 15px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
   .head .nm { flex: 1; min-width: 0; }
-  .logo { width: 52px; height: 52px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); padding: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1.15; }
+  .logo { width: 52px; height: 52px; flex: none; border: 1px solid var(--line); border-radius: 0; background: var(--panel2); padding: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1.15; }
   .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .logo.none { border: 1px dashed var(--warn); color: var(--warn); }
   .logo:hover:not(:disabled) { border-color: var(--accent); }
   .p em, .head em { font-size: 11px; font-style: normal; color: var(--win); font-weight: 600; }
   .p { display: flex; align-items: center; gap: 8px; min-height: 52px; border-top: 1px solid var(--line); padding: 6px 0; }
-  .p img, .p .no { width: 40px; height: 40px; flex: none; border-radius: 6px; background: var(--panel2); object-fit: cover; object-position: top; }
+  .p img, .p .no { width: 40px; height: 40px; flex: none; border-radius: 0; background: var(--panel2); object-fit: cover; object-position: top; }
   .p .no { display: flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1.1; text-align: center; color: var(--warn); }
   .p .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .p .in { flex: 1; }
@@ -51,20 +52,22 @@
   .wraps { flex-wrap: wrap; }
   .hint { flex-basis: 100%; font-size: 12px; color: var(--dim); min-height: 1.3em; overflow-wrap: anywhere; }
   .hint.warn { color: var(--warn); }
-  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 7px 12px; white-space: nowrap; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 0; padding: 7px 12px; white-space: nowrap; }
   .btn:hover:not(:disabled) { border-color: #4a4f66; }
   .btn:disabled, .logo:disabled { opacity: .45; cursor: default; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .btn.bad { color: var(--bad); }
   .foot { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .gone { flex-basis: 100%; color: var(--dim); font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-  .link { background: none; border: 0; padding: 0; color: #8fa6ff; text-decoration: underline; font-size: 12px; }
+  .link { background: none; border: 0; padding: 0; color: #ffd863; text-decoration: underline; font-size: 12px; }
   .form { display: grid; grid-template-columns: 1fr 90px; gap: 10px; margin: 10px 0; }
   .form label { color: var(--dim); font-size: 12px; min-width: 0; } .form .in { display: block; width: 100%; margin-top: 4px; color: var(--text); font-size: 14px; }
   .form .wide { grid-column: 1 / -1; } .form textarea { height: 122px; resize: vertical; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .bad { margin-left: auto; }
   #none { padding: 24px 20px; color: var(--dim); }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 <div class="top"><h1>Roster</h1>
@@ -205,9 +208,9 @@
     if (p.was || p.added) n.append(el('small', '', p.was ? 'On the sheet: ' + p.was : 'Added here'));
     r.append(n);
     if (!g.readOnly) {
-      const x = btn('Remove', 'bad', () => {
+      const x = btn('Remove', 'bad', async () => {
         const where = g.team || 'the MP 1v1 list';
-        if (window.confirm('Remove ' + p.ign + ' from ' + where + '?' + (g.mode === 'BR' ? '\n\nKills they already have stay on the tally.' : ''))) post({ action: 'removePlayer', mode: g.mode, team: g.team, ign: p.ign }, () => p.ign + ' was removed from ' + where + '.', !is('ign', g, p.ign));
+        if (await gfxConfirm('Remove ' + p.ign + ' from ' + where + '?' + (g.mode === 'BR' ? '\n\nKills they already have stay on the tally.' : ''), { tag: 'Roster', ok: 'Remove', danger: true })) post({ action: 'removePlayer', mode: g.mode, team: g.team, ign: p.ign }, () => p.ign + ' was removed from ' + where + '.', !is('ign', g, p.ign));
       });
       x.setAttribute('aria-label', 'Remove ' + p.ign);
       r.append(btn('Edit', '', () => open('ign', g, p.ign, { ign: p.ign })), x);
@@ -218,7 +221,7 @@
     const d = el('div'), f = el('div', 'form'), a = el('div', 'acts');
     f.append(labelled('Team name', field('name', 'Team name')), labelled('Country', field('region', 'Country code')));
     a.append(btn('Save', 'primary', save), btn('Cancel', '', close));
-    if (g.added) a.append(btn('Delete team', 'bad', () => { if (window.confirm('Delete ' + g.team + '?\n\nIt leaves the roster and the tally. The logo and photos are kept.')) post({ action: 'deleteTeam', mode: g.mode, team: g.team }, () => g.team + ' was deleted.'); }));
+    if (g.added) a.append(btn('Delete team', 'bad', async () => { if (await gfxConfirm('Delete ' + g.team + '?\n\nIt leaves the roster and the tally. The logo and photos are kept.', { tag: 'Roster', ok: 'Delete team', danger: true })) post({ action: 'deleteTeam', mode: g.mode, team: g.team }, () => g.team + ' was deleted.'); }));
     d.append(f, a); d.style.marginBottom = '12px';
     return d;
   }

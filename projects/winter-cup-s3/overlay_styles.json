@@ -1,0 +1,704 @@
+{
+  "ingame_events": {
+    "#sb-zonetip": {
+      "left": "0px",
+      "top": "725px",
+      "width": "328px",
+      "height": "49px",
+      "fontSize": "40px"
+    },
+    "#sb-zonerect": {
+      "left": "0px",
+      "top": "755px",
+      "width": "329px",
+      "height": "165px",
+      "fontSize": "6px"
+    },
+    "#sb-zonename": {
+      "top": "886px",
+      "height": "29px",
+      "fontSize": "24px"
+    }
+  },
+  "fullscreen": {
+    "#bg-video": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
+    },
+    "#rnk-bg-video": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
+    },
+    "#wtvc-bg-video": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
+    },
+    "#wt-bg-video": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_kvloop.webm"
+    },
+    "#mhl-bg-video": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm"
+    },
+    "#wt-season": {
+      "display": "none",
+      "asset": "/projects/rookie-cup/assets/Waiting%20Timer/season.png"
+    },
+    "#wt-bg-art": {
+      "asset": "/projects/rookie-cup/assets/Waiting%20Timer/chars.png",
+      "display": "none"
+    },
+    "#wt-plate": {
+      "display": "block",
+      "asset": "/projects/rookie-cup/assets/Waiting%20Timer/plate.png"
+    },
+    "#wt-codm-logo": {
+      "asset": "/projects/rookie-cup/assets/Waiting%20Timer/title.png",
+      "left": "0px",
+      "top": "0px",
+      "width": "1920px",
+      "height": "1080px",
+      "mix-blend-mode": "hard-light"
+    },
+    "#wt-label": {
+      "display": "block",
+      "asset": "/projects/rookie-cup/assets/Waiting%20Timer/label.png",
+      "mix-blend-mode": "hard-light"
+    },
+    "#wt-footer": {
+      "display": "block",
+      "left": "1573px",
+      "top": "984px",
+      "width": "347px",
+      "height": "96px",
+      "asset": "/projects/rookie-cup/assets/Scenes/footer_white.png"
+    },
+    "#wt-timer-value": {
+      "left": "1390px",
+      "top": "744px",
+      "width": "318px",
+      "height": "76px"
+    },
+    "#wt-sponsorbox": {
+      "left": "0px",
+      "top": "898px"
+    },
+    "#wtvc-cg-frame": {
+      "asset": "/projects/rookie-cup/assets/Waiting%20TVC/frame.png"
+    },
+    "#wtvc-cg-title": {
+      "asset": "/projects/rookie-cup/assets/Waiting%20TVC/title.png"
+    },
+    "#wtvc-cg-footer": {
+      "asset": "/projects/rookie-cup/assets/Scenes/footer_white.png"
+    },
+    "#wtvc-cg-card-tpl": {
+      "asset": "/projects/rookie-cup/assets/Waiting%20TVC/card.png"
+    },
+    "#tsc-art": {
+      "asset": "/projects/rookie-cup/assets/Scenes/tournament_schedule.png?v=2"
+    },
+    "#ppl-cg-art-mp": {
+      "asset": "/projects/rookie-cup/assets/Scenes/prize_pool_mp.png"
+    },
+    "#ppl-cg-art-br": {
+      "asset": "/projects/rookie-cup/assets/Scenes/prize_pool_br.png"
+    },
+    "#tf-base": {
+      "asset": "/projects/rookie-cup/assets/Scenes/tournament_format_base.png"
+    },
+    "#mrr-cg-art": {
+      "asset": "/projects/rookie-cup/assets/Scenes/br_rotation_base.png"
+    },
+    "#tdm-base": {
+      "asset": "/projects/rookie-cup/assets/Scenes/mp_todaysmap_base.png"
+    },
+    "#ch-card-l": {
+      "asset": "/projects/rookie-cup/assets/Casters/card.png"
+    },
+    "#ch-card-r": {
+      "asset": "/projects/rookie-cup/assets/Casters/card.png"
+    },
+    "#ch-logo": {
+      "asset": "/projects/rookie-cup/assets/Casters/logo.png"
+    },
+    "#ch-ribbon": {
+      "asset": "/projects/rookie-cup/assets/Casters/ribbon.png"
+    },
+    "#ch-bar": {
+      "asset": "/projects/rookie-cup/assets/Casters/bar.png"
+    },
+    "#rp-frame-main": {
+      "asset": "/projects/rookie-cup/assets/Replay/frame_main.png"
+    },
+    "#rp-frame-live": {
+      "asset": "/projects/rookie-cup/assets/Replay/frame_live.png"
+    },
+    "#rp-tag-replay": {
+      "asset": "/projects/rookie-cup/assets/Replay/tag_replay.png"
+    },
+    "#rp-tag-live": {
+      "asset": "/projects/rookie-cup/assets/Replay/tag_live.png"
+    },
+    "#rp-logo": {
+      "asset": "/projects/rookie-cup/assets/Replay/logo.png"
+    },
+    "#rp-label-bg": {
+      "asset": "/projects/rookie-cup/assets/Replay/label.png"
+    },
+    "#ms-logo": {
+      "asset": "/projects/rookie-cup/assets/MapSplit/logo.png"
+    },
+    "#ms-frame-l": {
+      "asset": "/projects/rookie-cup/assets/MapSplit/frame_l.png"
+    },
+    "#ms-frame-r": {
+      "asset": "/projects/rookie-cup/assets/MapSplit/frame_r.png"
+    },
+    "#ms-label-bg": {
+      "asset": "/projects/rookie-cup/assets/MapSplit/label.png"
+    }
+  },
+  "ledoverlay": {
+    "#led-bg": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#li-bg": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#lc-bg": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    },
+    "#fm-bg": {
+      "asset": "/projects/rookie-cup/assets/Backgrounds/cg_winter_cup_s3_bgloop.mp4"
+    }
+  },
+  "mp1v1_l3": {
+    "live": {
+      "on": "",
+      "at": 1798641801001,
+      "key": "",
+      "until": 0,
+      "mode": "BR"
+    },
+    "vote:astro seav|eyekinsikb.nmr": {
+      "name": "ASTRO Seav",
+      "pct": 67
+    },
+    "settings": {
+      "question": "Who will win in First Series?",
+      "voteMatch": "auto",
+      "castTitle": "Caster Prediction",
+      "castMatch": "r1-1",
+      "record": true,
+      "nextTitle": "Up Next",
+      "nextMatch": "auto",
+      "factTitle": "Did you know?",
+      "factSecs": 12,
+      "cheerTitle": "Cheer battle",
+      "cheerMatch": "auto",
+      "pointTitle": "Match point",
+      "pointAuto": false
+    },
+    "picks:astro seav|eyekinsikb.nmr": {
+      "list": [
+        {
+          "caster": "WARDEN",
+          "pick": "ASTRO Seav"
+        },
+        {
+          "caster": "BLACKENBLUE",
+          "pick": "ASTRO Seav"
+        }
+      ]
+    },
+    "fact": {
+      "skip": [
+        "full",
+        "left",
+        "map-coastal",
+        "map-summit",
+        "map-cage",
+        "need",
+        "rule-team death match-1",
+        "now-0",
+        "rec-xela kervs.xe",
+        "rule-team death match-0",
+        "map-takeoff",
+        "map-firing range",
+        "rec-primfl",
+        "map-hacienda",
+        "map-killhouse",
+        "wait",
+        "rec-ftsm.yagami",
+        "prize",
+        "now-1",
+        "won-0",
+        "rule-hardpoint-1",
+        "beat-xela kervs.xe-r1-2",
+        "beat-astro seav-r1-1",
+        "map-tunisia",
+        "map-rust",
+        "rec-astro seav"
+      ],
+      "pin": ""
+    },
+    "cheer:eln.bxdman|primfl": {
+      "name": "PrimFL",
+      "l": 1,
+      "r": 2
+    },
+    "cheer:ftsm.yagami|zol.v drei": {
+      "name": "ZOL.V DREI",
+      "l": 2,
+      "r": 5
+    },
+    "games:ftsm.yagami|zol.v drei": {
+      "a": "FTSM.Yagami",
+      "b": "ZOL.V DREI",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Killhouse",
+          "win": "FTSM.Yagami"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Hacienda",
+          "win": "FTSM.Yagami"
+        }
+      ]
+    },
+    "games:astro seav|xela kervs.xe": {
+      "a": "ASTRO Seav",
+      "b": "XELA Kervs.XE",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Killhouse",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Combine",
+          "win": "ASTRO Seav"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Tunisia",
+          "win": "ASTRO Seav"
+        },
+        {
+          "mode": "Team Death Match",
+          "map": "Rust",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Firing Range",
+          "win": "XELA Kervs.XE"
+        }
+      ]
+    },
+    "games:ftsm.yagami|primfl": {
+      "a": "PrimFL",
+      "b": "FTSM.Yagami",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Rust",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Takeoff",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Firing Range",
+          "win": "PrimFL"
+        }
+      ]
+    },
+    "games:primfl|xela kervs.xe": {
+      "a": "PrimFL",
+      "b": "XELA Kervs.XE",
+      "list": [
+        {
+          "mode": "Team Death Match",
+          "map": "Killhouse",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Hardpoint",
+          "map": "Takeoff",
+          "win": "XELA Kervs.XE"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Coastal",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Team Death Match",
+          "map": "Shipment",
+          "win": "PrimFL"
+        },
+        {
+          "mode": "Search & Destroy",
+          "map": "Firing Range",
+          "win": "PrimFL"
+        }
+      ]
+    },
+    "vote:lakiiii.|мƥz・rjiln": {
+      "name": "lakiiii.",
+      "pct": ""
+    },
+    "settings:BRSOLO": {
+      "question": "Who will dominate Solo BR Map 5 ?",
+      "voteMatch": "pair:lakiiii.|мƤz・RjiLN",
+      "voteList": [
+        "mPz jamesLN",
+        "LEAP DugoARC",
+        "FBK JOOJ"
+      ],
+      "voteSecs": 4,
+      "askTitle": "Meet the player",
+      "askSecs": 7,
+      "askPin": "SOU MPN 999",
+      "roadTitle": "Last 2 maps",
+      "roadMatch": "pair:X VL.AX|LEAP DugoARC",
+      "scoreTitle": "Who will be the champion Solo BR?",
+      "scoreMatch": "auto",
+      "faceTitle": "Face-off",
+      "faceMatch": "pair:BURN PandaNŁ|BPHSilvBX.OTF"
+    },
+    "vote:royal juán|x vl.ax": {
+      "name": "X VL.AX",
+      "pct": ""
+    },
+    "votes:BRSOLO:solo br grand finals": {
+      "names": [
+        "mPz jamesLN",
+        "LEAP DugoARC",
+        "FBK JOOJ"
+      ],
+      "list": [
+        2,
+        12,
+        1
+      ]
+    },
+    "answers": {
+      "list": [
+        {
+          "name": "152pol95",
+          "gun": "ISO Hemlock",
+          "prize": "Save it and give to family",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "BK AIRO",
+          "gun": "Jakjak",
+          "prize": "Use it as allowance",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "BPHSilvBX.OTF",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "BURN PandaNŁ",
+          "gun": "Hades, JAK-12",
+          "prize": "I will buy new phone, and buy anything I want",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "doofennnn",
+          "gun": "AK117",
+          "prize": "To buy needs",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "ƎRA Chin",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "FBK JOOJ",
+          "gun": "Hades",
+          "prize": "I will use it to help my family with our daily needs",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "GRDS QirnDgaf",
+          "gun": "Hades",
+          "prize": "Treat myself and friends",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "Jinro",
+          "gun": "Hades",
+          "prize": "Buy new device and PC gaming set up",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "lakiiii.",
+          "gun": "Hades",
+          "prize": "School expenses",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "LEAP DugoARC",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "LMN・D31TY VV",
+          "gun": "AK117",
+          "prize": "First I'll buy my own gaming device, that's my dream",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "mPz jamesLN",
+          "gun": "Hades",
+          "prize": "Allowance",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "REI FPS",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "RILEY PICASSO",
+          "gun": "BY15",
+          "prize": "For my 4th year college expenses",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "ROYAL Juán",
+          "gun": "SP-R 208",
+          "prize": "If I ever win, I'd rather save the money for future needs",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "SOU MPN 999",
+          "gun": "Hades, AK117",
+          "prize": "College tuition",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "Tasan",
+          "gun": "BY15",
+          "prize": "I'll save it for my future needs",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "TRDS Carl IVY",
+          "gun": "AK117",
+          "prize": "Fix or upgrade my device",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "VEEYAA",
+          "gun": "BP60",
+          "prize": "Not sure",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "VMS SLAYER",
+          "gun": "AK117 (Memento Mori)",
+          "prize": "Pay for my tuition, support my family financially",
+          "off": true,
+          "cut": true
+        },
+        {
+          "name": "VRSE Cr33tASY",
+          "gun": "AK117",
+          "prize": "Buy full draw Hades",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "X VL.AX",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        },
+        {
+          "name": "мƤz・RjiLN",
+          "gun": "Fennec",
+          "prize": "Buy a new PC so I can focus on streaming",
+          "off": true,
+          "cut": false
+        },
+        {
+          "name": "Ѵ Ʌ T Ʌ",
+          "gun": "",
+          "prize": "",
+          "off": false,
+          "cut": false
+        }
+      ]
+    },
+    "champ:BRSOLO:solo br grand finals": {
+      "names": [
+        "mPz jamesLN",
+        "X VL.AX",
+        "LEAP DugoARC",
+        "BPHSilvBX.OTF",
+        "мƤz・RjiLN"
+      ],
+      "list": [
+        9,
+        8,
+        18,
+        7,
+        4
+      ]
+    },
+    "settings:BR": {
+      "roadTitle": "Last 2 maps",
+      "roadMatch": "pair:LEAP UNBOUND|ADAMANTEM ESPORTS",
+      "factTitle": "Match alert",
+      "factSecs": 12,
+      "cheerTitle": "Cheer battle",
+      "cheerMatch": "pair:UNBOTHERED RAKUZA CC|KM2 NEKROS CAP",
+      "faceTitle": "Face-off",
+      "faceMatch": "switch",
+      "question": "Who will win BR Squad Map 4?",
+      "voteList": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "UNBOTHERED RAKUZA CC",
+        "4KINGS"
+      ],
+      "voteSecs": 4,
+      "faceSecs": 6,
+      "scoreTitle": "Who will be the champion?",
+      "scoreList": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "4KINGS",
+        "UNBOTHERED RAKUZA CC"
+      ],
+      "scoreSecs": 6
+    },
+    "fact:BR": {
+      "skip": [
+        "rule",
+        "left",
+        "won-1",
+        "place",
+        "best",
+        "kills",
+        "gap",
+        "start",
+        "won-2",
+        "won-3",
+        "won-4",
+        "map-blackout",
+        "wins-leap unbound"
+      ],
+      "pin": "lead"
+    },
+    "cheer:unbothered rakuza cc|ykbm main": {
+      "name": "YKBM MAIN",
+      "l": "",
+      "r": ""
+    },
+    "cheer:km2 nekros cap|unbothered rakuza cc": {
+      "name": "UNBOTHERED RAKUZA CC",
+      "l": "",
+      "r": ""
+    },
+    "votes:BR:group br finals": {
+      "names": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "UNBOTHERED RAKUZA CC",
+        "4KINGS"
+      ],
+      "list": [
+        9,
+        2,
+        1,
+        21
+      ]
+    },
+    "champ:BR:group br finals": {
+      "names": [
+        "LEAP UNBOUND",
+        "ADAMANTEM ESPORTS",
+        "4KINGS",
+        "UNBOTHERED RAKUZA CC"
+      ],
+      "list": [
+        13,
+        2,
+        51,
+        1
+      ]
+    }
+  },
+  "ingame_text": {
+    "mode:MP1V1": {
+      "text": "FINALS (BO5)"
+    }
+  },
+  "comment_anim": {
+    "comment": {
+      "from": "bottom"
+    }
+  },
+  "ranking_timer": {
+    "live": {
+      "on": false,
+      "was": null,
+      "at": 1798643724720,
+      "scene": "rankingtimer"
+    },
+    "interview": {
+      "team": "LEAP UNBOUND"
+    }
+  },
+  "end_credit": {
+    "settings": {
+      "text": "#Operations Manager\nAlfonso “Kuya EYYY” Alonso De Leon\n\n#Operations Manager\nFrances Arreglado\n\n\n#Account Manager\nCarla Crespo\n#Project Manager\nSandra Boado\n\n#Broadcast Leadership\nAndrew James Sarmiento\n\n#Broadcast Manager & Technical Director\nJohn Radilh Mancao\n\n#Show Producer\nCaisam Nopueto\n\n#Show Director & CG Operator\nRyou Kinoshita\n\n#Stream Engineer\nAnnejeleeka \"LOVER\" Cherrell Ho\n\n#Game Director\nJeremy Alix\n\n#Game Observer\nCarl Vincent Rubio\nBrainier Garcia\nGian Rosario\n\n#Highlights Operator\nHans Jim Dela Cruz\nAvin Francis Kais\n\n#Head League Operation\nAllan “Kingmaker” Rigates\n\n#Referees\nMichael Joseph Ibarra\nJairard Proverbs Palon\nBrian Angelo Rollo\nRainer Padlan\n\n#Statsman\nMelvin John Sabidor\n\n#Motion Graphic Designer\nDohn Paolo Sardes\n\n#Graphics Designer\nJonnell \"Sadboi\" Medrano\n\n#Social Media Manager\nKC Calajate\n\n#Graphics Editor\nCarlo Barrantes\n\n#Video Editor\nZiegfred Domingo\n\n#Casters\nPica\nBlackenBlue\nWarden\nSuperClark\n\n\nThank You",
+      "speed": 50,
+      "size": 50,
+      "dir": "up"
+    }
+  },
+  "waiting_text": {
+    "mode:BR": {
+      "on": true,
+      "text": "GRAND FINALS"
+    }
+  }
+}

@@ -9,49 +9,51 @@
   html, body { height: 100%; }
   body {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    background: #0d0d12; color: #d0d0d8;
+    background: #14171b; color: #eceef0;
     display: flex; flex-direction: column; padding: 20px 24px; gap: 16px; overflow-y: auto;
   }
   .page-header {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding-bottom: 14px; border-bottom: 1px solid #222232; flex-shrink: 0; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid #2b3037; flex-shrink: 0; flex-wrap: wrap;
   }
   .page-title { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; }
   .actions { display: flex; align-items: center; gap: 8px; }
   .btn {
     font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-    color: #ddd; background: #2a2a3e; border: 1px solid #3a3a52; border-radius: 5px;
+    color: #ddd; background: #272c32; border: 1px solid #454c55; border-radius: 0;
     padding: 6px 14px; cursor: pointer;
   }
-  .btn:hover { background: #34344a; }
-  .status { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #444; min-width: 90px; text-align: right; }
-  .status.saving { color: #5577cc; } .status.saved { color: #00cc88; } .status.error { color: #ff4455; }
+  .btn:hover { background: #3a4149; }
+  .status { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #929aa3; min-width: 90px; text-align: right; }
+  .status.saving { color: #ffd863; } .status.saved { color: #00cc88; } .status.error { color: #ff4455; }
 
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-  .panel { background: #13131c; border: 1px solid #1e1e2c; border-radius: 10px; overflow: hidden; }
-  .panel-head { padding: 10px 16px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #fff; background: #3a3a52; display: flex; justify-content: space-between; }
+  .panel { background: #181b1f; border: 1px solid #2b3037; border-radius: 0; overflow: hidden; }
+  .panel-head { padding: 10px 16px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #fff; background: #454c55; display: flex; justify-content: space-between; }
   .panel-head small { font-weight: 600; opacity: 0.8; letter-spacing: 0.04em; }
-  .panel.feat .panel-head { background: #2c4f9e; }
+  .panel.feat .panel-head { background: #ffc420; }
   .slots { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 7px; }
   .slot { display: flex; align-items: center; gap: 10px; }
-  .slot-n { width: 22px; text-align: right; font-size: 12px; font-weight: 700; color: #666; flex-shrink: 0; }
-  .slot-rank { width: 44px; font-size: 10px; font-weight: 700; color: #777; text-align: right; flex-shrink: 0; }
+  .slot-n { width: 22px; text-align: right; font-size: 12px; font-weight: 700; color: #a0a7ae; flex-shrink: 0; }
+  .slot-rank { width: 44px; font-size: 10px; font-weight: 700; color: #a5abb2; text-align: right; flex-shrink: 0; }
   select {
-    flex: 1; min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid #252535; border-radius: 6px;
+    flex: 1; min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid #343a41; border-radius: 0;
     color: #ddd; padding: 7px 10px; font-family: inherit; font-size: 13px; outline: none;
   }
-  select:focus { border-color: #4455aa; }
-  select option { background: #13131c; color: #ddd; }
-  select option:disabled { color: #555; }
-  .note { font-size: 11px; color: #555; line-height: 1.6; }
-  .note b { color: #888; }
+  select:focus { border-color: #ffc420; }
+  select option { background: #181b1f; color: #ddd; }
+  select option:disabled { color: #929aa3; }
+  .note { font-size: 11px; color: #929aa3; line-height: 1.6; }
+  .note b { color: #aeb4ba; }
 
   /* Dropdown popups: force dark scheme + explicit option colours so the list never renders
      light-on-light in browsers that ignore the select's own styling. */
   select { color-scheme: dark; }
-  select option, select optgroup { background: #13131c; color: #ddd; }
+  select option, select optgroup { background: #181b1f; color: #ddd; }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 
@@ -196,7 +198,7 @@
   function paintMode() {
     var b = el('btn-mode'); if (!b) return;
     b.textContent = ledMode === 'table' ? 'LED: Table Teams' : 'LED: Live Standings';
-    b.style.background = ledMode === 'table' ? '#2c4f9e' : '#1f7a4f';
+    b.style.background = ledMode === 'table' ? '#6b5718' : '#1f7a4f';
   }
   el('btn-mode').addEventListener('click', function () {
     ledMode = ledMode === 'table' ? 'standings' : 'table'; paintMode();
@@ -206,7 +208,7 @@
     .then(function (t) { ledMode = t.mode === 'table' ? 'table' : 'standings'; paintMode(); }).catch(paintMode);
 
   el('btn-reset').addEventListener('click', function () {
-    if (confirm('Reset the LED to the live standings order? Your arrangement will be lost.')) post({ reset: true }).then(load);
+    gfxConfirm('Reset the LED to the live standings order?\n\nYour arrangement will be lost.', { tag: 'Table Teams', ok: 'Reset', danger: true }).then(function (y) { if (y) post({ reset: true }).then(load); });
   });
 
   build();

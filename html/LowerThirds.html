@@ -69,6 +69,9 @@
 
 
 
+  :root { --l3-a: #1c5fc2; --l3-at: #fff; --l3-b: #f4c22e; --l3-n: #071838; --l3-ph: #a9c3de; --l3-pl: #dfe9f5; --l3-p: rgba(255,255,255,.62); }
+  #m1-lock, #cm-rk, #eod-rk { display: none; }   /* Rookies Challenger only, see #rk-style */
+
   /* ───────── EOD HIGHLIGHTS (Community Gladiators) — "END OF DAY HIGHLIGHTS" frost bar + logos, transparent canvas ───────── */
   #eod-logo   { position: absolute; left: 0; top: 0; width: 352px; height: 100px; }
   #eod-cglogo { position: absolute; left: 1740px; top: 30px; width: 154px; height: 146px; }
@@ -157,43 +160,43 @@
   #m1-tag     { -webkit-clip-path: polygon(0 0, 1920px 0, 1920px 795px, 1411px 795px, 1411px 1080px, 0 1080px); clip-path: polygon(0 0, 1920px 0, 1920px 795px, 1411px 795px, 1411px 1080px, 0 1080px); }
   #m1-bg      { position: absolute; left: 1411px; top: 681px; width: 488px; height: 114px; background: #b9cade url('/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2') center / 1200px 260px no-repeat; }
   #m1-bg::after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(255,255,255,.4); }
-  #m1-head    { position: absolute; left: 1411px; top: 681px; width: 488px; height: 32px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 23px; line-height: 1; letter-spacing: .02em; }
-  .m1-photo   { position: absolute; top: 713px; width: 82px; height: 82px; overflow: hidden; background: #a9c3de; }
+  #m1-head    { position: absolute; left: 1411px; top: 681px; width: 488px; height: 32px; background: var(--l3-n); color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 23px; line-height: 1; letter-spacing: .02em; }
+  .m1-photo   { position: absolute; top: 713px; width: 82px; height: 82px; overflow: hidden; background: var(--l3-ph); }
   #m1-photo-l { left: 1411px; } #m1-photo-r { left: 1817px; }
   .m1-photo img { position: absolute; display: block; }
-  .m1-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #1c5fc2; }
-  #m1-photo-r::after { background: #f4c22e; }
+  .m1-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--l3-a); }
+  #m1-photo-r::after { background: var(--l3-b); }
   .m1-name    { position: absolute; top: 717px; width: 152px; height: 24px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; }
   #m1-name-l  { left: 1501px; justify-content: flex-start; text-align: left; } #m1-name-r { left: 1657px; justify-content: flex-end; text-align: right; }
   .m1-pct     { position: absolute; top: 739px; width: 152px; height: 36px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 40px; line-height: 1; }
   #m1-pct-l   { left: 1501px; justify-content: flex-start; } #m1-pct-r { left: 1657px; justify-content: flex-end; }
-  #m1-votenow { position: absolute; left: 1501px; top: 742px; width: 308px; height: 46px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: .04em; }
-  #m1-bar     { position: absolute; left: 1501px; top: 777px; width: 308px; height: 12px; background: #f4c22e; overflow: hidden; }
-  #m1-fill    { position: absolute; left: 0; top: 0; height: 100%; background: #1c5fc2; transition: width .7s cubic-bezier(.2,.8,.2,1); }
-  #m1-vs      { position: absolute; left: 1633px; top: 734px; width: 44px; height: 40px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
+  #m1-votenow { position: absolute; left: 1501px; top: 742px; width: 308px; height: 46px; background: var(--l3-n); color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: .04em; }
+  #m1-bar     { position: absolute; left: 1501px; top: 777px; width: 308px; height: 12px; background: var(--l3-b); overflow: hidden; }
+  #m1-fill    { position: absolute; left: 0; top: 0; height: 100%; background: var(--l3-a); transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  #m1-vs      { position: absolute; left: 1633px; top: 734px; width: 44px; height: 40px; background: var(--l3-n); color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 26px; line-height: 1; }
   .m1-cast    { position: absolute; top: 743px; width: 152px; height: 47px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px; overflow: hidden; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 17px; line-height: 1; text-transform: uppercase; }
   #m1-cast-l  { left: 1501px; } #m1-cast-r { left: 1657px; justify-content: flex-end; }
-  .m1-cast b  { font-weight: 900; background: #1c5fc2; color: #fff; padding: 3px 6px 2px; white-space: nowrap; }
-  #m1-cast-r b { background: #f4c22e; color: #071838; }
+  .m1-cast b  { font-weight: 900; background: var(--l3-a); color: var(--l3-at); padding: 3px 6px 2px; white-space: nowrap; }
+  #m1-cast-r b { background: var(--l3-b); color: #071838; }
   .m1-cast i  { font-style: normal; font-weight: 500; opacity: .85; margin-left: 5px; }
   /* guess the score: one box per possible score, the left player's wins first */
   #m1-scores  { position: absolute; left: 1501px; top: 743px; width: 308px; height: 47px; display: flex; gap: 4px; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
-  #m1-scores div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1c5fc2; }
-  #m1-scores div.r { background: #f4c22e; color: #071838; }
+  #m1-scores div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--l3-a); }
+  #m1-scores div.r { background: var(--l3-b); color: #071838; }
   #m1-scores b { font-size: 22px; font-weight: 900; } #m1-scores i { font-style: normal; font-size: 18px; margin-top: 1px; }
   #m1-scores.wait b { font-size: 30px; transform: translateY(.05em); }
   #m1-scores.top div { opacity: .75; } #m1-scores.top div.best { opacity: 1; }
   /* cheer battle: what to comment, then the counts */
-  .m1-key     { position: absolute; top: 743px; height: 45px; width: 152px; background: #1c5fc2; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 28px; line-height: 1; }
-  #m1-key-l   { left: 1501px; } #m1-key-r { left: 1657px; background: #f4c22e; color: #071838; }
+  .m1-key     { position: absolute; top: 743px; height: 45px; width: 152px; background: var(--l3-a); color: var(--l3-at); font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 28px; line-height: 1; }
+  #m1-key-l   { left: 1501px; } #m1-key-r { left: 1657px; background: var(--l3-b); color: #071838; }
   #m1-tag.m1-counts .m1-key { top: 742px; width: 30px; height: 30px; font-size: 24px; }
   #m1-tag.m1-counts #m1-key-r { left: 1779px; }
   #m1-tag.m1-counts #m1-pct-l { left: 1537px; width: 116px; } #m1-tag.m1-counts #m1-pct-r { width: 116px; }
   /* did you know: one fact, with the player, the map or the emblem beside it */
   #m1-fact    { position: absolute; left: 1505px; top: 717px; width: 384px; height: 74px; justify-content: flex-start; text-align: left; white-space: normal; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 25px; line-height: 1.02; }
   .m1-photo.m1-map img { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: cover; }
-  .m1-photo.m1-logo { background: #dfe9f5; } .m1-photo.m1-logo img { width: 66px !important; height: 63px !important; left: 8px !important; top: 7px !important; object-fit: contain; }
-  #m1-tag.m1-side-b.m1-fact-on #m1-photo-l::after { background: #f4c22e; }
+  .m1-photo.m1-logo { background: var(--l3-pl); } .m1-photo.m1-logo img { width: 66px !important; height: 63px !important; left: 8px !important; top: 7px !important; object-fit: contain; }
+  #m1-tag.m1-side-b.m1-fact-on #m1-photo-l::after { background: var(--l3-b); }
   #m1-tag #m1-fact > span, #m1-tag .m1-photo img { transition: opacity 220ms ease; }
   #m1-tag.m1-swap #m1-fact > span, #m1-tag.m1-swap .m1-photo img { opacity: 0; }
   /* fan vote in BR Solo: two players at a time; each one's own % of all the votes on the bar */
@@ -201,14 +204,14 @@
   #m1-tag.m1-swap .m1-name > span, #m1-tag.m1-swap .m1-pct > span { opacity: 0; }
   #m1-face b, #m1-modes b, #m1-tag.m1-champ #m1-scores div > * { transition: opacity .2s; }
   #m1-tag.m1-swap #m1-face b, #m1-tag.m1-swap #m1-modes b, #m1-tag.m1-champ.m1-swap #m1-scores div > * { opacity: 0; }
-  #m1-tag.m1-pool #m1-bar { background: #dfe9f5; }
-  #m1-fill-r { display: none; position: absolute; right: 0; top: 0; height: 100%; background: #f4c22e; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  #m1-tag.m1-pool #m1-bar { background: var(--l3-pl); }
+  #m1-fill-r { display: none; position: absolute; right: 0; top: 0; height: 100%; background: var(--l3-b); transition: width .7s cubic-bezier(.2,.8,.2,1); }
   #m1-tag.m1-pool #m1-fill-r { display: block; }
   /* player answers in BR Solo: favorite gun, plan for the prize money */
   #m1-ask     { position: absolute; left: 1501px; top: 719px; width: 390px; height: 70px; display: flex; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; }
-  #m1-ask > div { position: relative; flex: 1 1 0; min-width: 0; background: rgba(255,255,255,.72); } #m1-ask > div:first-child:not(:last-child) { flex: 0 0 124px; margin-right: 5px; }
-  #m1-ask u   { position: absolute; left: 0; right: 0; top: 0; height: 19px; text-decoration: none; text-transform: uppercase; letter-spacing: .03em; font-size: 15px; background: #1c5fc2; color: #fff; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
-  #m1-ask div + div u { background: #f4c22e; color: #071838; }
+  #m1-ask > div { position: relative; flex: 1 1 0; min-width: 0; background: var(--l3-p); } #m1-ask > div:first-child:not(:last-child) { flex: 0 0 124px; margin-right: 5px; }
+  #m1-ask u   { position: absolute; left: 0; right: 0; top: 0; height: 19px; text-decoration: none; text-transform: uppercase; letter-spacing: .03em; font-size: 15px; background: var(--l3-a); color: var(--l3-at); display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  #m1-ask div + div u { background: var(--l3-b); color: #071838; }
   #m1-ask .lt-text { position: absolute; left: 5px; right: 5px; top: 21px; bottom: 1px; text-align: center; white-space: normal; line-height: 1; }
   #m1-tag:not(.m1-ask-on) #m1-ask, #m1-tag.m1-ask-on .m1-name, #m1-tag.m1-ask-on #m1-photo-r { display: none; }
   #m1-ask .lt-text > span, #m1-head > span { transition: opacity 220ms ease; }
@@ -219,7 +222,7 @@
   #m1-tag.m1-side-b #m1-big, #m1-tag.m1-side-b #m1-line { left: 1421px; }
   #m1-tag.m1-point-on:not(.m1-side-a):not(.m1-side-b) #m1-big, #m1-tag.m1-point-on:not(.m1-side-a):not(.m1-side-b) #m1-line { width: 308px; }
   #m1-tag.m1-point-on #m1-head { overflow: hidden; font-size: 27px; letter-spacing: .08em; }
-  #m1-tag.m1-point-on.m1-side-a #m1-head { background: #1c5fc2; } #m1-tag.m1-point-on.m1-side-b #m1-head { background: #f4c22e; color: #071838; }
+  #m1-tag.m1-point-on.m1-side-a #m1-head { background: var(--l3-a); } #m1-tag.m1-point-on.m1-side-b #m1-head { background: var(--l3-b); color: #071838; }
   #m1-tag.m1-point-on #m1-head::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 110px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0)); animation: m1Light 2.2s linear infinite; }
   /* Match point comes in like the kill events: the medallion is thrown across and cuts the bar open, the photos rise,
      the words slam in with a flash and ice pieces, then a light keeps running over it. Hiding it stays the same. */
@@ -230,8 +233,8 @@
   #m1-fx .coin::after { content: ''; position: absolute; left: 13%; top: 15%; width: 74%; height: 70%; background: url('/projects/community-gladiators/assets/Replay/logo.png') center top / 100% auto no-repeat; }
   #m1-fx .cut { left: 0; top: 55px; width: 488px; height: 4px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 40%, #fff 60%, rgba(255,255,255,0)); }
   #m1-fx .flash { left: 44px; top: -43px; width: 400px; height: 200px; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(190,222,255,.5) 45%, rgba(190,222,255,0)); }
-  #m1-fx .ice { left: 236px; top: 44px; width: 16px; height: 26px; background: #1c5fc2; -webkit-clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 60%); clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 60%); }
-  #m1-fx .ice.y { background: #f4c22e; } #m1-fx .ice.w { background: #eaf4ff; }
+  #m1-fx .ice { left: 236px; top: 44px; width: 16px; height: 26px; background: var(--l3-a); -webkit-clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 60%); clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 60%); }
+  #m1-fx .ice.y { background: var(--l3-b); } #m1-fx .ice.w { background: #eaf4ff; }
   #m1-tag.m1-side-a #m1-fx .ice.y { background: #6aa5f0; } #m1-tag.m1-side-b #m1-fx .ice:not(.y):not(.w) { background: #ffdf7a; }
   #m1-tag.m1-point-on #m1-big, #m1-tag.m1-point-on #m1-line { overflow: visible; }
   #m1-tag.m1-point-on.lt-visible #m1-fx    { animation: m1Stay 1ms linear both; }
@@ -258,28 +261,28 @@
   @keyframes m1Shake { 0%, 100% { transform: none; } 20% { transform: translate(-5px,-2px); } 40% { transform: translate(5px,0); } 60% { transform: translate(-3px,-2px); } 80% { transform: translate(2px,0); } }
   @keyframes m1Light { 0% { transform: translateX(-130px); } 60%, 100% { transform: translateX(500px); } }
   /* series tracker: one box per map. BO5 and longer uses the whole width, without photos, so the map names stay readable */
-  #m1-tally   { position: absolute; left: 1627px; top: 716px; width: 56px; height: 25px; background: #071838; color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 23px; line-height: 1; }
-  #m1-tag.m1-series .m1-name { top: 716px; width: 122px; height: 25px; box-sizing: border-box; border: 0 solid transparent; border-width: 0 6px; justify-content: center; text-align: center; background: #1c5fc2; color: #fff; }   /* the name has the colour of the maps that player won */
-  #m1-tag.m1-series #m1-name-r { left: 1687px; background: #f4c22e; color: #071838; }
+  #m1-tally   { position: absolute; left: 1627px; top: 716px; width: 56px; height: 25px; background: var(--l3-n); color: #fff; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 23px; line-height: 1; }
+  #m1-tag.m1-series .m1-name { top: 716px; width: 122px; height: 25px; box-sizing: border-box; border: 0 solid transparent; border-width: 0 6px; justify-content: center; text-align: center; background: var(--l3-a); color: var(--l3-at); }   /* the name has the colour of the maps that player won */
+  #m1-tag.m1-series #m1-name-r { left: 1687px; background: var(--l3-b); color: #071838; }
   #m1-tag.m1-wide #m1-name-l { left: 1419px; width: 204px; } #m1-tag.m1-wide #m1-name-r { left: 1687px; width: 204px; }
   #m1-tag.m1-wide .m1-photo { display: none; }
   #m1-maps    { position: absolute; left: 1501px; top: 744px; width: 308px; height: 46px; display: flex; gap: 4px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 19px; line-height: 1; text-transform: uppercase; }
   #m1-tag.m1-wide #m1-maps { left: 1419px; width: 472px; }
-  #m1-maps div { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,.6); transition: background-color 400ms ease; }
-  #m1-maps div.a { background: #1c5fc2; color: #fff; } #m1-maps div.b { background: #f4c22e; }
-  #m1-maps div.now { background: #071838; color: #fff; }
+  #m1-maps div { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--l3-p); transition: background-color 400ms ease; }
+  #m1-maps div.a { background: var(--l3-a); color: var(--l3-at); } #m1-maps div.b { background: var(--l3-b); }
+  #m1-maps div.now { background: var(--l3-n); color: #fff; }
   #m1-maps i  { font-style: normal; font-size: 15px; } #m1-maps b { font-weight: 900; margin-top: 2px; white-space: nowrap; }
   /* finalist face-off: two numbers for each player, the better one in full colour */
   #m1-face    { position: absolute; left: 1501px; top: 743px; width: 308px; height: 48px; display: flex; flex-direction: column; gap: 2px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 21px; line-height: 1; text-transform: uppercase; }
-  #m1-face div { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.6); }
-  #m1-face b  { width: 54px; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 900; background: #1c5fc2; color: #fff; } #m1-face b:last-child { background: #f4c22e; color: #071838; }
+  #m1-face div { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; background: var(--l3-p); }
+  #m1-face b  { width: 54px; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 900; background: var(--l3-a); color: var(--l3-at); } #m1-face b:last-child { background: var(--l3-b); color: #071838; }
   #m1-face b.less { background: rgba(28,95,194,.28); color: #071838; } #m1-face b.less:last-child { background: rgba(244,194,46,.35); }
   /* road to the finals: a row per round, score and opponent on each player's side. A lost match is lighter. */
   #m1-road    { position: absolute; left: 1501px; top: 743px; width: 308px; height: 48px; display: flex; flex-direction: column; gap: 2px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; font-size: 17px; line-height: 1; text-transform: uppercase; }
-  #m1-road div { flex: 1 1 0; min-height: 0; display: flex; background: rgba(255,255,255,.6); }
-  #m1-road u  { width: 30px; flex: none; text-decoration: none; background: #071838; color: #fff; display: flex; align-items: center; justify-content: center; }
+  #m1-road div { flex: 1 1 0; min-height: 0; display: flex; background: var(--l3-p); }
+  #m1-road u  { width: 30px; flex: none; text-decoration: none; background: var(--l3-n); color: #fff; display: flex; align-items: center; justify-content: center; }
   #m1-road p  { flex: 1 1 0; min-width: 0; margin: 0; display: flex; align-items: center; } #m1-road p:last-child { flex-direction: row-reverse; }
-  #m1-road b  { width: 34px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 900; background: #1c5fc2; color: #fff; } #m1-road p:last-child b { background: #f4c22e; color: #071838; }
+  #m1-road b  { width: 34px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 900; background: var(--l3-a); color: var(--l3-at); } #m1-road p:last-child b { background: var(--l3-b); color: #071838; }
   #m1-road p.lost b { background: rgba(28,95,194,.28); color: #071838; } #m1-road p.lost:last-child b { background: rgba(244,194,46,.35); }
   #m1-road span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; } #m1-road span i { font-style: normal; display: inline-block; }
   /* one round only (semi-finals): the space of two rows, so the score goes on top of the opponent */
@@ -288,8 +291,8 @@
   /* maps won by mode: a box per mode, left player's number in blue, right player's in yellow, the lower one lighter */
   #m1-modes   { position: absolute; left: 1501px; top: 743px; width: 308px; height: 48px; display: flex; gap: 4px; color: #071838; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; text-transform: uppercase; }
   #m1-modes div { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; }
-  #m1-modes u { flex: 0 0 100%; height: 20px; text-decoration: none; background: #071838; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
-  #m1-modes b { flex: 0 0 50%; height: 28px; font-size: 25px; font-weight: 900; display: flex; align-items: center; justify-content: center; background: #1c5fc2; color: #fff; } #m1-modes b:last-child { background: #f4c22e; color: #071838; }
+  #m1-modes u { flex: 0 0 100%; height: 20px; text-decoration: none; background: var(--l3-n); color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  #m1-modes b { flex: 0 0 50%; height: 28px; font-size: 25px; font-weight: 900; display: flex; align-items: center; justify-content: center; background: var(--l3-a); color: var(--l3-at); } #m1-modes b:last-child { background: var(--l3-b); color: #071838; }
   #m1-modes b.less { background: #b9cbe6; color: #071838; } #m1-modes b.less:last-child { background: #f3e6bb; }
   #m1-tag .lt-text > span { display: block; transform: translateY(.05em); }
   /* what each kind uses */
@@ -316,12 +319,12 @@
   /* ───────── the same L3s in BR Solo / BR Squad (js/l3-br.js) ─────────
      One size for every BR L3: the kill events' box, x 612-1498, y 862-1070. #m1-tag keeps its own 488 x 114 numbers and is enlarged by #m1-wrap. */
   #m1-wrap    { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; transform-origin: 0 0; }
-  #m1-wrap.m1-br { transform: matrix(1.815574, 0, 0, 1.824561, -1949.775, -380.526); }
-  .m1-br #m1-tag { -webkit-clip-path: none; clip-path: none; }   /* nothing of the game to stay behind here */
-  .m1-br #m1-tag.cm-from-right { --cm-off: translateX(740px); }
-  .m1-br #m1-tag.cm-from-left  { --cm-off: translateX(-830px); }
+  #m1-wrap.m1-br, #m1-wrap.m1-mid { transform: matrix(1.815574, 0, 0, 1.824561, -1949.775, -380.526); }
+  .m1-br #m1-tag, .m1-mid #m1-tag { -webkit-clip-path: none; clip-path: none; }   /* nothing of the game to stay behind here */
+  .m1-br #m1-tag.cm-from-right, .m1-mid #m1-tag.cm-from-right { --cm-off: translateX(740px); }
+  .m1-br #m1-tag.cm-from-left, .m1-mid #m1-tag.cm-from-left { --cm-off: translateX(-830px); }
   /* squads: logos, never cropped */
-  .m1-br .m1-photo.m1-logo img { width: 74px !important; height: 68px !important; left: 4px !important; top: 5px !important; }
+  .m1-br .m1-photo.m1-logo img, .m1-mid .m1-photo.m1-logo img { width: 74px !important; height: 68px !important; left: 4px !important; top: 5px !important; }
   /* up next: the map picture, its name, which map it is */
   #m1-tag.m1-map-on #m1-big, #m1-tag.m1-map-on #m1-line { display: flex; }
   #m1-tag.m1-map-on .m1-name, #m1-tag.m1-map-on #m1-photo-r, #m1-tag.m1-map-on #m1-vs { display: none; }
@@ -337,13 +340,13 @@
   /* guess the champion: five boxes with photo, name and % */
   #m1-tag.m1-champ .m1-name, #m1-tag.m1-champ .m1-photo { display: none; }
   #m1-tag.m1-champ #m1-scores { left: 1419px; top: 719px; width: 472px; height: 70px; }
-  #m1-tag.m1-champ #m1-scores div { position: relative; overflow: hidden; display: block; opacity: 1; background: #a9c3de; }
+  #m1-tag.m1-champ #m1-scores div { position: relative; overflow: hidden; display: block; opacity: 1; background: var(--l3-ph); }
   #m1-tag.m1-champ #m1-scores img { position: absolute; display: block; }
   #m1-tag.m1-champ #m1-scores img.logo { left: 0; top: 2px; width: 100%; height: 46px; object-fit: contain; }
   #m1-tag.m1-champ #m1-scores.pct img.logo { width: calc(100% - 36px); }   /* the % never covers the face or logo */
-  #m1-tag.m1-champ #m1-scores b { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; transform: none; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: #071838; color: #fff; font-size: 16px; }
-  #m1-tag.m1-champ #m1-scores i { position: absolute; right: 0; top: 0; margin: 0; padding: 3px 5px 2px; background: #1c5fc2; color: #fff; font-size: 17px; }
-  #m1-tag.m1-champ #m1-scores div.best b, #m1-tag.m1-champ #m1-scores div.best i { background: #f4c22e; color: #071838; }
+  #m1-tag.m1-champ #m1-scores b { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; transform: none; display: flex; align-items: center; justify-content: center; white-space: nowrap; background: var(--l3-n); color: #fff; font-size: 16px; }
+  #m1-tag.m1-champ #m1-scores i { position: absolute; right: 0; top: 0; margin: 0; padding: 3px 5px 2px; background: var(--l3-a); color: var(--l3-at); font-size: 17px; }
+  #m1-tag.m1-champ #m1-scores div.best b, #m1-tag.m1-champ #m1-scores div.best i { background: var(--l3-b); color: #071838; }
 
   /* ───────── COMMENT: where it comes in from ─────────
      Picked in the Dynamic tab (Comment panel), saved as { comment: { from } } in the 'comment_anim' overlay-styles bucket. It leaves the
@@ -588,6 +591,74 @@
   .tm-lval { left: 2px; } .tm-rval { left: 292px; }
   #tm-tag-a > span, #tm-tag-b > span, .tm-label span, .tm-lval span, .tm-rval span { transform: translateY(.04em); }
 </style>
+<!-- Rookies Challenger S1 (project rookie-cup): the same L3s in the Rookies look. Every card is the same box, 886 x 208, a dark title bar with the
+     Rookies logo on a white body, blue = left side, yellow = right side. BR: x 612 - 1498, y 862 - 1070 (between the event bug and the player HUD).
+     MP: the box is 948 wide and sits exactly over the Ingame bottom tag, so it never covers the Map Tracker, the minimap or the player HUD. -->
+<style id="rk-style">
+  .rk { --l3-a: linear-gradient(90deg, #19b4f5, #45d6ff); --l3-at: #061238; --l3-b: linear-gradient(90deg, #ffd84f, #f4b91e); --l3-n: #0d2472; --l3-ph: linear-gradient(180deg, #cfe5ff, #8fc3ff); --l3-pl: #fff; --l3-p: #dbe9fd;
+        --rk-head: linear-gradient(90deg, #0d2472, #071446); --rk-body: linear-gradient(116deg, #fff 0, #fff 46%, #eaf3ff 46.2%, #eaf3ff 66%, #d5e7ff 66.2%, #d5e7ff 100%);
+        --rk-logo: url('/projects/rookie-cup/assets/Rookies/rk_logo.png'); --rk-font: 'Refrigerator Deluxe', 'Teko', sans-serif; }
+  .rk.rk-mp #cm-tag, .rk.rk-mp #pl-tag, .rk.rk-mp #tm-tag { transform-origin: 0 0; transform: matrix(1.07, 0, 0, 1.07, -229.84, -74.34); }
+  .rk #m1-wrap:not(.m1-br) { transform: matrix(1.942623, 0, 0, 1.952281, -2316.041, -481.503); }
+  /* ── cards ── */
+  .rk #m1-tag { -webkit-clip-path: none; clip-path: none; }
+  .rk #m1-bg { background: var(--rk-body); -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+  .rk #m1-bg::after { display: none; }
+  .rk #m1-head { left: 1503px; width: 396px; height: 32px; box-sizing: border-box; border-bottom: 2.5px solid #35d3ff; background: linear-gradient(90deg, #0b1f66, #071446); }
+  .rk #m1-lock { display: block; position: absolute; left: 1411px; top: 681px; width: 104px; height: 32px; z-index: 1; background: #fff var(--rk-logo) 9px 4px / 75px 24px no-repeat; -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
+  .rk #m1-photo-r { -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+  .rk .m1-photo.m1-logo { background: linear-gradient(180deg, #fff, #dcebff); }
+  .rk #m1-wrap .m1-photo.m1-logo img { width: 66px !important; height: 62px !important; left: 8px !important; top: 7px !important; }
+  .rk #m1-scores { color: #061238; } .rk #m1-votenow, .rk #m1-vs, .rk #m1-tally { background: var(--rk-head); }
+  .rk #m1-vs { -webkit-clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%); clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%); }
+  .rk .m1-map img { opacity: 1; }
+  .rk #m1-face b.less { background: #bfe6fb; } .rk #m1-face b.less:last-child { background: #fbe9b0; }
+  .rk #m1-road p.lost b { background: #bfe6fb; } .rk #m1-road p.lost:last-child b { background: #fbe9b0; }
+  .rk #m1-modes b.less { background: #bfe6fb; } .rk #m1-modes b.less:last-child { background: #fbe9b0; }
+  .rk #m1-tag.m1-pool #m1-bar { background: #c3d8f5; }
+  .rk #m1-fx .coin { border-color: #35d3ff; background: #fff; } .rk #m1-fx .coin::after { left: 20%; top: 17%; width: 60%; height: 66%; background: url('/projects/rookie-cup/assets/Rookies/rk_emblem.png') center / contain no-repeat; }
+  .rk #m1-tag.m1-point-on.lt-visible #m1-lock { animation: m1Open 504ms linear 89ms both; }
+  .rk #m1-tag.m1-point-on.lt-visible #m1-lock { -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
+  .rk #m1-wrap:not(.m1-br) #m1-tag.cm-from-right { --cm-off: translateX(770px); } .rk #m1-wrap:not(.m1-br) #m1-tag.cm-from-left { --cm-off: translateX(-710px); }
+  /* ── comment ── */
+  .rk #cm-bar { display: none; }
+  .rk #cm-rk { display: block; position: absolute; left: 612px; top: 862px; width: 886px; height: 208px; background: var(--rk-body); }
+  .rk #cm-rk, .rk #tm-box, .rk #pl-box { -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+  .rk #cm-rk::before, .rk #tm-box::before, .rk #pl-box::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 58px; box-sizing: border-box; background: var(--rk-head); border-bottom: 4.5px solid #35d3ff; }
+  .rk #cm-rk::after, .rk #tm-box::after { content: ''; position: absolute; left: 0; top: 0; width: 189px; height: 58px; background: #fff var(--rk-logo) 16px 7px / 138px 44px no-repeat; -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
+  .rk #cm-name { left: 812px; top: 862px; width: 556px; height: 53px; color: #fff; text-shadow: none; justify-content: flex-start; }
+  .rk #cm-platform { left: 1378px; top: 870px; width: 108px; height: 36px; border-radius: 0; -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px)); clip-path: polygon(0 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+  .rk #cm-text { left: 636px; top: 926px; width: 838px; height: 134px; color: #061238; justify-content: center; text-align: center; }
+  .rk #cm-rk { opacity: 0; transform: translateY(40px); transition: opacity 400ms ease, transform 400ms cubic-bezier(.2,.8,.2,1); } .rk #cm-tag.lt-visible #cm-rk { opacity: 1; transform: none; }
+  /* ── head to heads ── */
+  .rk #tm-box, .rk #pl-box { background: var(--rk-body); box-shadow: none; } .rk #tm-bg, .rk #pl-bg, .rk #tm-strip, .rk #pl-strip { display: none; }
+  .rk #tm-title { left: 812px; top: 862px; width: 676px; height: 53px; background: none; } .rk #pl-title { left: 880px; top: 862px; width: 350px; height: 53px; background: none; }
+  .rk #tm-row-1, .rk #pl-row-1 { top: 924px; height: 44px; } .rk #tm-row-2, .rk #pl-row-2 { top: 972px; height: 44px; } .rk #tm-row-3, .rk #pl-row-3 { top: 1020px; height: 44px; }
+  .rk #tm-row-1, .rk #tm-row-2, .rk #tm-row-3, .rk #pl-row-1, .rk #pl-row-2, .rk #pl-row-3 { background: #dbe9fd; }
+  .rk .tm-label, .rk .pl-label { top: 1px; height: 25px; color: #061238; } .rk .tm-bar, .rk .pl-bar { top: 27px; height: 12px; }
+  .rk .tm-lval, .rk .tm-rval, .rk .pl-lval, .rk .pl-rval { height: 44px; color: #061238; }
+  .rk .tm-bar, .rk .pl-bar { background: linear-gradient(90deg, #ffd84f, #f4b91e) !important; } .rk .tm-fill, .rk .pl-fill { background: linear-gradient(90deg, #19b4f5, #45d6ff) !important; border-right: 3px solid #fff !important; box-sizing: border-box; }
+  .rk .tm-a-win ~ .tm-rval, .rk .tm-b-win ~ .tm-lval, .rk .pl-a-win ~ .pl-rval, .rk .pl-b-win ~ .pl-lval { opacity: .5; }
+  .rk #tm-logo-a, .rk #tm-logo-b { top: 921px; width: 94px; height: 94px; padding: 0; background: none; } .rk #tm-logo-a { left: 690px; } .rk #tm-logo-b { left: 1326px; }
+  .rk #tm-tag-a, .rk #tm-tag-b { top: 1019px; height: 45px; color: #061238; } .rk #tm-tag-a, .rk #pl-plate-a { background: linear-gradient(90deg, #19b4f5, #45d6ff); } .rk #tm-tag-b, .rk #pl-plate-b { background: linear-gradient(90deg, #ffd84f, #f4b91e); } .rk #tm-tag-b { width: 222px; }
+  .rk #pl-tag { -webkit-clip-path: polygon(612px 0, 1498px 0, 1498px 1048px, 1476px 1070px, 612px 1070px); clip-path: polygon(612px 0, 1498px 0, 1498px 1048px, 1476px 1070px, 612px 1070px); }   /* a wide photo stays inside the box */
+  .rk #pl-code-a, .rk #pl-code-b { color: #061238; } .rk #pl-name-a, .rk #pl-name-b { background: linear-gradient(90deg, #0d2472, #071446); } .rk #pl-photo-a, .rk #pl-photo-b { filter: none; }
+  /* ── end of day highlights ── */
+  .rk #eod-bar, .rk #eod-logo { display: none; } .rk #eod-cglogo { left: 1440px; top: 0; width: 480px; height: 100px; }
+  .rk #eod-rk { display: block; position: absolute; left: 0; top: 870px; width: 1920px; height: 210px; background: linear-gradient(90deg, #1546cf, #0d2472 45%, #071446); border-top: 6px solid #35d3ff; box-sizing: border-box; opacity: 0; transform: translateY(130px); transition: opacity 500ms ease, transform 500ms cubic-bezier(.2,.8,.2,1); }
+  .rk #eod-tag.lt-visible #eod-rk { opacity: 1; transform: none; }
+  .rk #eod-rk u { position: absolute; left: 0; top: 0; height: 100%; } .rk #eod-rk u:nth-child(1) { width: 742px; background: linear-gradient(90deg, #1f5cf0, #35d3ff); -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 72px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 72px) 100%, 0 100%); }
+  .rk #eod-rk u:nth-child(2) { width: 706px; background: linear-gradient(100deg, #fff, #eaf3ff); -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 72px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 72px) 100%, 0 100%); }
+  .rk #eod-rk img { position: absolute; } .rk #eod-rk .k1 { left: 40px; top: 46px; width: 345px; height: 110px; } .rk #eod-rk .k2 { left: 405px; top: 57px; width: 234px; height: 33px; } .rk #eod-rk .k3 { left: 424px; top: 112px; width: 180px; height: 36px; }
+  .rk #eod-title { left: 752px; top: 876px; width: 1150px; height: 204px; color: #fff; }
+  .rk #m1-tag.m1-point-on #m1-head { color: #061238; }
+  /* ── timer bug ── */
+  .rk.rk-mp #tb-tag { transform: translateY(196px); }   /* MP: under the top scoreboard and the player bars */
+  .rk #tb-mapnum, .rk #tb-timer, .rk #tb-next-label, .rk #tb-next-name { font-family: var(--rk-font); font-weight: 900; }
+  .rk #tb-mapnum { background: #fff; color: #061238; } .rk #tb-timer { background: var(--rk-head); border-bottom: 4px solid #35d3ff; box-sizing: border-box; font-size: 62px; }
+  .rk #tb-next-bg { background: linear-gradient(90deg, #35d3ff, #19b4f5); -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); } .rk #tb-next-label, .rk #tb-next-name { color: #061238; }
+  .rk #tb-mapnum span, .rk #tb-timer span, .rk #tb-next-label span, .rk #tb-next-name span { transform: translateY(.04em); }
+</style>
 </head>
 <body>
 <div id="stage">
@@ -618,12 +689,14 @@
   <div id="eod-tag" class="lt-tag">
     <img id="eod-logo" src="/projects/community-gladiators/assets/LowerThirds/eod_logo.png?v=4" alt="">
     <img id="eod-cglogo" src="/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2" alt="">
+    <div id="eod-rk"><u></u><u></u><img class="k1" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt=""><img class="k2" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt=""><img class="k3" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt=""></div>
     <img id="eod-bar" src="/projects/community-gladiators/assets/LowerThirds/eod_bar.png?v=2" alt="">
     <div id="eod-title" class="lt-text"><span id="eod-title-text">END OF DAY HIGHLIGHTS</span></div>
     <div id="eod-spon-label" class="lt-text" data-sponsorbox><span id="eod-spon-label-text">OFFICIAL SPONSOR</span></div>
   </div>
 
   <div id="cm-tag" class="lt-tag">
+    <div id="cm-rk"></div>
     <img id="cm-bar" src="/projects/community-gladiators/assets/LowerThirds/comment_banner.png?v=1" alt="">
     <div id="cm-name" class="lt-text"><span id="cm-name-text"></span></div>
     <div id="cm-platform" class="lt-text"><span id="cm-platform-text"></span></div>
@@ -633,6 +706,7 @@
   <!-- MP 1v1: Fan vote / Up next / Caster prediction (before the comment, so the comment is on top) -->
   <div id="m1-wrap"><div id="m1-tag" class="lt-tag">
     <div id="m1-bg"></div>
+    <div id="m1-lock"></div>
     <div id="m1-head" class="lt-text"><span></span></div>
     <div id="m1-photo-l" class="m1-photo"><img alt=""></div>
     <div id="m1-photo-r" class="m1-photo"><img alt=""></div>
@@ -738,12 +812,13 @@
 
 <script src="/html/js/overlay-sse-shim.js"></script>
 <script src="/html/js/bracket-1v1.js"></script>
-<script src="/html/js/l3-1v1.js?v=3"></script>
-<script src="/html/js/l3-br.js?v=4"></script>
+<script src="/html/js/l3-1v1.js?v=4"></script>
+<script src="/html/js/l3-br.js?v=5"></script>
 <script>
 const isPreviewFrame = new URLSearchParams(location.search).get('preview') === '1';
 
 /* type -> { page, text fields }. line1 = main text, line2 = secondary text. */
+let M1_LOGO = '/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2';   /* the emblem where there is no picture */
 const LT = {
   nametag: { page: 'nt-tag', fields: [['nt-name', 'line2'], ['nt-title-text', 'line1']].map(([id, k]) => [id, k]),
              fit: [['nt-tab', 'nt-name', 52, 26], ['nt-title', 'nt-title-text', 44, 22]] },
@@ -798,6 +873,7 @@ const PL_ROWS = [
 ];
 async function plFetch() {
   await cgReady;
+  if (rk) rkPlace(await fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null));
   try { const r = await fetch('/api/player-h2h', { cache: 'no-store' }); return r.ok ? await r.json() : null; }
   catch (e) { return null; }
 }
@@ -863,7 +939,7 @@ async function showPlayerH2HL3() {
   page.classList.add('lt-on');
   void page.offsetWidth;
   plApply(data);
-  try { vid.play(); } catch (e) {}
+  if (vid.getAttribute('src')) vid.play().catch(() => {});
   page.classList.remove('pl-refresh');
   page.classList.add('lt-visible');
 }
@@ -889,12 +965,21 @@ const TM_ROWS = [
   { key: 'winRate',  label: 'WIN RATE',       fmt: v => Math.round(v) + '%' },
 ];
 /* Community Gladiators active? Turns on #tm-cg-style. Resolved once per page load; Show waits for it. */
-let tmCg = false;
+let tmCg = false, rk = false;   /* rk = the Rookies Challenger project (body.rk, see #rk-style) */
+const rkPlace = ms => { if (rk && ms) document.body.classList.toggle('rk-mp', !/^BR/i.test(ms.mode || '5v5')); };   /* where the comment and the head to heads sit */
 const cgReady = fetch('/api/projects', { cache: 'no-store' }).then(r => r.json()).then(d => {
   tmCg = !!d && (d.kind || d.active) === 'community-gladiators';
   if (tmCg) {
     document.getElementById('tm-cg-style').media = 'all';
-    ['tm-bg', 'pl-bg'].forEach(id => { document.getElementById(id).src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm'; });
+    rk = l31Rk = d.active === 'rookie-cup';
+    if (rk) {
+      document.body.classList.add('rk');
+      M1_LOGO = '/projects/rookie-cup/assets/Rookies/rk_emblem.png'; document.getElementById('eod-cglogo').src = '/projects/rookie-cup/assets/Rookies/rk_tag.png';
+      LT.comment.fit[0] = ['cm-name', 'cm-name-text', 42, 18]; LT.comment.fitMulti = [['cm-text', 64, 24, 44]]; LT.timerbug.fit[1] = ['tb-next-name', 'tb-next-name-text', 44, 20];
+      ['rk_logo', 'rk_emblem'].forEach(n => { new Image().src = '/projects/rookie-cup/assets/Rookies/' + n + '.png'; });   /* ready before the first Show */
+      ['tm-bg', 'pl-bg'].forEach(id => document.getElementById(id).removeAttribute('src'));   /* no video behind the white body */
+    }
+    else ['tm-bg', 'pl-bg'].forEach(id => { document.getElementById(id).src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm'; });
   }
 }).catch(() => {});
 /* A team with no maps played yet has no stats: show "-" instead of 0.0 */
@@ -908,6 +993,7 @@ async function tmFetch() {
     const [r, ms, ro] = await Promise.all([fetch('/api/team-h2h', { cache: 'no-store' }),
       tmCg ? fetch('/match/state', { cache: 'no-store' }).then(x => x.json()).catch(() => null) : null,
       tmCg ? fetch('/api/tally-roster', { cache: 'no-store' }).then(x => x.json()).catch(() => null) : null]);
+    rkPlace(ms);
     const d = r.ok ? await r.json() : null;
     if (d && tmCg) [d.a, d.b].forEach(t => {
       const m = t && ((ro && ro.teams) || []).find(x => x.name === t.name);
@@ -972,7 +1058,7 @@ async function showTeamH2HL3() {
   page.classList.add('lt-on');
   void page.offsetWidth;
   tmApply(data);
-  try { vid.play(); } catch (e) {}
+  if (vid.getAttribute('src')) vid.play().catch(() => {});
   page.classList.remove('tm-refresh');
   page.classList.add('lt-visible');
 }
@@ -1015,7 +1101,7 @@ let cmSeq = 0;
 async function commentType() {
   await cgReady;
   if (!tmCg) return 'comment';
-  try { const m = await (await fetch('/match/state', { cache: 'no-store' })).json(); return /^MP1V1$/i.test(m.mode || '') ? 'comment1v1' : 'comment'; }
+  try { const m = await (await fetch('/match/state', { cache: 'no-store' })).json(); rkPlace(m); return !rk && /^MP1V1$/i.test(m.mode || '') ? 'comment1v1' : 'comment'; }
   catch (e) { return 'comment'; }
 }
 
@@ -1112,6 +1198,7 @@ function ttStartSeq() {
 
 async function showLowerThird(type, d) {
   let cfg = LT[type], from = ''; if (!cfg) return;
+  await cgReady;
   if (type === 'playerh2h') return showPlayerH2HL3();
   if (type === 'teamh2h') return showTeamH2HL3();
   if (type === 'comment') {
@@ -1130,7 +1217,7 @@ async function showLowerThird(type, d) {
     const [st] = await Promise.all([ttFetchStats(d.name), ttPreload(d.name)]);
     d = Object.assign({}, d, { stats: st, country: (st && st.country) || d.country || '' });
   }
-  if (type === 'timerbug') d = Object.assign({}, d, await tbMapInfo());
+  if (type === 'timerbug') { if (rk) rkPlace(await fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null)); d = Object.assign({}, d, await tbMapInfo()); }
   d = d || {};
   clearTimeout(ltTimers[type]);
   const page = document.getElementById(cfg.page);
@@ -1240,21 +1327,21 @@ function handleLowerThirdEvent(msg) {
 /* ── MP 1v1 L3s (rules in js/l3-1v1.js). What is on air is saved on the server ('live' in the mp1v1_l3 bucket),
    so a page that loads late catches up. Links for Companion / vMix: /overlay/ + a name in M1_SLOTS. ── */
 const M1_SLOTS = { l3_vote: 'vote', l3_score: 'score', l3_cheer: 'cheer', l3_next: 'next', l3_cast: 'cast', l3_fact: 'fact', l3_point: 'point', l3_series: 'series', l3_face: 'face', l3_road: 'road', l3_mode: 'mode', l3_ask: 'ask', l3_hide: '' };
-const M1_LOGO = '/projects/community-gladiators/assets/LowerThirds/eod_cglogo.png?v=2', M1_ALERT = 12000;   // an automatic Match point stays 12s
+const M1_ALERT = 12000;   // an automatic Match point stays 12s
 const m1 = { drawn: null, shown: '', sig: '', turn: 0, seq: 0, photos: {}, pre: {}, asked: 0, point: null, timer: 0 };
 const m1Save = (selector, props) => fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: L31_FILE, selector, props }) }).catch(() => {});
 const m1Get = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const m1Live = (on, key, until, mode) => m1Save('live', { on, at: Date.now(), key: key || '', until: until || 0, mode: mode || 'MP1V1' });
 /* what the rules read from: the 1v1 bracket, or the live tally sheet in BR */
 async function m1Saved(conf, ms) {
-  if (l31GameMode(ms) === 'MP1V1') return (await m1Get('/api/bracket?mode=MP1V1')).saved;
+  const mp = l31GameMode(ms); if (mp === 'MP1V1' || mp === '5v5') return (await m1Get('/api/bracket?mode=' + mp)).saved;
   const [ext, t, h] = await Promise.all([m1Get('/tally/external'), m1Get('/tally/state'), m1Get('/api/team-h2h').catch(() => null)]);
   return l31BrSaved(ext, t.liveTallyTab, h, ms, conf);
 }
 /* BR pictures: solo = the player's photo, squad = the logo */
 const m1BrPic = (n, solo) => { const f = photoPart(n); return solo ? '/photos/FRONT/' + f + '/' + f + '.png' : '/logos/' + f + '.png'; };
 async function m1Photos(d) {
-  if (d.br) return;
+  if (d.br || d.team) return;
   const miss = [d.a, d.b].some((n, i) => (i ? d.realB : d.realA) && !m1.photos[l31Same(n)]);
   if (miss && Date.now() - m1.asked > 15000) {
     m1.asked = Date.now();
@@ -1285,7 +1372,7 @@ function m1Fit(id, max, min) {
 function m1Paint(d) {
   m1.drawn = d;
   const page = document.getElementById('m1-tag'), txt = (id, t) => { document.getElementById(id).firstElementChild.textContent = t; };
-  document.getElementById('m1-wrap').classList.toggle('m1-br', !!d.br); page.classList.toggle('m1-map-on', d.kind === 'next' && !!d.br); page.classList.toggle('m1-champ', d.kind === 'score' && !!d.br);
+  document.getElementById('m1-wrap').classList.toggle('m1-br', !!d.br); document.getElementById('m1-wrap').classList.toggle('m1-mid', !!d.team); page.classList.toggle('m1-map-on', d.kind === 'next' && !!d.br); page.classList.toggle('m1-champ', d.kind === 'score' && !!d.br);
   page.classList.toggle('m1-vote', d.kind === 'vote'); page.classList.toggle('m1-next', d.kind === 'next' && !d.br); page.classList.toggle('m1-cast-on', d.kind === 'cast');
   page.classList.toggle('m1-score', d.kind === 'score'); page.classList.toggle('m1-cheer', d.kind === 'cheer'); page.classList.toggle('m1-counts', d.kind === 'cheer' && !!d.cheer);
   page.classList.toggle('m1-series', d.kind === 'series'); page.classList.toggle('m1-wide', d.kind === 'series' && d.bo > 3); page.classList.toggle('m1-face', d.kind === 'face'); page.classList.toggle('m1-road', d.kind === 'road'); page.classList.toggle('m1-mode', d.kind === 'mode');
@@ -1412,9 +1499,15 @@ const m1Pics = d => {
     if (d.pic || (d.kind === 'fact' && !d.a)) return Promise.all([m1Photo('m1-photo-l', d.pic || M1_LOGO, d.pic ? 'map' : 'logo'), m1Photo('m1-photo-r', '')]);
     return Promise.all([one('m1-photo-l', d.a), one('m1-photo-r', d.b)]);
   }
+  if (d.team) {   /* 5v5: the logos of the teams */
+    const one = (id, n, real) => m1Photo(id, real ? m1BrPic(n) : M1_LOGO, 'logo', M1_LOGO);
+    if (d.kind === 'fact' && !d.a) return Promise.all([m1Photo('m1-photo-l', d.pic || M1_LOGO, d.pic ? 'map' : 'logo', M1_LOGO), m1Photo('m1-photo-r', '')]);
+    return Promise.all([one('m1-photo-l', d.a, d.realA), one('m1-photo-r', d.b, d.realB)]);
+  }
   const face = (n, real) => real ? m1.photos[l31Same(n)] || '' : '';
   if (d.kind === 'fact') { const f = face(d.a, d.realA); return Promise.all([m1Photo('m1-photo-l', f || d.pic || M1_LOGO, f ? '' : d.pic ? 'map' : 'logo'), m1Photo('m1-photo-r', '')]); }
-  return Promise.all([m1Photo('m1-photo-l', face(d.a, d.realA)), m1Photo('m1-photo-r', face(d.b, d.realB))]);
+  const two = (id, f) => m1Photo(id, f || (rk ? M1_LOGO : ''), f || !rk ? '' : 'logo', rk ? M1_LOGO : '');
+  return Promise.all([two('m1-photo-l', face(d.a, d.realA)), two('m1-photo-r', face(d.b, d.realB))]);
 };
 const m1Wait = ms => new Promise(r => setTimeout(r, ms));
 /* d = what l31Build made (null = hide). Same thing already up: nothing. Only new numbers: they change in place. Else out, change, in. */
@@ -1484,7 +1577,7 @@ async function m1Sync() {
       on = l31Live(conf, saved, ms);
       if (on && !h2hWant.comment) d = l31Build(on, conf, saved, ms);
       if ((conf.live || {}).on === 'point' && !on) m1Live('');   /* its moment is over: it must not come back if the score is changed back */
-      if (mode === 'MP1V1') m1Keep(conf, ms);
+      if (mode === 'MP1V1' || mode === '5v5') m1Keep(conf, ms);
       m1Auto(conf, saved, ms, !!on || h2hWant.comment);
     }
     if (my !== m1.seq) return;
@@ -1542,7 +1635,46 @@ if (!isPreviewFrame) {
 }
 
 /* Control-tab preview contract: purely local, no network. */
+/* a card of the L3 page, drawn here only: nothing is saved, nothing goes on air */
+let m1PvTurn = 0;
+/* a card with no scores behind it yet still previews, with an example. Only here: Show never puts an example on air. */
+function m1Example(kind, mode) {
+  const br = L31_BR[mode] ? { br: mode === 'BRSOLO' ? 'solo' : 'squad' } : null, five = mode === '5v5', n = br ? ['LEADER', 'SECOND PLACE'] : five ? ['TEAM A', 'TEAM B'] : ['PLAYER A', 'PLAYER B'], two = { team: five, kind, a: n[0], b: n[1], realA: false, realB: false }, set = l31Settings(l31Of({}, mode));
+  const map = ['Isolated', 'Blackout', 'Verdansk'];
+  const d = {
+    vote: { head: set.question, pct: 63, pctB: 37 },
+    score: br ? { a: '', b: '', head: set.scoreTitle, names: ['FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH'], pcts: [40, 25, 15, 12, 8] } : { head: set.scoreTitle, scores: l31Scores(3), pcts: [45, 25, 20, 10] },
+    cheer: { head: set.cheerTitle, cheer: [128, 94] },
+    cast: { head: set.castTitle, castA: [{ caster: 'Caster 1', rec: '' }], castB: [{ caster: 'Caster 2', rec: '' }] },
+    next: br ? { a: '', b: '', head: set.nextTitle, big: map[0], text: 'Map 1 of 6', pic: l31MapPic(map[0]) } : { head: set.nextTitle },
+    fact: { a: '', b: '', side: '', head: set.factTitle, text: 'A fact about the match shows here.' },
+    point: { b: '', side: 'a', head: set.pointTitle, big: n[0], text: br ? 'Leads by 6 points before the last map' : '1 map away from winning' },
+    series: br ? { a: '', b: '', head: set.seriesTitle, sa: 0, sb: 0, bo: 0, maps: map.map((m, i) => ({ mode: 'Map ' + (i + 1), map: m, who: i ? '' : 'WINNER', win: i ? '' : 'a', now: i === 1 })) }
+      : { head: set.seriesTitle, sa: 1, sb: 0, bo: 3, maps: [{ mode: 'Hardpoint', map: 'Combine', win: 'a' }, { mode: 'S&D', map: 'Tunisia', win: '', now: true }, { mode: five ? 'Control' : 'TDM', map: five ? 'Raid' : 'Rust', win: '' }] },
+    face: br ? { head: set.faceTitle, rows: [['Total points', [84, 78], 1], ['Total kills', [41, 36], 1]] } : { head: set.faceTitle, won: [5, 4], lost: [2, 1] },
+    road: { head: set.roadTitle, rows: br ? [{ short: 'M1', a: { big: '18', name: '#1 · 8 kills' }, b: { big: '12', name: '#2 · 6 kills', less: true } }, { short: 'M2', a: { big: '9', name: '#4 · 5 kills', less: true }, b: { big: '15', name: '#1 · 5 kills' } }]
+      : [{ short: 'QF', a: { name: (five ? 'Team' : 'Player') + ' C', w: 2, l: 0 }, b: { name: (five ? 'Team' : 'Player') + ' D', w: 2, l: 1 } }, { short: 'SF', a: { name: (five ? 'Team' : 'Player') + ' E', w: 3, l: 2 }, b: { name: (five ? 'Team' : 'Player') + ' F', w: 3, l: 1 } }] },
+    mode: { head: set.modeTitle, modes: br ? [{ name: 'Kills', a: 41, b: 36 }, { name: 'Placing', a: 43, b: 42 }, { name: 'Map wins', a: 2, b: 1 }] : five ? [{ name: 'Hardpoint', a: 2, b: 1 }, { name: 'S&D', a: 0, b: 1 }, { name: 'Control', a: 1, b: 1 }] : [{ name: 'TDM', a: 2, b: 1 }, { name: 'Hardpoint', a: 0, b: 1 }, { name: 'S&D', a: 1, b: 1 }] },
+    ask: { b: '', head: [set.askTitle, n[0]].filter(Boolean).join(': '), gun: 'AK117', prize: 'The answer of the player shows here' },
+  }[kind];
+  return d ? Object.assign(two, br, d) : null;
+}
+async function m1PreviewCard(kind) {
+  const my = ++m1PvTurn;
+  if (!kind) return m1Show(null);
+  let d = null, mode = '';
+  try {
+    const [raw, ms] = await Promise.all([m1Get('/api/overlay-styles?file=' + L31_FILE), m1Get('/match/state')]), conf = l31Of(raw, mode = l31GameMode(ms));
+    if (mode) d = l31Build(kind, conf, await m1Saved(conf, ms), ms);
+  } catch (e) {}
+  if (my !== m1PvTurn) return;
+  const own = !!d;
+  if (!d) d = m1Example(kind, mode);
+  window.parent.postMessage({ type: own ? 'preview-real' : 'preview-empty', kind }, window.location.origin);
+  m1Show(d);
+}
 window.previewTrigger = function (event, action, team) {
+  if (M1_SLOTS[event]) return void m1PreviewCard(action === 'show' ? M1_SLOTS[event] : '');
   const sample = {
     nametag: { line1: 'SHOUTCASTER', line2: 'JUAN DELA CRUZ' },
     super:   { line1: 'ONLINE PLAYOFFS — DAY 2', line2: 'NOW PLAYING' },

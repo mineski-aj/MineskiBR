@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/html/js/gfx-idle.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/html/js/cache-bust.js"></script>
@@ -357,6 +358,8 @@
   select { color-scheme: dark; }
   select option, select optgroup { background: #13131c; color: #ddd; }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -1118,7 +1121,7 @@ function loadJSON(event){
     try{
       const loaded = JSON.parse(e.target.result);
       if(!Array.isArray(loaded.groups) || !loaded.groups.length) throw new Error("bad shape");
-      if(!confirm("Import this file? This will REPLACE the live tournament data for everyone currently connected.")) return;
+      if(!await gfxConfirm("Import this file?\n\nThis will REPLACE the live tournament data for everyone currently connected.", { tag: "Tally", ok: "Import", danger: true })) return;
       const data = await act('importState', { data: loaded });
       if(data) showToast("Tournament restored ✓");
     }catch(err){

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/html/js/gfx-idle.js"></script>
 <meta charset="UTF-8">
 <title>Post Match</title>
 <style>
@@ -12,22 +13,22 @@
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
-  .mode { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: #203058; color: #b9c8ff; }
+  .mode { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 0; background: #3a300f; color: #ffd863; }
   #status { margin-left: auto; font-size: 13px; color: var(--dim); }
   #status.err { color: #ff7b7b; }
   .wrap { padding: 18px 20px 28px; max-width: 980px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 0; padding: 16px; margin-bottom: 16px; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   #air { font-weight: 600; margin-right: auto; color: var(--dim); }
   .on #air { color: var(--win); } .card.on { border-color: var(--win); }
-  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 9px 15px; white-space: nowrap; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 0; padding: 9px 15px; white-space: nowrap; }
   .btn:hover:not(:disabled) { border-color: #4a4f66; }
   .btn:disabled { opacity: .45; cursor: default; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; }
   .pl { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .pl.r { flex-direction: row-reverse; text-align: right; }
-  .pl img { width: 84px; height: 84px; object-fit: cover; object-position: top; background: var(--panel2); border-radius: 6px; border-bottom: 4px solid var(--l); }
+  .pl img { width: 84px; height: 84px; object-fit: cover; object-position: top; background: var(--panel2); border-radius: 0; border-bottom: 4px solid var(--l); }
   .pl.r img { border-bottom-color: var(--r); }
   .pl b { display: block; font-size: 17px; overflow-wrap: anywhere; }
   .pl small { color: var(--win); font-weight: 600; }
@@ -37,17 +38,18 @@
   th { text-align: left; font-size: 12px; font-weight: 400; color: var(--dim); }
   th, td { padding: 9px 8px; border-top: 1px solid var(--line); }
   td.none { color: var(--dim); }
-  .chip { display: inline-block; padding: 3px 10px; border-radius: 4px; font-weight: 600; background: var(--l); color: #fff; }
+  .chip { display: inline-block; padding: 3px 10px; border-radius: 0; font-weight: 600; background: var(--l); color: #fff; }
   .chip.r { background: var(--r); color: #071838; }
   .chip.next { background: #eef4fb; color: #0a1a45; }
   #notes { margin: 14px 0 0; padding: 0 0 0 18px; color: var(--warn); line-height: 1.6; }
   .help { margin-top: 12px; color: var(--dim); font-size: 13px; line-height: 1.5; }
-  #frame { position: relative; width: 100%; padding-top: 56.25%; margin-top: 14px; background: #000; border-radius: 6px; overflow: hidden; }
+  #frame { position: relative; width: 100%; padding-top: 56.25%; margin-top: 14px; background: #000; border-radius: 0; overflow: hidden; }
   #frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
   .links div { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-  .links code { flex: 1; overflow-wrap: anywhere; color: #b9c8ff; }
+  .links code { flex: 1; overflow-wrap: anywhere; color: #ffd863; }
   #none { padding: 24px 20px; color: var(--dim); }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
 </head>
 <body>
 <div class="top"><h1>Post Match</h1><span class="mode">MP 1v1</span><span id="status" role="status"></span></div>
@@ -172,6 +174,8 @@
     $('preview').textContent = 'Preview'; $('preview').setAttribute('aria-pressed', 'false');
   }
   $('preview').onclick = () => {
+    /* inside the dashboard: the big PREVIEW */
+    try { if (window.parent !== window && window.parent.pagePreview) return window.parent.pagePreview.scene('fullscreen', 'Post Match MP 1v1'); } catch (e) {}
     if (pvOn) return stopPreview();
     pvOn = true; $('frame').hidden = false; scale();
     $('preview').textContent = 'Close preview'; $('preview').setAttribute('aria-pressed', 'true');

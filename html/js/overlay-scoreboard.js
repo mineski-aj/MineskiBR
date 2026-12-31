@@ -151,8 +151,14 @@ function sbAnimateRowsIn() {
 
 /* Apply real server-side shown/hidden state on load, so a (re)loaded
    overlay restores instead of guessing (see checkOverlays.scoreboard). */
-fetch('/overlay/check-overlays').then(function(r) { return r.json(); }).then(function(d) {
-  sbHandleToggle(!(d && d.scoreboard === false));
+if (/[?&]preview=1(?:&|$)/.test(window.location.search)) {
+  /* Preview: on by itself in the Edit tab; in the dashboard's PREVIEW (&pick=1) only when its scene is pressed. Never what is on air. */
+  if (!/[?&]pick=1(?:&|$)/.test(window.location.search)) setTimeout(function () { sbHandleToggle(true); }, 0);
+  window.previewTrigger = function (event, action) { if (event === 'scoreboard') sbHandleToggle(action === 'show'); };
+} else fetch('/overlay/check-overlays').then(function(r) { return r.json(); }).then(function(d) {
+  if (!d || d.scoreboard !== false) return sbHandleToggle(true);
+  /* hidden on the server: Rookies Challenger shows it anyway, there it is always on air */
+  return fetch('/api/projects').then(function (r) { return r.json(); }).then(function (p) { sbHandleToggle(!!p && p.active === 'rookie-cup'); });
 }).catch(function() { sbHandleToggle(true); });
 
 /* ── Shrink-to-fit text (binary search font-size) ── */
@@ -356,6 +362,21 @@ function sbFitTeamName(row) {
     }
   }
 }
+
+/* A row can be filled before the page knows the game mode (body classes) or has the font, and was then fitted by the wrong
+   rule: two squashed lines. Fit every name again when either one arrives. */
+(function () {
+  var last = '';
+  function refit() { document.querySelectorAll('.sb-score-row').forEach(sbFitTeamName); }
+  function start() {
+    new MutationObserver(function () {
+      var c = document.body.classList, now = c.contains('proj-cg') + ' ' + c.contains('cg-br');
+      if (now !== last) { last = now; refit(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 
 function sbBuildScoreRow() {
   var row = document.createElement('div');
@@ -1020,14 +1041,15 @@ try {
       var solo = /^(BRSOLO|MP1V1)$/i.test(String(ms.mode || ''));   /* players, not teams: no logos */
       mp.classList.toggle('solo', solo);
       document.getElementById('cg-mp-tag').classList.toggle('solo', solo);   /* MP 1v1: lower and narrower, see ingame.css */
-      setName('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), solo ? 144 : 92, solo ? 29 : 24);
-      setName('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), solo ? 144 : 92, solo ? 29 : 24);
+      var rk = document.body.classList.contains('proj-rk'), nameW = rk ? 138 : solo ? 144 : 92;   /* Rookies: no flag and small logo beside the name */
+      setName('cg-mp-t1-name', String(h.name || h.teamId || '').toUpperCase(), nameW, solo ? 29 : rk ? 27 : 24);
+      setName('cg-mp-t2-name', String(a.name || a.teamId || '').toUpperCase(), nameW, solo ? 29 : rk ? 27 : 24);
       if (solo) {   /* both IGNs in the size of the longer one, so they line up */
         var n1 = document.querySelector('#cg-mp-t1-name span'), n2 = document.querySelector('#cg-mp-t2-name span');
         n1.style.fontSize = n2.style.fontSize = Math.min(parseFloat(n1.style.fontSize), parseFloat(n2.style.fontSize)) + 'px';
         soloPhotos(h, a);
       }
-      setLabel('cg-mp-stage', matchText(ms), solo ? 121 : 90, solo ? 20 : 16, 36, .7);
+      setLabel('cg-mp-stage', matchText(ms), rk ? 126 : solo ? 121 : 90, rk ? 24 : solo ? 20 : 16, 36, .7);
       /* country flag of each side's team (Match Board region); the code text is only the fallback when no flag file exists */
       [['cg-mp-t1-flag', 'cg-mp-t1-code', h], ['cg-mp-t2-flag', 'cg-mp-t2-code', a]].forEach(function (p) {
         var fl = document.getElementById(p[0]), cd = String(p[2].region || '').toUpperCase().replace(/[^A-Z]/g, '');
@@ -1076,7 +1098,8 @@ try {
   }
   fetch('/api/projects', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
     if (d && (d.kind || d.active) === 'community-gladiators') {
-      on = true; document.body.classList.add('proj-cg');
+      on = true; if (d.active === 'rookie-cup') document.body.classList.add('proj-rk');   /* its own look on the same scoreboard */
+      document.body.classList.add('proj-cg'); setTimeout(function () { sbRenderScoreboard(); }, 0);   /* the rows may have been drawn before the project was known: 20 of them instead of 25 */
       if (shown) window.sbCgSlide(true);
       update(); setInterval(update, 1000);
       loadText(); setInterval(loadText, 5000);

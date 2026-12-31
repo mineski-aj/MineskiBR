@@ -11,14 +11,17 @@
 const L31_BR_BASE = { voteMatch: 'auto', nextTitle: 'Up next', nextMatch: 'auto', castTitle: 'Caster prediction', castMatch: 'auto', record: false, scoreTitle: 'Who will be the champion?', cheerTitle: 'Cheer battle', cheerMatch: 'auto',
   factTitle: 'Did you know?', factSecs: 12, pointTitle: 'Final map', pointAuto: false, seriesTitle: 'Map winners', faceTitle: 'Face-off', faceMatch: 'auto', faceSecs: 6, roadTitle: 'Last 2 maps', roadMatch: 'auto', modeTitle: 'Points breakdown' };
 const L31_BR = { BRSOLO: Object.assign({ question: 'Who will win BR Solo?', voteList: 'auto', voteSecs: 4, askTitle: 'Meet the player', askSecs: 7, askPin: '' }, L31_BR_BASE), BR: Object.assign({ question: 'Who will win BR Squad?', voteList: 'auto', voteSecs: 4, scoreList: 'auto', scoreSecs: 6 }, L31_BR_BASE) };
-/* 'MP1V1' | 'BRSOLO' | 'BR' = the modes with L3s in the L3 tab, '' = none */
-const l31GameMode = ms => { const m = String((ms && ms.mode) || '').toUpperCase(); return m === 'MP1V1' || L31_BR[m] ? m : ''; };
-const l31Sel = (sel, mode) => L31_BR[mode] && /^(settings|fact|point)$/.test(sel) ? sel + ':' + mode : sel;
+/* MP 5v5: the MP 1v1 rules with teams. Its settings, facts and match point have their own copy too. */
+const L31_5V5 = { question: 'Who will win this match?', factTitle: 'Did you know?', faceTitle: 'Face-off', record: true };
+/* 'MP1V1' | '5v5' | 'BRSOLO' | 'BR' = the modes with L3s, '' = none */
+const l31GameMode = ms => { const m = String((ms && ms.mode) || '').toUpperCase(); return m === '5V5' ? '5v5' : m === 'MP1V1' || L31_BR[m] ? m : ''; };
+const l31Own = mode => mode === '5v5' ? L31_5V5 : L31_BR[mode];
+const l31Sel = (sel, mode) => l31Own(mode) && /^(settings|fact|point)$/.test(sel) ? sel + ':' + mode : sel;
 /* the saved data as one mode sees it */
 function l31Of(conf, mode) {
-  if (!L31_BR[mode]) return conf || {};
+  if (!l31Own(mode)) return conf || {};
   const c = Object.assign({}, conf);
-  c.settings = Object.assign({}, L31_BR[mode], c['settings:' + mode]); c.fact = c['fact:' + mode] || {}; c.point = c['point:' + mode] || {};
+  c.settings = Object.assign({}, l31Own(mode), c['settings:' + mode]); c.fact = c['fact:' + mode] || {}; c.point = c['point:' + mode] || {};
   return c;
 }
 /* ext = /tally/external, tab = the live tally tab, h2h = /api/team-h2h, conf = raw saved data */

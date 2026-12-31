@@ -13,6 +13,25 @@
 // scene); before that 'elims_map' (Eliminations/Map scene), before that 'qualified_teams_1' / 'qualified_teams_2'.
 const OVERLAY_WORKER_VERSION = 75; /* 75: 'tallylive' (Tally (Experimental) scores + tally source); 74: 'show' (MP 1v1 L3 links); 73: 'post_match_1v1'; 72: 'champion'; 71: 'v5_winner_l/r'; 69: added 'map_split'; 68: added 'replay'; 67: added 'caster_headliner'; 66: added 'post_map_scene'; 65: added 'end_slate'; 64: added 'todays_map'; 63: added 'tournament_format' (Tournament Format scene); 62: 'map_rotation_day' */
 
+// ?monitor=1 = the dashboard's PROGRAM monitor: the real page, live, but it only watches. Requests that could change
+// something (every POST, and every show/hide link under /overlay/ or /led/) are answered here and never reach the
+// server, and it makes no sound. Only the read links listed below pass.
+if (new URLSearchParams(location.search).get('monitor') === '1') {
+  const realFetch = window.fetch.bind(window);
+  const READ = /^\/overlay\/(fullscreen-scene|check-overlays|features|zoned-state|map-rotation-day|[\w-]+\/(state|selection|list))$|^\/led\/\w+\/(state|list)$/;
+  window.fetch = (input, init) => {
+    const u = new URL(typeof input === 'string' ? input : input.url || String(input), location.href);
+    const method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const local = u.origin === location.origin, control = /^\/(overlay|led)\//.test(u.pathname);
+    if ((method !== 'GET' && method !== 'HEAD') || (local && control && !READ.test(u.pathname))) {
+      return Promise.resolve(new Response('{"ok":true,"monitor":true}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    return realFetch(input, init);
+  };
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { this.muted = true; return play.apply(this, arguments); };
+}
+
 function createOverlaySSE() {
   if (typeof SharedWorker === 'undefined') {
     // Shouldn't happen in Chromium/CEF (what vMix and every browser this

@@ -12,8 +12,8 @@
 <script src="/html/js/overlay-sse-shim.js"></script>
 <style>
   :root{
-    --bg:#0c100e; --panel:#141a17; --panel2:#1a221d; --field:#0f1512; --line:#29342c; --line2:#1f2822;
-    --text:#ecebe3; --dim:#9aa997; --faint:#6d7c6b;
+    --bg:#0c0e11; --panel:#181b1f; --panel2:#1f2328; --field:#101316; --line:#2b3037; --line2:#22262b;
+    --text:#eceef0; --dim:#a5abb2; --faint:#868e97;
     --accent:#f2a93b; --good:#7fb069; --bad:#ec6a5c;
     --row:30px; --fs:13.5px; --card:252px;
   }
@@ -31,20 +31,20 @@
 
   /* ── top bar ── */
   .bar{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);}
-  .btn,.bar select,.search{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:0 11px;white-space:nowrap;}
+  .btn,.bar select,.search{height:32px;border:1px solid var(--line);border-radius: 0;background:var(--panel2);padding:0 11px;white-space:nowrap;}
   .btn:hover:not(:disabled){border-color:var(--faint);}
   .btn.on{border-color:var(--accent);color:var(--accent);}
   .bar select{font-weight:600;max-width:210px;}
   .search{flex:1 1 150px;min-width:120px;max-width:300px;background:var(--field);}
   .search::placeholder{color:var(--faint);}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;height:32px;flex:none;}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius: 0;overflow:hidden;height:32px;flex:none;}
   .seg button{border:0;border-right:1px solid var(--line);background:var(--panel2);color:var(--dim);padding:0 11px;}
   .seg button:last-child{border-right:0;}
   .seg button:hover{color:var(--text);}
   .seg button.on{background:#33290f;color:var(--accent);font-weight:600;}
   .seg button:focus-visible{outline-offset:-2px;}
   .maps{display:flex;gap:5px;overflow-x:auto;max-width:100%;scrollbar-width:none;}
-  .map{flex:none;height:32px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--dim);padding:0 10px;display:flex;align-items:center;gap:6px;}
+  .map{flex:none;height:32px;border:1px solid var(--line);border-radius: 0;background:var(--panel2);color:var(--dim);padding:0 10px;display:flex;align-items:center;gap:6px;}
   .map b{color:var(--text);}
   .map.on{background:var(--accent);border-color:var(--accent);color:#3a2806;}
   .map.on b{color:#1c1303;}
@@ -55,10 +55,10 @@
   .menu{position:relative;}
   .menu summary{list-style:none;display:flex;align-items:center;cursor:pointer;}
   .menu summary::-webkit-details-marker{display:none;}
-  .menu .pop{position:absolute;right:0;top:38px;z-index:20;width:270px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px;box-shadow:0 12px 30px #0009;}
+  .menu .pop{position:absolute;right:0;top:38px;z-index:20;width:270px;background:var(--panel2);border:1px solid var(--line);border-radius: 0;padding:8px;box-shadow:0 12px 30px #0009;}
   .menu .pop .btn{width:100%;text-align:left;margin-bottom:6px;}
   .keys{margin:6px 4px 2px;color:var(--dim);font-size:12px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;}
-  kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap;}
+  kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius: 0;padding:1px 5px;white-space:nowrap;}
 
   /* ── status line ── */
   .status{flex:none;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:6px 12px;color:var(--dim);font-size:12px;border-bottom:1px solid var(--line2);}
@@ -99,21 +99,21 @@
   }
 
   /* ── shared bits ── */
-  .num{height:var(--row);border:1px solid var(--line);border-radius:6px;background:var(--field);text-align:center;font-size:calc(var(--fs) + 1px);font-weight:700;padding:0;width:calc(var(--row) * 1.1);}
+  .num{height:var(--row);border:1px solid var(--line);border-radius: 0;background:var(--field);text-align:center;font-size:calc(var(--fs) + 1px);font-weight:700;padding:0;width:calc(var(--row) * 1.1);}
   .num::placeholder{color:var(--faint);font-weight:400;}
   .num:focus{outline:2px solid var(--accent);outline-offset:-1px;}
   .num.zero:not(:focus){color:var(--faint);font-weight:400;}
   .num.dup{border-color:var(--bad);color:var(--bad);}
-  .act{height:calc(var(--row) - 2px);border:1px solid var(--line);border-radius:6px;background:var(--panel2);font-size:calc(var(--fs) - 1px);padding:0 9px;white-space:nowrap;}
+  .act{height:calc(var(--row) - 2px);border:1px solid var(--line);border-radius: 0;background:var(--panel2);font-size:calc(var(--fs) - 1px);padding:0 9px;white-space:nowrap;}
   .act:hover:not(:disabled){border-color:var(--bad);}
   .act.win{border-color:var(--accent);color:var(--accent);}
   .act.ghost{background:none;border-color:transparent;color:var(--faint);padding:0 6px;}
   .act.ghost:hover:not(:disabled){color:var(--text);border-color:var(--line);}
-  mark{background:#5a4212;color:inherit;border-radius:3px;}
+  mark{background:#5a4212;color:inherit;border-radius: 0;}
 
   /* ── cards ── */
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--card)),1fr));gap:8px;align-items:start;}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 8px 8px;min-width:0;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius: 0;padding:7px 8px 8px;min-width:0;}
   .card .top{display:flex;align-items:center;gap:8px;}
   .card .name{flex:1;min-width:0;font-weight:700;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .card .sum{display:flex;align-items:center;gap:6px;margin:5px 0;color:var(--dim);font-size:calc(var(--fs) - 1px);}
@@ -121,11 +121,11 @@
   .card .sum .grow{min-width:0;}
   .pl{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line2);padding-top:3px;margin-top:3px;}
   .pl .ign{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs);}
-  .step{height:var(--row);width:calc(var(--row) * .85);border:1px solid var(--line);border-radius:6px;background:var(--panel2);font-size:calc(var(--fs) + 5px);line-height:1;padding:0;flex:none;touch-action:manipulation;}
+  .step{height:var(--row);width:calc(var(--row) * .85);border:1px solid var(--line);border-radius: 0;background:var(--panel2);font-size:calc(var(--fs) + 5px);line-height:1;padding:0;flex:none;touch-action:manipulation;}
   .step.plus{width:calc(var(--row) * 1.25);background:#22301f;border-color:#3b5235;color:#b9dba9;}
   .step.plus:hover:not(:disabled){background:#2d4129;}
   .step.minus{color:var(--dim);}
-  .card.out{background:#101412;border-color:var(--line2);}
+  .card.out{background:#14171b;border-color:var(--line2);}
   .card.out .name,.card.out .ign{color:var(--faint);}
   .card.first{border-color:var(--accent);}
   .card.first .name{color:var(--accent);}
@@ -150,14 +150,14 @@
   .sheet tr.hit td{background:#2a2210;}
 
   /* ── maps / match page dialog ── */
-  dialog{margin:auto;width:min(640px,96vw);max-height:94vh;padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;}
+  dialog{margin:auto;width:min(640px,96vw);max-height:94vh;padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius: 0;}
   dialog::backdrop{background:#000a;}
   dialog form{display:flex;flex-direction:column;max-height:calc(94vh - 2px);}
   dialog .body{overflow:auto;padding:14px 16px;}
   dialog h2{margin:0;font-size:16px;padding:13px 16px;border-bottom:1px solid var(--line);}
   dialog h3{margin:16px 0 7px;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   #pgNameBox h3{margin-top:0;}
-  dialog input:not([type=checkbox]),dialog select,dialog textarea{height:32px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:0 9px;min-width:0;width:100%;}
+  dialog input:not([type=checkbox]),dialog select,dialog textarea{height:32px;border:1px solid var(--line);border-radius: 0;background:var(--field);padding:0 9px;min-width:0;width:100%;}
   dialog textarea{height:96px;padding:7px 9px;resize:vertical;font:inherit;color:inherit;}
   dialog .hint{color:var(--dim);font-size:12px;margin:5px 0 0;}
   dialog .foot{display:flex;gap:8px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);}
@@ -172,8 +172,8 @@
   .names input,.two input,.two textarea{margin-top:3px;color:var(--text);font-size:13px;}
   .pick{display:flex;gap:7px;flex-wrap:wrap;}
   .pick input,.pick select{flex:1 1 150px;}
-  .squads{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:2px 8px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:6px;margin-top:8px;background:var(--field);}
-  .squads label{display:flex;gap:7px;align-items:center;padding:5px;border-radius:5px;min-width:0;}
+  .squads{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:2px 8px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius: 0;padding:6px;margin-top:8px;background:var(--field);}
+  .squads label{display:flex;gap:7px;align-items:center;padding:5px;border-radius: 0;min-width:0;}
   .squads label:hover{background:var(--panel2);}
   .squads span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .squads input{accent-color:var(--accent);flex:none;margin:0;width:16px;height:16px;}
@@ -182,11 +182,13 @@
   dialog details summary{cursor:pointer;margin-top:12px;color:var(--accent);}
   .err{color:var(--bad);flex:1;font-size:12.5px;}
 
-  .toast{position:fixed;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.15s;background:#2a332c;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;z-index:30;max-width:92vw;}
+  .toast{position:fixed;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.15s;background:#2b3037;border:1px solid var(--line);border-radius: 0;padding:8px 14px;font-size:13px;z-index:30;max-width:92vw;}
   .toast.show{opacity:1;transform:translate(-50%,0);}
   .toast.bad{border-color:var(--bad);}
   @media (prefers-reduced-motion:reduce){.toast{transition:none;}}
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 
@@ -683,18 +685,24 @@
     }).catch(function (e) { toast(e.status ? 'Not saved: ' + e.message : 'Not connected. Try again.', true); });
   }
   $('lock').onclick = function () { if (!tabs.length) return; var on = !sheetOf(curTab().name, curMap().key).locked; mapAction(on ? 'lock' : 'unlock', on ? 'locked' : 'unlocked'); };
+  /* asked about the map that is open now: if another one is open by the time of the answer, nothing happens */
+  function sureMap(text, ok, act, done) {
+    if (!tabs.length) return;
+    var t = curTab().name, m = curMap().key;
+    gfxConfirm(text, { tag: 'Tally', ok: ok, danger: true }).then(function (y) { if (!y) return; if (tabs.length && curTab().name === t && curMap().key === m) mapAction(act, done); else toast('Nothing changed: another map was opened.', true); });
+  }
   $('clear').onclick = function () {
-    if (tabs.length && window.confirm('Clear every kill and place on ' + curTab().name + ', Map ' + curMap().key + ', for everyone?\n\nThis cannot be undone.')) mapAction('clear', 'cleared');
+    sureMap('Clear every kill and place on ' + (tabs.length && curTab().name) + ', Map ' + (tabs.length && curMap().key) + ', for everyone?\n\nThis cannot be undone.', 'Clear map', 'clear', 'cleared');
   };
   $('useSheet').onclick = function () {
-    if (tabs.length && window.confirm('Drop the scores entered here for ' + curTab().name + ', Map ' + curMap().key + ' and use the Google Sheet\'s instead?\n\nThis cannot be undone.')) mapAction('sheet', 'follows the Google Sheet');
+    sureMap('Use the Google Sheet\'s scores?\n\nThe scores entered here for ' + (tabs.length && curTab().name) + ', Map ' + (tabs.length && curMap().key) + ' are dropped. This cannot be undone.', 'Use the sheet', 'sheet', 'follows the Google Sheet');
   };
 
-  $('putOnAir').onclick = function () {
+  $('putOnAir').onclick = async function () {
     $('menu').open = false; if (!tabs.length) return;
     var t = curTab();
     if (t.custom && source !== 'live') { toast('Pages made here need Settings, Tally Source set to Tally (Experimental) first.', true); return; }
-    if (!window.confirm('Put ' + t.name + ' on air?\n\nOverlays that follow the live page switch to it.')) return;
+    if (!await gfxConfirm('Put ' + t.name + ' on air?\n\nOverlays that follow the live page switch to it.', { tag: 'Tally', ok: 'Put on air' })) return;
     api('/tally/action', { action: 'setLiveTallyTab', tabName: t.name }).then(function (d) {
       var now = d.state.liveTallyTab; refresh();
       if (now === t.name) toast(t.name + ' is on air'); else toast('The game mode on the dashboard keeps ' + now + ' on air.', true);
@@ -791,9 +799,9 @@
       toast(was ? 'Saved' : d.tab + ' created');
     });
   });
-  $('pgDelete').onclick = function () {
+  $('pgDelete').onclick = async function () {
     var t = pg.tab;
-    if (!window.confirm('Delete ' + t + ' and all its scores, for everyone?\n\nThis cannot be undone.')) return;
+    if (!await gfxConfirm('Delete ' + t + ' and all its scores, for everyone?\n\nThis cannot be undone.', { tag: 'Tally', ok: 'Delete', danger: true })) return;
     pageCall('/tally/live/page/delete', { tab: t }, function () { prefs.tab = ''; savePrefs(); undoStack = undoStack.filter(function (o) { return o.tab !== t; }); redoStack = []; toast(t + ' deleted'); });
   };
 

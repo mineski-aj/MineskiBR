@@ -1,36 +1,60 @@
 {
   "home": {
-    "teamId": "PrimFL",
+    "teamId": "ABSOLUTE ZERO",
     "lineup": [
       {
-        "ign": "PrimFL"
+        "ign": "AZ.Ryù"
+      },
+      {
+        "ign": "AZ.Yen"
+      },
+      {
+        "ign": "AZ.Dodge"
+      },
+      {
+        "ign": "AZ.Yosh"
+      },
+      {
+        "ign": "AZ.Prince"
       }
     ],
-    "name": "PrimFL",
-    "short": "PrimFL",
-    "score": 3,
+    "name": "ABSOLUTE ZERO",
+    "short": "ABSOLUTE ZERO",
+    "score": 1,
     "coach": "",
     "region": "PH"
   },
   "away": {
-    "teamId": "XELA Kervs.XE",
+    "teamId": "ASCENDANTS",
     "lineup": [
       {
-        "ign": "XELA Kervs.XE"
+        "ign": "HANS"
+      },
+      {
+        "ign": "MIGZU"
+      },
+      {
+        "ign": "REVY"
+      },
+      {
+        "ign": "RYTAS"
+      },
+      {
+        "ign": "SKAI"
       }
     ],
-    "name": "XELA Kervs.XE",
-    "short": "XELA Kervs.XE",
-    "score": 2,
+    "name": "ASCENDANTS",
+    "short": "ASCENDANTS",
+    "score": 3,
     "coach": "",
     "region": "PH"
   },
   "series": "BO5",
-  "game": 5,
+  "game": 4,
   "swapped": false,
   "official": true,
   "week": 1,
-  "day": 5,
+  "day": 1,
   "patch": " ",
   "hosts": [
     "Denisse",
@@ -127,16 +151,16 @@
       "matchType": "regular"
     }
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
-  "match": 6,
+  "match": 1,
   "countdownLabelAuto": true,
   "timer": {
-    "running": true,
-    "endAt": 1798640183149,
-    "remaining": 900
+    "running": false,
+    "endAt": null,
+    "remaining": 5400
   },
-  "map": "Verdansk",
+  "map": "Isolated",
   "enCasters": [
     "Leo",
     "Naisou",
@@ -153,33 +177,33 @@
     },
     {
       "time": "",
-      "mapName": "Blackout",
+      "mapName": "Isolated",
       "groupMatch": "",
-      "winner": "ADAMANTEM ESPORTS"
-    },
-    {
-      "time": "",
-      "mapName": "Verdansk",
-      "groupMatch": "",
-      "winner": "LEAP UNBOUND"
+      "winner": ""
     },
     {
       "time": "",
       "mapName": "Isolated",
       "groupMatch": "",
-      "winner": "UNBOTHERED TYRANT"
+      "winner": ""
     },
     {
       "time": "",
-      "mapName": "Blackout",
+      "mapName": "Isolated",
       "groupMatch": "",
-      "winner": "LEAP UNBOUND"
+      "winner": ""
     },
     {
       "time": "",
-      "mapName": "Verdansk",
+      "mapName": "Isolated",
       "groupMatch": "",
-      "winner": "4KINGS"
+      "winner": ""
+    },
+    {
+      "time": "",
+      "mapName": "Isolated",
+      "groupMatch": "",
+      "winner": ""
     }
   ],
   "tomorrowMapsCount": 6,
@@ -223,7 +247,7 @@
     {
       "mode": "Team Death Match",
       "map": "Killhouse",
-      "winner": "away"
+      "winner": "home"
     },
     {
       "mode": "Hardpoint",
@@ -233,17 +257,17 @@
     {
       "mode": "Search & Destroy",
       "map": "Coastal",
-      "winner": "home"
+      "winner": "away"
     },
     {
       "mode": "Team Death Match",
       "map": "Shipment",
-      "winner": "home"
+      "winner": "away"
     },
     {
       "mode": "Search & Destroy",
       "map": "Firing Range",
-      "winner": "home"
+      "winner": ""
     }
   ],
   "matchesByMode": {
@@ -252,9 +276,9 @@
         "team1Id": "ABSOLUTE ZERO",
         "team1Name": "ABSOLUTE ZERO",
         "team1Short": "AZ",
-        "team2Id": "POWERRANGERZ",
-        "team2Name": "POWERRANGERZ",
-        "team2Short": "P",
+        "team2Id": "ASCENDANTS",
+        "team2Name": "ASCENDANTS",
+        "team2Short": "A",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -267,9 +291,9 @@
         "team1Id": "EXODUS",
         "team1Name": "EXODUS",
         "team1Short": "E",
-        "team2Id": "SB PRESTIGE",
-        "team2Name": "SB PRESTIGE",
-        "team2Short": "SB",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -282,9 +306,9 @@
         "team1Id": "ASCENDANTS",
         "team1Name": "ASCENDANTS",
         "team1Short": "A",
-        "team2Id": "ZL MTE CONQUERORS",
-        "team2Name": "ZL MTE CONQUERORS",
-        "team2Short": "ZL",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -297,9 +321,9 @@
         "team1Id": "Astro Syndicate Esports",
         "team1Name": "Astro Syndicate Esports",
         "team1Short": "ASTRO",
-        "team2Id": "KHAOS",
-        "team2Name": "KHAOS",
-        "team2Short": "KHAOS",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -312,9 +336,9 @@
         "team1Id": "ABSOLUTE ZERO",
         "team1Name": "ABSOLUTE ZERO",
         "team1Short": "AZ",
-        "team2Id": "EXODUS",
-        "team2Name": "EXODUS",
-        "team2Short": "E",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -327,9 +351,9 @@
         "team1Id": "ZL MTE CONQUERORS",
         "team1Name": "ZL MTE CONQUERORS",
         "team1Short": "ZL",
-        "team2Id": "Astro Syndicate Esports",
-        "team2Name": "Astro Syndicate Esports",
-        "team2Short": "ASTRO",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -342,9 +366,9 @@
         "team1Id": "ABSOLUTE ZERO",
         "team1Name": "ABSOLUTE ZERO",
         "team1Short": "AZ",
-        "team2Id": "Astro Syndicate Esports",
-        "team2Name": "Astro Syndicate Esports",
-        "team2Short": "ASTRO",
+        "team2Id": "",
+        "team2Name": "",
+        "team2Short": "",
         "score1": 0,
         "score2": 0,
         "vsDisplay": "VS",
@@ -685,7 +709,7 @@
           }
         ],
         "todayMapsCount": 6,
-        "match": 6
+        "match": 1
       },
       "BRFINALS": {
         "todayMaps": [
@@ -697,37 +721,37 @@
           },
           {
             "time": "",
-            "mapName": "Blackout",
+            "mapName": "Isolated",
             "groupMatch": "",
-            "winner": "ADAMANTEM ESPORTS"
-          },
-          {
-            "time": "",
-            "mapName": "Verdansk",
-            "groupMatch": "",
-            "winner": "LEAP UNBOUND"
+            "winner": ""
           },
           {
             "time": "",
             "mapName": "Isolated",
             "groupMatch": "",
-            "winner": "UNBOTHERED TYRANT"
+            "winner": ""
           },
           {
             "time": "",
-            "mapName": "Blackout",
+            "mapName": "Isolated",
             "groupMatch": "",
-            "winner": "LEAP UNBOUND"
+            "winner": ""
           },
           {
             "time": "",
-            "mapName": "Verdansk",
+            "mapName": "Isolated",
             "groupMatch": "",
-            "winner": "4KINGS"
+            "winner": ""
+          },
+          {
+            "time": "",
+            "mapName": "Isolated",
+            "groupMatch": "",
+            "winner": ""
           }
         ],
         "todayMapsCount": 6,
-        "match": 6
+        "match": 1
       }
     }
   }

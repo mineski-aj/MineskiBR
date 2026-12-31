@@ -11,6 +11,8 @@
      live            { on: 'vote' | 'score' | 'cheer' | 'next' | 'cast' | 'fact' | 'point' | 'series' | 'face' | 'road' | 'mode' | '', at, key, until }   key = the match point it was shown for, until = the automatic one ends
    Votes and picks belong to a pair of players, so a new match never shows the numbers of the old one. */
 const L31_FILE = 'mp1v1_l3';
+let l31Rk = false;   /* Rookies Challenger project: set by the page. The Winter Cup prizes and its 1v1 rulebook are not used there */
+const l31Is5 = ms => /^5V5$/i.test((ms && ms.mode) || '');
 const L31_DEFAULTS = { question: 'Who will win in First Series?', voteMatch: 'auto', nextTitle: 'Up Next', nextMatch: 'auto', castTitle: 'Caster Prediction', castMatch: 'auto', record: true,
   scoreTitle: 'Guess the score', scoreMatch: 'auto', cheerTitle: 'Cheer battle', cheerMatch: 'auto', factTitle: 'Did you know?', factSecs: 12, pointTitle: 'Match point', pointAuto: false,
   seriesTitle: 'Series tracker', faceTitle: 'Finalist face-off', faceMatch: 'auto', roadTitle: 'Road to the Finals', roadMatch: 'auto', modeTitle: 'Maps won by mode' };
@@ -18,6 +20,20 @@ const l31Same = s => String(s || '').normalize('NFC').trim().toLowerCase();
 const l31Key = (a, b) => [l31Same(a), l31Same(b)].sort().join('|');
 const l31Settings = conf => Object.assign({}, L31_DEFAULTS, (conf && conf.settings) || {});
 
+/* 5v5: the round comes from the Match Board stage. '' = the stage does not say it (like "5v5 MP Finals") */
+function l31Round(stage) {
+  const s = l31Same(stage), n = /(?:round of|top)\s*(128|64|32|16|8|4)\b/.exec(s);
+  if (n) return { 8: 'r1', 4: 'sf' }[n[1]] || 'ro' + n[1];
+  return /quarter/.test(s) ? 'r1' : /semi/.test(s) ? 'sf' : /3rd|third/.test(s) ? 'third' : /grand\s*finals?|^finals?$/.test(s) ? 'f' : '';
+}
+/* 5v5: Today's Matches of the Match Board, in order. Empty = the bracket is used */
+function l31Day(ms) {
+  const round = l31Round(ms.stage), need = Math.floor(l31BestOf({}, ms) / 2) + 1;
+  return (ms.todayMatches || []).map((m, i) => {
+    const r = /^\s*(\d)\s*[-–—:]\s*(\d)\s*$/.exec(m.result || ''), a = String(m.team1Name || '').trim(), b = String(m.team2Name || '').trim(), sa = r ? +r[1] : 0, sb = r ? +r[2] : 0;
+    return { id: 'day-' + (i + 1), name: 'Match ' + (i + 1), label: round ? ms.stage : '', round, a, b, showA: a, showB: b, win: sa >= need && sa > sb ? a : sb >= need && sb > sa ? b : '', sa, sb, off: false };
+  }).filter(m => m.a && m.b);
+}
 /* every match of the bracket in playing order; board = the pair on the Match Board now */
 function l31Matches(saved, ms) {
   if (saved && saved.br) return l31BrMatches(saved);
@@ -26,7 +42,8 @@ function l31Matches(saved, ms) {
     const a = m.a.team || '', b = m.b.team || '';
     return { id, name, label: String(label || '').trim(), a, b, showA: a || pa, showB: b || pb, win: m.win === 'a' ? a : m.win === 'b' ? b : '', sa: Number(m.a.score) || 0, sb: Number(m.b.score) || 0, off: /off\s*-?\s*stream/i.test(label || '') };
   };
-  const list = d.r1.map((m, i) => one('r1-' + (i + 1), 'Match ' + (i + 1), d.labels[0], m, '', ''))
+  const day = l31Is5(ms) ? l31Day(ms) : [];
+  const list = day.length ? day : d.r1.map((m, i) => one('r1-' + (i + 1), 'Match ' + (i + 1), d.labels[0], m, '', ''))
     .concat(d.sf.map((m, i) => one('sf-' + (i + 1), 'Semi-Final ' + (i + 1), d.labels[1], m, 'Winner M' + (i * 2 + 1), 'Winner M' + (i * 2 + 2))))
     .concat([one('third-1', 'Battle for 3rd', d.labels[3], d.third[0], 'Loser SF1', 'Loser SF2'), one('f-1', 'Final', d.labels[2], d.f[0], 'Winner SF1', 'Winner SF2')]);
   const h = ms && ms.home && ms.home.name, w = ms && ms.away && ms.away.name;
@@ -35,7 +52,7 @@ function l31Matches(saved, ms) {
     board = list.find(m => m.a && m.b && l31Key(m.a, m.b) === l31Key(h, w));
     /* same sides as on the score plate */
     const flip = board && l31Same(board.a) !== l31Same(h), at = flip ? [board.sb, board.sa] : board ? [board.sa, board.sb] : [Number(ms.home.score) || 0, Number(ms.away.score) || 0];
-    board = Object.assign({}, board || { id: 'board', name: 'Match Board', label: '', win: '', off: false }, { sa: at[0], sb: at[1] }, { a: h, b: w, showA: h, showB: w });
+    board = Object.assign({}, board || { id: 'board', name: 'Match Board', label: '', round: l31Is5(ms) ? l31Round(ms.stage) : '', win: '', off: false }, { sa: at[0], sb: at[1] }, { a: h, b: w, showA: h, showB: w });
   }
   return { list, board };
 }
@@ -94,8 +111,8 @@ function l31Records(conf, mm) {
 }
 /* ── Match point ── what the winner of a match gets */
 function l31Prize(m) {
-  const r = String(m.id).split('-')[0];
-  return r === 'r1' ? 'the Semi-Finals' : r === 'sf' ? 'the Finals' : r === 'f' ? 'the Championship' : r === 'third' ? '3rd place' : '';
+  const r = m.round || String(m.id).split('-')[0];
+  return /^ro/.test(r) ? (r === 'ro16' ? 'the Quarter Finals' : 'the Round of ' + r.slice(2) / 2) : r === 'r1' ? 'the Semi-Finals' : r === 'sf' ? 'the Finals' : r === 'f' ? 'the Championship' : r === 'third' ? '3rd place' : '';
 }
 /* one player one map away = that player; both = the last map; null = nobody yet, or the match is over */
 function l31Point(conf, mm, ms) {
@@ -148,14 +165,16 @@ function l31Road(conf, mm, ms) {
   const set = l31Settings(conf), m = l31Pick('road', set, mm); if (!m || !m.a || !m.b) return null;
   const x = l31Record(conf, mm, ms, m.a, m.id), y = l31Record(conf, mm, ms, m.b, m.id); if (!x || !y) return null;
   const of = (r, k) => r.list.find(g => g.round === k) || null;
-  const rows = [['r1', 'QF', 'Quarter Finals'], ['sf', 'SF', 'Semi-Finals']].map(([k, short, long]) => ({ short, long, a: of(x, k), b: of(y, k) })).filter(r => r.a || r.b);
+  const day = [x, y].some(r => r.list.some(g => g.round === 'day'));   /* 5v5, Today's Matches: the last two matches of each team */
+  const last = r => r.list.slice(-2), rows = day ? [0, 1].map(i => ({ short: 'M' + (i + 1), long: 'Match ' + (i + 1), a: last(x)[i] || null, b: last(y)[i] || null })).filter(r => r.a || r.b) : [['r1', 'QF', 'Quarter Finals'], ['sf', 'SF', 'Semi-Finals']].map(([k, short, long]) => ({ short, long, a: of(x, k), b: of(y, k) })).filter(r => r.a || r.b);
   return rows.length ? { kind: 'road', head: set.roadTitle, a: m.a, b: m.b, realA: true, realB: true, rows } : null;
 }
 /* ── Maps won by mode ── the match on the Match Board plus the earlier rounds. An earlier round counts only when
    every map of it was recorded for BOTH players, so the two sides are always compared over the same rounds. */
 function l31Mode(conf, mm, ms) {
   const m = mm.board; if (!m) return null;
-  const modes = [['TDM', /death/i], ['Hardpoint', /hard/i], ['S&D', /search/i]].map(([name, is]) => ({ name, is, a: 0, b: 0 })), rounds = [], missing = [];
+  const five = l31Is5(ms), tdm = (ms.games || []).some(g => /death/i.test(g.mode || ''));
+  const modes = (five ? [['Hardpoint', /hard/i], ['S&D', /search/i], ['Control', /control/i]].concat(tdm ? [['TDM', /death/i]] : []) : [['TDM', /death/i], ['Hardpoint', /hard/i], ['S&D', /search/i]]).map(([name, is]) => ({ name, is, a: 0, b: 0 })), rounds = [], missing = [];
   const add = (list, who, k) => list.forEach(g => { const o = modes.find(x => x.is.test(g.mode)); if (o && l31Same(g.win) === l31Same(who)) o[k]++; });
   const whole = (who, k) => {
     const x = mm.list.find(g => g.id !== m.id && String(g.id).split('-')[0] === k && [g.a, g.b].some(n => n && l31Same(n) === l31Same(who)));
@@ -164,13 +183,13 @@ function l31Mode(conf, mm, ms) {
     const ok = l.every(g => modes.some(o => o.is.test(g.mode))) && (x.win ? n(x.a) === x.sa && n(x.b) === x.sb : Math.max(n(x.a), n(x.b)) >= need);
     return { played: !!x.win || ok, list: ok ? l : null };
   };
-  [['r1', 'QF'], ['sf', 'SF']].forEach(([k, name]) => {
+  if (!five) [['r1', 'QF'], ['sf', 'SF']].forEach(([k, name]) => {
     const x = whole(m.a, k), y = whole(m.b, k); if (!x || !y || !x.played || !y.played) return;
     if (!x.list || !y.list) { missing.push(name); return; }
     add(x.list, m.a, 'a'); add(y.list, m.b, 'b'); rounds.push(name);
   });
   const now = (ms.games || []).filter(g => g.winner).map(g => ({ mode: g.mode || '', win: g.winner === 'home' ? m.a : m.b }));
-  if (now.length) { add(now, m.a, 'a'); add(now, m.b, 'b'); rounds.push({ r1: 'QF', sf: 'SF', f: 'Final', third: '3rd' }[String(m.id).split('-')[0]] || 'Now'); }
+  if (now.length) { add(now, m.a, 'a'); add(now, m.b, 'b'); rounds.push({ r1: 'QF', sf: 'SF', f: 'Final', third: '3rd' }[String(m.id).split('-')[0]] || (five ? '' : 'Now')); }
   if (!rounds.length) return null;
   return { kind: 'mode', head: [l31Settings(conf).modeTitle, rounds.join(' + ')].filter(Boolean).join(' · '), a: m.a, b: m.b, realA: true, realB: true, modes: modes.map(o => ({ name: o.name, a: o.a, b: o.b })), rounds, missing };
 }
@@ -215,22 +234,23 @@ function l31Facts(conf, saved, ms) {
   const mm = l31Matches(saved, ms), B = mm.board, out = [], add = (id, text, x) => { if (text && !out.some(f => f.id === id)) out.push(Object.assign({ id, text }, x)); };
   const rnd = m => String(m.id).split('-')[0], done = mm.list.filter(m => m.win), other = m => l31Same(m.win) === l31Same(m.a) ? m.b : m.a, res = m => Math.max(m.sa, m.sb) + '-' + Math.min(m.sa, m.sb);
   const onBoard = n => B && l31Same(n) === l31Same(B.b) ? 'b' : 'a', P = n => ({ who: n, side: onBoard(n) });
-  const names = { r1: 'Quarter Finals', sf: 'Semi-Finals', f: 'Finals', third: 'Battle for 3rd' };
+  const names = { r1: 'Quarter Finals', sf: 'Semi-Finals', f: 'Finals', third: 'Battle for 3rd' }, five = l31Is5(ms), T = five ? 'team' : 'player', into = m => names[rnd(m)] ? 'in the ' + names[rnd(m)] : 'earlier today';
   if (B) {
     const games = (ms.games || []).slice(0, l31BestOf(B, ms)), need = Math.floor(l31BestOf(B, ms) / 2) + 1;
     const last = games.map((g, i) => [g, i]).filter(([g]) => g.winner).pop(), at = games.findIndex(g => !g.winner), cur = B.win || at < 0 ? null : games[at];
     if (cur && cur.mode && cur.map) add('now-' + at, 'Map ' + (at + 1) + ' of this match is ' + cur.mode + ' on ' + cur.map + '.', { map: cur.map });
     if (last && !B.win) { const w = last[0].winner === 'home' ? B.a : B.b; if (last[0].map) add('won-' + last[1], w + ' won Map ' + (last[1] + 1) + (last[0].mode ? ', ' + last[0].mode : '') + ' on ' + last[0].map + '.', P(w)); }
-    if (cur) (L31_RULES[l31Same(cur.mode)] || []).forEach((t, i) => add('rule-' + l31Same(cur.mode) + '-' + i, t, { map: cur.map }));
-    if (!B.win && l31Prize(B)) add('need', 'The first player to win ' + need + ' maps ' + ({ r1: 'goes to the Semi-Finals.', sf: 'goes to the Finals.', f: 'is the MP 1v1 Champion.', third: 'takes 3rd place.' })[rnd(B)]);
+    if (cur && !five && !l31Rk) (L31_RULES[l31Same(cur.mode)] || []).forEach((t, i) => add('rule-' + l31Same(cur.mode) + '-' + i, t, { map: cur.map }));
+    if (!B.win && five) { const z = l31Prize(B); add('need', 'The first team to win ' + need + ' maps ' + (!z ? 'wins this match.' : B.round === 'f' || rnd(B) === 'f' ? 'is the champion.' : z === '3rd place' ? 'takes 3rd place.' : 'goes to ' + z + '.')); }
+    else if (!B.win && l31Prize(B)) add('need', 'The first player to win ' + need + ' maps ' + ({ r1: 'goes to the Semi-Finals.', sf: 'goes to the Finals.', f: 'is the MP 1v1 Champion.', third: 'takes 3rd place.' })[rnd(B)]);
     /* who waits for the winner */
     const k = /^(r1|sf)-(\d)$/.exec(B.id);
     if (k && !B.win) { const s = mm.list.find(m => m.id === k[1] + '-' + (k[2] % 2 ? +k[2] + 1 : k[2] - 1)); if (s && s.win) add('wait', 'The winner of this match will face ' + s.win + ' in the ' + (k[1] === 'r1' ? 'Semi-Finals' : 'Finals') + '.', { who: s.win }); }
-    [B.a, B.b].forEach(n => done.filter(m => m.id !== B.id && l31Same(m.win) === l31Same(n)).forEach(m => add('beat-' + l31Same(n) + '-' + m.id, n + ' beat ' + other(m) + ' ' + res(m) + ' in the ' + names[rnd(m)] + '.', P(n))));
+    [B.a, B.b].forEach(n => done.filter(m => m.id !== B.id && l31Same(m.win) === l31Same(n)).forEach(m => add('beat-' + l31Same(n) + '-' + m.id, n + ' beat ' + other(m) + ' ' + res(m) + ' ' + into(m) + '.', P(n))));
     if (!B.win) games.forEach(g => { const t = L31_MAPS[l31Same(g.map)]; if (t) add('map-' + l31Same(g.map), t, { map: g.map }); });
   }
   /* maps won and lost so far by everybody still in, from the scores */
-  const rec = {}, lost = new Set(done.filter(m => rnd(m) === 'r1' || rnd(m) === 'sf').map(m => l31Same(other(m))));
+  const rec = {}, lost = new Set(done.filter(m => rnd(m) === 'r1' || rnd(m) === 'sf' || rnd(m) === 'day').map(m => l31Same(other(m))));
   mm.list.forEach(m => { if (!m.a || !m.b) return; [[m.a, m.sa, m.sb], [m.b, m.sb, m.sa]].forEach(([n, w, l]) => { const r = rec[l31Same(n)] = rec[l31Same(n)] || { n, w: 0, l: 0 }; r.w += w; r.l += l; }); });
   Object.values(rec).filter(r => r.w >= 2 && !lost.has(l31Same(r.n))).forEach(r => add('rec-' + l31Same(r.n), r.l ? r.n + ' has won ' + r.w + ' of ' + (r.w + r.l) + ' maps so far.' : r.n + ' has not lost a map yet: ' + r.w + ' wins, 0 losses.', B && [B.a, B.b].some(x => l31Same(x) === l31Same(r.n)) ? P(r.n) : { who: r.n }));
   /* wins per mode, from the maps kept for each series. Used only when they agree with the score of that match. */
@@ -245,12 +265,13 @@ function l31Facts(conf, saved, ms) {
   Object.keys(mode).forEach(k => { const r = mode[k]; if (r.w >= 2 && !r.l && !lost.has(l31Same(r.n))) add('mode-' + k, r.n + ' has won all ' + r.w + ' ' + r.mode + ' maps so far.', B && [B.a, B.b].some(x => l31Same(x) === l31Same(r.n)) ? P(r.n) : { who: r.n }); });
   /* the tournament */
   const main = mm.list.filter(m => rnd(m) !== 'third'), q = main.filter(m => rnd(m) === 'r1' && m.win).length, left = 8 - lost.size, f = mm.list.find(m => m.id === 'f-1');
-  if (f && f.win) add('champ', f.win + ' is the MP 1v1 Champion after a ' + res(f) + ' win over ' + other(f) + '.', { who: f.win });
+  if (five) { /* the bracket below is only for MP 1v1 */ }
+  else if (f && f.win) add('champ', f.win + ' is the MP 1v1 Champion after a ' + res(f) + ' win over ' + other(f) + '.', { who: f.win });
   else {
     if (q > 0 && left > 2) add('left', 'Only ' + left + ' of the 8 players can still win the title.');
     if (left === 2) add('left', 'Only 2 players are left. One of them will be the MP 1v1 Champion.');
-    if (!q) add('start', '8 players made it to the MP 1v1 Finals. Only 1 takes the title.');
-    add('prize', 'The MP 1v1 Champion wins $500, 2nd place $300 and 3rd place $200.');
+    if (!q && !l31Rk) add('start', '8 players made it to the MP 1v1 Finals. Only 1 takes the title.');
+    if (!l31Rk) add('prize', 'The MP 1v1 Champion wins $500, 2nd place $300 and 3rd place $200.');
   }
   const full = done.filter(m => Math.min(m.sa, m.sb) === Math.max(m.sa, m.sb) - 1).length;
   if (done.length >= 2) add('full', full ? full + ' of the ' + done.length + ' finished matches went to the last map.' : 'None of the ' + done.length + ' finished matches needed the last map.');
@@ -268,6 +289,11 @@ function l31FactNow(conf, saved, ms, now) {
 /* everything one L3 shows, or null when there is nothing to show */
 function l31Build(kind, conf, saved, ms, now) {
   if (saved && saved.br) return l31BrBuild(kind, conf, saved, now);
+  const d = l31BuildMp(kind, conf, saved, ms, now);
+  if (d && l31Is5(ms)) d.team = true;   /* logos instead of player photos */
+  return d;
+}
+function l31BuildMp(kind, conf, saved, ms, now) {
   if (kind === 'ask') return null;   /* BR Solo only */
   const set = l31Settings(conf), mm = l31Matches(saved, ms);
   if (kind === 'fact') return l31FactNow(conf, saved, ms, now);

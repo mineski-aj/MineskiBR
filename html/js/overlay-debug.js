@@ -24,6 +24,7 @@ masterPoll();
   sse.addEventListener('reload', function() { if (isPreviewFrame) return; window.location.reload(); });
 
   sse.addEventListener('scoreboard', function(e) {
+    if (isPreviewFrame || document.body.classList.contains('proj-rk')) return;   /* a preview never follows what is on air; in Rookies Challenger the scoreboard is always on */
     try {
       var d = JSON.parse(e.data);
       if (typeof sbHandleToggle === 'function') sbHandleToggle(d.action === 'show');

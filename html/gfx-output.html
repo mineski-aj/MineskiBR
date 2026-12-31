@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Full output</title>
+<link rel="icon" href="/html/gfx-logo.svg">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+</style>
+</head>
+<body title="Double-click for the whole screen">
+<iframe allow="autoplay" title="Output"></iframe>
+<script>
+  /* Opened by "Full output" on the dashboard: an overlay page as vMix shows it, fitted to this tab. ?monitor=1 = it can only look
+     (overlay-sse-shim.js refuses every request that could change something). See-through parts are black here. */
+  var page = new URLSearchParams(location.search).get('page') || '', f = document.querySelector('iframe');
+  if (!/^[\w-]+\.html$/.test(page)) page = 'Fullscreen.html';
+  f.src = '/html/' + page + '?monitor=1';
+  function fit() {
+    var w = innerWidth, h = innerHeight, s = Math.min(w / 1920, h / 1080);
+    f.style.transform = 'translate(' + (w - 1920 * s) / 2 + 'px,' + (h - 1080 * s) / 2 + 'px) scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+  document.addEventListener('dblclick', function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {});
+  });
+</script>
+</body>
+</html>

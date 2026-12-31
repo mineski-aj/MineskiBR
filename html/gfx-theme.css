@@ -1,0 +1,27 @@
+/* Colours shared by the pages inside the dashboard's tabs (same palette as gfx-dashboard.css). Linked last, so it wins over each page's own <style>. */
+@font-face { font-family: 'COD'; src: url('/fonts/RefrigeratorDeluxe-Bold.otf') format('opentype'); font-display: swap; }
+@font-face { font-family: 'GSans'; src: url('/fonts/GeneralSans-Medium.otf') format('opentype'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'GSans'; src: url('/fonts/GeneralSans-Semibold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'GSans'; src: url('/fonts/GeneralSans-Bold.otf') format('opentype'); font-weight: 700 900; font-display: swap; }
+:root {
+  --bg: #14171b; --card: #181b1f; --panel: #181b1f; --panel2: #1f2328; --surface: #181b1f; --surface2: #1f2328; --surface3: #272c32; --field: #0c0e11;
+  --line: #2b3037; --line-2: #454c55; --line2: #22262b; --border: #2b3037; --border-soft: #22262b; --border-bright: #59616b;
+  --text: #eceef0; --dim: #a5abb2; --muted: #a5abb2; --text-dim: #a5abb2; --faint: #868e97; --text-faint: #868e97;
+  --accent: #ffc420; --accent-dim: #a37d14; --blue: #ffc420; --blue-2: #ffd75e; --focus: #ffd863; --accent2: #ffd863; --win: #3ecf6e;
+}
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--text); font-family: 'GSans', 'Segoe UI', system-ui, sans-serif; }
+* { scrollbar-width: thin; scrollbar-color: #3a4149 transparent; }
+input[type=checkbox], input[type=radio] { accent-color: #ffc420; color-scheme: dark; }
+/* gold buttons carry dark text */
+.btn.primary, .panel-save-btn.primary, .panel.feat .panel-head, .panel.feat .panel-head * { color: #15120a; }
+.btn.primary:hover:not(:disabled), .panel-save-btn.primary:hover:not(:disabled) { background: #ffd75e; border-color: #ffd75e; }
+/* inside the dashboard: the tab already says which page this is, the header which mode, and On air which match */
+.in-dash #pvcard, .in-dash #cmt-preview, .in-dash .top h1, .in-dash .page-title, .in-dash #mb-timer, .in-dash .bar > .title, .in-dash .top .mode, .in-dash #app > header, .in-dash body:not(.v5) #panel-preview { display: none !important; }
+/* the L3 list shows these: links are in the list, the match text belongs to the Ingame scoreboard */
+.in-dash #mt, .in-dash #links-card, .in-dash body:not(.only-l3) .l3-panel { display: none !important; }
+#cmt-pv-btn.on, #h2h-pv-btn.on, #p2p-pv-btn.on { background: #3ecf6e; border-color: #3ecf6e; color: #07140b; }
+/* same shapes and headings as the dashboard */
+button, select, textarea, input:not([type=checkbox]):not([type=radio]), .btn, .panel, .card, .cg-caster-group, .preview-status-item, .official-wrap { border-radius: 0 !important; }
+.panel-title, .panel-tab { font-family: 'COD', 'Arial Narrow', sans-serif !important; font-size: 17px !important; font-weight: 700 !important; letter-spacing: .4px !important; } .panel-title { color: #eceef0 !important; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #ffc420; outline-offset: 1px; }

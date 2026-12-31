@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/html/js/gfx-idle.js"></script>
 <meta charset="UTF-8">
 <title>Bracket Editor</title>
 <style>
@@ -13,10 +14,10 @@
 
   .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
-  .mode { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: #203058; color: #b9c8ff; }
+  .mode { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 0; background: #3a300f; color: #ffd863; }
   #status { margin-left: auto; font-size: 13px; color: var(--dim); }
   #status.dirty { color: var(--warn); } #status.ok { color: var(--win); } #status.err { color: #ff7b7b; }
-  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 8px 14px; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 0; padding: 8px 14px; }
   .btn:hover:not(:disabled) { border-color: #4a4f66; }
   .btn:disabled { opacity: .45; cursor: default; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
@@ -24,7 +25,7 @@
   .wrap { padding: 18px 20px 28px; overflow-x: auto; }
   .titlerow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
   .titlerow label { color: var(--dim); font-size: 13px; }
-  .text { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .text { background: var(--panel); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; }
   #title { width: 320px; max-width: 60vw; }
 
   .rounds { display: grid; grid-template-columns: repeat(3, minmax(262px, 400px)); column-gap: 44px; min-width: 874px; }
@@ -38,31 +39,31 @@
   .slot.out:nth-child(even)::after { top: 0; bottom: 50%; }
   .slot.in > .card::before { content: ''; position: absolute; right: 100%; top: 50%; width: 23px; border-top: 2px solid var(--line); }
 
-  .card { position: relative; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .card { position: relative; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 0; }
   .chead { display: flex; justify-content: space-between; padding: 5px 10px; font-size: 12px; color: var(--dim); }
   .chead .done { color: var(--win); }
   .side { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px; border-top: 1px solid var(--line); }
   .side:last-child { border-radius: 0 0 7px 7px; }
   .side.win { background: rgba(47, 191, 143, .13); box-shadow: inset 3px 0 0 var(--win); }
   .side.lose .pick { opacity: .5; }
-  .pick { flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; gap: 8px; text-align: left; background: none; border: 1px solid transparent; border-radius: 5px; padding: 0 6px 0 4px; }
+  .pick { flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; gap: 8px; text-align: left; background: none; border: 1px solid transparent; border-radius: 0; padding: 0 6px 0 4px; }
   .pick:hover, .pick[aria-expanded="true"] { background: var(--panel2); border-color: var(--line); }
   .pick .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13px; }
   .pick.empty .nm { color: var(--dim); font-weight: 400; }
   .pick .car { color: var(--dim); font-size: 10px; }
-  .board { font-size: 10px; color: #a9ecd2; background: #16402f; border-radius: 3px; padding: 1px 4px; }
-  .auto { font-size: 10px; color: #b9c8ff; background: #203058; border-radius: 3px; padding: 1px 4px; }
-  .logo { flex: none; width: 26px; height: 26px; border-radius: 4px; background: #262938; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; font-weight: 600; color: var(--dim); }
+  .board { font-size: 10px; color: #a9ecd2; background: #16402f; border-radius: 0; padding: 1px 4px; }
+  .auto { font-size: 10px; color: #ffd863; background: #3a300f; border-radius: 0; padding: 1px 4px; }
+  .logo { flex: none; width: 26px; height: 26px; border-radius: 0; background: #22262b; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 11px; font-weight: 600; color: var(--dim); }
   .logo img { width: 100%; height: 100%; object-fit: contain; }
-  .tag { width: 50px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 6px 2px; font-size: 11px; }
+  .tag { width: 50px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 6px 2px; font-size: 11px; }
   .tag:disabled { opacity: .55; }
   .score { display: flex; align-items: center; }
   .score button { width: 20px; height: 28px; border: 1px solid var(--line); background: var(--panel2); padding: 0; line-height: 1; }
-  .score button:first-child { border-radius: 5px 0 0 5px; } .score button:last-child { border-radius: 0 5px 5px 0; }
+  .score button:first-child { border-radius: 0 0 0 5px; } .score button:last-child { border-radius: 0 5px 5px 0; }
   .score button:disabled { opacity: .35; cursor: default; }
   .score span { width: 24px; text-align: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
 
-  .champ { position: absolute; top: 24px; left: 0; right: 0; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--panel); }
+  .champ { position: absolute; top: 24px; left: 0; right: 0; text-align: center; border: 1px solid var(--line); border-radius: 0; padding: 14px; background: var(--panel); }
   .champ small { display: block; color: var(--dim); margin-bottom: 6px; }
   .champ b { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; }
   .champ.set { border-color: var(--win); }
@@ -87,17 +88,19 @@
   .foot { margin-top: 14px; display: flex; gap: 10px; }
   #notmp { padding: 24px 20px; color: var(--dim); }
 
-  #menu { position: fixed; z-index: 20; width: 300px; background: var(--panel2); border: 1px solid #434861; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); display: flex; flex-direction: column; }
+  #menu { position: fixed; z-index: 20; width: 300px; background: var(--panel2); border: 1px solid #454c55; border-radius: 0; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); display: flex; flex-direction: column; }
   #menu[hidden] { display: none; }
-  #menu input { margin: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  #menu input { margin: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; }
   #list { overflow-y: auto; padding: 0 6px 6px; }
-  .opt { display: flex; width: 100%; align-items: center; gap: 9px; border: 0; background: none; text-align: left; padding: 6px 7px; border-radius: 5px; }
-  .opt.act { background: #31364c; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 9px; border: 0; background: none; text-align: left; padding: 6px 7px; border-radius: 0; }
+  .opt.act { background: #2f353c; }
   .opt .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .opt .used { font-size: 11px; color: var(--dim); }
-  .opt.cur .nm { font-weight: 700; color: #b9c8ff; }
+  .opt.cur .nm { font-weight: 700; color: #ffd863; }
   .none { padding: 8px; color: var(--dim); font-size: 13px; }
 </style>
+<link rel="stylesheet" href="/html/gfx-theme.css">
+<script src="/html/js/gfx-dialog.js"></script>
 </head>
 <body>
 <p id="notmp" style="display:none">The bracket is for Multiplayer only. Switch the Match Board to a 5v5 or 1v1 mode.</p>
@@ -105,14 +108,14 @@
   <div class="top">
     <h1>Bracket Editor</h1><span class="mode" id="modeName"></span>
     <span id="status" role="status"></span>
-    <button class="btn" id="revert">Undo changes</button>
+    <button class="btn" id="revert" title="Takes back the last change">Undo</button>
     <button class="btn primary" id="save">Save</button>
   </div>
   <div class="wrap">
     <div class="titlerow"><label for="title">Title on screen</label><input class="text" id="title" maxlength="40"></div>
     <div id="board"></div>
     <div id="warn"></div>
-    <div class="help">Click a team to choose from the full list. Winners move to the next round by themselves, and the Semi-Final losers go to the Battle for 3rd. The overlay changes only when you press Save (or Ctrl+S).</div>
+    <div class="help">Click a team to choose from the full list. Winners move to the next round by themselves, and the Semi-Final losers go to the Battle for 3rd. Every change saves by itself and shows on the overlay. Save (or Ctrl+S) does it at once, Undo takes the last change back.</div>
     <div class="help" id="help1v1" style="display:none">MP 1v1 follows the Match Board: matches 1 to 4 in Today's Matches are the quarter-finals, and later rounds go in the rows below. Winning a series fills in its Result there, and Reset Scores can delete it again. Those scores cannot be changed here.</div>
     <div class="foot">
       <button class="btn" id="clearScores">Clear scores</button>
@@ -137,6 +140,21 @@
   const drafts = {};     /* unsaved edits kept when the mode is switched */
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* every change saves itself (queueSave). hist = the saved versions before it, for Undo; refreshed = the server's tidied copy, waiting until nobody is typing */
+  let autoTimer = null, hist = [], undoing = false, refreshed = null, saveNo = 0;
+  const typingIn = () => { const a = document.activeElement; return !!a && a.tagName === 'INPUT' && a.id !== 'search' && $('editor').contains(a); };
+  function queueSave(ms) { clearTimeout(autoTimer); autoTimer = setTimeout(save, ms || (typingIn() ? 1500 : 600)); }
+  /* no redraw while the mouse button is down: it would take the button away under the mouse and the click is lost */
+  let pressed = false, pressTimer = null, heldRender = false;
+  addEventListener('pointerdown', () => { pressed = true; clearTimeout(pressTimer); }, true);
+  const release = () => { if (pressed) { clearTimeout(pressTimer); pressTimer = setTimeout(() => { pressed = false; if (heldRender) render(); }, 0); } };
+  ['pointerup', 'pointercancel', 'dragend', 'blur'].forEach(n => addEventListener(n, e => { if (n !== 'blur' || e.target === window) release(); }, true));
+  addEventListener('pointermove', e => { if (!e.buttons) release(); }, true);
+  addEventListener('focusout', () => setTimeout(settle, 0));
+  function settle() {
+    if (!refreshed || !data || saving || target || pressed || typingIn() || dirty()) return;
+    setData(refreshed); refreshed = null; render();
+  }
   const copy = o => JSON.parse(JSON.stringify(o));
   const dirty = () => !!data && JSON.stringify(data) !== savedJson;
   const num = v => Number(v) || 0;
@@ -233,6 +251,8 @@
   }
   function render() {
     if (!data) return;
+    if (pressed) { heldRender = true; changed(); return; }
+    heldRender = false;
     const rv = view(), focusId = document.activeElement && document.activeElement.id;
     shownJson = JSON.stringify(rv);
     const grid = el('div', 'rounds');
@@ -263,15 +283,15 @@
   function status(text, cls) { $('status').textContent = text; $('status').className = cls || ''; }
   function changed() {
     const d = dirty();
-    $('save').disabled = $('revert').disabled = !d;
-    if (d) status('Unsaved changes', 'dirty');
+    $('save').disabled = !d; $('revert').disabled = !d && !hist.length;
+    if (d) { status('Not saved yet', 'dirty'); queueSave(); }
     else if ($('status').className === 'dirty') status('');
   }
 
   /* ── team picker: always opens with the full list, the search box only narrows it ── */
   let target = null, act = 0, opts = [];
   function openMenu(btn, key, i, s) {
-    if (target && target.btn === btn) return closeMenu();
+    if (target && target.btn.id === btn.id) return closeMenu();
     closeMenu();
     target = { btn, key, i, s };
     btn.setAttribute('aria-expanded', 'true');
@@ -349,30 +369,40 @@
   }
   let saving = false;
   async function save() {
+    clearTimeout(autoTimer);
     if (!mode || saving || !dirty()) return;
-    saving = true;
-    const m = mode, sent = JSON.stringify(data);
+    saving = true; saveNo++;
+    const m = mode, before = savedJson, undo = undoing, sent = JSON.stringify(data);
     status('Saving…');
     try {
       const r = await fetch('/api/bracket?mode=' + m, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: sent });
       if (!r.ok) throw new Error('server answered ' + r.status);
       const saved = (await r.json()).saved;
       if (mode !== m) { delete drafts[m]; return; }
-      if (JSON.stringify(data) === sent) { closeMenu(); setData(saved); status('Saved', 'ok'); render(); }
-      else { savedJson = JSON.stringify(saved); changed(); } /* edited while saving: keep those edits */
-    } catch (e) { if (mode === m) status('Save failed: ' + e.message, 'err'); }
-    finally { saving = false; }
+      if (!undo) hist = hist.concat(before).slice(-50);
+      undoing = false; refreshed = null;
+      if (JSON.stringify(data) !== sent) { savedJson = sent; changed(); } /* edited while saving: keep those edits */
+      else if (target || pressed || typingIn()) { savedJson = sent; refreshed = saved; changed(); status('Saved', 'ok'); }
+      else { setData(saved); render(); status('Saved', 'ok'); }
+    } catch (e) { if (mode === m) { status('NOT SAVED (' + e.message + '). Trying again…', 'err'); queueSave(3000); } }
+    finally { saving = false; if (mode && $('status').className !== 'err' && dirty()) queueSave(); }
   }
   $('save').addEventListener('click', save);
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); } });
   $('title').addEventListener('input', () => { data.title = $('title').value; changed(); });
-  $('revert').addEventListener('click', () => { if (confirm('Undo every change since the last save?')) { setData(JSON.parse(savedJson)); render(); } });
+  $('revert').addEventListener('click', () => {
+    if (saving) return;
+    if (!dirty()) { if (!hist.length) return; undoing = true; data = JSON.parse(hist.pop()); $('title').value = data.title; }
+    else setData(JSON.parse(savedJson));
+    refreshed = null; render();
+  });
+  addEventListener('pagehide', () => { if (dirty()) fetch('/api/bracket?mode=' + mode, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); });
   function clear(withTeams) {
     ['r1', 'sf', 'f', 'third'].forEach(k => data[k].forEach(m => ['a', 'b'].forEach(s => { m[s].score = ''; if (withTeams) { m[s].team = ''; m[s].tag = ''; } })));
     render();
   }
-  $('clearScores').addEventListener('click', () => { if (confirm('Clear every score? The overlay changes when you press Save.' + (mode === 'MP1V1' ? '\n\nScores from the Match Board stay: use Reset Scores or the Result box there.' : ''))) clear(false); });
-  $('clearAll').addEventListener('click', () => { if (confirm('Clear every team and score? The overlay changes when you press Save.')) clear(true); });
+  $('clearScores').addEventListener('click', () => { gfxConfirm('Clear every score?\n\nThe overlay changes right away. Undo brings them back.' + (mode === 'MP1V1' ? '\n\nScores from the Match Board stay: use Reset Scores or the Result box there.' : ''), { tag: 'Bracket', ok: 'Clear scores', danger: true }).then(y => { if (y) clear(false); }); });
+  $('clearAll').addEventListener('click', () => { gfxConfirm('Clear every team and score?\n\nThe overlay changes right away. Undo brings them back.', { tag: 'Bracket', ok: 'Clear all', danger: true }).then(y => { if (y) clear(true); }); });
 
   /* MP rosters only: the "MP 5v5 Team" / "MP 1v1 Player (IGN)" tables of the tally sheet. */
   function setTeams(m, names, tags) {
@@ -410,6 +440,15 @@
     loadTeams._t = setTimeout(() => { if (mode === m && !teams.length) loadTeams(m); }, 4000);
   }
 
+  /* another dashboard changed the bracket: show that, so this page never saves an old copy over it */
+  async function follow() {
+    const m = mode, no = saveNo, idle = () => mode === m && no === saveNo && data && !saving && !refreshed && !target && !pressed && !typingIn() && !dirty();
+    if (!m || !idle()) return;
+    const r = await fetch('/api/bracket?mode=' + m, { cache: 'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null);
+    if (!r || !idle() || JSON.stringify(r.saved) === savedJson) return;
+    hist = []; setData(r.saved); render(); status('Changed on another screen', 'ok');
+  }
+
   /* Follows the Match Board mode: each MP mode has its own bracket. */
   async function syncMode() {
     const s = await fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null);
@@ -420,8 +459,9 @@
     $('editor').style.display = next ? '' : 'none';
     board = s;
     /* new score or player on the Match Board: redraw, but not under someone's hands */
-    if (next === mode) { if (mode === 'MP1V1' && data && !target && !/^(INPUT)$/.test((document.activeElement || {}).tagName) && JSON.stringify(view()) !== shownJson) render(); return; }
-    if (mode && dirty()) drafts[mode] = copy(data); else delete drafts[mode];
+    if (next === mode) { if (mode === 'MP1V1' && data && !target && !/^(INPUT)$/.test((document.activeElement || {}).tagName) && JSON.stringify(view()) !== shownJson) render(); settle(); follow(); return; }
+    if (mode && dirty()) { drafts[mode] = copy(data); save(); } else delete drafts[mode];
+    hist = []; undoing = false; refreshed = null; clearTimeout(autoTimer);
     closeMenu();
     mode = next; data = null; teams = []; sheetTags = {};
     $('board').replaceChildren(); $('warn').textContent = '';

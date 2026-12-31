@@ -1,0 +1,228 @@
+{
+  "5v5": {
+    "title": "MULTIPLAYER 5V5",
+    "labels": [
+      "QUARTER FINALS (BO3)",
+      "SEMI-FINALS (BO3)",
+      "FINALS (BO5)",
+      "BATTLE FOR 3RD (BO3)"
+    ],
+    "r1": [
+      {
+        "a": {
+          "team": "ABSOLUTE ZERO",
+          "tag": "AZ",
+          "score": 2
+        },
+        "b": {
+          "team": "POWERRANGERZ",
+          "tag": "PR",
+          "score": 0
+        }
+      },
+      {
+        "a": {
+          "team": "EXODUS",
+          "tag": "EXD",
+          "score": 2
+        },
+        "b": {
+          "team": "SB PRESTIGE",
+          "tag": "SB",
+          "score": 1
+        }
+      },
+      {
+        "a": {
+          "team": "ASCENDANTS",
+          "tag": "ASC",
+          "score": 0
+        },
+        "b": {
+          "team": "ZL MTE CONQUERORS",
+          "tag": "ZL.MTE",
+          "score": 2
+        }
+      },
+      {
+        "a": {
+          "team": "Astro Syndicate Esports",
+          "tag": "ASE",
+          "score": 2
+        },
+        "b": {
+          "team": "KHAOS",
+          "tag": "KHS",
+          "score": 0
+        }
+      }
+    ],
+    "sf": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": 2
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": 0
+        }
+      },
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": 0
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": 2
+        }
+      }
+    ],
+    "f": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": 0
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": 2
+        }
+      }
+    ],
+    "third": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ]
+  },
+  "MP1V1": {
+    "title": "MP 1V1",
+    "labels": [
+      "QUARTER FINALS (BO3)",
+      "SEMI-FINALS (BO5)",
+      "FINALS (BO5)",
+      "OFFSTREAM BATTLE FOR 3RD (BO3)"
+    ],
+    "r1": [
+      {
+        "a": {
+          "team": "ASTRO Seav",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "eyekinsiKB.NMR",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "XELA Kervs.XE",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "Suitchy",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "PrimFL",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "ELN.Bxdman",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "FTSM.Yagami",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "ZOL.V DREI",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ],
+    "sf": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      },
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ],
+    "f": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": ""
+        }
+      }
+    ],
+    "third": [
+      {
+        "a": {
+          "team": "",
+          "tag": "",
+          "score": 2
+        },
+        "b": {
+          "team": "",
+          "tag": "",
+          "score": 0
+        }
+      }
+    ]
+  }
+}

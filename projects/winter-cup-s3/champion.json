@@ -1,0 +1,24 @@
+{
+  "5v5": {
+    "name": "Astro Syndicate Esports",
+    "hidden": [],
+    "showName": true
+  },
+  "MP1V1": {
+    "name": "PrimFL",
+    "hidden": [],
+    "showName": true
+  },
+  "BR": {
+    "name": "LEAP UNBOUND",
+    "hidden": [
+      "LƎAP NeroARC"
+    ],
+    "showName": true
+  },
+  "BRSOLO": {
+    "name": "mPz jamesLN",
+    "hidden": [],
+    "showName": true
+  }
+}

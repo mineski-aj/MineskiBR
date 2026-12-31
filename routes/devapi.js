@@ -713,4 +713,14 @@ router.get('/api/highlights-data', async (req, res) => {
   }
 });
 
+// This computer's addresses on the network, for the vMix / Companion links on the dashboard's Settings page
+router.get('/api/server-address', (req, res) => {
+  const ips = [];
+  Object.entries(require('os').networkInterfaces()).forEach(([name, list]) => {
+    if (/vethernet|virtualbox|vmware|loopback|tailscale|hamachi|zerotier|wsl/i.test(name)) return;
+    (list || []).forEach(a => { if (!a.internal && (a.family === 'IPv4' || a.family === 4) && !/^169\.254\./.test(a.address)) ips.push(a.address); });
+  });
+  res.set('Cache-Control', 'no-store').json({ ips });
+});
+
 module.exports = router;
