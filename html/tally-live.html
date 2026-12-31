@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<title>Live Tally (Experimental)</title>
+<!-- Manual in-game tallier. Runs inside dashboard.html's "Tally (Experimental)" tab AND as a standalone link
+     (/html/tally-live.html) for a statsman. Scores live on the server (lib/liveTally.js, routes/liveTally.js); any number of
+     these pages can be open at once and they follow each other over the shared /overlay/events stream ('tallylive').
+     Squads, IGNs and map names always come from the Google Sheet. -->
+<script src="/html/js/overlay-sse-shim.js"></script>
+<style>
+  :root{
+    --bg:#0c100e; --panel:#141a17; --panel2:#1a221d; --field:#0f1512; --line:#29342c; --line2:#1f2822;
+    --text:#ecebe3; --dim:#9aa997; --faint:#6d7c6b;
+    --accent:#f2a93b; --good:#7fb069; --bad:#ec6a5c;
+    --row:30px; --fs:13.5px; --card:252px;
+  }
+  body.size-s{--row:24px;--fs:12.5px;--card:214px;}
+  body.size-l{--row:42px;--fs:17px;--card:320px;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{background:var(--bg);color:var(--text);font:400 13px/1.3 Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;
+    display:flex;flex-direction:column;}
+  button,input,select{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  button:disabled{cursor:not-allowed;opacity:.4;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  [hidden]{display:none !important;}
+
+  /* ── top bar ── */
+  .bar{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);}
+  .btn,.bar select,.search{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:0 11px;white-space:nowrap;}
+  .btn:hover:not(:disabled){border-color:var(--faint);}
+  .btn.on{border-color:var(--accent);color:var(--accent);}
+  .bar select{font-weight:600;max-width:210px;}
+  .search{flex:1 1 150px;min-width:120px;max-width:300px;background:var(--field);}
+  .search::placeholder{color:var(--faint);}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;height:32px;flex:none;}
+  .seg button{border:0;border-right:1px solid var(--line);background:var(--panel2);color:var(--dim);padding:0 11px;}
+  .seg button:last-child{border-right:0;}
+  .seg button:hover{color:var(--text);}
+  .seg button.on{background:#33290f;color:var(--accent);font-weight:600;}
+  .seg button:focus-visible{outline-offset:-2px;}
+  .maps{display:flex;gap:5px;overflow-x:auto;max-width:100%;scrollbar-width:none;}
+  .map{flex:none;height:32px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--dim);padding:0 10px;display:flex;align-items:center;gap:6px;}
+  .map b{color:var(--text);}
+  .map.on{background:var(--accent);border-color:var(--accent);color:#3a2806;}
+  .map.on b{color:#1c1303;}
+  .map b{white-space:nowrap;}
+  .map .tick{color:var(--good);font-weight:700;}
+  .map.on .tick{color:#1c1303;}
+  .grow{flex:1 1 0;}
+  .menu{position:relative;}
+  .menu summary{list-style:none;display:flex;align-items:center;cursor:pointer;}
+  .menu summary::-webkit-details-marker{display:none;}
+  .menu .pop{position:absolute;right:0;top:38px;z-index:20;width:270px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px;box-shadow:0 12px 30px #0009;}
+  .menu .pop .btn{width:100%;text-align:left;margin-bottom:6px;}
+  .keys{margin:6px 4px 2px;color:var(--dim);font-size:12px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;}
+  kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap;}
+
+  /* ── status line ── */
+  .status{flex:none;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:6px 12px;color:var(--dim);font-size:12px;border-bottom:1px solid var(--line2);}
+  .status b{color:var(--text);font-size:13px;}
+  .warn{color:var(--bad);background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:2px;}
+  .air{color:var(--accent);}
+  .air.on{color:var(--good);}
+  .net{color:var(--bad);font-weight:600;}
+
+  /* ── layout ── */
+  .main{flex:1;min-height:0;display:flex;}
+  .board{flex:1;min-width:0;overflow:auto;padding:10px;}
+  .msg{color:var(--dim);padding:40px 16px;text-align:center;font-size:14px;}
+  .stand{flex:none;width:310px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0;}
+  .stand header{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 10px;}
+  .stand h2{margin:0;font-size:13px;}
+  .stand .seg{height:27px;font-size:12px;}
+  .stand .list{overflow:auto;flex:1;}
+  .stand table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .stand th{position:sticky;top:0;background:var(--panel);color:var(--faint);font-weight:500;font-size:11px;text-align:right;padding:4px 7px;}
+  .stand td{padding:5px 7px;text-align:right;border-top:1px solid var(--line2);color:var(--dim);}
+  .stand th:nth-child(2),.stand td:nth-child(2){text-align:left;max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);}
+  .stand td:last-child{color:var(--accent);font-weight:700;}
+  .stand tbody tr{cursor:pointer;}
+  .stand tbody tr:hover td{background:var(--panel2);}
+  @media (max-width:1700px){.map .nm{display:none;}}
+  @media (max-width:820px){
+    .main{flex-direction:column;}
+    .stand{width:auto;border-left:0;border-top:1px solid var(--line);max-height:42%;}
+    .bar{padding:6px 8px;gap:6px;}
+    .maps{order:5;flex-basis:100%;}
+    .map{flex:1;justify-content:center;}
+    .bar .grow,.status .grow{display:none;}
+  }
+  @media (max-width:520px){
+    .bar .btn,.bar .seg button{padding:0 8px;}
+    #undo .w{display:none;}
+  }
+
+  /* ── shared bits ── */
+  .num{height:var(--row);border:1px solid var(--line);border-radius:6px;background:var(--field);text-align:center;font-size:calc(var(--fs) + 1px);font-weight:700;padding:0;width:calc(var(--row) * 1.1);}
+  .num::placeholder{color:var(--faint);font-weight:400;}
+  .num:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+  .num.zero:not(:focus){color:var(--faint);font-weight:400;}
+  .num.dup{border-color:var(--bad);color:var(--bad);}
+  .act{height:calc(var(--row) - 2px);border:1px solid var(--line);border-radius:6px;background:var(--panel2);font-size:calc(var(--fs) - 1px);padding:0 9px;white-space:nowrap;}
+  .act:hover:not(:disabled){border-color:var(--bad);}
+  .act.win{border-color:var(--accent);color:var(--accent);}
+  .act.ghost{background:none;border-color:transparent;color:var(--faint);padding:0 6px;}
+  .act.ghost:hover:not(:disabled){color:var(--text);border-color:var(--line);}
+  mark{background:#5a4212;color:inherit;border-radius:3px;}
+
+  /* ── cards ── */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--card)),1fr));gap:8px;align-items:start;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 8px 8px;min-width:0;}
+  .card .top{display:flex;align-items:center;gap:8px;}
+  .card .name{flex:1;min-width:0;font-weight:700;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .card .sum{display:flex;align-items:center;gap:6px;margin:5px 0;color:var(--dim);font-size:calc(var(--fs) - 1px);}
+  .card .sum .pts{color:var(--accent);font-weight:700;}
+  .card .sum .grow{min-width:0;}
+  .pl{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line2);padding-top:3px;margin-top:3px;}
+  .pl .ign{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs);}
+  .step{height:var(--row);width:calc(var(--row) * .85);border:1px solid var(--line);border-radius:6px;background:var(--panel2);font-size:calc(var(--fs) + 5px);line-height:1;padding:0;flex:none;touch-action:manipulation;}
+  .step.plus{width:calc(var(--row) * 1.25);background:#22301f;border-color:#3b5235;color:#b9dba9;}
+  .step.plus:hover:not(:disabled){background:#2d4129;}
+  .step.minus{color:var(--dim);}
+  .card.out{background:#101412;border-color:var(--line2);}
+  .card.out .name,.card.out .ign{color:var(--faint);}
+  .card.first{border-color:var(--accent);}
+  .card.first .name{color:var(--accent);}
+  .card.absent .pl,.card.absent .place,.card.absent .sum .pts,.card.absent .sum .kc{display:none;}
+  .card .sum span{white-space:nowrap;}
+  .hit{box-shadow:0 0 0 2px var(--accent);}
+
+  /* ── table ── */
+  .sheet{border-collapse:separate;border-spacing:0;min-width:100%;}
+  .sheet th{position:sticky;top:-10px;z-index:2;background:var(--bg);color:var(--faint);font-weight:500;font-size:11.5px;padding:8px 6px 6px;text-align:center;border-bottom:1px solid var(--line);}
+  .sheet td{padding:4px 5px;border-bottom:1px solid var(--line2);text-align:center;font-size:var(--fs);}
+  .sheet .t{position:sticky;left:-10px;z-index:1;background:var(--bg);text-align:left;font-weight:700;max-width:190px;min-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:10px;}
+  .sheet th.t{z-index:3;}
+  .sheet .p{min-width:78px;max-width:130px;}
+  .sheet .p div{font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;}
+  .sheet .p .num{width:100%;}
+  .sheet .tot{color:var(--accent);font-weight:700;}
+  .sheet tr.out .t,.sheet tr.out .p div{color:var(--faint);}
+  .sheet tr.first .t{color:var(--accent);}
+  .sheet tr.absent .p>*{visibility:hidden;}
+  .sheet tr.hit{box-shadow:none;}
+  .sheet tr.hit td{background:#2a2210;}
+
+  /* ── maps / match page dialog ── */
+  dialog{margin:auto;width:min(640px,96vw);max-height:94vh;padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;}
+  dialog::backdrop{background:#000a;}
+  dialog form{display:flex;flex-direction:column;max-height:calc(94vh - 2px);}
+  dialog .body{overflow:auto;padding:14px 16px;}
+  dialog h2{margin:0;font-size:16px;padding:13px 16px;border-bottom:1px solid var(--line);}
+  dialog h3{margin:16px 0 7px;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  #pgNameBox h3{margin-top:0;}
+  dialog input:not([type=checkbox]),dialog select,dialog textarea{height:32px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:0 9px;min-width:0;width:100%;}
+  dialog textarea{height:96px;padding:7px 9px;resize:vertical;font:inherit;color:inherit;}
+  dialog .hint{color:var(--dim);font-size:12px;margin:5px 0 0;}
+  dialog .foot{display:flex;gap:8px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);}
+  dialog .btn{height:32px;}
+  dialog .go{background:var(--accent);border-color:var(--accent);color:#1c1303;font-weight:700;}
+  dialog .danger{color:var(--bad);}
+  .count{display:flex;align-items:center;gap:8px;}
+  .count .btn{width:38px;padding:0;font-size:18px;}
+  .count output{font-size:18px;font-weight:700;min-width:26px;text-align:center;}
+  .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px 10px;margin-top:10px;}
+  .names label,.two label{color:var(--dim);font-size:12px;display:block;}
+  .names input,.two input,.two textarea{margin-top:3px;color:var(--text);font-size:13px;}
+  .pick{display:flex;gap:7px;flex-wrap:wrap;}
+  .pick input,.pick select{flex:1 1 150px;}
+  .squads{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:2px 8px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:6px;margin-top:8px;background:var(--field);}
+  .squads label{display:flex;gap:7px;align-items:center;padding:5px;border-radius:5px;min-width:0;}
+  .squads label:hover{background:var(--panel2);}
+  .squads span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .squads input{accent-color:var(--accent);flex:none;margin:0;width:16px;height:16px;}
+  .two{display:grid;grid-template-columns:1fr 90px;gap:8px;margin-top:8px;}
+  .two .wide{grid-column:1/-1;}
+  dialog details summary{cursor:pointer;margin-top:12px;color:var(--accent);}
+  .err{color:var(--bad);flex:1;font-size:12.5px;}
+
+  .toast{position:fixed;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.15s;background:#2a332c;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;z-index:30;max-width:92vw;}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .toast.bad{border-color:var(--bad);}
+  @media (prefers-reduced-motion:reduce){.toast{transition:none;}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <select id="tab" aria-label="Stage or group"></select>
+  <button class="btn" id="newPage" title="Make a match page with its own squads and maps">+ Match page</button>
+  <div class="maps" id="maps" role="group" aria-label="Map"></div>
+  <button class="btn" id="editPage"></button>
+  <input class="search" id="search" type="search" placeholder="Find player or team ( / )" aria-label="Find player or team" autocomplete="off" spellcheck="false">
+  <button class="btn" id="undo" aria-label="Undo" disabled>↶<span class="w"> Undo</span></button>
+  <button class="btn" id="redo" disabled aria-label="Redo" title="Redo">↷</button>
+  <span class="grow"></span>
+  <div class="seg" id="view" role="group" aria-label="View"><button data-v="cards">Cards</button><button data-v="table">Table</button></div>
+  <div class="seg" id="size" role="group" aria-label="Size"><button data-v="s" title="Small">S</button><button data-v="m" title="Medium">M</button><button data-v="l" title="Large">L</button></div>
+  <button class="btn" id="standBtn">Standings</button>
+  <details class="menu" id="menu">
+    <summary class="btn">More</summary>
+    <div class="pop">
+      <button class="btn" id="putOnAir">Put this page on air…</button>
+      <button class="btn" id="lock"></button>
+      <button class="btn" id="useSheet">Use the Google Sheet's scores…</button>
+      <button class="btn" id="clear">Clear this map…</button>
+      <div class="keys">
+        <kbd>/</kbd><span>Find a player, then Enter to jump there</span>
+        <kbd>+</kbd><span>Add a kill in the selected box</span>
+        <kbd>-</kbd><span>Remove a kill</span>
+        <kbd>Enter</kbd><span>Save and go to the next box</span>
+        <kbd>↑ ↓</kbd><span>Move between boxes (← → in Table)</span>
+        <kbd>Ctrl/⌘ Z</kbd><span>Undo</span>
+      </div>
+    </div>
+  </details>
+</div>
+
+<div class="status">
+  <span id="stMap"></span>
+  <span id="stAlive"></span>
+  <span id="stKills"></span>
+  <div class="seg" id="filter" role="group" aria-label="Show" style="height:24px"><button data-v="all">All</button><button data-v="alive">Alive</button><button data-v="out">Out</button></div>
+  <button class="warn" id="stWarn" hidden></button>
+  <span id="stNote" hidden></span>
+  <span class="grow"></span>
+  <span class="net" id="stNet" hidden></span>
+  <span class="air" id="stAir"></span>
+</div>
+
+<div class="main">
+  <div class="board" id="board"><div class="msg">Loading squads…</div></div>
+  <aside class="stand" id="stand" hidden>
+    <header><h2>Standings</h2><div class="seg" id="scope" role="group" aria-label="Standings for"><button data-v="map">This map</button><button data-v="all">All maps</button></div></header>
+    <div class="list"><table><thead><tr><th>#</th><th>Squad</th><th>Wins</th><th>Kills</th><th>Place</th><th>Total</th></tr></thead><tbody id="standRows"></tbody></table></div>
+  </aside>
+</div>
+<dialog id="page" aria-labelledby="pgTitle">
+  <form method="dialog" id="pgForm">
+    <h2 id="pgTitle"></h2>
+    <div class="body">
+      <div id="pgNameBox"><h3><label for="pgName">Page name</label></h3><input id="pgName" maxlength="50" placeholder="Group E, Semifinals, Scrim 1…" autocomplete="off"></div>
+      <h3>Number of maps</h3>
+      <div class="count"><button type="button" class="btn" id="pgLess" aria-label="One map less">−</button><output id="pgCount"></output><button type="button" class="btn" id="pgMore" aria-label="One map more">+</button></div>
+      <div class="names" id="pgMaps"></div><datalist id="mapNames"></datalist>
+      <p class="hint" id="pgHint" hidden></p>
+      <div id="pgSquadBox">
+        <h3>Squads <span class="hint" style="margin:0;font-weight:400" id="pgPicked"></span></h3>
+        <div class="pick"><input type="search" id="pgFind" placeholder="Find a squad or player" aria-label="Find a squad or player" autocomplete="off">
+          <select id="pgFrom" aria-label="Select every squad of a page"></select><button type="button" class="btn" id="pgNone">Clear</button></div>
+        <div class="squads" id="pgSquads"></div>
+        <details id="pgAdd"><summary>Add a squad that isn't listed</summary>
+          <div class="two"><label>Squad name<input id="adName" maxlength="60" autocomplete="off"></label><label>Country<input id="adRegion" maxlength="6" placeholder="PH" autocomplete="off"></label>
+            <label class="wide">Player IGNs, one per line<textarea id="adPlayers" spellcheck="false"></textarea></label></div>
+          <button type="button" class="btn" id="adGo" style="margin-top:8px">Add squad</button>
+        </details>
+      </div>
+    </div>
+    <div class="foot"><button type="button" class="btn danger" id="pgDelete">Delete page…</button><span class="err" id="pgErr" role="alert"></span><button type="button" class="btn" id="pgCancel">Cancel</button><button type="submit" class="btn go" id="pgSave">Save</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PLACE_PTS = [0, 10, 6, 5, 4, 3, 2, 1, 1];           // index = place; 9th and below score 0 (same as the Google Sheet)
+  var placePts = function (p) { return PLACE_PTS[p] || 0; };
+
+  /* ── scores: `base` is what the server last said, `pending` is what it hasn't confirmed yet, `scores` is both together ── */
+  var PREF_KEY = 'tallylive.prefs.v1', PEND_KEY = 'tallylive.pending.v2' + (window.top === window ? '' : '.tab');
+  function readJson(st, key) { try { return JSON.parse(st.getItem(key)) || null; } catch (e) { return null; } }
+  // scores[tab][map] = { origin: 'sheet'|'tally', locked, teams: { squad: { p: place|null, k: { ign: kills }, absent } } }
+  var base = {}, scores = {}, rev = -1, boot = '', source = 'sheet', onAir = null;
+  var pending = readJson(sessionStorage, PEND_KEY) || [];   // survives a reload of this window
+  var tabs = [];                                            // [{ name, maps:[{key,name}], teams:[{name, players:[ign]}] }]
+  // Prefs are per window (sessionStorage) so two windows can show different maps; a new window starts from the last one used.
+  var prefs = Object.assign({ view: 'cards', size: 'm', stand: false, scope: 'all', filter: 'all', tab: '', maps: {} },
+    readJson(localStorage, PREF_KEY), readJson(sessionStorage, PREF_KEY));
+  function savePrefs() {
+    var s = JSON.stringify(prefs);
+    try { sessionStorage.setItem(PREF_KEY, s); localStorage.setItem(PREF_KEY, s); } catch (e) {}
+  }
+
+  /* ── helpers ── */
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function ordinal(n) { var t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+  // IGNs use stylised letters (LƎAP, ADMT Bertó, мƤz): fold them so plain typing finds them.
+  var LOOKALIKE = { 'ǝ': 'e', 'ƨ': 's', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ƥ': 'p', 'м': 'm', 'я': 'r', 'и': 'n', 'є': 'e', 'λ': 'a', 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'х': 'x', 'к': 'k', 'т': 't', 'н': 'h', 'в': 'b' };
+  function fold(s) {
+    return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\x00-\x7f]/g, function (c) { return LOOKALIKE[c] || c; });
+  }
+  var toastTimer;
+  function toast(text, bad) {
+    var t = $('toast'); t.textContent = text; t.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = 'toast'; }, bad ? 3500 : 1600);
+  }
+
+  /* ── current selection ── */
+  function curTab() { return tabs.find(function (t) { return t.name === prefs.tab; }) || tabs[0]; }
+  function curMap() { var t = curTab(), k = prefs.maps[t.name]; return t.maps.find(function (m) { return m.key === k; }) || t.maps[0]; }
+  function sheetOf(tab, map) { return ((scores[tab] || {})[map]) || { teams: {} }; }
+  function rec(tab, map, team) { var r = sheetOf(tab, map).teams[team] || {}; return { p: r.p || null, k: r.k || {}, absent: !!r.absent }; }
+  function kills(r) { return Object.keys(r.k).reduce(function (s, n) { return s + r.k[n]; }, 0); }
+  function mapFacts(tab, map) {
+    var f = { playing: 0, placed: 0, kills: 0, used: {}, absent: 0 };
+    tab.teams.forEach(function (t) {
+      var r = rec(tab.name, map.key, t.name);
+      if (r.absent) { f.absent++; return; }
+      f.playing++; f.kills += kills(r);
+      if (r.p) { f.placed++; (f.used[r.p] = f.used[r.p] || []).push(t.name); }
+    });
+    f.next = 0;
+    for (var p = f.playing; p >= 1; p--) if (!f.used[p]) { f.next = p; break; }
+    f.done = f.playing > 0 && f.placed === f.playing;
+    return f;
+  }
+
+  /* ── talking to the server ── */
+  // Same rules as edit() in lib/liveTally.js, so a change shows at once instead of after the round trip.
+  function applyPatch(op) {
+    var tab = tabs.find(function (t) { return t.name === op.tab; }), m = (scores[op.tab] || {})[op.map];
+    if (!tab || !m) return;
+    var r = m.teams[op.team] = m.teams[op.team] || { p: null, k: {}, absent: false }, x = op.patch;
+    m.origin = 'tally';
+    if (x.absent !== undefined) { r.absent = x.absent; if (r.absent) { r.p = null; r.k = {}; } }
+    if (x.p !== undefined) { r.p = x.p; if (r.p) r.absent = false; }
+    if (x.k) Object.keys(x.k).forEach(function (n) { if (x.k[n]) { r.k[n] = x.k[n]; r.absent = false; } else delete r.k[n]; });
+    if (x.out && !r.p && !r.absent) r.p = mapFacts(tab, { key: op.map }).next || null;
+  }
+  function recompute() { scores = JSON.parse(JSON.stringify(base)); pending.forEach(applyPatch); }
+  function keepPending() { try { sessionStorage.setItem(PEND_KEY, JSON.stringify(pending)); } catch (e) {} }
+
+  var offline = false, sending = false;
+  function api(url, body) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 6000);
+    return fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal } : { cache: 'no-store', signal: stop.signal })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok) throw Object.assign(new Error(d.error || 'Error ' + r.status), { status: r.status });
+          return d;
+        });
+      }).finally(function () { clearTimeout(t); });
+  }
+  function take(d) {                                        // one map as the server has it now
+    if (d.rev <= rev || !base[d.tab]) return;
+    var missed = d.rev > rev + 1;
+    base[d.tab][d.map] = d.view; rev = d.rev;
+    if (missed) refresh();
+  }
+  function send(op) { pending.push(op); keepPending(); recompute(); pump(); }
+  function pump() {                                         // one at a time, in order; kept until the server answers
+    if (sending || !pending.length) return;
+    sending = true;
+    var op = pending[0];
+    api('/tally/live/edit', op).then(function (d) { offline = false; pending.shift(); take(d); }, function (e) {
+      if (e.status >= 400 && e.status < 500) { pending.shift(); toast('Not saved: ' + e.message, true); refresh(); }
+      else offline = true;
+    }).then(function () {
+      sending = false; keepPending(); recompute(); paint();
+      if (pending.length) setTimeout(pump, offline ? 1500 : 0);
+    });
+  }
+  window.addEventListener('beforeunload', function (e) { if (pending.length) e.preventDefault(); });
+
+  /* ── edits: every change is one squad on one map, so undo never touches what someone else did elsewhere ── */
+  var undoStack = [], redoStack = [];
+  function edit(team, patch, undoPatch, label) {
+    var tab = curTab(), map = curMap();
+    if (sheetOf(tab.name, map.key).locked) { toast('Map ' + map.key + ' is locked. Unlock it under More.', true); paint(); return; }
+    var before = JSON.stringify(rec(tab.name, map.key, team));
+    send({ tab: tab.name, map: map.key, team: team, patch: patch });
+    var after = rec(tab.name, map.key, team);
+    if (JSON.stringify(after) !== before) {
+      // redo of "out" asks for the next open place again: the server may have given another one than was shown here
+      undoStack.push({ tab: tab.name, map: map.key, team: team, undo: undoPatch, redo: patch, label: label(after) });
+      if (undoStack.length > 300) undoStack.shift();
+      redoStack = [];
+      toast(undoStack[undoStack.length - 1].label);
+    }
+    paint();
+  }
+  function step(from, to, field, word) {
+    var op = from[from.length - 1];
+    if (!op) return;
+    if (sheetOf(op.tab, op.map).locked) { toast('Map ' + op.map + ' is locked. Unlock it under More.', true); return; }
+    from.pop(); to.push(op);
+    send({ tab: op.tab, map: op.map, team: op.team, patch: op[field] });
+    if (curTab().name !== op.tab || curMap().key !== op.map) {
+      var other = curTab().name !== op.tab;
+      prefs.tab = op.tab; prefs.maps[op.tab] = op.map; savePrefs();
+      if (other) { $('tab').value = op.tab; build(); }
+    }
+    paint(); toast(word + op.label);
+  }
+  var undo = function () { step(undoStack, redoStack, 'undo', 'Undid: '); };
+  var redo = function () { step(redoStack, undoStack, 'redo', 'Redid: '); };
+
+  function one(ign, n) { var k = {}; k[ign] = n; return { k: k }; }
+  function setKills(team, ign, n) {
+    n = Math.max(0, Math.min(99, n));
+    edit(team, one(ign, n), one(ign, rec(curTab().name, curMap().key, team).k[ign] || 0), function () { return ign + ': ' + n + (n === 1 ? ' kill' : ' kills'); });
+  }
+  function setPlace(team, p, out) {
+    edit(team, out ? { out: true } : { p: p }, { p: rec(curTab().name, curMap().key, team).p }, function (r) { return team + (r.p ? ': ' + ordinal(r.p) : ': back in'); });
+  }
+  function setAbsent(team, on) {
+    var r = rec(curTab().name, curMap().key, team);
+    edit(team, { absent: on }, on ? { absent: false, p: r.p, k: r.k } : { absent: true }, function () { return team + (on ? ': not playing this map' : ': playing'); });
+  }
+
+  /* ── board ── */
+  var nodes = [];                                          // one entry per squad, in sheet order
+  function numInput(kind, team, ign) {
+    var i = el('input', 'num nav' + (kind === 'p' ? ' place' : ''));
+    i.type = 'text'; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 2;
+    i.setAttribute('aria-label', kind === 'p' ? team + ' place' : ign + ' kills');
+    if (kind === 'p') i.placeholder = '–';
+    i._kind = kind; i._team = team; i._ign = ign; i._saved = '';
+    return i;
+  }
+  function build() {
+    var tab = curTab(), board = $('board'), frag, cols = 0;
+    nodes = []; board.textContent = '';
+    document.body.className = 'size-' + prefs.size;
+    if (!tab) return;
+    if (prefs.view === 'table') {
+      cols = tab.teams.reduce(function (m, t) { return Math.max(m, t.players.length); }, 0);
+      frag = el('table', 'sheet');
+      var hr = el('tr'); hr.appendChild(el('th', 't', 'Squad')); hr.appendChild(el('th', '', 'Place'));
+      for (var c = 0; c < cols; c++) hr.appendChild(el('th', '', 'Player ' + (c + 1)));
+      ['Kills', 'Place pts', 'Total', ''].forEach(function (x) { hr.appendChild(el('th', '', x)); });
+      var thead = el('thead'); thead.appendChild(hr); frag.appendChild(thead); frag.appendChild(el('tbody'));
+    } else frag = el('div', 'cards');
+
+    tab.teams.forEach(function (t) {
+      var n = { team: t, kills: [], igns: [], place: numInput('p', t.name), key: fold(t.name) };
+      n.out = el('button', 'act'); n.out._do = 'out'; n.absent = el('button', 'act ghost'); n.absent._do = 'absent';
+      n.out._team = n.absent._team = t.name;
+      n.name = el('div', 'name', t.name); n.name.title = t.name;
+      t.players.forEach(function (ign) {
+        n.kills.push(numInput('k', t.name, ign));
+        var s = el('div', 'ign', ign); s.title = ign; s._key = fold(ign); n.igns.push(s);
+      });
+      if (prefs.view === 'table') {
+        n.root = el('tr');
+        var td = el('td', 't', t.name); td.title = t.name; n.root.appendChild(td);
+        td = el('td'); td.appendChild(n.place); n.root.appendChild(td);
+        for (var i = 0; i < cols; i++) {
+          td = el('td', 'p');
+          if (n.kills[i]) { td.appendChild(n.igns[i]); td.appendChild(n.kills[i]); }
+          n.root.appendChild(td);
+        }
+        n.k = el('td'); n.pp = el('td'); n.tot = el('td', 'tot');
+        td = el('td'); td.style.whiteSpace = 'nowrap'; td.style.textAlign = 'left'; td.appendChild(n.out); td.appendChild(n.absent);
+        [n.k, n.pp, n.tot, td].forEach(function (x) { n.root.appendChild(x); });
+        frag.lastChild.appendChild(n.root);
+      } else {
+        n.root = el('section', 'card');
+        var top = el('div', 'top'); top.appendChild(n.name); top.appendChild(n.place);
+        var sum = el('div', 'sum'); n.k = el('span', 'kc'); n.tot = el('span', 'pts');
+        [n.tot, n.k, el('span', 'grow'), n.absent, n.out].forEach(function (x) { sum.appendChild(x); });
+        n.root.appendChild(top); n.root.appendChild(sum);
+        n.kills.forEach(function (inp, i) {
+          var row = el('div', 'pl'), minus = el('button', 'step minus', '−'), plus = el('button', 'step plus', '+');
+          [minus, plus].forEach(function (b, j) { b._do = j ? 'plus' : 'minus'; b._inp = inp; b.tabIndex = -1; });
+          minus.setAttribute('aria-label', 'Remove a kill from ' + inp._ign); plus.setAttribute('aria-label', 'Add a kill to ' + inp._ign);
+          [n.igns[i], minus, inp, plus].forEach(function (x) { row.appendChild(x); });
+          n.root.appendChild(row);
+        });
+        frag.appendChild(n.root);
+      }
+      nodes.push(n);
+    });
+    board.appendChild(frag);
+    var none = el('div', 'msg', 'No squad or player matches.'); none.id = 'none'; none.hidden = true; board.appendChild(none);
+  }
+
+  function setInput(i, value) {
+    value = value == null ? '' : String(value);
+    var dirty = document.activeElement === i && i.value !== i._saved;   // someone is typing here: leave it
+    if (!dirty && i.value !== value) { i.value = value; if (document.activeElement === i) i.select(); }
+    i._saved = value;
+  }
+  function paint() {
+    var tab = curTab(); if (!tab) return;
+    var map = curMap(), f = mapFacts(tab, map), locked = !!sheetOf(tab.name, map.key).locked;
+    var q = fold($('search').value.trim()), shown = 0;
+    nodes.forEach(function (n) {
+      var r = rec(tab.name, map.key, n.team.name), k = kills(r), pp = r.absent ? 0 : placePts(r.p);
+      var hits = n.igns.map(function (s) { var h = !!q && s._key.indexOf(q) !== -1; s.style.color = h ? 'var(--accent)' : ''; return h; });
+      n.hit = hits.indexOf(true);
+      var visible = (!q || n.hit !== -1 || n.key.indexOf(q) !== -1) &&
+        (prefs.filter === 'all' || (prefs.filter === 'alive' ? !r.p && !r.absent : !!r.p || r.absent));
+      n.root.hidden = !visible; if (visible) shown++;
+      n.root.classList.toggle('out', r.absent || (!!r.p && r.p !== 1));
+      n.root.classList.toggle('first', r.p === 1);
+      n.root.classList.toggle('absent', r.absent);
+      setInput(n.place, r.p); n.place.readOnly = locked; n.place.disabled = r.absent;
+      n.place.classList.toggle('dup', !!r.p && (f.used[r.p].length > 1 || r.p > f.playing));
+      n.kills.forEach(function (i) {
+        var v = r.k[i._ign] || 0; setInput(i, v); i.classList.toggle('zero', !v); i.readOnly = locked; i.disabled = r.absent;
+      });
+      if (prefs.view === 'table') { n.k.textContent = k; n.pp.textContent = pp; n.tot.textContent = k + pp; }
+      else { n.tot.textContent = (k + pp) + ' pts'; n.k.textContent = k + (k === 1 ? ' kill' : ' kills'); }
+      n.out.hidden = r.absent; n.out.disabled = locked || (!r.p && !f.next);
+      n.out.className = 'act' + (!r.p && f.next === 1 ? ' win' : '') + (r.p ? ' ghost' : '');
+      n.out.textContent = r.p ? 'Back in' : f.next === 1 ? 'Winner' : 'Out ' + ordinal(f.next || f.playing);
+      n.out.title = r.p ? 'Clear the place' : f.next === 1 ? 'Last squad standing: 1st place' : 'Eliminated: gives the next open place';
+      n.absent.hidden = !(r.absent || (!r.p && !k)); n.absent.disabled = locked;
+      n.absent.textContent = r.absent ? 'Not playing. Bring back' : 'Absent';
+      n.absent.title = r.absent ? '' : 'This squad is not playing this map';
+    });
+    $('none').hidden = shown > 0;
+    paintBar(tab, map, f, locked); paintStandings(tab, map);
+  }
+  function paintBar(tab, map, f, locked) {
+    var maps = $('maps');
+    if (maps._tab !== tab) {
+      maps._tab = tab; maps.textContent = '';
+      tab.maps.forEach(function (m) {
+        var b = el('button', 'map'); b._map = m.key; b.title = m.name || '';
+        b.appendChild(el('b', '', 'Map ' + m.key)); if (m.name) b.appendChild(el('span', 'nm', m.name)); b.appendChild(el('span', 'tick'));
+        maps.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(maps.children, function (b, i) {
+      var m = tab.maps[i], on = m === map;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      b.lastChild.textContent = (mapFacts(tab, m).done ? '✓' : '') + (sheetOf(tab.name, m.key).locked ? '🔒' : '');
+      b.lastChild.hidden = !b.lastChild.textContent;
+    });
+    var fill = function (id, big, rest) { var n = $(id); n.textContent = rest; n.insertBefore(el('b', '', big), n.firstChild); };
+    fill('stMap', 'Map ' + map.key, map.name ? ' ' + map.name : '');
+    fill('stAlive', f.playing - f.placed, ' of ' + f.playing + ' squads alive' + (f.absent ? ', ' + f.absent + ' absent' : ''));
+    fill('stKills', f.kills, f.kills === 1 ? ' kill' : ' kills');
+    var bad = Object.keys(f.used).filter(function (p) { return f.used[p].length > 1; });
+    var high = Object.keys(f.used).filter(function (p) { return +p > f.playing; });
+    var w = $('stWarn'), first = null;
+    if (bad.length) { w.textContent = f.used[bad[0]].length + ' squads share ' + ordinal(+bad[0]) + ' place'; first = f.used[bad[0]][0]; }
+    else if (high.length) { w.textContent = f.used[high[0]][0] + ' is ' + ordinal(+high[0]) + ' but only ' + f.playing + ' squads are playing'; first = f.used[high[0]][0]; }
+    w.hidden = !first; w._team = first;
+    var u = undoStack[undoStack.length - 1];
+    $('undo').disabled = !u; $('undo').title = u ? 'Undo: ' + u.label : 'Nothing to undo'; $('redo').disabled = !redoStack.length;
+    $('lock').textContent = locked ? 'Unlock Map ' + map.key : 'Lock Map ' + map.key + ' (stop accidental edits)';
+    var origin = sheetOf(tab.name, map.key).origin;
+    $('editPage').textContent = tab.custom ? 'Edit page' : '+ / − Maps';
+    $('useSheet').hidden = !map.inSheet; $('putOnAir').hidden = tab.name === onAir;
+    $('clear').disabled = locked; $('useSheet').disabled = locked || origin === 'sheet';
+    note(origin === 'sheet' && (f.placed || f.kills) ? 'Showing the Google Sheet\'s scores. Your first edit takes over this map.' : '');
+    $('stNet').hidden = !offline;
+    $('stNet').textContent = 'Not connected.' + (pending.length ? ' ' + pending.length + (pending.length === 1 ? ' change' : ' changes') + ' waiting to be sent, keep this page open.' : ' Reconnecting…');
+    $('stAir').className = 'air' + (source === 'live' ? ' on' : '');
+    $('stAir').textContent = source === 'live' ? '● On air: overlays use these scores' : 'Not on air: overlays use the Google Sheet';
+    ['view', 'size', 'filter', 'scope'].forEach(function (id) {
+      Array.prototype.forEach.call($(id).children, function (b) { var on = b.dataset.v === prefs[id]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    });
+    $('stand').hidden = !prefs.stand; $('standBtn').classList.toggle('on', prefs.stand); $('standBtn').setAttribute('aria-pressed', prefs.stand);
+  }
+  function paintStandings(tab, map) {
+    if (!prefs.stand) return;
+    var use = prefs.scope === 'map' ? [map] : tab.maps;
+    var rows = tab.teams.map(function (t) {
+      var o = { name: t.name, w: 0, k: 0, p: 0 };
+      use.forEach(function (m) { var r = rec(tab.name, m.key, t.name); if (r.absent) return; o.k += kills(r); o.p += placePts(r.p); if (r.p === 1) o.w++; });
+      return o;
+    });
+    // Same order as the broadcast standings (lib/tallyRoster.js): total, wins, kills, name.
+    rows.sort(function (a, b) { return (b.k + b.p) - (a.k + a.p) || b.w - a.w || b.k - a.k || a.name.localeCompare(b.name); });
+    var body = $('standRows'); body.textContent = '';
+    rows.forEach(function (o, i) {
+      var tr = el('tr'); tr._team = o.name; tr.title = o.name;
+      [i + 1, o.name, o.w, o.k, o.p, o.k + o.p].forEach(function (v) { tr.appendChild(el('td', '', v)); });
+      body.appendChild(tr);
+    });
+  }
+  function goTo(team) {
+    var n = nodes.find(function (x) { return x.team.name === team; }); if (!n) return;
+    if (n.root.hidden) { $('search').value = ''; prefs.filter = 'all'; savePrefs(); paint(); }
+    n.root.scrollIntoView({ block: 'center' }); n.root.classList.add('hit');
+    setTimeout(function () { n.root.classList.remove('hit'); }, 1200);
+  }
+
+  /* ── typing in a box: saved on Enter, arrows, Tab or clicking away, never half-typed ── */
+  function commit(i) {
+    if (i.value === i._saved) return;
+    var raw = i.value.trim(), n = parseInt(raw, 10), okNum = /^\d+$/.test(raw);
+    i._saved = i.value;                                      // no longer "dirty", so paint() may write the real value back
+    if (i._kind === 'k') {
+      if (raw && !okNum) { toast('Kills must be a number.', true); paint(); return; }
+      setKills(i._team, i._ign, raw ? n : 0);
+    } else {
+      var max = curTab().teams.length;
+      if (raw && (!okNum || n < 1 || n > max)) { toast('Place must be 1 to ' + max + '.', true); paint(); return; }
+      setPlace(i._team, raw ? n : null);
+    }
+  }
+  function focusBox(i) { if (i) { i.focus(); i.select(); i.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+  function boxes() { return Array.prototype.filter.call(document.querySelectorAll('#board .nav'), function (i) { return !i.disabled && i.offsetParent; }); }
+  function moveSeq(i, d) { var b = boxes(); focusBox(b[b.indexOf(i) + d]); }
+  function moveRow(i, d) {                                   // Table: same column, next visible squad
+    var at = nodes.findIndex(function (n) { return n.team.name === i._team; }), col = nodes[at].kills.indexOf(i);
+    for (var x = at + d; nodes[x]; x += d) {
+      var t = col < 0 ? nodes[x].place : nodes[x].kills[Math.min(col, nodes[x].kills.length - 1)];
+      if (!nodes[x].root.hidden && t && !t.disabled) { focusBox(t); return; }
+    }
+  }
+  function bump(i, d) {
+    var typed = parseInt(i.value, 10) || 0; i._saved = i.value;
+    setKills(i._team, i._ign, typed + d);
+  }
+
+  var board = $('board');
+  board.addEventListener('focusin', function (e) { if (e.target._kind) e.target.select(); });
+  board.addEventListener('focusout', function (e) { if (e.target._kind) commit(e.target); });
+  board.addEventListener('keydown', function (e) {
+    var i = e.target; if (!i._kind || e.ctrlKey || e.metaKey || e.altKey) return;
+    var table = prefs.view === 'table', k = e.key, used = true;
+    if (k === 'Enter') { commit(i); moveSeq(i, e.shiftKey ? -1 : 1); }
+    else if (k === 'ArrowDown' || k === 'ArrowUp') { var d = k === 'ArrowDown' ? 1 : -1; commit(i); table ? moveRow(i, d) : moveSeq(i, d); }
+    else if (table && (k === 'ArrowLeft' || k === 'ArrowRight')) { commit(i); moveSeq(i, k === 'ArrowRight' ? 1 : -1); }
+    else if (i._kind === 'k' && (k === '+' || k === '=')) bump(i, 1);
+    else if (i._kind === 'k' && (k === '-' || k === '_')) bump(i, -1);
+    else if (k === 'Escape') { i.value = i._saved; i.select(); }
+    else if (k.length === 1 && !/\d/.test(k)) { if (k === '/') openSearch(); }
+    else used = false;
+    if (used) { e.preventDefault(); e.stopPropagation(); }
+  });
+  board.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !b._do) return;
+    if (b._do === 'plus') bump(b._inp, 1);
+    else if (b._do === 'minus') bump(b._inp, -1);
+    else {
+      var r = rec(curTab().name, curMap().key, b._team);
+      if (b._do === 'absent') setAbsent(b._team, !r.absent);
+      else setPlace(b._team, null, !r.p);
+    }
+  });
+
+  /* ── bar ── */
+  function openSearch() { $('search').focus(); $('search').select(); }
+  $('search').addEventListener('input', paint);
+  $('search').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { this.value = ''; paint(); }
+    if (e.key === 'Enter') {
+      var n = nodes.find(function (x) { return !x.root.hidden && x.hit !== -1; }) || nodes.find(function (x) { return !x.root.hidden; });
+      if (n && this.value.trim()) focusBox(n.place.disabled ? null : n.kills[Math.max(0, n.hit)] || n.place);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    var mod = e.ctrlKey || e.metaKey, key = e.key.toLowerCase(), a = document.activeElement;
+    if (mod && (key === 'z' || key === 'y') && !$('page').open) {
+      if (a === $('search') || (a && a._kind && a.value !== a._saved)) return;   // let the box undo its own typing
+      e.preventDefault(); if (key === 'y' || e.shiftKey) redo(); else undo();
+    } else if (e.key === '/' && !mod && !$('page').open && a !== $('search')) { e.preventDefault(); openSearch(); }
+  });
+  $('undo').onclick = undo; $('redo').onclick = redo;
+  $('tab').onchange = function () { prefs.tab = this.value; savePrefs(); $('search').value = ''; build(); paint(); board.scrollTop = 0; };
+  $('maps').onclick = function (e) { var b = e.target.closest('.map'); if (!b) return; prefs.maps[curTab().name] = b._map; savePrefs(); paint(); };
+  ['view', 'size', 'filter', 'scope'].forEach(function (id) {
+    $(id).onclick = function (e) { var v = e.target.dataset.v; if (!v || !tabs.length) return; prefs[id] = v; savePrefs(); if (id === 'view' || id === 'size') build(); paint(); };
+  });
+  $('standBtn').onclick = function () { prefs.stand = !prefs.stand; savePrefs(); paint(); };
+  $('standRows').onclick = function (e) { var r = e.target.closest('tr'); if (r) goTo(r._team); };
+  $('stWarn').onclick = function () { goTo(this._team); };
+  document.addEventListener('click', function (e) { if (!$('menu').contains(e.target)) $('menu').open = false; });
+  function mapAction(action, done) {
+    var t = curTab().name, m = curMap().key; $('menu').open = false;
+    if (pending.length) { toast('Wait until every change is sent.', true); return; }
+    api('/tally/live/map', { tab: t, map: m, action: action }).then(function (d) {
+      take(d); recompute();
+      if (action === 'clear' || action === 'sheet') {
+        var other = function (o) { return o.tab !== t || o.map !== m; };
+        undoStack = undoStack.filter(other); redoStack = redoStack.filter(other);
+      }
+      paint(); toast('Map ' + m + ' ' + done);
+    }).catch(function (e) { toast(e.status ? 'Not saved: ' + e.message : 'Not connected. Try again.', true); });
+  }
+  $('lock').onclick = function () { if (!tabs.length) return; var on = !sheetOf(curTab().name, curMap().key).locked; mapAction(on ? 'lock' : 'unlock', on ? 'locked' : 'unlocked'); };
+  $('clear').onclick = function () {
+    if (tabs.length && window.confirm('Clear every kill and place on ' + curTab().name + ', Map ' + curMap().key + ', for everyone?\n\nThis cannot be undone.')) mapAction('clear', 'cleared');
+  };
+  $('useSheet').onclick = function () {
+    if (tabs.length && window.confirm('Drop the scores entered here for ' + curTab().name + ', Map ' + curMap().key + ' and use the Google Sheet\'s instead?\n\nThis cannot be undone.')) mapAction('sheet', 'follows the Google Sheet');
+  };
+
+  $('putOnAir').onclick = function () {
+    $('menu').open = false; if (!tabs.length) return;
+    var t = curTab();
+    if (t.custom && source !== 'live') { toast('Pages made here need Settings, Tally Source set to Tally (Experimental) first.', true); return; }
+    if (!window.confirm('Put ' + t.name + ' on air?\n\nOverlays that follow the live page switch to it.')) return;
+    api('/tally/action', { action: 'setLiveTallyTab', tabName: t.name }).then(function (d) {
+      var now = d.state.liveTallyTab; refresh();
+      if (now === t.name) toast(t.name + ' is on air'); else toast('The game mode on the dashboard keeps ' + now + ' on air.', true);
+    }).catch(function (e) { toast(e.status ? 'Not changed: ' + e.message : 'Not connected. Try again.', true); });
+  };
+
+  /* ── maps / match page dialog ── */
+  var pg = null;                                            // { tab: page being edited | null, custom, count, maps:[{key,name}], squads:[{..., on}] }
+  function hasScores(tab, key) { var t = sheetOf(tab, key).teams; return Object.keys(t).some(function (n) { return t[n].p || kills(rec(tab, key, n)); }); }
+  function openPage(tab) {
+    if (!tabs.length) return;
+    if (pending.length) { toast('Wait until every change is sent.', true); return; }
+    pg = { tab: tab ? tab.name : null, custom: !tab || tab.custom, maps: tab ? tab.maps.map(function (m) { return { key: m.key, name: m.name || '' }; }) : [1, 2, 3].map(function (n) { return { key: String(n), name: '' }; }), squads: [] };
+    pg.count = pg.maps.length;
+    if (pg.custom) {
+      if (tab) tab.teams.forEach(function (t) { pg.squads.push(Object.assign({ on: true }, t)); });
+      tabs.forEach(function (t) { if (!t.custom) t.teams.forEach(function (x) { if (!pg.squads.some(function (y) { return y.name === x.name; })) pg.squads.push(Object.assign({ on: false }, x)); }); });
+    }
+    $('pgTitle').textContent = !tab ? 'New match page' : tab.custom ? 'Edit ' + tab.name : 'Maps in ' + tab.name;
+    $('pgNameBox').hidden = $('pgSquadBox').hidden = !pg.custom; $('pgDelete').hidden = !(tab && tab.custom);
+    $('pgSave').textContent = tab ? 'Save' : 'Create page';
+    $('pgName').value = tab ? tab.name : ''; $('pgFind').value = ''; $('pgErr').textContent = ''; $('pgAdd').open = false;
+    ['adName', 'adRegion', 'adPlayers'].forEach(function (id) { $(id).value = ''; });
+    var known = [];
+    tabs.forEach(function (t) { t.maps.forEach(function (m) { if (m.name && known.indexOf(m.name) === -1) known.push(m.name); }); });
+    $('mapNames').textContent = ''; known.forEach(function (n) { $('mapNames').appendChild(new Option(n)); });
+    var from = $('pgFrom'); from.textContent = ''; from.appendChild(new Option('Select all from…', ''));
+    tabs.forEach(function (t) { if (t.name !== pg.tab) from.appendChild(new Option(t.name, t.name)); });
+    pageMapsPaint(); squadsPaint(); $('page').showModal();
+  }
+  function pageMapsPaint() {
+    while (pg.maps.length < pg.count) pg.maps.push({ key: String(pg.maps.reduce(function (m, x) { return Math.max(m, Math.floor(+x.key)); }, 0) + 1), name: '' });
+    var box = $('pgMaps'); box.textContent = '';
+    pg.maps.slice(0, pg.count).forEach(function (m) {
+      var l = el('label', '', 'Map ' + m.key), i = el('input'); i.value = m.name; i.placeholder = 'Map name'; i.maxLength = 40; i.setAttribute('list', 'mapNames');
+      i.oninput = function () { m.name = i.value; }; l.appendChild(i); box.appendChild(l);
+    });
+    $('pgCount').textContent = pg.count; $('pgLess').disabled = pg.count <= 1; $('pgMore').disabled = pg.count >= 12;
+    var lost = pg.tab ? pg.maps.slice(pg.count).filter(function (m) { return hasScores(pg.tab, m.key); }).map(function (m) { return 'Map ' + m.key; }) : [];
+    $('pgHint').hidden = !lost.length;
+    $('pgHint').textContent = lost.join(', ') + (lost.length > 1 ? ' have' : ' has') + ' scores. They stop counting while hidden, and come back if you add the map again.';
+  }
+  function squadsPaint() {
+    var q = fold($('pgFind').value.trim()), box = $('pgSquads'); box.textContent = '';
+    pg.squads.forEach(function (s) {
+      if (q && fold(s.name).indexOf(q) === -1 && !s.players.some(function (p) { return fold(p).indexOf(q) !== -1; })) return;
+      var l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = s.on; l.title = s.name + ': ' + s.players.join(', ');
+      c.onchange = function () { s.on = c.checked; picked(); }; l.appendChild(c); l.appendChild(el('span', '', s.name)); box.appendChild(l);
+    });
+    if (!box.firstChild) box.appendChild(el('span', 'hint', 'No squad matches.'));
+    picked();
+  }
+  function picked() { $('pgPicked').textContent = pg.squads.filter(function (s) { return s.on; }).length + ' selected'; }
+  $('newPage').onclick = function () { openPage(null); };
+  $('editPage').onclick = function () { openPage(curTab()); };
+  $('pgCancel').onclick = function () { $('page').close(); };
+  $('pgLess').onclick = function () { pg.count--; pageMapsPaint(); };
+  $('pgMore').onclick = function () { pg.count++; pageMapsPaint(); };
+  $('pgFind').oninput = squadsPaint;
+  $('pgNone').onclick = function () { pg.squads.forEach(function (s) { s.on = false; }); squadsPaint(); };
+  $('pgFrom').onchange = function () {
+    var t = tabs.find(function (x) { return x.name === $('pgFrom').value; }); this.value = '';
+    if (!t) return;
+    t.teams.forEach(function (x) { var s = pg.squads.find(function (y) { return y.name === x.name; }); if (s) s.on = true; else pg.squads.push(Object.assign({ on: true }, x)); });
+    squadsPaint();
+  };
+  $('adGo').onclick = function () {
+    var name = $('adName').value.trim(), players = $('adPlayers').value.split('\n').map(function (p) { return p.trim(); }).filter(Boolean), err = '';
+    if (!name) err = 'Give the squad a name.';
+    else if (pg.squads.some(function (s) { return s.name === name; })) err = name + ' is already in the list.';
+    else if (!players.length) err = 'Add at least one player.';
+    else if (players.length > 8) err = 'A squad can have up to 8 players.';
+    $('pgErr').textContent = err; if (err) return;
+    pg.squads.unshift({ on: true, name: name, region: $('adRegion').value.trim().toUpperCase(), players: players, from: null });
+    ['adName', 'adRegion', 'adPlayers'].forEach(function (id) { $(id).value = ''; }); $('pgFind').value = ''; squadsPaint(); $('pgSquads').scrollTop = 0; $('adName').focus();
+  };
+  // Enter in a small field must not save the whole page by accident.
+  $('pgForm').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    e.preventDefault(); if (e.target.id === 'adName' || e.target.id === 'adRegion') $('adPlayers').focus();
+  });
+  function pageCall(url, body, done) {
+    $('pgSave').disabled = $('pgDelete').disabled = true; $('pgErr').textContent = '';
+    api(url, body).then(function (d) { $('page').close(); done(d); refresh(); }, function (e) { $('pgErr').textContent = e.status ? e.message : 'Not connected. Try again.'; })
+      .then(function () { $('pgSave').disabled = $('pgDelete').disabled = false; });
+  }
+  $('pgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var names = {}, was = pg.tab; pg.maps.slice(0, pg.count).forEach(function (m) { names[m.key] = m.name.trim(); });
+    var body = { tab: was, count: pg.count, names: names };
+    if (pg.custom) { body.name = $('pgName').value; body.teams = pg.squads.filter(function (s) { return s.on; }).map(function (s) { return { name: s.name, region: s.region, players: s.players, from: s.from }; }); }
+    pageCall('/tally/live/page', body, function (d) {
+      if (d.tab !== was) { prefs.tab = d.tab; savePrefs(); undoStack = undoStack.filter(function (o) { return o.tab !== was; }); redoStack = []; }
+      toast(was ? 'Saved' : d.tab + ' created');
+    });
+  });
+  $('pgDelete').onclick = function () {
+    var t = pg.tab;
+    if (!window.confirm('Delete ' + t + ' and all its scores, for everyone?\n\nThis cannot be undone.')) return;
+    pageCall('/tally/live/page/delete', { tab: t }, function () { prefs.tab = ''; savePrefs(); undoStack = undoStack.filter(function (o) { return o.tab !== t; }); redoStack = []; toast(t + ' deleted'); });
+  };
+
+  /* ── loading ── */
+  function useTabs(list, live) {
+    var had = tabs.length, same = had && JSON.stringify(tabs) === JSON.stringify(list) && $('maps')._live === live;
+    if (same) { paint(); return; }
+    tabs = list; $('maps')._live = live;
+    if (!tabs.some(function (t) { return t.name === prefs.tab; })) prefs.tab = tabs.some(function (t) { return t.name === live; }) ? live : tabs[0].name;
+    var sel = $('tab'); sel.textContent = '';
+    tabs.forEach(function (t) { var o = el('option', '', t.name + (t.name === live ? ' (on air)' : '')); o.value = t.name; sel.appendChild(o); });
+    sel.value = prefs.tab; $('maps')._tab = null;
+    build(); paint();
+  }
+  function note(text) { $('stNote').textContent = text; $('stNote').hidden = !text; }
+  var refreshing = null, again = false;
+  function refresh() {
+    if (refreshing) { again = true; return; }
+    refreshing = api('/tally/live').then(function (d) {
+      offline = false;
+      if (d.boot === boot && d.rev < rev) return;           // an event newer than this answer already arrived
+      if (!d.tabs.length) { if (!tabs.length) say(d.sheetError ? 'The server can\'t read the Google Sheet right now. Retrying…' : 'Loading squads…'); return; }
+      boot = d.boot; rev = d.rev; source = d.source; onAir = d.onAir; base = {};
+      d.tabs.forEach(function (t) { base[t.name] = t.scores; });
+      // leave a half-typed box alone: new squads can wait for the next refresh
+      var a = document.activeElement, typing = a && a._kind && a.value !== a._saved;
+      if (!typing || !tabs.length) {
+        var list = d.tabs.map(function (t) { return { name: t.name, custom: t.custom, maps: t.maps, teams: t.teams }; });
+        if (!tabs.length) tabs = [];
+        useTabs(list, d.onAir);
+      }
+      recompute(); paint(); pump();
+    }).catch(function (e) {
+      if (e.status === 404) say('Restart the server once to finish setting up Tally (Experimental).');
+      else { offline = true; if (tabs.length) paint(); else say('Can\'t reach the server. Retrying…'); }
+    }).then(function () { refreshing = null; if (again) { again = false; refresh(); } });
+  }
+  function say(text) { board.textContent = ''; board.appendChild(el('div', 'msg', text)); }
+
+  refresh();
+  var sse = createOverlaySSE();
+  sse.addEventListener('tallylive', function (e) {
+    var d = JSON.parse(e.data);
+    if (d.type === 'pages') { refresh(); return; }
+    if (d.type === 'source') source = d.source; else take(d);
+    recompute(); if (tabs.length) paint();
+  });
+  sse.addEventListener('tally', refresh);                   // the on-air stage changed
+  sse.onopen = refresh;                                     // back after a dropped connection
+  // Squads, IGNs and untouched maps follow the sheet; also the way back if the event stream is down.
+  setInterval(function () { if (offline || !tabs.length || !document.hidden) refresh(); }, 10000);
+  setInterval(function () { if (offline || !tabs.length) refresh(); }, 2500);
+})();
+</script>
+</body>
+</html>

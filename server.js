@@ -142,6 +142,8 @@ app.use('/photos', function (req, res, next) {
   next();
 });
 
+app.use(function (req, res, next) { if (req.url.startsWith('/projects/')) req.url = projects.ownFileUrl(req.url); next(); });
+
 // Static assets — HTML files served fresh, other assets cached for 1 day
 app.use(express.static(path.join(__dirname), {
   maxAge: '1d',
@@ -150,6 +152,8 @@ app.use(express.static(path.join(__dirname), {
     const p = filePath.split(path.sep).join('/'); // normalize Windows backslashes for the checks below
     if (p.endsWith('.html') || p.endsWith('.css') || p.includes('/html/js/') || p.endsWith('mainroster.json') || p.includes('/logos/') || p.includes('/photos/TALENTS/') || p.includes('/assets/draft/webm/')) {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    } else if (p.includes('/projects/')) {
+      res.setHeader('Cache-Control', 'no-cache'); // the same address is another file after switching projects: ask each time (304)
     }
   }
 }));
@@ -178,6 +182,7 @@ app.use(require('./routes/matchboard'));
 // html/tally-score.html). See routes/tally.js's own header comment.
 app.use(require('./routes/tally'));
 app.use(require('./routes/externalTally'));
+app.use(require('./routes/liveTally'));
 app.use(require('./routes/tallyApi'));
 app.use(require('./routes/playoffs'));
 app.use(require('./routes/inTheZone'));

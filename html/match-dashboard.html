@@ -979,7 +979,7 @@
   });
   (function initModeField() {
     fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.active === 'community-gladiators') {
+      if (d && (d.kind || d.active) === 'community-gladiators') {
         isCGProject = true;
         cgFillStageOptions();
         cgTalentLayout();

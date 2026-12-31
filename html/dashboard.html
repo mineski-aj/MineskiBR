@@ -630,6 +630,9 @@
     .api-mode-seg-btn:hover { background: rgba(255,255,255,0.09); color: #999; }
     .api-mode-seg-btn.active { cursor: default; }
     .api-mode-seg-btn.active:hover { color: inherit; }
+    .api-mode-seg-btn:disabled { cursor: not-allowed; opacity: .55; }
+    .api-mode-seg-btn.active[data-source="sheet"] { background: rgba(68,204,136,0.18); color: #44cc88; }
+    .api-mode-seg-btn.active[data-source="live"]  { background: rgba(255,170,51,0.18); color: #ffaa33; }
     .api-mode-seg-btn.active[data-mode="live"] {
       background: rgba(68,204,136,0.18); color: #44cc88;
     }
@@ -639,6 +642,22 @@
     .api-mode-seg-btn.active[data-mode="debug"] {
       background: rgba(255,170,51,0.18); color: #ffaa33;
     }
+
+    /* ── Export to Sheet (Tally (Experimental) tab) ─────────── */
+    #tally-export { margin: auto; width: min(520px, 94vw); background: #16161f; color: #ddd; border: 1px solid #333344; border-radius: 10px; padding: 18px 20px; font-size: 13px; }
+    #tally-export::backdrop { background: rgba(0,0,0,.6); }
+    #tally-export h2 { font-size: 16px; margin: 0 0 4px; }
+    #tally-export label { display: block; margin: 14px 0 5px; color: #aaa; font-size: 12px; }
+    #tally-export .settings-input { width: 100%; max-width: none; flex: none; height: 34px; }
+    #tally-export select option { background: #16161f; }
+    #tally-export .tx-note { color: #8a8a9c; font-size: 12px; line-height: 1.6; margin-top: 7px; }
+    #tally-export code { color: #ddd; user-select: all; overflow-wrap: anywhere; }
+    #tally-export #tally-export-copy { font-size: 11px; padding: 2px 8px; margin-left: 4px; }
+    #tally-export .tx-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    #tally-export-result { margin-top: 12px; line-height: 1.6; min-height: 1.6em; }
+    #tally-export-result.bad { color: #ff6677; }
+    #tally-export-result.good { color: #44cc88; }
+    #tally-export-result a { color: #7aabff; }
 
     /* ── Edit page ───────────────────────────────────────────── */
     #edit-layout {
@@ -965,6 +984,7 @@
 <nav id="tab-bar">
   <button class="tab-btn" data-page="matchboard">Match Board</button>
   <button class="tab-btn" data-page="tally">Tally</button>
+  <button class="tab-btn" data-page="tallylive">Tally (Experimental)</button>
   <button class="tab-btn" data-page="ssanimator">SS Animator</button>
   <button class="tab-btn active" data-page="control">Control</button>
   <button class="tab-btn" data-page="dynamic">Dynamic</button>
@@ -975,7 +995,7 @@
   <button class="tab-btn" data-page="bracket" style="display:none">Bracket</button>
   <button class="tab-btn" data-page="postmatch" style="display:none">Post Match</button>
   <button class="tab-btn" data-page="mvpstats" style="display:none">MVP Stats</button>
-  <button class="tab-btn" data-page="igneditor" style="display:none">Edit IGN</button>
+  <button class="tab-btn" data-page="igneditor" style="display:none">Roster</button>
   <button class="tab-btn" data-page="sponsors">Sponsors</button>
   <button class="tab-btn" data-page="edit">Edit</button>
   <button class="tab-btn" data-page="settings">Settings</button>
@@ -993,6 +1013,32 @@
 <div id="page-tally" class="page">
   <iframe id="tally-iframe" src="/html/tally-console.html" allow="autoplay"
     style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+</div>
+
+<!-- Page: Tally (Experimental) — manual in-game tallier. The same page is also a standalone link
+     (/html/tally-live.html) for the statsman. Fetch-only, no SSE. -->
+<div id="page-tallylive" class="page">
+  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:10px;flex-shrink:0;">
+    <span id="tallylive-link-note" class="settings-status" style="color:#888;"></span>
+    <button class="btn btn-show" id="tallylive-export-btn" style="font-size:12px;padding:5px 14px;">Export to Sheet…</button>
+    <button class="btn btn-copy" id="tallylive-copy-btn" style="font-size:12px;padding:5px 14px;color:#9090c0;">Copy link for statsman</button>
+    <a href="/html/tally-live.html" target="_blank" rel="noopener" class="btn btn-open" style="font-size:12px;padding:5px 14px;text-decoration:none;">Open in new tab ↗</a>
+  </div>
+  <iframe id="tallylive-iframe" src="/html/tally-live.html"
+    style="width:100%;flex:1;border:none;min-height:0;"></iframe>
+  <dialog id="tally-export" aria-labelledby="tally-export-title">
+    <form method="dialog" id="tally-export-form">
+      <h2 id="tally-export-title">Export to Google Sheet</h2>
+      <label for="tally-export-url">Sheet link</label>
+      <input type="text" class="settings-input" id="tally-export-url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" spellcheck="false">
+      <div class="tx-note">Share the sheet as <b>Editor</b> with this address first:<br><code id="tally-export-account"></code> <button type="button" class="btn btn-action" id="tally-export-copy">Copy</button></div>
+      <label for="tally-export-stage">What to export</label>
+      <select class="settings-input" id="tally-export-stage"></select>
+      <div class="tx-note">Each stage goes to a tab with the same name. If the tab exists its scores are replaced, otherwise it is created.</div>
+      <div id="tally-export-result" role="status"></div>
+      <div class="tx-row"><button type="button" class="btn btn-action" id="tally-export-close">Close</button><button type="submit" class="btn btn-show" id="tally-export-go">Export</button></div>
+    </form>
+  </dialog>
 </div>
 
 <!-- Page: SS Animator (ATEM SuperSource bank animator, see
@@ -1223,6 +1269,22 @@
 </div>
 <div id="settings-col-right">
 
+  <div class="settings-section" id="tally-source-section">
+    <div class="settings-section-hdr">Tally Source</div>
+    <div class="settings-section-body">
+      <div class="settings-row">
+        <label>Scores From</label>
+        <div class="api-mode-segmented" id="tally-source-segmented">
+          <button class="api-mode-seg-btn" data-source="sheet" disabled>Google Sheet</button>
+          <button class="api-mode-seg-btn" data-source="live" disabled>Tally (Experimental)</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-status" id="tally-source-status" style="color:#888;">Checking…</span>
+      </div>
+    </div>
+  </div>
+
   <div class="settings-section" id="api-mode-section">
     <div class="settings-section-hdr">API Mode</div>
     <div class="settings-section-body">
@@ -1373,7 +1435,7 @@
   var hideTableTeams = false;
   var cgProjectActive = false; /* Community Gladiators: no Zoned feature */
   fetch('/api/projects', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-    if (!d || d.active !== 'community-gladiators') return;
+    if (!d || (d.kind || d.active) !== 'community-gladiators') return;
     hideTableTeams = true; cgProjectActive = true;
     Object.assign(PL_DEFAULTS, PL_CG_DEFAULTS); PL_ELEMENTS.push({ group: 'PL Strip', id: '#pl-strip', name: 'Navy top line' });
     KE_ELEMENTS.length = 0; [].push.apply(KE_ELEMENTS, CGK_ELEMENTS);   /* Kill Events: Gladiator popup instead of the old one */
@@ -1442,7 +1504,7 @@
     var f = document.getElementById('postmatch-iframe');
     if (f.getAttribute('src') === 'about:blank') f.src = '/html/post-match.html';
   });
-  /* Edit IGN tab: every Community Gladiators mode, BR included. */
+  /* Roster tab: every Community Gladiators mode, BR included. */
   var ignTabBtn = document.querySelector('.tab-btn[data-page="igneditor"]');
   function applyIgnTab(mode) {
     var on = mvpStatsTabBtn.style.display !== 'none' || /^BR/i.test(String(mode || ''));
@@ -1451,9 +1513,9 @@
   }
   ignTabBtn.addEventListener('click', function () {
     var f = document.getElementById('igneditor-iframe');
-    if (f.getAttribute('src') === 'about:blank') f.src = '/html/ign-editor.html';
+    if (f.getAttribute('src') === 'about:blank') f.src = '/html/roster.html';
   });
-  /* L3 tab: same modes as Edit IGN. The page itself only offers the three 1v1 L3s in MP 1v1; the comment works in every mode. */
+  /* L3 tab: same modes as Roster. The page itself only offers the three 1v1 L3s in MP 1v1; the comment works in every mode. */
   var l3TabBtn = document.querySelector('.tab-btn[data-page="l3"]');
   function applyL3Tab() {
     var on = ignTabBtn.style.display !== 'none';
@@ -1519,6 +1581,47 @@
         // mode's values, rather than hand-wiring a refetch for all nine.
         location.reload();
       }).catch(function(){});
+    });
+  });
+
+  /* ── Tally Source (Google Sheet / Tally (Experimental)) — lib/liveTally.js ──
+     The buttons stay disabled until the server says which one is on; dashboardSSE's 'tallylive' listener keeps every
+     open dashboard in step. */
+  var tallySource = null;
+  var tallySourceBtns = document.querySelectorAll('#tally-source-segmented [data-source]');
+  var tallySourceStatus = document.getElementById('tally-source-status');
+  function applyTallySource(source) {
+    tallySource = source;
+    tallySourceBtns.forEach(function (b) {
+      b.disabled = false;
+      b.classList.toggle('active', b.dataset.source === source);
+      b.setAttribute('aria-pressed', b.dataset.source === source);
+    });
+    tallySourceStatus.style.color = '#888';
+    tallySourceStatus.textContent = source === 'live'
+      ? 'Overlays use the scores entered in Tally (Experimental). Maps nobody has scored there still use the Google Sheet.'
+      : 'Overlays use the Google Sheet. Scores entered in Tally (Experimental) are saved but not shown.';
+  }
+  function loadTallySource() {
+    return fetch('/tally/source', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) { applyTallySource(d.source); }).catch(function (e) {
+      tallySourceStatus.textContent = e.message === '404' ? 'Restart the server once to use this setting.' : 'Could not read this setting. Reload the dashboard to try again.';
+    });
+  }
+  loadTallySource();
+  tallySourceBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.dataset.source;
+      if (next === tallySource) return;
+      if (!window.confirm(next === 'live'
+        ? 'Use Tally (Experimental) for scores?\n\nEvery overlay will use the scores entered there. Maps nobody has scored there keep the Google Sheet\'s scores.'
+        : 'Use the Google Sheet for scores?\n\nEvery overlay goes back to the sheet. Scores entered in Tally (Experimental) are kept but not shown.')) return;
+      fetch('/tally/source', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: next }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { applyTallySource(d.source); })
+        .catch(function () { tallySourceStatus.textContent = 'Not changed. The server did not answer.'; tallySourceStatus.style.color = '#ff4455'; });
     });
   });
 
@@ -2374,6 +2477,9 @@
   dashboardSSE.addEventListener('match', function (e) {
     try { relayCache.match = JSON.parse(e.data); relaySend('match', relayCache.match, true); } catch (err) {}
   });
+  dashboardSSE.addEventListener('tallylive', function (e) {
+    try { var d = JSON.parse(e.data); if (d.type === 'source') applyTallySource(d.source); } catch (err) {}
+  });
   dashboardSSE.addEventListener('tally', function (e) {
     try { relayCache.tally = JSON.parse(e.data); relaySend('tally', relayCache.tally, true); } catch (err) {}
   });
@@ -2633,6 +2739,63 @@
   (function () {
     var b = document.getElementById('dynamic-copy-route-btn');
     if (b) b.addEventListener('click', function () { copyRoute('/api/dynamic-content/vmix', 'Dynamic Content (vMix) route', b); });
+  })();
+
+  /* ── Export to Sheet — lib/tallyExport.js ── */
+  (function () {
+    var $ = function (id) { return document.getElementById('tally-export' + (id ? '-' + id : '')); };
+    var ALL = '*', running = false;
+    function result(text, cls) { $('result').textContent = text; $('result').className = cls || ''; }
+    document.getElementById('tallylive-export-btn').addEventListener('click', function () {
+      if (!running) result('');
+      $('').showModal();
+      fetch('/tally/export', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        if (!$('url').value) $('url').value = d.url || '';
+        $('account').textContent = d.account;
+        var page = document.getElementById('tallylive-iframe').contentDocument, viewing = page && page.getElementById('tab') && page.getElementById('tab').value;
+        var sel = $('stage'); sel.textContent = '';
+        d.stages.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+        var o = document.createElement('option'); o.value = ALL; o.textContent = 'All stages (' + d.stages.length + ')'; sel.appendChild(o);
+        if (d.stages.indexOf(viewing) !== -1) sel.value = viewing;
+      }).catch(function (e) { result(e.message === '404' ? 'Restart the server once to use this.' : 'The server did not answer. Close this and try again.', 'bad'); });
+    });
+    $('close').addEventListener('click', function () { $('').close(); });
+    $('copy').addEventListener('click', function () {
+      var r = document.createRange(); r.selectNodeContents($('account'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      $('copy').textContent = ok ? 'Copied' : 'Press Ctrl/⌘ C';
+      setTimeout(function () { $('copy').textContent = 'Copy'; }, 1500);
+    });
+    function run(force) {
+      var stage = $('stage').value;
+      if (!stage || running) return;
+      running = true; $('go').disabled = true; result('Exporting…');
+      fetch('/tally/export', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: $('url').value, stages: stage === ALL ? null : [stage], force: force }) })
+        .then(function (r) { return r.json(); }).then(function (d) {
+          running = false; $('go').disabled = false;
+          if (d.conflict) {
+            result('Nothing was exported.', 'bad');
+            if (window.confirm('"' + d.conflict.join('", "') + '" already has something else in it, not a tally.\n\nReplace what is there?')) run(true);
+            return;
+          }
+          if (!d.ok) { result(d.error, 'bad'); return; }
+          result(d.tabs.map(function (t) { return t.name + ' ' + t.action; }).join(', ') + '. ', 'good');
+          var a = document.createElement('a'); a.href = d.url + '#gid=' + d.tabs[0].gid; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open sheet ↗';
+          $('result').appendChild(a);
+        }).catch(function () { running = false; $('go').disabled = false; result('The server did not answer. Check the sheet before exporting again.', 'bad'); });
+    }
+    $('form').addEventListener('submit', function (e) { e.preventDefault(); run(false); });
+  })();
+
+  (function () {
+    var b = document.getElementById('tallylive-copy-btn');
+    b.addEventListener('click', function () { copyRoute('/html/tally-live.html', 'Tally link', b); });
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      document.getElementById('tallylive-link-note').textContent =
+        'This link only works on this computer. To share it, open the dashboard by this computer\'s network IP first.';
+    }
   })();
 
   function el(tag, cls, text) {
@@ -4557,7 +4720,7 @@
 
   /* Accent colour per project (chip, header rule). Unlisted projects get a
      stable colour picked from their id. */
-  var PROJECT_COLORS = { 'gbrc-2026': '#f5c542', 'community-gladiators': '#ff5a36' };
+  var PROJECT_COLORS = { 'gbrc-2026': '#f5c542', 'community-gladiators': '#ff5a36', 'rookie-cup': '#2f7bff' };
   var PROJECT_FALLBACK_COLORS = ['#5bc8ff', '#9b7bff', '#3ddc97', '#ff7ac8', '#ffa23d'];
   function projectColor(id) {
     if (PROJECT_COLORS[id]) return PROJECT_COLORS[id];
@@ -4575,7 +4738,7 @@
       activeProjectId = data.active || null;
       var activeMeta = (data.projects || []).filter(function (p) { return p.id === activeProjectId; })[0];
       showActiveProject(activeProjectId, activeMeta && activeMeta.name);
-      if (activeProjectId === 'community-gladiators') {
+      if ((data.kind || activeProjectId) === 'community-gladiators') {
         modeSwitchEl.classList.add('on');
         useCgH2hEdit();
         fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { renderModeSwitch(d && d.mode, false); }).catch(function () {});

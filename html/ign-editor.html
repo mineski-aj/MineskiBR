@@ -38,12 +38,17 @@
   .btn:hover:not(:disabled) { border-color: #4a4f66; }
   .btn:disabled { opacity: .45; cursor: default; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .seg i { font-style: normal; font-size: 12px; color: var(--warn); margin-left: 7px; }
+  #miss[aria-pressed=true] { border-color: var(--warn); color: var(--warn); }
+  .p.editing { flex-wrap: wrap; }
+  .p .hint { flex-basis: 100%; font-size: 12px; color: var(--dim); min-height: 1.3em; overflow-wrap: anywhere; }
+  .p .hint.warn { color: var(--warn); }
   #none { padding: 24px 20px; color: var(--dim); }
   @media (max-width: 480px) { #groups { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="top"><h1>Edit IGN</h1><div class="seg" id="modes"><button data-m="5v5">MP 5v5</button><button data-m="MP1V1">MP 1v1</button><button data-m="BR">BR</button></div><input id="find" type="search" placeholder="Find squad or IGN" aria-label="Find squad or IGN" hidden><span id="status" role="status"></span></div>
+<div class="top"><h1>Edit IGN</h1><div class="seg" id="modes"><button data-m="5v5">MP 5v5</button><button data-m="MP1V1">MP 1v1</button><button data-m="BR">BR</button><button data-m="BRSOLO">BR Solo</button></div><button class="btn" id="miss" aria-pressed="false">Missing photos only</button><input id="find" type="search" placeholder="Find squad or IGN" aria-label="Find squad or IGN" hidden><span id="status" role="status"></span></div>
 <div id="none">Loading…</div>
 <div class="wrap" id="main" hidden>
   <p class="help" id="help">Saving changes the IGN right away on the Match Board, lineups, Map MVP, MVP Stats, Champion, bracket and photo. The Google Sheet is not changed.</p>
@@ -56,7 +61,8 @@
   let base = null, view = null, mode = null, boardMode = null, edit = null, busy = false, built = '';
   const HELP = $('help').textContent;
   const HELP_BR = 'BR names come from the Google Sheet. Press Edit, type the new IGN and Save, then change the cell it shows on the sheet. The scenes, the photo and the saved Map MVP and Champion follow by themselves a few seconds later.';
-  let q = '';
+  const HELP_SOLO = 'BR Solo names come from the Google Sheet and are changed there. This list shows who has no front photo yet.';
+  let q = '', missOnly = false;
   const shown = new Set();
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
   function status(t, cls, clear) { $('status').textContent = t || ''; $('status').className = cls || ''; clearTimeout(status.t); if (clear) status.t = setTimeout(() => status(''), clear); }
@@ -79,16 +85,25 @@
     if (!ok) { built = ''; $('none').textContent = view ? 'Edit IGN is for the Community Gladiators project only.' : 'Could not load the players. Edit IGN starts working after the next server restart.'; return; }
     if (!mode) mode = (view.groups.find(g => g.live) || { mode: '5v5' }).mode;
     document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('sel', b.dataset.m === mode));
-    const br = mode === 'BR', hit = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(q), rank = g => (g.pending && g.pending.length ? 2 : 0) + (g.live ? 1 : 0);
-    $('help').textContent = !br ? HELP : view.br ? HELP_BR : 'BR needs the Edit IGN helper, which runs on the server computer. Open the dashboard there.';
+    const missing = m => view.groups.reduce((n, g) => n + (g.mode === m ? g.players.filter(p => !p.photo).length : 0), 0);
+    document.querySelectorAll('#modes button').forEach(b => {
+      const n = missing(b.dataset.m), t = n ? n + ' no photo' : '', i = b.querySelector('i') || b.appendChild(el('i'));
+      if (i.textContent !== t) i.textContent = t;
+    });
+    $('miss').setAttribute('aria-pressed', missOnly);
+    const br = mode === 'BR', soloBr = mode === 'BRSOLO', editing = (g, p) => edit && edit.mode === g.mode && edit.team === g.team && edit.ign === p.ign;
+    const hit = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(q), rank = g => (g.pending && g.pending.length ? 2 : 0) + (g.live ? 1 : 0);
+    $('help').textContent = soloBr ? (view.groups.some(g => g.mode === 'BRSOLO') ? HELP_SOLO : 'The BR Solo list appears after the next server restart.') : !br ? HELP : view.br ? HELP_BR : 'BR needs the Edit IGN helper, which runs on the server computer. Open the dashboard there.';
     $('find').hidden = !br;
-    const groups = view.groups.filter(g => g.mode === mode && (!br || !q || hit(g.team) || g.players.some(p => hit(p.ign)) || (edit && edit.team === g.team))).sort((a, b) => rank(b) - rank(a));
+    const groups = view.groups.filter(g => g.mode === mode && (!br || !q || hit(g.team) || g.players.some(p => hit(p.ign)) || (edit && edit.team === g.team)))
+      .map(g => missOnly ? Object.assign({}, g, { players: g.players.filter(p => !p.photo || editing(g, p)) }) : g).filter(g => !missOnly || g.players.length).sort((a, b) => rank(b) - rank(a));
     const sig = JSON.stringify([mode, groups, edit && [edit.team, edit.ign]]);
     if (sig === built) return; /* nothing new to draw: typing is never interrupted */
     built = sig;
     const box = $('groups'); box.innerHTML = '';
+    if (missOnly && !groups.length && view.groups.some(g => g.mode === mode)) box.append(el('div', 'help', q ? 'No player without a photo matches the search.' : 'Every player here has a front photo.'));
     groups.forEach(g => {
-      const c = el('div', 'card' + (g.live ? ' live' : '')), h = el('h2', '', g.team || 'MP 1v1 players');
+      const c = el('div', 'card' + (g.live ? ' live' : '')), h = el('h2', '', g.team || (g.mode === 'BRSOLO' ? 'BR Solo players' : 'MP 1v1 players'));
       if (g.live) h.append(el('span', '', g.team ? 'Playing now' : ''));
       c.append(h);
       (g.pending || []).forEach(p => c.append(todo(g, p)));
@@ -138,7 +153,9 @@
       i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) save(); if (e.key === 'Escape') cancel(); };
       const s = el('button', 'btn primary', 'Save'), x = el('button', 'btn', 'Cancel');
       s.onclick = save; x.onclick = cancel;
-      r.append(i, s, x);
+      const note = el('div', 'hint');
+      r.classList.add('editing'); r.append(i, s, x, note);
+      i.addEventListener('input', () => photoHint(g, p, i, note)); photoHint(g, p, i, note);
     } else {
       const n = el('div', 'nm', p.ign);
       if (p.live) n.append(' ', el('em', '', 'Playing now'));
@@ -146,9 +163,26 @@
       const b = el('button', 'btn', 'Edit');
       b.onclick = () => { if (busy) return; edit = { mode: g.mode, team: g.team, ign: p.ign, value: p.ign, fresh: true }; status(''); render(); };
       r.append(n);
-      if (!(g.pending || []).some(x => x.from === p.ign)) r.append(b);
+      if (!g.readOnly && !(g.pending || []).some(x => x.from === p.ign)) r.append(b);
     }
     return r;
+  }
+  /* Under the box while typing: a photo follows its player, so only a player without one needs a word. The new name may
+     already have a photo waiting in the folder. */
+  const photoPart = n => n.replace(/[<>:"|?*\\/]/g, '');
+  function photoHint(g, p, input, note) {
+    clearTimeout(photoHint.t);
+    const name = input.value.trim(), say = (t, w) => { note.textContent = t; note.className = 'hint' + (w ? ' warn' : ''); };
+    const mates = view.groups.filter(x => x.mode === g.mode && x.team === g.team).flatMap(x => x.players), low = t => t.normalize('NFC').toLowerCase();
+    if (mates.some(x => x.ign !== p.ign && low(x.ign) === low(name))) { say(name + ' is already on this list.', true); return; }
+    if (p.photo) { say(name && name !== p.ign ? 'The photo is renamed with the player.' : ''); return; }
+    if (!name || name === p.ign) { say(p.ign + ' has no front photo.', true); return; }
+    photoHint.t = setTimeout(async () => {
+      let ok = false;
+      try { ok = (await fetch('/photos/FRONT/' + encodeURIComponent(photoPart(g.team) || 'SOLO') + '/' + encodeURIComponent(photoPart(name)) + '.png', { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return; }
+      if (input.value.trim() !== name) return;
+      if (ok) say('A front photo named ' + name + ' is ready and will be used.'); else say('There is no front photo for ' + name + ' either.', true);
+    }, 250);
   }
   function cancel() { if (busy) return; edit = null; status(''); render(); }
   async function save() {
@@ -188,11 +222,12 @@
       });
       /* follow the game mode when it is switched on the dashboard; a list picked by hand stays until then, and an open edit is never closed */
       const m = ms && String(ms.mode || '5v5').toUpperCase();
-      if (m && m !== boardMode && !edit) { boardMode = m; if (m === 'MP1V1') mode = 'MP1V1'; else if (m === '5V5') mode = '5v5'; else if (m === 'BR' || m === 'BRSOLO') mode = 'BR'; }
+      if (m && m !== boardMode && !edit) { boardMode = m; if (m === 'MP1V1') mode = 'MP1V1'; else if (m === '5V5') mode = '5v5'; else if (m === 'BRSOLO' && v.groups && v.groups.some(g => g.mode === 'BRSOLO')) mode = 'BRSOLO'; else if (m === 'BR' || m === 'BRSOLO') mode = 'BR'; }
     }
     catch (e) { if (view) { status('Connection lost. Retrying…', 'err', 6000); return; } }
     render();
   }
+  $('miss').onclick = () => { if (busy) return; missOnly = !missOnly; render(); };
   $('find').oninput = e => { q = e.target.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); render(); };
   refresh(); setInterval(refresh, 5000);
 </script>

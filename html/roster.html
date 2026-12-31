@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster</title>
+<style>
+  :root { --bg: #0d0d12; --panel: #15161e; --panel2: #1c1e29; --line: #2b2e3d; --text: #e9ebf3; --dim: #8d93a8; --accent: #5b7cfa; --win: #2fbf8f; --warn: #f0a63a; --bad: #ff7b7b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px 'Segoe UI', system-ui, sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 18px; font-weight: 600; margin: 0; }
+  .seg { display: flex; flex-wrap: wrap; }
+  .seg button { background: var(--panel); border: 1px solid var(--line); padding: 7px 14px; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; } .seg button + button { border-left: 0; }
+  .seg button.sel { background: #22305a; border-color: var(--accent); }
+  .seg i { font-style: normal; font-size: 12px; color: var(--warn); margin-left: 7px; } .seg i:empty { display: none; }
+  .in { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+  .card .in { border-color: var(--accent); }
+  select.in option { background: var(--panel2); }
+  #find { width: 220px; }
+  #miss[aria-pressed=true] { border-color: var(--warn); color: var(--warn); }
+  #status { margin-left: auto; font-size: 13px; color: var(--dim); max-width: 620px; }
+  #status.ok { color: var(--win); } #status.err { color: var(--bad); }
+  .wrap { padding: 16px 20px 28px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
+  .bar b { font-size: 16px; font-weight: 600; } .bar em { font-style: normal; color: var(--warn); }
+  .bar .btn { margin-left: auto; }
+  .help { color: var(--dim); font-size: 13px; line-height: 1.5; margin: 0 0 16px; max-width: 820px; }
+  #groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card.live { border-color: var(--win); } .card.new { border-color: var(--accent); }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .head h2, .card.new h2 { font-size: 15px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+  .head .nm { flex: 1; min-width: 0; }
+  .logo { width: 52px; height: 52px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); padding: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1.15; }
+  .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .logo.none { border: 1px dashed var(--warn); color: var(--warn); }
+  .logo:hover:not(:disabled) { border-color: var(--accent); }
+  .p em, .head em { font-size: 11px; font-style: normal; color: var(--win); font-weight: 600; }
+  .p { display: flex; align-items: center; gap: 8px; min-height: 52px; border-top: 1px solid var(--line); padding: 6px 0; }
+  .p img, .p .no { width: 40px; height: 40px; flex: none; border-radius: 6px; background: var(--panel2); object-fit: cover; object-position: top; }
+  .p .no { display: flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1.1; text-align: center; color: var(--warn); }
+  .p .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .p .in { flex: 1; }
+  small { display: block; color: var(--dim); font-size: 12px; font-weight: 400; margin-top: 1px; overflow-wrap: anywhere; }
+  .wraps { flex-wrap: wrap; }
+  .hint { flex-basis: 100%; font-size: 12px; color: var(--dim); min-height: 1.3em; overflow-wrap: anywhere; }
+  .hint.warn { color: var(--warn); }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 7px 12px; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: #4a4f66; }
+  .btn:disabled, .logo:disabled { opacity: .45; cursor: default; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.bad { color: var(--bad); }
+  .foot { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .gone { flex-basis: 100%; color: var(--dim); font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .link { background: none; border: 0; padding: 0; color: #8fa6ff; text-decoration: underline; font-size: 12px; }
+  .form { display: grid; grid-template-columns: 1fr 90px; gap: 10px; margin: 10px 0; }
+  .form label { color: var(--dim); font-size: 12px; min-width: 0; } .form .in { display: block; width: 100%; margin-top: 4px; color: var(--text); font-size: 14px; }
+  .form .wide { grid-column: 1 / -1; } .form textarea { height: 122px; resize: vertical; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .bad { margin-left: auto; }
+  #none { padding: 24px 20px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="top"><h1>Roster</h1>
+  <div class="seg" id="modes"><button data-m="BR">BR<i></i></button><button data-m="BRSOLO">BR Solo<i></i></button><button data-m="5v5">MP 5v5<i></i></button><button data-m="MP1V1">MP 1v1<i></i></button></div>
+  <button class="btn" id="miss" aria-pressed="false">Missing photo or logo</button>
+  <input id="find" class="in" type="search" placeholder="Find team or IGN" aria-label="Find team or IGN"><span id="status" role="status"></span></div>
+<div id="none">Loading…</div>
+<div class="wrap" id="main" hidden>
+  <div class="bar"><b id="count"></b><em id="nologo"></em><button class="btn primary" id="addTeam">+ Add team</button></div>
+  <p class="help" id="help"></p>
+  <div id="groups"></div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+  const $ = id => document.getElementById(id);
+  const HELP = 'Changes show right away on the Match Board, tally and overlays, and the photos and scores follow a new name. The Google Sheet is not changed.';
+  const HELP_SOLO = 'BR Solo names come from the Google Sheet and are changed there. This list shows who has no front photo yet.';
+  /* edit = the one form that is open: { kind: ign | team | player | newteam, mode, team, ign, f: { field: typed value } } */
+  let view = null, mode = null, boardMode = null, edit = null, busy = false, built = '', q = '', missOnly = false, focus = null;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  const btn = (txt, cls, fn) => { const b = el('button', 'btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = fn; return b; };
+  const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), low = t => t.normalize('NFC').toLowerCase();
+  const photoPart = n => n.replace(/[<>:"|?*\\/]/g, '');
+  const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  function status(t, cls, clear) { $('status').textContent = t || ''; $('status').className = cls || ''; clearTimeout(status.t); if (clear) status.t = setTimeout(() => status(''), clear); }
+
+  async function send(url, opts, done, keep) { /* keep = a form that is open stays open, with what was typed */
+    if (busy) return;
+    busy = true; status('Saving…');
+    document.querySelectorAll('#main button, #main input, #main select, #main textarea').forEach(b => { b.disabled = true; });
+    try {
+      let r;
+      try { r = await fetch(url, opts); } catch (e) { throw new Error('No answer from the server. Check the list before trying again.'); }
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Could not save.');
+      if (j.view) view = j.view;
+      if (!keep) edit = null; status(done(j.result), 'ok', 12000);
+    } catch (e) { status(e.message, 'err'); }
+    busy = false; built = ''; render(); refresh();
+  }
+  const post = (body, done, keep) => send('/api/ign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, done, keep);
+
+  /* ── drawing ── */
+  const is = (kind, g, ign) => edit && edit.kind === kind && edit.mode === g.mode && edit.team === g.team && (ign === undefined || edit.ign === ign);
+  function open(kind, g, ign, f) { if (busy) return; edit = { kind, mode: g.mode, team: g.team, ign, f }; focus = { field: Object.keys(f)[0], select: true }; status(''); render(); }
+  const close = () => { if (busy) return; edit = null; status(''); render(); };
+  function field(name, label, tag) {
+    const i = el(tag || 'input', 'in'); i.dataset.f = name; i.value = edit.f[name]; i.autocomplete = 'off'; i.spellcheck = false; i.setAttribute('aria-label', label);
+    if (i.tagName === 'INPUT') i.maxLength = name === 'region' ? 4 : 40;
+    i.oninput = () => { edit.f[name] = i.value; };
+    i.onkeydown = e => { if (e.isComposing) return; if (e.key === 'Enter' && i.tagName === 'INPUT') { e.preventDefault(); save(); } if (e.key === 'Escape') close(); };
+    return i;
+  }
+  const labelled = (txt, input, cls) => { const l = el('label', cls, txt); l.append(input); return l; };
+  const incomplete = g => (g.team && g.logo === null) || g.players.some(p => !p.photo);
+
+  function render() {
+    const ok = view && view.enabled;
+    $('main').hidden = !ok; $('none').hidden = !!ok;
+    if (!ok) { built = ''; $('none').textContent = view ? 'The roster is for the Community Gladiators project only.' : 'Could not load the roster. Retrying…'; return; }
+    if (!mode) mode = (view.groups.find(g => g.live) || { mode: 'BR' }).mode;
+    document.querySelectorAll('#modes button').forEach(b => {
+      const n = view.groups.filter(g => g.mode === b.dataset.m).reduce((s, g) => s + g.players.filter(p => !p.photo).length, 0);
+      b.classList.toggle('sel', b.dataset.m === mode); b.querySelector('i').textContent = n ? n + ' no photo' : '';
+    });
+    const teams = mode === 'BR' || mode === '5v5', all = view.groups.filter(g => g.mode === mode), noLogo = teams ? all.filter(g => !g.logo).length : 0;
+    $('count').textContent = (teams ? many(all.length, 'team') + ' · ' : '') + many(all.reduce((s, g) => s + g.players.length, 0), 'player');
+    $('nologo').textContent = noLogo ? many(noLogo, 'team') + ' without a logo' : '';
+    $('addTeam').hidden = !teams; $('addTeam').disabled = busy; $('miss').setAttribute('aria-pressed', missOnly);
+    $('help').textContent = mode === 'BRSOLO' ? HELP_SOLO : HELP;
+    const hit = t => fold(t).includes(q), mine = g => edit && edit.mode === g.mode && edit.team === g.team && edit.kind !== 'newteam';
+    const groups = all.filter(g => mine(g) || ((!q || hit(g.team) || g.players.some(p => hit(p.ign))) && (!missOnly || incomplete(g))))
+      .map(g => missOnly && !mine(g) ? Object.assign({}, g, { players: g.players.filter(p => !p.photo) }) : g).sort((a, b) => !!b.live - !!a.live);
+    const making = edit && edit.kind === 'newteam' && edit.mode === mode;
+    const sig = JSON.stringify([mode, groups, view.tabs, edit && [edit.kind, edit.mode, edit.team, edit.ign]]);
+    if (sig === built) return; /* nothing new to draw: typing is never interrupted */
+    built = sig;
+    const box = $('groups'), a = document.activeElement;
+    if (!focus && a && a.dataset && a.dataset.f && box.contains(a)) focus = { field: a.dataset.f, at: a.selectionStart };
+    box.textContent = '';
+    if (making) box.append(newTeam());
+    groups.forEach(g => box.append(card(g)));
+    if (!box.firstChild) box.append(el('div', 'help', q ? 'Nothing matches the search.' : missOnly ? 'Nothing is missing here.' : 'Nobody is listed here.'));
+    const i = focus && box.querySelector('[data-f="' + focus.field + '"]');
+    if (i) { i.focus(); if (focus.select && i.select) i.select(); else if (focus.at != null && i.setSelectionRange) i.setSelectionRange(focus.at, focus.at); }
+    focus = null;
+  }
+  function card(g) {
+    const c = el('div', 'card' + (g.live ? ' live' : '')), solo = !g.team;
+    if (is('team', g)) c.append(teamForm(g));
+    else {
+      const h = el('div', 'head'), n = el('div', 'nm'), t = el('h2', '', g.team || (g.mode === 'BRSOLO' ? 'BR Solo players' : 'MP 1v1 players'));
+      if (!solo) {
+        const l = el('button', 'logo' + (g.logo ? '' : ' none'), g.logo ? '' : 'Add logo'); l.type = 'button';
+        l.title = g.logo ? 'Change the logo' : 'Add a logo'; l.setAttribute('aria-label', (g.logo ? 'Change' : 'Add') + ' the logo of ' + g.team);
+        if (g.logo) { const im = el('img'); im.src = g.logo; im.alt = ''; l.append(im); }
+        l.onclick = () => { if (busy) return; $('file').dataset.team = g.team; $('file').dataset.mode = g.mode; $('file').value = ''; $('file').click(); };
+        h.append(l);
+      }
+      n.append(t);
+      const info = [g.region, g.group && 'Group ' + g.group, g.added && 'Added here', g.was && 'On the sheet: ' + g.was].filter(Boolean).join(' · ');
+      if (info) n.append(el('small', '', info));
+      if (g.live && !solo) n.append(el('em', '', 'Playing now'));
+      h.append(n);
+      if (!solo) h.append(btn('Edit team', '', () => open('team', g, undefined, { name: g.team, region: g.region || '' })));
+      c.append(h);
+    }
+    g.players.forEach(p => c.append(row(g, p)));
+    if (g.readOnly) return c;
+    const f = el('div', 'foot');
+    if (is('player', g)) {
+      f.classList.add('p', 'wraps');
+      const i = field('ign', 'IGN of the new player'), note = el('div', 'hint'); i.placeholder = 'IGN';
+      f.append(i);
+      if (solo) { const r = field('region', 'Country code'); r.placeholder = 'PH'; r.style.maxWidth = '64px'; f.append(r); }
+      i.addEventListener('input', () => photoHint(g, null, i, note)); photoHint(g, null, i, note);
+      f.append(btn('Add', 'primary', save), btn('Cancel', '', close), note);
+    } else f.append(btn('+ Add player', '', () => open('player', g, undefined, solo ? { ign: '', region: 'PH' } : { ign: '' })));
+    if ((g.removed || []).length) {
+      const x = el('div', 'gone', 'Removed:');
+      g.removed.forEach(n => { const s = el('span', '', n + ' '), b = el('button', 'link', 'Put back'); b.type = 'button'; b.onclick = () => post({ action: 'addPlayer', mode: g.mode, team: g.team, ign: n }, () => n + ' is back in ' + g.team + '.', true); s.append(b); x.append(s); });
+      f.append(x);
+    }
+    c.append(f);
+    return c;
+  }
+  function row(g, p) {
+    const r = el('div', 'p');
+    if (p.photo) { const im = el('img'); im.src = p.photo; im.alt = ''; im.loading = 'lazy'; r.append(im); } else r.append(el('div', 'no', 'No photo'));
+    if (is('ign', g, p.ign)) {
+      const i = field('ign', 'New IGN for ' + p.ign), note = el('div', 'hint');
+      r.classList.add('wraps'); r.append(i, btn('Save', 'primary', save), btn('Cancel', '', close), note);
+      i.addEventListener('input', () => photoHint(g, p, i, note)); photoHint(g, p, i, note);
+      return r;
+    }
+    const n = el('div', 'nm', p.ign);
+    if (p.live) n.append(' ', el('em', '', 'Playing now'));
+    if (p.was || p.added) n.append(el('small', '', p.was ? 'On the sheet: ' + p.was : 'Added here'));
+    r.append(n);
+    if (!g.readOnly) {
+      const x = btn('Remove', 'bad', () => {
+        const where = g.team || 'the MP 1v1 list';
+        if (window.confirm('Remove ' + p.ign + ' from ' + where + '?' + (g.mode === 'BR' ? '\n\nKills they already have stay on the tally.' : ''))) post({ action: 'removePlayer', mode: g.mode, team: g.team, ign: p.ign }, () => p.ign + ' was removed from ' + where + '.', !is('ign', g, p.ign));
+      });
+      x.setAttribute('aria-label', 'Remove ' + p.ign);
+      r.append(btn('Edit', '', () => open('ign', g, p.ign, { ign: p.ign })), x);
+    }
+    return r;
+  }
+  function teamForm(g) {
+    const d = el('div'), f = el('div', 'form'), a = el('div', 'acts');
+    f.append(labelled('Team name', field('name', 'Team name')), labelled('Country', field('region', 'Country code')));
+    a.append(btn('Save', 'primary', save), btn('Cancel', '', close));
+    if (g.added) a.append(btn('Delete team', 'bad', () => { if (window.confirm('Delete ' + g.team + '?\n\nIt leaves the roster and the tally. The logo and photos are kept.')) post({ action: 'deleteTeam', mode: g.mode, team: g.team }, () => g.team + ' was deleted.'); }));
+    d.append(f, a); d.style.marginBottom = '12px';
+    return d;
+  }
+  function newTeam() {
+    const c = el('div', 'card new'), f = el('div', 'form'), a = el('div', 'acts'), max = mode === 'BR' ? 5 : 6;
+    c.append(el('h2', '', 'New ' + (mode === 'BR' ? 'BR' : 'MP 5v5') + ' team'));
+    const r = field('region', 'Country code'); r.placeholder = 'PH';
+    f.append(labelled('Team name', field('name', 'Team name')), labelled('Country', r));
+    if (mode === 'BR') {
+      const s = field('tab', 'Tally page', 'select'); s.textContent = '';
+      s.append(new Option('Not on a tally page', ''));
+      (view.tabs || []).forEach(t => s.append(new Option(t, t)));
+      s.value = edit.f.tab; s.onchange = () => { edit.f.tab = s.value; };
+      f.append(labelled('Show on tally page', s, 'wide'));
+    }
+    f.append(labelled('Player IGNs, one per line (up to ' + max + ')', field('players', 'Player IGNs, one per line', 'textarea'), 'wide'));
+    a.append(btn('Add team', 'primary', save), btn('Cancel', '', close));
+    c.append(f, a);
+    return c;
+  }
+  /* Under an IGN box: a photo follows its player, so only a player without one needs a word. The new name may already have a photo. */
+  function photoHint(g, p, input, note) {
+    clearTimeout(photoHint.t);
+    const name = input.value.trim(), say = (t, w) => { note.textContent = t; note.className = 'hint' + (w ? ' warn' : ''); };
+    const mates = view.groups.filter(x => x.mode === g.mode && x.team === g.team).flatMap(x => x.players);
+    if (name && mates.some(x => (!p || x.ign !== p.ign) && low(x.ign) === low(name))) { say(name + ' is already on this list.', true); return; }
+    if (p && p.photo) { say(name && name !== p.ign ? 'The photo is renamed with the player.' : ''); return; }
+    if (!name || (p && name === p.ign)) { say(p ? p.ign + ' has no front photo.' : '', true); return; }
+    say('');
+    photoHint.t = setTimeout(async () => {
+      let ok = false;
+      try { ok = (await fetch('/photos/FRONT/' + encodeURIComponent(photoPart(g.team) || 'SOLO') + '/' + encodeURIComponent(photoPart(name)) + '.png', { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return; }
+      if (input.value.trim() !== name) return;
+      if (ok) say('A front photo named ' + name + ' is ready and will be used.'); else say('There is no front photo for ' + name + ' yet.', true);
+    }, 250);
+  }
+
+  /* ── saving ── */
+  function save() {
+    if (busy || !edit) return;
+    const e = edit, v = k => (e.f[k] || '').trim(), base = { mode: e.mode, team: e.team };
+    if (e.kind === 'ign') {
+      if (!v('ign')) return status('Type the new IGN.', 'err');
+      if (v('ign') === e.ign) return close();
+      post(Object.assign(base, { from: e.ign, to: v('ign') }), d => d.from + ' is now ' + d.to + '.' + (d.onBoard ? ' The current match is updated too.' : '') +
+        (d.photoKept ? ' A photo named ' + d.to + ' already existed, so that one is used.' : !d.hasPhoto ? ' There is no photo for this player yet.' : ''));
+    } else if (e.kind === 'player') {
+      if (!v('ign')) return status('Type the IGN.', 'err');
+      post(Object.assign(base, { action: 'addPlayer', ign: v('ign'), region: v('region') }), d => d.ign + ' was added.' + (d.hasPhoto ? '' : ' There is no photo for this player yet.'));
+    } else if (e.kind === 'team') {
+      if (!v('name')) return status('Type the team name.', 'err');
+      post(Object.assign(base, { action: 'editTeam', to: v('name'), region: v('region') }), d => d.from === d.to ? d.to + ' is saved.' : d.from + ' is now ' + d.to + '.' + (d.logoKept ? ' A logo named ' + d.to + ' already existed, so that one is used.' : ''));
+    } else post({ action: 'addTeam', mode: e.mode, name: v('name'), region: v('region'), tab: v('tab'), players: v('players').split('\n') }, d => d.name + ' was added.' + (d.hasLogo ? '' : ' Click Add logo to give it one.'));
+  }
+  /* any picture the browser can open becomes a PNG of 1000 px at most, see-through parts kept */
+  $('file').onchange = async () => {
+    const f = $('file').files[0], team = $('file').dataset.team, m = $('file').dataset.mode;
+    if (!f) return;
+    const url = URL.createObjectURL(f), im = new Image();
+    try {
+      await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; });
+      const w = im.naturalWidth || 1000, h = im.naturalHeight || 1000, k = Math.min(1, 1000 / Math.max(w, h)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const png = await new Promise(ok => c.toBlob(ok, 'image/png'));
+      if (!png) throw new Error();
+      send('/api/ign/logo?mode=' + encodeURIComponent(m) + '&team=' + encodeURIComponent(team), { method: 'POST', headers: { 'Content-Type': 'image/png' }, body: png }, () => 'The logo of ' + team + ' is saved.', true);
+    } catch (e) { status('That picture could not be opened. Use a PNG, JPG, WebP or SVG.', 'err'); }
+    URL.revokeObjectURL(url);
+  };
+  $('addTeam').onclick = () => { if (busy) return; edit = { kind: 'newteam', mode, f: { name: '', region: 'PH', tab: '', players: '' } }; focus = { field: 'name' }; status(''); render(); window.scrollTo(0, 0); };
+  document.querySelectorAll('#modes button').forEach(b => { b.onclick = () => { if (busy) return; mode = b.dataset.m; edit = null; status(''); render(); }; });
+  $('miss').onclick = () => { if (busy) return; missOnly = !missOnly; render(); };
+  $('find').oninput = e => { q = fold(e.target.value.trim()); render(); };
+
+  async function refresh() {
+    if (busy) return;
+    try {
+      const [v, ms] = await Promise.all([fetch('/api/ign', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(); return r.json(); }), fetch('/match/state', { cache: 'no-store' }).then(r => r.json()).catch(() => null)]);
+      if (busy) return;
+      if (v.enabled && !v.roster) { location.replace('/html/ign-editor.html'); return; } /* the server was started before this page existed */
+      view = v;
+      /* follow the game mode when it is switched on the dashboard; a list picked by hand stays until then, and an open form is never closed */
+      const m = ms && String(ms.mode || '5v5').toUpperCase();
+      if (m && m !== boardMode && !edit) { boardMode = m; mode = { MP1V1: 'MP1V1', BR: 'BR', BRSOLO: 'BRSOLO' }[m] || '5v5'; }
+    } catch (e) { if (view) { status('Connection lost. Retrying…', 'err', 6000); return; } }
+    render();
+  }
+  refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

@@ -11634,7 +11634,7 @@ GRAND FINALS</div>
       wtvcCgReady = fetch(buildUrl('/api/projects'), { cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
         .then(d => {
-          if (!d || d.active !== 'community-gladiators') return;
+          if (!d || (d.kind || d.active) !== 'community-gladiators') return;
           wtvcCg = true;
           document.body.classList.add('proj-cg');
           wsPage.classList.add('wtvc-cg');

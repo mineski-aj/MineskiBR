@@ -36,6 +36,7 @@ router.get('/api/projects', function (req, res) {
   res.set({ 'Cache-Control': 'no-store' }).json({
     projects: projects.listProjects(),
     active: projects.getActiveProject(),
+    kind: projects.getActiveKind(),   // the show whose features it uses (basedOn in project.json)
   });
 });
 

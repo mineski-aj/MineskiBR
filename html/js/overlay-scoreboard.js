@@ -1075,7 +1075,7 @@ try {
     }
   }
   fetch('/api/projects', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
-    if (d && d.active === 'community-gladiators') {
+    if (d && (d.kind || d.active) === 'community-gladiators') {
       on = true; document.body.classList.add('proj-cg');
       if (shown) window.sbCgSlide(true);
       update(); setInterval(update, 1000);

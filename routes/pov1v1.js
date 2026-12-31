@@ -21,7 +21,7 @@ const ATTACK_DEFEND = /search|destroy|s\s*[n&]\s*d|control/i;
 
 function current() {
   const ms = matchState.get() || {};
-  const enabled = projects.getActiveProject() === 'community-gladiators' && String(ms.mode || '').toUpperCase() === 'MP1V1';
+  const enabled = projects.getActiveKind() === 'community-gladiators' && String(ms.mode || '').toUpperCase() === 'MP1V1';
   if (!enabled) return { enabled: false, shown: false };
   const game = Math.max(parseInt(ms.game, 10) || 1, 1), g = (ms.games || [])[game - 1] || {};
   const names = [ms.home, ms.away].map(t => String((t && (t.name || t.teamId)) || '').trim());

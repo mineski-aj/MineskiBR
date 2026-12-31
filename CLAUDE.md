@@ -1119,6 +1119,62 @@ standings.
   `/api/live-sheet-overall-standings`, `/api/led-table` to simulate other
   squad counts (e.g. 7) without touching real state.
 
+## Tally (Experimental) — hand-entered scores and the Tally Source switch
+
+`html/tally-live.html` (dashboard tab "Tally (Experimental)" + a standalone link for a statsman) enters kills and places by
+hand. `lib/liveTally.js` stores them, `routes/liveTally.js` serves them, Settings → Tally Source picks what overlays read.
+
+- **One switch point: `externalTally.get()`.** With the source on `live` it returns the sheet's exact shape with the P/K/TKP/PS
+  cells and totals replaced. Anything new that reads scores must use `get()` (or an API built on it), never `getSheet()`,
+  which is the raw Google Sheet and is only for `routes/liveTally.js`.
+- **The Google Sheet supplies tabs, maps, squads and IGNs** (plus the Pages below). Scores come from the tally.
+- **Fallback rule: a map nobody touched on the tally page keeps the sheet's scores.** The first edit or lock copies the sheet's
+  scores for that map, then the tally owns it. "Clear this map" = owned but empty; "Use the Google Sheet's scores" gives it back.
+- Files: `tally_live_scores.json` (scores per spreadsheet id), `tally_source.json` (`sheet`|`live`, survives a restart),
+  `tally_live_squads.json` (git-ignored copy of the last sheet read, so a restart without Google still has squads).
+- A renamed squad or IGN keeps its scores when the list has the same length (matched by row position, `carryNames`).
+- Edits are absolute values, never "+1", so a resend after a dropped connection is harmless. "Out" is resolved on the server.
+- Place points (10/6/5/4/3/2/1/1) are in both `lib/liveTally.js` and `html/tally-live.html`; change both.
+- **Export to Sheet** (`lib/tallyExport.js`, button on the dashboard tab): writes what the tally page shows into a separate Google
+  Sheet, one tab per stage name (updated if it exists, else created), TKP/PS/totals as formulas, in one all-or-nothing
+  `batchUpdate`. It refuses the sheet the overlays read. The target must be shared as Editor with the service account; the link
+  is kept in `tally_export.json`.
+  Cells are merged like the original (squad tabs: all but IGN and K; solo tabs: 5-row blocks, every column). The merges of an
+  existing tab are undone whole before re-merging, because Google rejects partial unmerges. `styleRequests()` re-applies the original
+  sheet's look on every export, so manual styling inside an exported tab's table is replaced (right of the totals is left alone).
+- **Pages** (`saved.pages`, `layered()` in `lib/liveTally.js`): any tab can get 1-12 maps with own names, and match pages (own name,
+  squads, maps) can be made on the tally page. `layered()` turns them into ordinary parsed sheets, so scoring, overlays and export
+  need no special case. Overlays only see them while the source is `live`. Removing a map hides its scores, it does not delete them.
+- One SSE event, `tallylive` (`type: 'map' | 'source' | 'pages'`). The desktop app's Browser pane can't open the SharedWorker's connection,
+  so there the page only updates on its 10s refresh; test live sync in headless Edge.
+
+## Projects — Rookie Cup is a copy of Community Gladiators
+
+`projects/<id>/project.json` may name `basedOn`. `rookie-cup` is based on `community-gladiators`, so it gets every Gladiators feature.
+- Feature checks use `projects.getActiveKind()` (server) or `d.kind || d.active` from `/api/projects` (pages), **never** the project id.
+- Pages keep asking for `/projects/community-gladiators/<file>`; `projects.ownFileUrl()` (server.js) serves the active copy's own file
+  when it has one, else the Gladiators one. To give Rookie Cup its own art, replace the same file in `projects/rookie-cup/assets/`.
+- Dashboard colour: `PROJECT_COLORS` in `dashboard.html`.
+- Shared by all projects, not copied: tally sheet link and hand-entered scores, Match Board, H2H picks, `photos/`, `hires/`, `logos/`.
+  A Roster rename in one project moves the photos and logo for the others too.
+
+## Roster tab (was "Edit IGN") — teams, logos and players
+
+`html/roster.html` (dashboard tab "Roster", Community Gladiators only) → `/api/ign`, `/api/ign/logo` (`routes/ignEditor.js`) →
+`lib/ignEditor.js`. `html/ign-editor.html` is the old page: `roster.html` falls back to it only on a server started before this existed.
+
+- **The Google Sheet is never written to.** Changes are kept in `projects/<id>/roster_changes.json` and laid over the sheet by
+  `lib/rosterLayer.js`, inside `externalTally.getSheet()`. So everything built on `getSheet()`/`get()` or `/tally/external` already has
+  them (Match Board, tally, overlays, export). Anything reading the sheet another way would show the old names.
+- The file is keyed by the name **on the sheet**. If someone renames that team on the sheet, its changes stop applying.
+- A removed player stays on a tally tab where they have kills (sheet or hand-entered), so no total changes. "Put back" undoes it.
+- A new team name or IGN also moves photos (`photos/`, `hires/`) and the logo, and everything saved under the old name
+  (`editTeam` / `renamePlayer` list the files). **A new file that stores a team name or IGN must be added there.** `commit()` undoes
+  every step when one fails. Files that lose their place go to `photos/_replaced/` or `logos/_replaced/`, never deleted.
+- Hand-entered scores: `liveTally.settle()` runs before and after each change, so `carryNames` only ever follows one change.
+- Only teams added there can be deleted. BR holds 5 players a team, MP 5v5 6 (the sheet's columns). BR Solo is check-only.
+- MP 1v1 edits `mp1v1_players.json` directly. "No photo" counts mean no FRONT photo.
+
 ## Player photos — how the 5 pose folders are made (read before re-cutting any)
 
 `photos/<POSE>/<Team>/<IGN>.png`, five poses: **FRONT, LEFT, RIGHT, VICTORY,

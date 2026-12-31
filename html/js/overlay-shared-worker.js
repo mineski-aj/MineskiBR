@@ -39,7 +39,7 @@ const KNOWN_EVENTS = [
   'playoffs_elim_leaders', 'playoffs_team_elims', 'group_a', 'group_b', 'group_c', 'group_d', 'danger_zone', 'map_highlights', 'post_map_scene', 'map_winner', 'v5_winner_l', 'v5_winner_r', 'map_mvp', 'map_ranking', 'map_rotation', 'map_rotation_day', 'elims_map', 'elim_leaders', 'group_elim_leaders', 'team_map_elims', 'team_point_percent', 'point_contribution', 'qual_elim_leaders', 'total_team_elims', 'group_team_elims', 'qual_team_elims', 'overall_ranking', 'overall_ranking_2', 'match', 'matchboard', 'middleboard', 'mvp',
   'post_items', 'post_qualified', 'prize_pool','post_items', 'post_qualified', 'prize_pool', 'zone_bounty', 'tournament_format', 'bracket', 'champion', 'post_match_1v1', 'caster_headliner', 'replay', 'map_split', 'todays_map', 'end_slate', 'zowned_points', 'points_system', 'endgame_protocol', 'zone_rush', 'qualified_teams_1', 'qualified_teams_2', 'reload',
   'show', /* GET /overlay/<any word>: LowerThirds.html uses l3_vote / l3_next / l3_cast / l3_hide */
-  'scoreboard', 'ingame_led', 'led_intro', 'led_champion', 'led_finals_mvp', 'zoned_tip', 'seat_arrangement', 'slot_teams', 'sponsorboxes', 'stylepatch', 'tally', 'team_hexagon', 'team_lineup_blue',
+  'scoreboard', 'ingame_led', 'led_intro', 'led_champion', 'led_finals_mvp', 'zoned_tip', 'seat_arrangement', 'slot_teams', 'sponsorboxes', 'stylepatch', 'tally', 'tallylive', 'team_hexagon', 'team_lineup_blue',
   'team_lineup_red', 'today_schedule', 'tomorrow_schedule', 'tournament_schedule', 'waiting_timer',
   'waiting_tvc',
 ];

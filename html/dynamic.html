@@ -831,7 +831,7 @@
   async function refreshH2H() {
     try {
       const p = await getJ('/api/projects');
-      const on = p.active === 'community-gladiators';
+      const on = (p.kind || p.active) === 'community-gladiators';
       document.getElementById('h2h-panel').style.display = on ? '' : 'none';
       if (!on) return;
       const [roster, tab, sel, chk] = await Promise.all([getJ('/api/tally-roster'), getJ('/api/team-h2h/teams'), getJ('/overlay/team_h2h/selection'), getJ('/overlay/check-overlays')]);
@@ -948,7 +948,7 @@
     }
     async function refresh() {
       try {
-        const on = (await getJ('/api/projects')).active === 'community-gladiators';
+        const p = await getJ('/api/projects'), on = (p.kind || p.active) === 'community-gladiators';
         $('panel').style.display = on ? '' : 'none';
         if (!on) return;
         const [roster, tab, sel, chk] = await Promise.all([getJ('/api/tally-roster'), getJ('/api/team-h2h/teams'), getJ('/overlay/player_h2h/selection'), getJ('/overlay/check-overlays')]);

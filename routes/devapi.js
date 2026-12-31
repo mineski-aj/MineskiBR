@@ -304,7 +304,7 @@ router.post('/api/map-mvp-selection', (req, res) => {
 // Community Gladiators MP modes (5v5 / 1v1) have no tally stats: the players
 // are the Match Board's two sides. null in BR, or outside that project.
 function mpMvpFeed() {
-  if (projects.getActiveProject() !== 'community-gladiators') return null;
+  if (projects.getActiveKind() !== 'community-gladiators') return null;
   const ms = require('../lib/matchState').get();
   const mode = String(ms.mode || '5v5').toUpperCase();
   if (mode === 'BR' || mode === 'BRSOLO') return null;
@@ -487,11 +487,11 @@ function readHandles() {
   try { return JSON.parse(fs.readFileSync(handlesFile(), 'utf8')) || {}; } catch { return {}; }
 }
 router.get('/api/caster-handles', (req, res) => {
-  const enabled = projects.getActiveProject() === 'community-gladiators';
+  const enabled = projects.getActiveKind() === 'community-gladiators';
   res.set('Cache-Control', 'no-store').json({ enabled, handles: enabled ? readHandles() : {} });
 });
 router.post('/api/caster-handles', (req, res) => {
-  if (projects.getActiveProject() !== 'community-gladiators') return res.status(409).json({ ok: false, error: 'not available in this project' });
+  if (projects.getActiveKind() !== 'community-gladiators') return res.status(409).json({ ok: false, error: 'not available in this project' });
   const all = readHandles();
   Object.entries((req.body && req.body.handles) || {}).forEach(([name, value]) => {
     const key = handleKey(name), h = String(value || '').trim().replace(/^@+\s*/, '').slice(0, 60);

@@ -1,0 +1,672 @@
+{
+ "rev": 23,
+ "books": {
+  "1SL9GAC15zpUgPVLiTPvGGfTYnvI4u_h_DsKs7q_jyNU": {
+   "Group BR Finals": {
+    "1": {
+     "locked": false,
+     "squads": [
+      "LEAP UNBOUND",
+      "YOKOBOMU SHOGUN JA",
+      "ADAMANTEM ESPORTS",
+      "AVX DELTA FOC",
+      "4KINGS",
+      "YKBM MAIN",
+      "LXV MAIN",
+      "UNBOTHERED RAKUZA CC",
+      "KM2 NEKROS CAP",
+      "ROYAL LYCAN CC",
+      "DVO SEIREN CC",
+      "UNBOTHERED TYRANT",
+      "YKBM IMPERIUM",
+      "TIRADORES SIKLAB",
+      "TSG VANGUARD CC",
+      "4K JOKER",
+      "KM2 HADES NA",
+      "WARLORDZ MAIN",
+      "67 LN",
+      "KM2 666 NɅ IE",
+      "TMW RADIANT AX",
+      "YKBM THE PUNISHER ZH",
+      "NXN HEMOPHOBIA",
+      "PX MALEVOLENT LN",
+      "QQ UNBO"
+     ],
+     "players": {
+      "LEAP UNBOUND": [
+       "LƎAP MJ ARC",
+       "LƎAP StllrARC",
+       "LƎAP SlashARC",
+       "LƎAP HasbuARC",
+       "LƎAP NeroARC"
+      ],
+      "YOKOBOMU SHOGUN JA": [
+       "YKBM CLOV JA",
+       "YKBM RINKA JA",
+       "YKBM S7ÈN JA",
+       "YKBM ASHí JA",
+       "YKBM NINJI JA"
+      ],
+      "ADAMANTEM ESPORTS": [
+       "ADMT SacrdIVY",
+       "ADMT KyleIVY",
+       "ADMT P SEAN",
+       "ADMT NeroARC",
+       "ADMT Butter"
+      ],
+      "AVX DELTA FOC": [
+       "AVX BunnyFOC",
+       "AVX GlooFOC",
+       "AVX PierceFOC",
+       "AVX AnggièFOC",
+       "AVX BlackFOC"
+      ],
+      "4KINGS": [
+       "4K Gè<3 мƤz",
+       "4K TOMPlPZ",
+       "4K JEFF мƤz",
+       "4K IMZØNE",
+       "4K Vermouth"
+      ],
+      "YKBM MAIN": [
+       "J",
+       "BUNSO",
+       "KAIL",
+       "DAWN",
+       "A"
+      ],
+      "LXV MAIN": [
+       "KINOWZ",
+       "PAIN",
+       "EYRIZ",
+       "YUTA JA",
+       "SlashYZH"
+      ],
+      "UNBOTHERED RAKUZA CC": [
+       "scarrāCC",
+       "MawieCC",
+       "VeraCC",
+       "JokiesCC",
+       "SayaCC"
+      ],
+      "KM2 NEKROS CAP": [
+       "KM2 KEVZ",
+       "KM2 NOTT T.O",
+       "KM2 RussCAP",
+       "KM2 SoloCAP",
+       "KM2 SERU FOC"
+      ],
+      "ROYAL LYCAN CC": [
+       "ROYAL S41S CC",
+       "ROYAL GAB0 CC",
+       "ROYAL ESPORTS",
+       "ROYAL AJAX CC",
+       "ROYAL DOT CC"
+      ],
+      "DVO SEIREN CC": [
+       "DVO MIKS CC",
+       "DVO GENGAR CC",
+       "DVO NASH CC",
+       "DVO HACHII CC",
+       "DVO GUNTER CC"
+      ],
+      "UNBOTHERED TYRANT": [
+       "ZMIDOUZ",
+       "UNBO",
+       "KURO",
+       "DOKŹ",
+       "CID7"
+      ],
+      "YKBM IMPERIUM": [
+       "YKBM KeeyanQ",
+       "YKBM HansQ BAP",
+       "YKBM KieeQ",
+       "YKBM ShivaQ",
+       "YKBM BasickQ"
+      ],
+      "TIRADORES SIKLAB": [
+       "TRDS Cian",
+       "TRDS Kier",
+       "TRDS 5ingko",
+       "TRDS Carl IVY",
+       "TRDS Nath"
+      ],
+      "TSG VANGUARD CC": [
+       "RIZO CC",
+       "FryBAP CC",
+       "DEMI CC",
+       "BREEZY CC",
+       "ÉLI CC"
+      ],
+      "4K JOKER": [
+       "4K Eggwardooò",
+       "4K FRIGHTY XX",
+       "4K BERNARD",
+       "4K AKAZĄ",
+       "4K Instonk MC"
+      ],
+      "KM2 HADES NA": [
+       "KM2 RezlickNɅ",
+       "KM2 H RYU NA",
+       "KM2 B NAIE",
+       "KM2 Exai NɅ",
+       "KM2 Solzy NɅ"
+      ],
+      "WARLORDZ MAIN": [
+       "WAR Denzy",
+       "WAR KURISU",
+       "WAR JAYDI",
+       "WAR MARKYY"
+      ],
+      "67 LN": [
+       "Tave LN",
+       "shhh LN",
+       "Huss LN",
+       "Tom LN",
+       "MGbai LN"
+      ],
+      "KM2 666 NɅ IE": [
+       "KM2 yunoNɅ.IE",
+       "KM2 jveeNɅ.IE",
+       "KM2 gianNɅ.IE",
+       "KM2 kyleNɅ.IE",
+       "KM2 vnomNɅ.IE"
+      ],
+      "TMW RADIANT AX": [
+       "Melvs",
+       "Bunso",
+       "Yuri",
+       "Pōru",
+       "Senki"
+      ],
+      "YKBM THE PUNISHER ZH": [
+       "YKBM YukariZH",
+       "YKBM Zeus ZH",
+       "YKBM Azner ZH",
+       "YKBM Kuzen ZH",
+       "YKBM YaKuuZH"
+      ],
+      "NXN HEMOPHOBIA": [
+       "NXN JAPON",
+       "NXN VOID",
+       "NXN VBLIND CC",
+       "NXN kyro ASY"
+      ],
+      "PX MALEVOLENT LN": [
+       "P乂 DAŽE LN",
+       "P乂 Zey OMEN",
+       "P乂 GLYN LN",
+       "P乂 zel LN",
+       "P乂 KIDD LN"
+      ],
+      "QQ UNBO": [
+       "LEY",
+       "SORA",
+       "Ricktzy",
+       "GLAD",
+       "RYNN"
+      ]
+     },
+     "teams": {
+      "LEAP UNBOUND": {
+       "p": null,
+       "k": {
+        "LƎAP MJ ARC": 7,
+        "LƎAP StllrARC": 3,
+        "LƎAP HasbuARC": 2
+       },
+       "absent": false
+      },
+      "YOKOBOMU SHOGUN JA": {
+       "p": null,
+       "k": {},
+       "absent": false
+      },
+      "ADAMANTEM ESPORTS": {
+       "p": null,
+       "k": {
+        "ADMT SacrdIVY": 6,
+        "ADMT KyleIVY": 7,
+        "ADMT P SEAN": 2,
+        "ADMT NeroARC": 2
+       },
+       "absent": false
+      },
+      "AVX DELTA FOC": {
+       "p": null,
+       "k": {
+        "AVX GlooFOC": 1,
+        "AVX PierceFOC": 1,
+        "AVX AnggièFOC": 3
+       },
+       "absent": false
+      },
+      "4KINGS": {
+       "p": null,
+       "k": {},
+       "absent": false
+      },
+      "YKBM MAIN": {
+       "p": null,
+       "k": {
+        "J": 3,
+        "DAWN": 1
+       },
+       "absent": false
+      },
+      "LXV MAIN": {
+       "p": 8,
+       "k": {
+        "PAIN": 2
+       },
+       "absent": false
+      },
+      "UNBOTHERED RAKUZA CC": {
+       "p": null,
+       "k": {
+        "scarrāCC": 2,
+        "MawieCC": 1,
+        "VeraCC": 4,
+        "JokiesCC": 4
+       },
+       "absent": false
+      },
+      "KM2 NEKROS CAP": {
+       "p": 25,
+       "k": {},
+       "absent": false
+      },
+      "ROYAL LYCAN CC": {
+       "p": 10,
+       "k": {
+        "ROYAL S41S CC": 1,
+        "ROYAL GAB0 CC": 3,
+        "ROYAL ESPORTS": 2
+       },
+       "absent": false
+      },
+      "DVO SEIREN CC": {
+       "p": 5,
+       "k": {
+        "DVO NASH CC": 2,
+        "DVO HACHII CC": 5,
+        "DVO GUNTER CC": 3
+       },
+       "absent": false
+      },
+      "UNBOTHERED TYRANT": {
+       "p": 6,
+       "k": {
+        "ZMIDOUZ": 2,
+        "UNBO": 2,
+        "KURO": 6,
+        "DOKŹ": 4
+       },
+       "absent": false
+      },
+      "YKBM IMPERIUM": {
+       "p": 9,
+       "k": {
+        "YKBM KeeyanQ": 1,
+        "YKBM HansQ BAP": 4,
+        "YKBM KieeQ": 1,
+        "YKBM ShivaQ": 1
+       },
+       "absent": false
+      },
+      "TIRADORES SIKLAB": {
+       "p": 16,
+       "k": {
+        "TRDS Cian": 1,
+        "TRDS 5ingko": 1,
+        "TRDS Nath": 1
+       },
+       "absent": false
+      },
+      "TSG VANGUARD CC": {
+       "p": 19,
+       "k": {},
+       "absent": false
+      },
+      "4K JOKER": {
+       "p": 12,
+       "k": {
+        "4K Eggwardooò": 2,
+        "4K AKAZĄ": 1
+       },
+       "absent": false
+      },
+      "KM2 HADES NA": {
+       "p": 22,
+       "k": {},
+       "absent": false
+      },
+      "WARLORDZ MAIN": {
+       "p": 18,
+       "k": {
+        "WAR Denzy": 3,
+        "WAR JAYDI": 4,
+        "WAR MARKYY": 1
+       },
+       "absent": false
+      },
+      "67 LN": {
+       "p": 20,
+       "k": {
+        "shhh LN": 1
+       },
+       "absent": false
+      },
+      "KM2 666 NɅ IE": {
+       "p": 17,
+       "k": {
+        "KM2 gianNɅ.IE": 2,
+        "KM2 vnomNɅ.IE": 1
+       },
+       "absent": false
+      },
+      "TMW RADIANT AX": {
+       "p": 23,
+       "k": {
+        "Melvs": 1,
+        "Bunso": 1,
+        "Yuri": 1
+       },
+       "absent": false
+      },
+      "YKBM THE PUNISHER ZH": {
+       "p": 4,
+       "k": {
+        "YKBM YukariZH": 1,
+        "YKBM Azner ZH": 1,
+        "YKBM YaKuuZH": 3
+       },
+       "absent": false
+      },
+      "NXN HEMOPHOBIA": {
+       "p": 21,
+       "k": {
+        "NXN VBLIND CC": 1
+       },
+       "absent": false
+      },
+      "PX MALEVOLENT LN": {
+       "p": 7,
+       "k": {
+        "P乂 Zey OMEN": 1,
+        "P乂 GLYN LN": 1
+       },
+       "absent": false
+      },
+      "QQ UNBO": {
+       "p": 15,
+       "k": {
+        "LEY": 3,
+        "SORA": 1,
+        "GLAD": 1,
+        "RYNN": 2
+       },
+       "absent": false
+      }
+     }
+    }
+   },
+   "Group A": {
+    "1": {
+     "locked": false,
+     "squads": [
+      "AVX DELTA FOC",
+      "NRX 4:13",
+      "NG SYNDICATE AƧ",
+      "ROYAL LYCAN CC",
+      "HA AQUARIUS",
+      "YKBM IMPERIUM",
+      "67 LN",
+      "HAWK PIRATES NXN CC",
+      "VERA ERINYES",
+      "UNBOTHERED RAKUZA CC",
+      "SPARTANS",
+      "NXN HEMOPHOBIA",
+      "FORSAKEN NA",
+      "KM2 TITANS NɅ",
+      "SLN MAIN ASY LN"
+     ],
+     "players": {
+      "AVX DELTA FOC": [
+       "AVX BunnyFOC",
+       "AVX GlooFOC",
+       "AVX PierceFOC",
+       "AVX AnggièFOC",
+       "AVX BlackFOC"
+      ],
+      "NRX 4:13": [
+       "NRX LUWI",
+       "NRX GIAN",
+       "NRX EzVigor",
+       "NRX DONUT",
+       "NRX TENSHI"
+      ],
+      "NG SYNDICATE AƧ": [
+       "NG S VENAƧ",
+       "NG S WISEAƧ",
+       "NG S karuFYRE",
+       "NG S KHAEL",
+       "NG S DONUTAƧ"
+      ],
+      "ROYAL LYCAN CC": [
+       "ROYAL S41S CC",
+       "ROYAL GAB0 CC",
+       "ROYAL ESPORTS",
+       "ROYAL AJAX CC",
+       "ROYAL DOT CC"
+      ],
+      "HA AQUARIUS": [
+       "卄A JDYM AX",
+       "卄A LitchNALN",
+       "卄A AZRA XIV",
+       "卄A YangNA",
+       "卄A Sev7n TO"
+      ],
+      "YKBM IMPERIUM": [
+       "YKBM KeeyanQ",
+       "YKBM HansQ BAP",
+       "YKBM KieeQ",
+       "YKBM ShivaQ",
+       "YKBM BasickQ"
+      ],
+      "67 LN": [
+       "Tave LN",
+       "shhh LN",
+       "Huss LN",
+       "Tom LN",
+       "MGbai LN"
+      ],
+      "HAWK PIRATES NXN CC": [
+       "YeshuNXN",
+       "kp nxnCC",
+       "DashCCVL",
+       "P FROST",
+       "P GaogCC"
+      ],
+      "VERA ERINYES": [
+       "VERA SÉPH",
+       "VERA AKERUCC",
+       "VERA EJ",
+       "VERA KIZUNA",
+       "VERA SILENT"
+      ],
+      "UNBOTHERED RAKUZA CC": [
+       "scarrāCC",
+       "MawieCC",
+       "VeraCC",
+       "JokiesCC",
+       "SayaCC"
+      ],
+      "SPARTANS": [
+       "Kurt",
+       "Yevrah",
+       "Mahend",
+       "Chelle",
+       "Snoopy"
+      ],
+      "NXN HEMOPHOBIA": [
+       "NXN JAPON",
+       "NXN VOID",
+       "NXN VBLIND CC",
+       "NXN kyro ASY"
+      ],
+      "FORSAKEN NA": [
+       "N CLS. NA",
+       "K CLS.NA",
+       "J CLS.NA",
+       "S CLS. NA",
+       "VLX D CLS.NɅ"
+      ],
+      "KM2 TITANS NɅ": [
+       "KM2 MOT NɅ",
+       "KM2 CHOK NɅ",
+       "KM2 SOL NɅ",
+       "KM2 GROX NA",
+       "KM2 BURN NA"
+      ],
+      "SLN MAIN ASY LN": [
+       "SLN P ASY LN",
+       "SLN V ASY LN",
+       "SLN O ASY LN",
+       "SLN T ASY LN",
+       "SLN K ASY LN"
+      ]
+     },
+     "teams": {
+      "AVX DELTA FOC": {
+       "p": 2,
+       "k": {
+        "AVX BunnyFOC": 6,
+        "AVX GlooFOC": 2,
+        "AVX PierceFOC": 3,
+        "AVX AnggièFOC": 5
+       },
+       "absent": false
+      },
+      "NRX 4:13": {
+       "p": 4,
+       "k": {
+        "NRX LUWI": 5,
+        "NRX GIAN": 2,
+        "NRX EzVigor": 3,
+        "NRX TENSHI": 1
+       },
+       "absent": false
+      },
+      "NG SYNDICATE AƧ": {
+       "p": 9,
+       "k": {
+        "NG S DONUTAƧ": 1
+       },
+       "absent": false
+      },
+      "ROYAL LYCAN CC": {
+       "p": 3,
+       "k": {
+        "ROYAL ESPORTS": 2,
+        "ROYAL AJAX CC": 1
+       },
+       "absent": false
+      },
+      "HA AQUARIUS": {
+       "p": 6,
+       "k": {},
+       "absent": false
+      },
+      "YKBM IMPERIUM": {
+       "p": 1,
+       "k": {
+        "YKBM KeeyanQ": 3,
+        "YKBM HansQ BAP": 4,
+        "YKBM KieeQ": 1,
+        "YKBM ShivaQ": 3
+       },
+       "absent": false
+      },
+      "67 LN": {
+       "p": 13,
+       "k": {},
+       "absent": false
+      },
+      "HAWK PIRATES NXN CC": {
+       "p": 5,
+       "k": {
+        "YeshuNXN": 2,
+        "DashCCVL": 1
+       },
+       "absent": false
+      },
+      "VERA ERINYES": {
+       "p": null,
+       "k": {},
+       "absent": false
+      },
+      "UNBOTHERED RAKUZA CC": {
+       "p": 8,
+       "k": {
+        "scarrāCC": 1,
+        "MawieCC": 5,
+        "VeraCC": 2,
+        "JokiesCC": 2
+       },
+       "absent": false
+      },
+      "SPARTANS": {
+       "p": 12,
+       "k": {
+        "Chelle": 1
+       },
+       "absent": false
+      },
+      "NXN HEMOPHOBIA": {
+       "p": 7,
+       "k": {
+        "NXN JAPON": 3,
+        "NXN VOID": 2
+       },
+       "absent": false
+      },
+      "FORSAKEN NA": {
+       "p": 11,
+       "k": {
+        "K CLS.NA": 1
+       },
+       "absent": false
+      },
+      "KM2 TITANS NɅ": {
+       "p": null,
+       "k": {},
+       "absent": false
+      },
+      "SLN MAIN ASY LN": {
+       "p": 10,
+       "k": {
+        "SLN P ASY LN": 1,
+        "SLN O ASY LN": 1,
+        "SLN T ASY LN": 2
+       },
+       "absent": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "pages": {
+  "1SL9GAC15zpUgPVLiTPvGGfTYnvI4u_h_DsKs7q_jyNU": {
+   "Group A": {
+    "count": 6,
+    "names": {
+     "4": "Blackout",
+     "5": "Isolated",
+     "6": "Verdansk"
+    }
+   }
+  }
+ }
+}

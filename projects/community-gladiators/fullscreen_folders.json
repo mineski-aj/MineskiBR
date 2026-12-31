@@ -74,7 +74,6 @@
     }
   ],
   "favorites": [
-    "team_interview",
     "team_h2h",
     "player_h2h",
     "br_lineup",
@@ -85,7 +84,8 @@
     "map_ranking",
     "overall_ranking",
     "champion",
-    "end_credit"
+    "end_credit",
+    "team_interview"
   ],
-  "favoritesOpen": true
+  "favoritesOpen": false
 }

@@ -26,7 +26,7 @@ const modeOf = q => {
   return m === 'MP1V1' || m === 'BR' || m === 'BRSOLO' ? m : '5v5';
 };
 const liveMode = () => modeOf(require('../lib/matchState').get().mode);
-const isActive = () => projects.getActiveProject() === PROJECT;
+const isActive = () => projects.getActiveKind() === PROJECT;
 /* < > : " | ? * cannot be in a Windows file name, so photo folders/files are stored without them (NRX 4:13 -> NRX 413) */
 const same = s => String(s || '').replace(/[<>:"|?*]/g, '').normalize('NFC').trim().toLowerCase();
 const readJson = f => { try { return JSON.parse(fs.readFileSync(projects.getProjectScopedFilePath(f), 'utf8')) || {}; } catch { return {}; } };

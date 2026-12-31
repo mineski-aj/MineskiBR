@@ -891,7 +891,7 @@ const TM_ROWS = [
 /* Community Gladiators active? Turns on #tm-cg-style. Resolved once per page load; Show waits for it. */
 let tmCg = false;
 const cgReady = fetch('/api/projects', { cache: 'no-store' }).then(r => r.json()).then(d => {
-  tmCg = !!d && d.active === 'community-gladiators';
+  tmCg = !!d && (d.kind || d.active) === 'community-gladiators';
   if (tmCg) {
     document.getElementById('tm-cg-style').media = 'all';
     ['tm-bg', 'pl-bg'].forEach(id => { document.getElementById(id).src = '/projects/community-gladiators/assets/Backgrounds/cg_winter_cup_s3_bgloop.webm'; });
