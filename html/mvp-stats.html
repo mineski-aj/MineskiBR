@@ -46,6 +46,16 @@
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .btn.right { margin-left: auto; }
   .help { margin-top: 12px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+  #all { margin-top: 16px; }
+  #all h2 { margin: 0 0 2px; font-size: 15px; font-weight: 600; } #all .help { margin: 0 0 12px; }
+  #all .scroll { overflow-x: auto; }
+  #all table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  #all th { font-size: 12px; font-weight: 500; color: var(--dim); text-align: center; padding: 4px; white-space: nowrap; }
+  #all th:first-child { text-align: left; font-size: 13px; font-weight: 600; color: var(--text); }
+  #all td { padding: 3px 4px; } #all td:first-child { min-width: 130px; } #all td.act { width: 1%; white-space: nowrap; }
+  #all td input { width: 100%; min-width: 52px; padding: 7px 4px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #all td input.bad { border-color: #ff7b7b; }
+  #all td .btn { padding: 6px 10px; font-size: 12px; }
   #none { padding: 24px 20px; color: var(--dim); }
   @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
 </style>
@@ -72,6 +82,11 @@
     </div>
     <div class="help">The boxes change with the game mode. A box left empty is not shown on screen. Changes save by themselves, except for the game that is on the scene now: press Save to change it on air. Time can be typed as 1:25 or in seconds (85).</div>
   </div>
+  <div class="card" id="all">
+    <h2 id="all-title"></h2>
+    <div class="help">For the Post Match scene. Saved when you leave a box; Enter goes to the next player. "Copy to MVP" fills the boxes above with that player.</div>
+    <div class="scroll" id="all-tables"></div>
+  </div>
 </div>
 <script>
   const $ = id => document.getElementById(id);
@@ -79,6 +94,7 @@
     plants: [['plants', 'Plants']], defuses: [['defuses', 'Defuses']], captures: [['captures', 'Captures']] };
   let view = null, teams = [], sel = 0, busy = false, built = '';
   const drafts = {}; /* '<mode>|<match>|<n>' -> unsaved form, kept while switching games */
+  /* ALL (every player's table) is at the end of this script */
   let autoTimer = null, untidy = false; /* untidy: saved while typing, so the boxes still show the text as typed */
   const keyOf = n => view.mode + '|' + view.match + '|' + n;
   const game = () => view.games.find(g => g.n === sel);
@@ -125,6 +141,7 @@
     const g = game(), sig = formSig();
     if (sig !== built) { built = sig; untidy = false; buildForm(form(g)); }
     $('clear').disabled = !g.saved && !drafts[keyOf(sel)];
+    renderAll();
   }
   function formSig() { const g = game(); return JSON.stringify([keyOf(sel), drafts[keyOf(sel)] ? 'draft' : [g.saved, g.board], teams]); }
   function buildForm(f) {
@@ -254,7 +271,83 @@
     } catch (e) { if (view) { status('Connection lost. Retrying…', 'err', 4500); return; } }
     render();
   }
-  refresh(); setInterval(refresh, 4000);
+  /* Every player's stats, for the Post Match scene (Fullscreen.html, rkPlayerStats). One setting per row in the 'rk_player_stats' bucket:
+     '<mode>|<match>#<n>|<team>|<player>' -> { team, player, n, score, k, d, a, ... }, so two people can type at the same time. An empty row shows
+     what was saved for that player as the MVP of the game. */
+  const ALL = { rows: {}, wait: {}, sig: '', busy: false };
+  const SHORT = { score: 'Score', k: 'K', d: 'D', a: 'A', time: 'Time', impact: 'Impact', plants: 'Plants', defuses: 'Defuses', captures: 'Captures' };
+  const allKey = (n, t, p) => view.mode + '|' + view.match + '#' + n + '|' + t + '|' + p;
+  const hasStats = o => !!o && Object.keys(SHORT).some(k => o[k]);
+  function rowOf(t, p) {
+    const k = allKey(sel, t, p), own = ALL.wait[k] || ALL.rows[k], m = game().saved;
+    return own || (m && m.team === t && m.player === p ? m : {});
+  }
+  function allTeams() {   /* the line-ups now, plus anybody who already has stats in this game */
+    return teams.map(t => {
+      const names = t.players.map(p => p.name); if (!names.length && view.solo) names.push(t.name);
+      Object.values(Object.assign({}, ALL.rows, ALL.wait)).forEach(o => { if (o.team === t.name && o.n === sel && o.match === view.match && o.mode === view.mode && hasStats(o) && !names.includes(o.player)) names.push(o.player); });
+      return { name: t.name, names };
+    });
+  }
+  function renderAll() {
+    if (!view || !view.mp || !view.match || !game()) return;
+    const mode = form(game()).gameMode, list = allTeams(), fields = view.stats[mode].flatMap(k => FIELDS[k].map(f => f[0])), box = $('all-tables');
+    const where = JSON.stringify([keyOf(sel), mode]), sig = JSON.stringify([where, list, list.map(t => t.names.map(p => rowOf(t.name, p)))]);
+    if (sig === ALL.sig || (ALL.where === where && box.contains(document.activeElement))) return;
+    ALL.sig = sig; ALL.where = where; $('all-title').textContent = (view.solo ? 'Both players' : 'All players') + ', Game ' + sel + ' (' + mode + ')'; box.textContent = '';
+    list.forEach(t => {
+      const tb = document.createElement('table'), hr = tb.insertRow(), th = x => { const c = document.createElement('th'); c.textContent = x; hr.append(c); };
+      th(t.name); fields.forEach(f => th(SHORT[f])); th('');
+      if (!t.names.length) { const c = tb.insertRow().insertCell(); c.colSpan = fields.length + 2; c.textContent = 'No players picked for this team on the Match Board.'; }
+      t.names.forEach(p => {
+        const tr = tb.insertRow(), v = rowOf(t.name, p); tr.insertCell().textContent = p;
+        fields.forEach(f => {
+          const i = document.createElement('input'); i.value = v[f] || ''; i.dataset.f = f; i.autocomplete = 'off'; i.maxLength = 8; i.setAttribute('aria-label', p + ' ' + SHORT[f]);
+          if (f !== 'time' && f !== 'impact') i.inputMode = 'numeric';
+          i.oninput = () => { i.value = i.value.replace(f === 'time' ? /[^\d:.]/g : f === 'impact' ? /[^\d.,%]/g : /[^\d]/g, ''); };
+          i.onchange = () => saveRow(tr, t.name, p);
+          i.onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); const all = [...box.querySelectorAll('input[data-f="' + f + '"]')], next = all[all.indexOf(i) + 1]; if (next) { next.focus(); next.select(); } else i.blur(); };
+          tr.insertCell().append(i);
+        });
+        const c = tr.insertCell(), b = document.createElement('button'); c.className = 'act'; b.className = 'btn'; b.textContent = 'Copy to MVP'; b.onclick = () => toMvp(t.name, p); c.append(b);
+      });
+      box.append(tb);
+    });
+  }
+  function saveRow(tr, team, player) {
+    const o = Object.assign({}, rowOf(team, player)); let bad = false;
+    tr.querySelectorAll('input').forEach(i => {
+      const f = i.dataset.f, wrong = problem({ [f]: i.value }); i.classList.toggle('bad', !!wrong); if (wrong) { bad = true; status(wrong[0], 'err'); return; }
+      if (f === 'time' && i.value) { const m = i.value.match(/^(\d+)[:.](\d+)$/), s = m ? +m[1] * 60 + +m[2] : +i.value; i.value = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+      o[f] = i.value;
+    });
+    if (bad) return;
+    const v = { mode: view.mode, match: view.match, n: sel, team, player }; Object.keys(SHORT).forEach(f => { v[f] = o[f] || ''; });
+    ALL.wait[allKey(sel, team, player)] = v; sendRows();
+  }
+  async function sendRows() {
+    if (ALL.busy) return; ALL.busy = true; clearTimeout(ALL.again); let failed = false;
+    while (Object.keys(ALL.wait).length && !failed) {
+      const now = Object.assign({}, ALL.wait); status('Saving…');
+      try {
+        const r = await fetch('/api/overlay-nudge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: 'rk_player_stats', selector: 'settings', props: now }) });
+        if (!r.ok) throw new Error('server answered ' + r.status);
+        Object.keys(now).forEach(k => { ALL.rows[k] = now[k]; if (ALL.wait[k] === now[k]) delete ALL.wait[k]; }); status('Saved', 'ok', 2500);
+      } catch (e) { failed = true; status('NOT SAVED (' + e.message + '). Trying again…', 'err'); }
+    }
+    ALL.busy = false; if (failed) ALL.again = setTimeout(sendRows, 3000);
+  }
+  async function loadRows() {
+    if (ALL.busy) return;
+    try { const d = await fetch('/api/overlay-styles?file=rk_player_stats', { cache: 'no-store' }).then(r => r.json()); if (!ALL.busy) ALL.rows = d.settings || {}; } catch (e) { /* refresh() tells it */ }
+    renderAll();
+  }
+  function toMvp(team, player) {
+    const v = rowOf(team, player), f = Object.assign({}, form(game()), { team, player }); Object.keys(SHORT).forEach(k => { f[k] = v[k] || ''; });
+    drafts[keyOf(sel)] = f; built = ''; render(); status('Copied. Press "Save and use as Map MVP" to put it on the scene', 'dirty'); queueSave(); $('use').scrollIntoView({ block: 'center' });
+  }
+  window.addEventListener('beforeunload', e => { if (Object.keys(ALL.wait).length) e.preventDefault(); });
+  refresh().then(loadRows); setInterval(() => refresh().then(loadRows), 4000);
 </script>
 </body>
 </html>

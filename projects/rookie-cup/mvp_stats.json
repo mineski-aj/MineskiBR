@@ -1,9 +1,6 @@
 {
   "5v5": {
-    "active": {
-      "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
-      "n": 3
-    },
+    "active": null,
     "games": {
       "ABSOLUTE ZERO | POWERRANGERZ#1": {
         "team": "ABSOLUTE ZERO",
@@ -241,6 +238,21 @@
         "a": "6",
         "time": "",
         "impact": "142",
+        "plants": "",
+        "defuses": "",
+        "captures": ""
+      },
+      "ABSOLUTE ZERO | Astro Syndicate Esports#5": {
+        "team": "Astro Syndicate Esports",
+        "player": "ASTRO Tokyo",
+        "gameMode": "Search & Destroy",
+        "map": "Firing Range",
+        "score": "",
+        "k": "",
+        "d": "",
+        "a": "",
+        "time": "",
+        "impact": "",
         "plants": "",
         "defuses": "",
         "captures": ""

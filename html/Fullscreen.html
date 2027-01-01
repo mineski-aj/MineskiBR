@@ -3511,7 +3511,7 @@
     #rkv-digits { left: 1380px; top: 80px; width: 500px; height: 92px; }
     #rkv-window { left: 560px; top: 180px; width: 1320px; height: 745px; }
     #rkv-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
-    body.rk-cut #bg-video, #rk-tvc-page .rk-video, #rk-caster-page .rk-video, #rk-caster1-page .rk-video { clip-path: var(--rk-hole); }
+    body.rk-cut #bg-video, #rk-tvc-page .rk-video, #rk-caster-page .rk-video, #rk-caster1-page .rk-video, #rk-interview-page .rk-video, #rk-highlights-page .rk-video { clip-path: var(--rk-hole); }
     #rkv-window { background: linear-gradient(120deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(evenodd, 44px 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%, 0 44px, 44px 0, 47px 7px, 7px 47px, 7px calc(100% - 7px), calc(100% - 47px) calc(100% - 7px), calc(100% - 7px) calc(100% - 47px), calc(100% - 7px) 7px, 47px 7px, 44px 0); }
     #rkv-digits, #rkv-text, #rkv-left, #rkv-right, #rkv-title { display: flex; align-items: center; font-family: 'Refrigerator Deluxe', 'Teko', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; color: #fff; }
     #rkv-text span, #rkv-left span, #rkv-right span, #rkv-title span { display: block; letter-spacing: .03em; transform: translateY(.04em); }
@@ -3737,6 +3737,43 @@
     #rk-caster-page.rk-anim > #rkd-headline, #rk-caster1-page.rk-anim > #rks-headline { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 450ms backwards; }
     #rk-caster-page.rk-anim > #rkd-tag, #rk-caster1-page.rk-anim > #rks-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
     @keyframes rkdUp { from { transform: translateY(230px); } }
+    /* Team Interview (#rki-*): two hosts and the team, all see-through like the caster scenes (rkHole) */
+    #rk-interview-page { background: transparent; }
+    #rk-interview-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rki-win-l { left: 52px; top: 200px; width: 450px; height: 500px; }
+    #rki-win-r { left: 520px; top: 200px; width: 450px; height: 500px; }
+    #rki-win-t { left: 988px; top: 200px; width: 880px; height: 500px; }
+    #rki-plate-l { left: 52px; top: 700px; width: 450px; height: 128px; }
+    #rki-plate-r { left: 520px; top: 700px; width: 450px; height: 128px; }
+    #rki-plate-t { left: 988px; top: 700px; width: 880px; height: 128px; }
+    #rki-name-l { left: 66px; top: 710px; width: 422px; height: 68px; }
+    #rki-name-r { left: 534px; top: 710px; width: 422px; height: 68px; }
+    #rki-handle-l { left: 66px; top: 778px; width: 422px; height: 36px; }
+    #rki-handle-r { left: 534px; top: 778px; width: 422px; height: 36px; }
+    #rki-pic { left: 996px; top: 716px; width: 108px; height: 108px; }
+    #rki-team { left: 1120px; top: 712px; width: 712px; height: 114px; }
+    #rki-logo { left: 570px; top: 36px; width: 350px; height: 111px; }
+    #rki-bar { left: 950px; top: 38px; width: 400px; height: 57px; }
+    #rki-season { left: 1050px; top: 104px; width: 200px; height: 40px; }
+    #rki-headbar { left: 0px; top: 868px; width: 1920px; height: 136px; }
+    #rki-headline { left: 84px; top: 882px; width: 1776px; height: 112px; }
+    #rki-tickbar { left: 0px; top: 1004px; width: 1920px; height: 76px; }
+    #rki-ticker { left: 0px; top: 1004px; width: 1550px; height: 76px; }
+    #rki-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-interview-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; color: #061238; }
+    #rk-interview-page > div > span { display: block; transform: translateY(.04em); }
+    #rki-win-l svg, #rki-win-r svg, #rki-win-t svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+    #rki-win-l path, #rki-win-r path, #rki-win-t path { fill: none; stroke: url(#rki-grad); stroke-width: 7; }
+    #rki-plate-l, #rki-plate-r, #rki-plate-t { background: linear-gradient(90deg, #1f5cf0, #35d3ff) no-repeat 0 0 / 100% 8px, linear-gradient(90deg, #ffffff, #dff3ff); }
+    #rki-plate-l { clip-path: polygon(0 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px)); } #rki-plate-t { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+    #rki-name-l, #rki-name-r, #rki-handle-l, #rki-handle-r, #rki-team, #rki-headline { display: flex; align-items: center; justify-content: center; }
+    #rki-name-l, #rki-name-r { font-size: 64px; } #rki-handle-l, #rki-handle-r { font-size: 32px; color: #1f5cf0 !important; } #rki-team { font-size: 104px; } #rki-headline { font-size: 104px; justify-content: flex-start; }
+    #rki-pic img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+    #rki-headbar { background: linear-gradient(90deg, #1f5cf0, #35d3ff) no-repeat 0 0 / 100% 8px, linear-gradient(115deg, #1f5cf0 0, #35b8ff 46px, transparent 47px) no-repeat, linear-gradient(90deg, #ffffff 60%, #dff3ff); } #rki-tickbar { background: linear-gradient(90deg, #071446, #1440c8); }
+    #rki-ticker { overflow: hidden; } #rki-ticker-track { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; font-size: 44px; font-weight: 700; color: #fff; }
+    #rk-interview-page.rk-anim > :is(#rki-plate-l, #rki-plate-r, #rki-plate-t) { animation: rkcRise 500ms cubic-bezier(.2,.8,.2,1) 250ms backwards; } #rk-interview-page.rk-anim > :is(#rki-name-l, #rki-name-r, #rki-handle-l, #rki-handle-r, #rki-pic, #rki-team) { animation: rkcRise 500ms cubic-bezier(.2,.8,.2,1) 380ms backwards; }
+    #rk-interview-page.rk-anim > :is(#rki-logo, #rki-bar, #rki-season) { animation: rklDrop 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-interview-page.rk-anim > :is(#rki-headbar, #rki-tickbar, #rki-ticker) { animation: rkdUp 600ms cubic-bezier(.2,.8,.2,1) 250ms backwards; } #rk-interview-page.rk-anim > #rki-headline { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 450ms backwards; } #rk-interview-page.rk-anim > #rki-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
     /* Prizepool (#rkp-*). Every amount is typed on the dashboard ('rk_prize' bucket); rkpDraw builds the two tables */
     #rk-prize-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
     #rkp-logo { left: 70px; top: 62px; width: 440px; height: 140px; }
@@ -3770,6 +3807,444 @@
     #rk-prize-page.rk-anim > #rkp-total { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 450ms backwards; }
     #rk-prize-page.rk-anim .rkp-t:not(.rkp-still) > div { animation: rkcRise 500ms cubic-bezier(.2,.8,.2,1) backwards; }
     #rk-prize-page.rk-anim > #rkp-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
+    /* Head to Head (.rkx-*): two sides and a row per stat with its bars. Team Head to Head (#rkth-*): MP = the two teams on the Match Board with
+       their numbers from the bracket (or typed on the dashboard, 'rk_team_h2h' bucket); BR = the two squads picked for Team H2H, from the tally */
+    #rk-team-h2h-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkth-logo { left: 70px; top: 62px; width: 440px; height: 140px; }
+    #rkth-bar { left: 50px; top: 212px; width: 480px; height: 68px; }
+    #rkth-season { left: 184px; top: 292px; width: 212px; height: 42px; }
+    #rkth-panel { left: 590px; top: 50px; width: 1270px; height: 300px; }
+    #rkth-title { left: 630px; top: 82px; width: 1190px; height: 150px; }
+    #rkth-sub { left: 630px; top: 238px; width: 1190px; height: 70px; }
+    #rkth-a { left: 60px; top: 386px; width: 470px; height: 564px; }
+    #rkth-b { left: 1390px; top: 386px; width: 470px; height: 564px; }
+    #rkth-rows { left: 550px; top: 386px; width: 820px; height: 564px; }
+    #rkth-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    .rkx > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+    .rkx-panel { background: linear-gradient(135deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px); }
+    .rkx-panel::before { content: ''; position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; background: linear-gradient(160deg, #0b1c5e, #050d35 60%, #0d2a8c); clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px); }
+    .rkx-title, .rkx-sub { display: flex; align-items: center; justify-content: center; }
+    .rkx-title { font-size: 150px; } .rkx-sub { font-size: 62px; color: #a9ecff; }
+    .rkx-title span { display: block; padding: 0 .04em; background: linear-gradient(180deg, #ffffff 22%, #a9ecff 46%, #35c8ff 66%, #2f86fb 86%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .rkx-sub span, .rkx-name span, .rkx-rows span { display: block; transform: translateY(.04em); }
+    .rkx-side { display: flex; flex-direction: column; clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px); } .rkx-side.b { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
+    .rkx-pic { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: linear-gradient(180deg, #ffffff, #cfe5ff); }
+    .rkx-pic img { position: absolute; } .rkx-pic img.fit { left: 30px; top: 26px; width: calc(100% - 60px); height: calc(100% - 52px); object-fit: contain; }
+    .rkx-name { flex: none; height: 148px; padding: 0 24px; display: flex; align-items: center; justify-content: center; text-align: center; color: #061238; background: linear-gradient(90deg, #19b4f5, #45d6ff); }
+    .rkx-side.b .rkx-name { color: #fff; background: linear-gradient(90deg, #2563f5, #0e2fa0); }
+    .rkx-rows { display: flex; flex-direction: column; padding: 14px 0; color: #fff; background: linear-gradient(170deg, rgba(11,28,94,.96), rgba(5,13,53,.96)); }
+    .rkx-row { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 200px 1fr 200px; grid-template-rows: 1fr 26px 1fr; align-items: center; text-align: center; }
+    .rkx-row + .rkx-row { border-top: 2px solid rgba(111,220,255,.22); }
+    .rkx-v { grid-row: 1 / span 3; color: #45d6ff; } .rkx-v.b { grid-column: 3; color: #fff; } .rkx-v.less { opacity: .62; }
+    .rkx-v span { display: inline-block; }
+    .rkx-l { grid-column: 2; grid-row: 1; align-self: end; display: flex; justify-content: center; padding-bottom: 8px; }
+    .rkx-bars { grid-column: 2; grid-row: 2; height: 26px; display: flex; gap: 6px; }
+    .rkx-bars i { flex: 1 1 0; display: flex; justify-content: flex-end; background: rgba(111,160,255,.2); } .rkx-bars i:last-child { justify-content: flex-start; }
+    .rkx-bars b { display: block; width: 0; background: linear-gradient(270deg, #19b4f5, #45d6ff); transition: width 900ms cubic-bezier(.2,.8,.2,1); } .rkx-bars i:last-child b { background: linear-gradient(90deg, #ffffff, #c4dcff); }
+    .rkx-bars b.less { opacity: .55; }
+    .rkx.rk-anim > .rkx-l1 { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    .rkx.rk-anim > .rkx-panel, .rkx.rk-anim > .rkx-title, .rkx.rk-anim > .rkx-sub { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    .rkx.rk-anim > .rkx-rows { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 450ms backwards; }
+    .rkx.rk-anim > .rkx-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
+    .rkx-side.rkx-new { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 350ms backwards; } .rkx-side.b.rkx-new { animation-name: rkcSide; }
+    /* Player Head to Head (#rkph-*): the same, with wide photo cards (team logo in the corner, team under the name) and the label over each row.
+       BR / BR Solo = the picked players, MP 1v1 = the two on the Match Board, MP 5v5 = a player of each team ('rk_player_h2h' bucket) */
+    #rk-player-h2h-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkph-logo { left: 70px; top: 62px; width: 440px; height: 140px; }
+    #rkph-bar { left: 50px; top: 212px; width: 480px; height: 68px; }
+    #rkph-season { left: 184px; top: 292px; width: 212px; height: 42px; }
+    #rkph-panel { left: 590px; top: 50px; width: 1270px; height: 290px; }
+    #rkph-title { left: 630px; top: 78px; width: 1190px; height: 150px; }
+    #rkph-sub { left: 630px; top: 232px; width: 1190px; height: 70px; }
+    #rkph-a { left: 60px; top: 364px; width: 600px; height: 596px; }
+    #rkph-b { left: 1260px; top: 364px; width: 600px; height: 596px; }
+    #rkph-rows { left: 680px; top: 364px; width: 560px; height: 596px; }
+    #rkph-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rkph-rows .rkx-row { grid-template-columns: 160px 1fr 160px; grid-template-rows: auto 1fr; }
+    #rkph-rows .rkx-l { grid-column: 1 / 4; grid-row: 1; padding: 12px 0 0; } #rkph-rows .rkx-v, #rkph-rows .rkx-bars { grid-row: 2; }
+    .rkx-name.two { height: 164px; flex-direction: column; } .rkx-name em { display: block; margin-top: 6px; font-style: normal; transform: translateY(.04em); }
+    .rkx-pic img.logo { right: 18px; top: 18px; width: 132px; height: 132px; object-fit: contain; } .rkx-side.b .rkx-pic img.logo { right: auto; left: 18px; }
+    /* Map Ranking (#rky-*), BR and BR Solo: every squad of one map in two columns, by total points of that map (tally): KP kill points, PS placement points, TP total. Map: the live one, or its last map
+       with scores, or the one picked in the dashboard ('rk_map_rank' bucket) */
+    #rk-map-rank-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rky-logo { left: 70px; top: 56px; width: 420px; height: 134px; }
+    #rky-bar { left: 58px; top: 198px; width: 444px; height: 63px; }
+    #rky-season { left: 179px; top: 264px; width: 202px; height: 40px; }
+    #rky-pic { left: 560px; top: 40px; width: 1300px; height: 270px; }
+    #rky-title { left: 600px; top: 52px; width: 1220px; height: 160px; }
+    #rky-sub { left: 600px; top: 216px; width: 1220px; height: 78px; }
+    #rky-list { left: 60px; top: 330px; width: 1800px; height: 634px; }
+    #rky-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-map-rank-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; color: #fff; }
+    #rk-map-rank-page span { display: block; transform: translateY(.04em); }
+    #rky-pic { padding: 5px; background: linear-gradient(120deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+    #rky-pic > div { position: relative; width: 100%; height: 100%; overflow: hidden; background: linear-gradient(160deg, #0b1c5e, #050d35); clip-path: polygon(0 0, calc(100% - 38px) 0, 100% 38px, 100% 100%, 38px 100%, 0 calc(100% - 38px)); } #rky-pic img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; } #rky-pic > div::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(5,13,53,.55), rgba(5,13,53,.8)); }
+    #rky-title, #rky-sub { display: flex; align-items: center; justify-content: center; } #rky-title { font-size: 168px; } #rky-sub { font-size: 62px; color: #a9ecff !important; }
+    #rky-title span { padding: 0 .04em; background: linear-gradient(180deg, #ffffff 22%, #a9ecff 46%, #35c8ff 66%, #2f86fb 86%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    #rky-list { display: flex; gap: 20px; } .rky-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .rky-row { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 62px var(--h) minmax(0, 1fr) 112px 112px 124px; background: linear-gradient(90deg, rgba(20,64,200,.94), rgba(11,28,94,.96)); } .rky-row:nth-child(odd) { background: linear-gradient(90deg, rgba(14,47,160,.94), rgba(5,13,53,.96)); }
+    .rky-row > div { min-width: 0; display: flex; align-items: center; justify-content: center; font-size: var(--z); } .rky-row > .rky-n { justify-content: flex-start; padding: 0 14px; }
+    .rky-row .rkz-pic { width: auto; } .rky-row .rkz-pic img.fit { left: 2px; top: 2px; width: calc(100% - 4px); height: calc(100% - 4px); } .rky-rk { color: #061238; background: linear-gradient(180deg, #ffffff, #cfeeff); } .rky-pt { color: #6fe3ff; background: rgba(5,13,53,.5); }
+    .rky-row.first { color: #061238; background: linear-gradient(90deg, #ffffff, #cfeeff 45%, #45d6ff); } .rky-row.first > .rky-rk { color: #fff; background: #061238; } .rky-row.first > .rky-pt { color: #6fe3ff; background: #061238; }
+    .rky-row.h { flex: none; height: 34px; background: linear-gradient(90deg, #0b1c5e, #1440c8 50%, #0b1c5e); --z: 25px; } .rky-row.h > div { color: #a9ecff; }
+    #rk-map-rank-page.rk-anim > #rky-logo, #rk-map-rank-page.rk-anim > #rky-bar, #rk-map-rank-page.rk-anim > #rky-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-map-rank-page.rk-anim > #rky-pic, #rk-map-rank-page.rk-anim > #rky-title, #rk-map-rank-page.rk-anim > #rky-sub, #rk-map-rank-page.rk-anim > #rky-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    .rky-go .rky-row { animation: rkcRise 450ms cubic-bezier(.2,.8,.2,1) calc(350ms + var(--i, 0) * 45ms) backwards; }
+    /* Champion Banner (#rkch-*), BR Squad: the champion in the tall middle card, 2nd and 3rd beside it. See RKCH */
+    #rk-champion-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkch-logo { left: 70px; top: 46px; width: 420px; height: 134px; }
+    #rkch-bar { left: 58px; top: 188px; width: 444px; height: 63px; }
+    #rkch-season { left: 179px; top: 256px; width: 202px; height: 40px; }
+    #rkch-c1 { left: 590px; top: 24px; width: 740px; height: 936px; }
+    #rkch-c2 { left: 60px; top: 326px; width: 510px; height: 634px; }
+    #rkch-c3 { left: 1350px; top: 326px; width: 510px; height: 634px; }
+    #rkch-mode { left: 1350px; top: 46px; width: 510px; height: 150px; }
+    #rkch-stage { left: 1350px; top: 204px; width: 510px; height: 92px; }
+    #rkch-headbar { left: 0px; top: 980px; width: 1920px; height: 100px; }
+    #rkch-line { left: 50px; top: 984px; width: 1370px; height: 96px; }
+    #rkch-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-champion-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; color: #fff; }
+    #rk-champion-page span { display: block; transform: translateY(.04em); }
+    #rkch-mode, #rkch-stage, #rkch-line { display: flex; align-items: center; justify-content: center; }
+    #rkch-mode { font-size: 134px; background: linear-gradient(100deg, #050d35, #0b1c5e 50%, #1440c8); clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); } #rk-champion-page #rkch-mode span { transform: translateY(-.025em); }
+    #rkch-stage { font-size: 70px; background: linear-gradient(90deg, #1440c8, #2f82fb 50%, #1440c8); clip-path: polygon(0 0, 100% 0, 100% 100%, 30px 100%, 0 calc(100% - 30px)); }
+    #rkch-headbar { background: linear-gradient(90deg, #1f5cf0, #35d3ff) no-repeat 0 0 / 100% 8px, linear-gradient(115deg, #1f5cf0 0, #35b8ff 34px, transparent 35px) no-repeat, linear-gradient(90deg, #ffffff 60%, #dff3ff); }
+    #rkch-line { font-size: 84px; color: #061238 !important; }
+    .rkch-card { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; padding: 7px; background: linear-gradient(160deg, #35d3ff, #1f5cf0 45%, #1440c8 60%, #35d3ff); clip-path: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px); }
+    .rkch-in { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, #2f82fb, #1440c8 45%, #071446); clip-path: polygon(31px 0, 100% 0, 100% calc(100% - 31px), calc(100% - 31px) 100%, 0 100%, 0 31px); }
+    .r1 > .rkch-in { background: linear-gradient(180deg, #ffffff, #cfeeff 40%, #45d6ff 75%, #1f5cf0); }
+    .rkch-hd { flex: none; height: 78px; display: flex; align-items: center; justify-content: center; font-size: 64px; color: #061238; background: linear-gradient(90deg, #ffffff, #cfeeff); position: relative; z-index: 12; }
+    .r1 .rkch-hd { height: 156px; font-size: 158px; color: #fff; background: linear-gradient(100deg, #050d35, #0b1c5e 50%, #1440c8); } .r1 .rkch-hd span { padding: 0 .04em; transform: none !important; background: linear-gradient(180deg, #ffffff 24%, #a9ecff 48%, #35c8ff 68%, #2f86fb 88%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .rkch-ph { flex: 1 1 0; min-height: 0; position: relative; } .rkch-ph img { position: absolute; filter: drop-shadow(0 0 10px rgba(5,13,53,.55)); } .rkch-ph .lg { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 66%; height: 84%; object-fit: contain; }
+    .rkch-nm { flex: none; height: 84px; display: flex; align-items: stretch; color: #061238; background: linear-gradient(90deg, #ffffff, #dff3ff); position: relative; z-index: 12; } .r1 .rkch-nm { height: 120px; } .rkch-nm > .rkz-pic { width: 84px; } .r1 .rkch-nm > .rkz-pic { width: 120px; }
+    .rkch-t { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 14px; }
+    .rkch-st { flex: none; height: 78px; display: flex; background: #061238; position: relative; z-index: 12; } .r1 .rkch-st { height: 100px; }
+    .rkch-st > div { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 52px; } .r1 .rkch-st > div { font-size: 76px; gap: 14px; } .rkch-st small { font-size: 27px; color: #a9ecff; transform: translateY(.08em); } .r1 .rkch-st small { font-size: 38px; } .rkch-st > .tp { background: linear-gradient(90deg, #1440c8, #2f82fb); } .rkch-st > .tp small { color: #fff; }
+    #rk-champion-page.rk-anim > :is(#rkch-logo, #rkch-bar, #rkch-season) { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-champion-page.rk-anim > :is(#rkch-mode, #rkch-stage) { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-champion-page.rk-anim > :is(#rkch-headbar, #rkch-line, #rkch-tag) { animation: rkdUp 600ms cubic-bezier(.2,.8,.2,1) 250ms backwards; }
+    .rkch-go { animation: rkchUp 700ms cubic-bezier(.16,1,.3,1) var(--w, 0ms) backwards; } .rkch-go .rkch-ph img { animation: rkchIn 560ms cubic-bezier(.16,1,.3,1) calc(var(--w, 0ms) + 260ms + var(--i, 0) * 70ms) backwards; }
+    @keyframes rkchUp { from { opacity: 0; transform: translateY(220px); } to { opacity: 1; transform: none; } }
+    @keyframes rkchIn { from { opacity: 0; } to { opacity: 1; } }
+    /* Overall Rankings (#rko-*), BR and BR Solo: the top 3 as big cards that stay, everybody else in pages that turn by themselves
+       (/api/live-sheet-overall-standings). Title and seconds per page: 'rk_overall' bucket */
+    #rk-overall-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rko-logo { left: 70px; top: 56px; width: 420px; height: 134px; }
+    #rko-bar { left: 58px; top: 198px; width: 444px; height: 63px; }
+    #rko-season { left: 179px; top: 264px; width: 202px; height: 40px; }
+    #rko-title { left: 560px; top: 40px; width: 1300px; height: 176px; }
+    #rko-sub { left: 560px; top: 222px; width: 1300px; height: 88px; }
+    #rko-top { left: 60px; top: 330px; width: 830px; height: 634px; }
+    #rko-list { left: 910px; top: 330px; width: 950px; height: 582px; }
+    #rko-page { left: 910px; top: 924px; width: 950px; height: 40px; }
+    #rko-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-overall-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; color: #fff; }
+    #rk-overall-page span { display: block; transform: translateY(.04em); }
+    #rko-title, #rko-sub { display: flex; align-items: center; justify-content: center; } #rko-title { font-size: 168px; background: linear-gradient(100deg, #050d35, #0b1c5e 50%, #1440c8); clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); } #rko-title span { padding: 0 .04em; background: linear-gradient(180deg, #ffffff 22%, #a9ecff 46%, #35c8ff 66%, #2f86fb 86%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    #rko-sub { font-size: 60px; padding: 0 60px; background: linear-gradient(90deg, #1440c8, #2f82fb 50%, #1440c8); clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+    #rko-top { display: flex; flex-direction: column; gap: 12px; }
+    .rko-card { flex: 176 1 0; min-height: 0; display: flex; color: #fff; background: linear-gradient(100deg, #1440c8, #0b1c5e 70%, #050d35); } .rko-card.r1 { flex-grow: 258; color: #061238; background: linear-gradient(100deg, #ffffff, #cfeeff 45%, #45d6ff); }
+    .rko-card > .rko-no { flex: none; width: 104px; display: flex; align-items: center; justify-content: center; font-size: 120px; color: #061238; background: linear-gradient(180deg, #ffffff, #cfeeff); } .rko-card.r1 > .rko-no { width: 124px; font-size: 180px; color: #fff; background: #061238; } .rko-card > .rko-no.none { font-size: 90px; }
+    .rko-card > .rkz-pic { flex: none; align-self: stretch; width: 176px; } .rko-card.r1 > .rkz-pic { width: 250px; }
+    .rko-in { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; } .rko-nm { flex: 1 1 0; min-height: 0; display: flex; align-items: center; padding: 6px 20px 0; }
+    .rko-st { flex: none; height: 74px; display: flex; background: rgba(5,13,53,.5); } .rko-card.r1 .rko-st { height: 104px; color: #fff; background: #061238; } .rko-st > div { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 50px; } .rko-card.r1 .rko-st > div { flex-direction: column; gap: 0; font-size: 66px; }
+    .rko-st small { font-size: 28px; color: #a9ecff; transform: translateY(.08em); } .rko-card.r1 .rko-st small { font-size: 30px; } .rko-st > .tp { color: #6fe3ff; }
+    #rko-list { display: flex; flex-direction: column; gap: 5px; }
+    .rko-row { flex: 1 1 0; min-height: 0; max-height: 84px; display: grid; grid-template-columns: 78px var(--h) minmax(0, 1fr) 92px 92px 92px 118px; background: linear-gradient(90deg, rgba(20,64,200,.94), rgba(11,28,94,.96)); } .rko-row:nth-child(odd) { background: linear-gradient(90deg, rgba(14,47,160,.94), rgba(5,13,53,.96)); }
+    .rko-row > div { min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 44px; } .rko-row > .rko-n { justify-content: flex-start; padding: 0 14px; } .rko-row .rkz-pic { width: auto; } .rko-row .rkz-pic img.fit { left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+    .rko-rk { color: #061238; background: linear-gradient(180deg, #ffffff, #cfeeff); } .rko-tp { color: #6fe3ff; background: rgba(5,13,53,.5); }
+    .rko-row.h { flex: none; height: 36px; background: linear-gradient(90deg, #0b1c5e, #1440c8 50%, #0b1c5e); } .rko-row.h > div { font-size: 27px; color: #a9ecff; }
+    #rko-page { display: flex; align-items: center; gap: 10px; } #rko-page > div { flex: 1 1 0; height: 12px; background: rgba(5,13,53,.55); } #rko-page > .done { background: #2f82fb; } #rko-page i { display: block; height: 100%; width: 100%; background: #6fe3ff; transform-origin: 0 50%; } #rko-page > span { flex: none; margin-left: 8px; padding: 5px 14px; font-size: 28px; background: #1440c8; }
+    @keyframes rkoFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes rkoTurn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+    #rk-overall-page.rk-anim > #rko-logo, #rk-overall-page.rk-anim > #rko-bar, #rk-overall-page.rk-anim > #rko-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-overall-page.rk-anim > #rko-title, #rk-overall-page.rk-anim > #rko-sub, #rk-overall-page.rk-anim > #rko-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    .rko-go > .rko-card { animation: rkcRise 500ms cubic-bezier(.2,.8,.2,1) calc(350ms + var(--i, 0) * 110ms) backwards; }
+    .rko-go > .rko-row:not(.h) { animation: rkoTurn 420ms cubic-bezier(.2,.8,.2,1) calc(var(--w, 0ms) + var(--i, 0) * 50ms) backwards; }
+    /* Post Match (#rkz-*). MP: the series score, every map with its winner, and a bar per game mode with the maps each side won (rest of the bar = not
+       played). BR: the top 5 of the live tally tab so far, each bar = kill points + placement points. Title: 'rk_post' bucket */
+    #rk-post-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkz-logo { left: 70px; top: 56px; width: 420px; height: 134px; }
+    #rkz-bar { left: 58px; top: 198px; width: 444px; height: 63px; }
+    #rkz-season { left: 179px; top: 264px; width: 202px; height: 40px; }
+    #rkz-top { left: 560px; top: 40px; width: 1300px; height: 190px; }
+    #rkz-sub { left: 560px; top: 236px; width: 1300px; height: 74px; }
+    #rkz-maps { left: 60px; top: 334px; width: 1800px; height: 370px; }
+    #rkz-graph { left: 60px; top: 720px; width: 1800px; height: 244px; }
+    #rkz-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-post-page.rkz-br > #rkz-maps { display: none; } #rk-post-page.rkz-br > #rkz-graph { top: 334px; height: 630px; }
+    #rk-post-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; color: #fff; }
+    #rk-post-page span { display: block; transform: translateY(.04em); }
+    #rkz-sub { display: flex; align-items: center; justify-content: center; font-size: 54px; background: linear-gradient(90deg, #0b1c5e, #1440c8 50%, #0b1c5e); clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+    #rkz-top { display: flex; align-items: stretch; }
+    .rkz-title { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 200px; }
+    .rkz-title span { padding: 0 .04em; background: linear-gradient(180deg, #16338f, #071540 75%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.85)); }
+    .rkz-pic { position: relative; flex: none; width: 190px; overflow: hidden; background: linear-gradient(180deg, #ffffff, #cfe5ff); } .rkz-pic img { position: absolute; } .rkz-pic img.fit { left: 8px; top: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; }
+    .rkz-a { color: #061238 !important; background: linear-gradient(90deg, #19b4f5, #45d6ff); } .rkz-b { color: #fff; background: linear-gradient(90deg, #2563f5, #0e2fa0); }
+    .rkz-name { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 18px; text-align: center; white-space: normal; }
+    .rkz-score { flex: none; width: 290px; display: flex; align-items: center; justify-content: center; font-size: 150px; background: #061238; } .rkz-score i { margin: 0 .12em; font-style: normal; color: #6fe3ff; } .rkz-score .less { color: #7f8aa1; }
+    .rkz-name.rkz-lost { color: #dfe5f0 !important; background: linear-gradient(90deg, #6d778c, #4a5369); } .rkz-b.rkz-lost { background: linear-gradient(90deg, #4a5369, #6d778c); }   /* lost the match: name and score in cool grey, the logo or photo stays in colour */
+    #rkz-maps { display: flex; gap: 14px; }
+    .rkz-map { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: #0b1c5e; }
+    .rkz-map > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; } .rkz-map::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; background: linear-gradient(180deg, rgba(5,13,53,.35), rgba(5,13,53,.9) 72%); } .rkz-map > div { position: relative; z-index: 2; }
+    .rkz-no { flex: none; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 42px; color: #061238; background: linear-gradient(90deg, #ffffff, #cfeeff); }
+    .rkz-mn { flex: 1 1 0; display: flex; align-items: flex-end; justify-content: center; } .rkz-mm { flex: none; height: 52px; display: flex; align-items: center; justify-content: center; color: #a9ecff; }
+    .rkz-win { flex: none; height: 108px; display: flex; align-items: stretch; } .rkz-win .rkz-pic { width: 108px; } .rkz-win .rkz-name { padding: 0 8px; } .rkz-win.off { align-items: center; justify-content: center; font-size: 36px; color: #a9ecff; background: #061238; }
+    #rkz-graph { display: flex; flex-direction: column; padding: 14px 28px 20px; background: linear-gradient(170deg, rgba(11,28,94,.97), rgba(5,13,53,.97)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
+    .rkz-head { flex: none; height: 52px; display: flex; align-items: center; justify-content: center; gap: 56px; font-size: 42px; } .rkz-key { display: flex; align-items: center; gap: 14px; font-size: 36px; } .rkz-key::before { content: ''; width: 34px; height: 34px; background: var(--c); }
+    .rkz-modes { flex: 1 1 0; min-height: 0; display: flex; gap: 40px; } .rkz-mode { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+    .rkz-ml { display: flex; justify-content: center; font-size: 42px; color: #a9ecff; }
+    .rkz-track { flex: none; height: 76px; display: flex; gap: 4px; } .rkz-track > div { flex: 1 1 0; display: flex; align-items: center; justify-content: center; font-size: 54px; } .rkz-track > div:not(.rkz-a):not(.rkz-b) { background: rgba(111,227,255,.14); }
+    .rkz-rows { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+    .rkz-row { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; background: rgba(20,64,200,.32); } .rkz-row .rkz-pic { width: 98px; }
+    .rkz-rank { flex: none; width: 84px; display: flex; align-items: center; justify-content: center; font-size: 62px; color: #061238; background: linear-gradient(180deg, #ffffff, #cfeeff); } .rkz-row .rkz-name { flex: none; width: 480px; }
+    .rkz-plot { flex: 1 1 0; min-width: 0; display: flex; align-items: center; } .rkz-plot > div { display: flex; gap: 4px; height: 62px; } .rkz-plot b { flex: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 46px; color: #061238; }
+    .rkz-k { --c: #35c8ff; background: #35c8ff; } .rkz-p { --c: #fff; background: #fff; } .rkz-key.rkz-k, .rkz-key.rkz-p { background: none; }
+    .rkz-tot { flex: none; width: 170px; display: flex; align-items: center; justify-content: center; font-size: 76px; }
+    #rk-post-page.rk-anim > #rkz-logo, #rk-post-page.rk-anim > #rkz-bar, #rk-post-page.rk-anim > #rkz-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-post-page.rk-anim > #rkz-top, #rk-post-page.rk-anim > #rkz-sub, #rk-post-page.rk-anim > #rkz-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-post-page.rk-anim > #rkz-graph { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 300ms backwards; }
+    /* with player stats: a low strip of maps, the players below */
+    #rk-post-page.rkz-pl > #rkz-maps { height: 156px; } #rk-post-page.rkz-pl > #rkz-graph { top: 504px; height: 460px; padding: 8px 24px 16px; }
+    .rkz-pl .rkz-no { height: 38px; font-size: 30px; } .rkz-pl .rkz-mn { align-items: center; } .rkz-pl .rkz-mm { display: none; } .rkz-pl .rkz-win { height: 60px; } .rkz-pl .rkz-win .rkz-pic { width: 60px; } .rkz-pl .rkz-win .rkz-pic img.fit { left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); } .rkz-pl .rkz-win.off { font-size: 30px; } .rkz-map.dim { filter: brightness(.5); }
+    .rkz-pl .rkz-head { height: 44px; font-size: 36px; }
+    .rkz-two { flex: 1 1 0; min-height: 0; display: flex; gap: 28px; } .rkz-tb { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .rkz-tr { flex: 1 1 0; min-height: 0; max-height: 84px; display: grid; background: rgba(20,64,200,.34); } .rkz-tr.h { flex: none; height: 34px; background: none; } .rkz-tr.h > div { font-size: 24px; color: #a9ecff; }
+    .rkz-tr > div { display: flex; align-items: center; justify-content: center; font-size: 36px; min-width: 0; } .rkz-tr > .rkz-pic { width: auto; } .rkz-tr > .rkz-c0 { color: #6fe3ff; font-size: 42px; }
+    .rkz-tr > .rkz-who { position: relative; justify-content: flex-start; gap: 10px; padding: 0 10px 10px 14px; } .rkz-who > span:first-child { flex: none; } .rkz-who i { position: absolute; left: 0; bottom: 0; height: 9px; animation: none; } .rkz-who em { flex: none; padding: 4px 8px; font-style: normal; font-size: 22px; color: #061238; background: #fff; }
+    .rkz-duo { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; } .rkz-du { flex: 1 1 0; min-height: 0; max-height: 110px; display: grid; grid-template-columns: 200px 1fr 320px 1fr 200px; align-items: center; background: rgba(20,64,200,.34); }
+    .rkz-du > div { display: flex; align-items: center; justify-content: center; } .rkz-du .v { font-size: 54px; } .rkz-du .l { font-size: 40px; color: #a9ecff; } .rkz-du .less { opacity: .62; } .rkz-du .b { height: 34px; background: rgba(111,227,255,.14); } .rkz-du .b.r { justify-content: flex-end; } .rkz-du .b.r2 { justify-content: flex-start; } .rkz-du .b i { height: 100%; }
+    .rkz-go .rkz-tb > .rkz-tr, .rkz-go .rkz-du { animation: rkcRise 450ms cubic-bezier(.2,.8,.2,1) calc(500ms + var(--i, 0) * 80ms) backwards; }
+    .rkz-go > .rkz-map { animation: rkcRise 500ms cubic-bezier(.2,.8,.2,1) calc(300ms + var(--i) * 110ms) backwards; }
+    .rkz-go .rkz-plot > div, .rkz-go .rkz-track { animation: rkzGrow 900ms cubic-bezier(.2,.8,.2,1) calc(700ms + var(--i) * 110ms) backwards; } @keyframes rkzGrow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    /* Map MVP (#rkq-*). One player in front of the map, name plate, and the player's own numbers. The pick and the MP stats are the ones of the
+       MVP Stats / Dynamic tabs (mmvpFetchData; BR without a pick = the map's top killer). Title: 'rk_mvp' bucket */
+    #rk-mvp-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkq-logo { left: 70px; top: 56px; width: 420px; height: 134px; }
+    #rkq-bar { left: 58px; top: 198px; width: 444px; height: 63px; }
+    #rkq-season { left: 179px; top: 264px; width: 202px; height: 40px; }
+    #rkq-title { left: 60px; top: 316px; width: 920px; height: 164px; }
+    #rkq-sub { left: 60px; top: 486px; width: 920px; height: 64px; }
+    #rkq-stats { left: 60px; top: 562px; width: 920px; height: 226px; }
+    #rkq-view { left: 1000px; top: 50px; width: 860px; height: 752px; }
+    #rkq-plate { left: 60px; top: 800px; width: 1800px; height: 164px; }
+    #rkq-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-mvp-page.rkq-bare > #rkq-title { height: 290px; font-size: 290px; } #rk-mvp-page.rkq-bare > #rkq-sub { top: 640px; height: 130px; font-size: 90px; }
+    #rk-mvp-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+    #rk-mvp-page span { display: block; transform: translateY(.04em); }
+    #rkq-title { display: flex; align-items: center; justify-content: center; font-size: 168px; }
+    #rkq-title span { padding: 0 .04em; background: linear-gradient(180deg, #16338f, #071540 75%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.85)); }
+    #rkq-sub { display: flex; align-items: center; justify-content: center; font-size: 46px; color: #fff; background: linear-gradient(90deg, #0b1c5e, #1440c8 50%, #0b1c5e); clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
+    #rkq-view { padding: 6px; background: linear-gradient(120deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+    #rkq-view > .rkw-in { clip-path: polygon(0 0, calc(100% - 41px) 0, 100% 41px, 100% 100%, 0 100%); } #rkq-view .rkw-big { width: 560px; height: 560px; margin-left: -280px; top: 90px; }
+    #rkq-plate { display: flex; align-items: stretch; color: #061238; background: linear-gradient(90deg, #ffffff, #cfeeff 55%, #45d6ff); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%); z-index: 10; }
+    #rkq-plate .rkw-name { flex-direction: column; gap: 6px; }
+    #rkq-stats { display: flex; flex-direction: column; gap: 12px; } .rkq-row { flex: 1 1 0; min-height: 0; display: flex; gap: 12px; }
+    .rkq-s { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em; color: #fff; background: linear-gradient(160deg, #1440c8, #0b1c5e); box-shadow: inset 0 4px 0 #35d3ff; }
+    .rkq-s b { display: block; font-weight: 900; color: #6fe3ff; transform: translateY(.04em); }
+    .rkq-s i { position: absolute; left: 0; bottom: 0; width: 100%; height: 14px; background: rgba(5,13,53,.7); } .rkq-s i::after { content: ''; display: block; width: var(--w); height: 100%; background: linear-gradient(90deg, #2f82fb, #6fe3ff); }
+    #rk-mvp-page.rk-anim > #rkq-logo, #rk-mvp-page.rk-anim > #rkq-bar, #rk-mvp-page.rk-anim > #rkq-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-mvp-page.rk-anim > #rkq-title, #rk-mvp-page.rk-anim > #rkq-sub { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 250ms backwards; }
+    #rk-mvp-page.rk-anim > #rkq-view, #rk-mvp-page.rk-anim > #rkq-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 300ms backwards; }
+    #rkq-plate.rkw-go { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 600ms backwards; } #rkq-stats.rkw-go { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 750ms backwards; }
+    /* Map Winners (#rkw-*). The players of the map's winner in front of the map, name plate, and under it: MP = the series, BR = kills and points of
+       that map from the tally. Same map rules as Map Highlights (rkgRead); title and another map: 'rk_winner' bucket */
+    #rk-winner-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkw-logo { left: 70px; top: 56px; width: 420px; height: 134px; }
+    #rkw-bar { left: 58px; top: 198px; width: 444px; height: 63px; }
+    #rkw-season { left: 179px; top: 270px; width: 202px; height: 40px; }
+    #rkw-title { left: 560px; top: 40px; width: 1300px; height: 190px; }
+    #rkw-sub { left: 560px; top: 236px; width: 1300px; height: 74px; }
+    #rkw-view { left: 60px; top: 334px; width: 1800px; height: 480px; }
+    #rkw-plate { left: 60px; top: 790px; width: 1800px; height: 164px; }
+    #rkw-stats { left: 60px; top: 974px; width: 1340px; height: 84px; }
+    #rkw-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-winner-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+    #rk-winner-page span { display: block; transform: translateY(.04em); }
+    #rkw-title { display: flex; align-items: center; justify-content: center; font-size: 200px; }
+    #rkw-title span { padding: 0 .04em; background: linear-gradient(180deg, #16338f, #071540 75%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 10px rgba(255,255,255,.85)); }
+    #rkw-sub { display: flex; align-items: center; justify-content: center; font-size: 54px; color: #fff; background: linear-gradient(90deg, #0b1c5e, #1440c8 50%, #0b1c5e); clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+    #rkw-view { padding: 6px; background: linear-gradient(120deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%, 0 44px); }
+    .rkw-in { position: relative; width: 100%; height: 100%; overflow: hidden; background: linear-gradient(160deg, #1440c8, #050d35 80%); clip-path: polygon(41px 0, 100% 0, 100% 100%, 0 100%, 0 41px); }
+    .rkw-in > img { position: absolute; } .rkw-in > .rkw-map { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.95) saturate(.9); }
+    .rkw-in::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 130px; background: linear-gradient(180deg, rgba(5,13,53,0), rgba(5,13,53,.85)); z-index: 9; }
+    .rkw-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(20,64,200,.42), rgba(5,13,53,.66)); }
+    .rkw-in > .rkw-p { filter: drop-shadow(0 0 16px rgba(5,13,53,.75)); } .rkw-in > .rkw-big { left: 50%; top: 30px; width: 400px; height: 400px; margin-left: -200px; object-fit: contain; }
+    #rkw-plate { display: flex; align-items: stretch; color: #061238; background: linear-gradient(90deg, #ffffff, #cfeeff 55%, #45d6ff); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%); z-index: 10; }
+    .rkw-lg { flex: none; width: 164px; display: flex; background: #061238; } .rkw-lg img { width: 100%; height: 100%; object-fit: contain; }
+    .rkw-name { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+    #rkw-stats { display: flex; gap: 14px; }
+    .rkw-s { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 20px; color: #fff; background: linear-gradient(90deg, #0b1c5e, #1440c8); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+    .rkw-s b { display: block; font-weight: 900; color: #6fe3ff; transform: translateY(.04em); }
+    /* one player (MP 1v1, BR Solo): tall photo on the left, name and big numbers beside it */
+    #rk-winner-page.rkw-solo > #rkw-view { width: 760px; height: 724px; } #rk-winner-page.rkw-solo > #rkw-plate { left: 840px; top: 334px; width: 1020px; height: 300px; } #rk-winner-page.rkw-solo > #rkw-stats { left: 840px; top: 654px; width: 1020px; height: 300px; }
+    .rkw-solo .rkw-s { flex-direction: column; gap: 14px; clip-path: none; background: linear-gradient(160deg, #1440c8, #0b1c5e); }
+    #rk-winner-page.rkw-solo.rkw-bare > #rkw-plate { height: 620px; } .rkw-in:has(.light)::after { display: none; } .rkw-solo .rkw-in > .rkw-big { top: 156px; }
+    .rkw-shade.light { background: linear-gradient(160deg, #fff, #c4dcff); }
+    #rk-winner-page.rk-anim > #rkw-logo, #rk-winner-page.rk-anim > #rkw-bar, #rk-winner-page.rk-anim > #rkw-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-winner-page.rk-anim > #rkw-title, #rk-winner-page.rk-anim > #rkw-sub { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-winner-page.rk-anim > #rkw-view { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 250ms backwards; }
+    #rk-winner-page.rk-anim > #rkw-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
+    .rkw-in > .rkw-new { animation: rkwUp 700ms cubic-bezier(.2,.8,.2,1) backwards; } @keyframes rkwUp { from { transform: translateY(105%); } }
+    #rkw-plate.rkw-go { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 700ms backwards; } #rkw-stats.rkw-go { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 850ms backwards; }
+    /* Map Highlights (#rkg-*). The highlight video plays in vMix UNDER this page: rkvHole cuts #rkg-window out of the background.
+       Winner, map and mode of the last finished map come from the Match Board (BR: also from the tally); title and another map: 'rk_highlights' bucket */
+    #rk-highlights-page { background: transparent; }
+    #rk-highlights-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkg-sub { left: 500px; top: 30px; width: 1380px; height: 40px; }
+    #rkg-title { left: 500px; top: 70px; width: 1380px; height: 106px; }
+    #rkg-window { left: 500px; top: 180px; width: 1380px; height: 777px; }
+    #rkg-strip { left: 500px; top: 972px; width: 920px; height: 84px; }
+    #rkg-logo { left: 40px; top: 36px; width: 420px; height: 134px; }
+    #rkg-bar { left: 28px; top: 180px; width: 444px; height: 63px; }
+    #rkg-season { left: 149px; top: 252px; width: 202px; height: 40px; }
+    #rkg-card { left: 40px; top: 312px; width: 420px; height: 744px; }
+    #rkg-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-highlights-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+    #rkg-sub, #rkg-title { display: flex; align-items: center; color: #061238; }
+    #rkg-sub span, #rkg-title span { display: block; transform: translateY(.04em); }
+    #rkg-sub { font-size: 40px; color: #1f5cf0; letter-spacing: .02em; }
+    #rkg-title { font-size: 106px; }
+    #rkg-window { background: linear-gradient(120deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(evenodd, 44px 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%, 0 44px, 44px 0, 47px 7px, 7px 47px, 7px calc(100% - 7px), calc(100% - 47px) calc(100% - 7px), calc(100% - 7px) calc(100% - 47px), calc(100% - 7px) 7px, 47px 7px); }
+    #rkg-strip { display: flex; color: #fff; background: linear-gradient(90deg, #0b1c5e, #050d35 70%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); overflow: hidden; }
+    #rkg-strip > div { position: relative; flex: none; display: flex; align-items: center; } #rkg-strip span { display: block; transform: translateY(.04em); }
+    .rkg-no { padding: 0 46px 0 30px; font-size: 62px; color: #061238; background: linear-gradient(90deg, #19b4f5, #45d6ff); clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+    .rkg-map { padding: 0 24px; font-size: 62px; }
+    .rkg-mode { margin-left: auto; padding: 0 44px 0 24px; font-size: 46px; color: #6fdcff; }
+    #rkg-strip > img { position: absolute; right: 0; top: 0; width: 560px; height: 100%; object-fit: cover; opacity: .36; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+    #rkg-card { padding: 6px; background: linear-gradient(135deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px); }
+    .rkg-in { width: 100%; height: 100%; display: flex; flex-direction: column; background: #061238; clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px); }
+    .rkg-head { flex: none; height: 84px; display: flex; align-items: center; justify-content: center; font-size: 62px; color: #fff; background: linear-gradient(90deg, #1f5cf0, #35b4ff); }
+    .rkg-pic { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: linear-gradient(180deg, #ffffff, #cfe5ff); }
+    .rkg-pic img { position: absolute; } .rkg-pic img.fit { left: 24px; top: 24px; width: calc(100% - 48px); height: calc(100% - 48px); object-fit: contain; }
+    .rkg-name { flex: none; height: 168px; padding: 0 20px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: linear-gradient(170deg, #1440c8, #050d35 80%); }
+    .rkg-head span, .rkg-name span { display: block; transform: translateY(.04em); }
+    #rk-highlights-page.rk-anim > #rkg-sub, #rk-highlights-page.rk-anim > #rkg-title { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-highlights-page.rk-anim > #rkg-logo, #rk-highlights-page.rk-anim > #rkg-bar, #rk-highlights-page.rk-anim > #rkg-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-highlights-page.rk-anim > #rkg-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
+    #rkg-card.rkg-new { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 350ms backwards; } #rkg-strip.rkg-new { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) 350ms backwards; }
+    /* Map Veto (#rkm-*). MP: the two sides, a card for every map of the series (picked by, winner) and the banned maps. BR: the maps of the day.
+       Maps, modes, winners and times come from the Match Board; picks and bans are typed on the dashboard ('rk_veto' bucket) */
+    #rk-veto-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkm-logo { left: 70px; top: 62px; width: 440px; height: 140px; }
+    #rkm-bar { left: 50px; top: 212px; width: 480px; height: 68px; }
+    #rkm-season { left: 184px; top: 292px; width: 212px; height: 42px; }
+    #rkm-panel { left: 590px; top: 50px; width: 1270px; height: 300px; }
+    #rkm-a { left: 606px; top: 66px; width: 320px; height: 268px; }
+    #rkm-b { left: 1524px; top: 66px; width: 320px; height: 268px; }
+    #rkm-title { left: 944px; top: 88px; width: 562px; height: 150px; }
+    #rkm-sub { left: 944px; top: 238px; width: 562px; height: 70px; }
+    #rkm-title-br { left: 630px; top: 82px; width: 1190px; height: 150px; }
+    #rkm-sub-br { left: 630px; top: 238px; width: 1190px; height: 70px; }
+    #rkm-cards { left: 60px; top: 386px; width: 1800px; height: 556px; }
+    #rkm-bans { left: 60px; top: 852px; width: 1340px; height: 204px; }
+    #rkm-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-veto-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+    #rk-veto-page.rkm-br > .rkm-mp, #rk-veto-page:not(.rkm-br) > .rkm-only-br { display: none; }
+    #rkm-panel { background: linear-gradient(135deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px); }
+    #rkm-panel::before { content: ''; position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; background: linear-gradient(160deg, #0b1c5e, #050d35 60%, #0d2a8c); clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px); }
+    #rkm-title, #rkm-sub, #rkm-title-br, #rkm-sub-br { display: flex; align-items: center; justify-content: center; }
+    #rkm-title, #rkm-title-br { font-size: 150px; }
+    #rkm-title span, #rkm-title-br span { display: block; padding: 0 .04em; background: linear-gradient(180deg, #ffffff 22%, #a9ecff 46%, #35c8ff 66%, #2f86fb 86%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    #rkm-sub, #rkm-sub-br { font-size: 62px; color: #a9ecff; }
+    #rkm-sub span, #rkm-sub-br span { display: block; transform: translateY(.04em); }
+    /* the two sides, in the colours of the game: left blue, right yellow */
+    .rkm-side { display: flex; flex-direction: column; color: #061238; --c: linear-gradient(90deg, #19b4f5, #45d6ff); clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px); }
+    #rkm-b { --c: linear-gradient(90deg, #ffd84f, #f4b91e); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
+    .rkm-pic { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: linear-gradient(180deg, #ffffff, #cfe5ff); }
+    .rkm-pic img, .rkm-won img { position: absolute; }
+    .rkm-pic img.fit { left: 0; top: 10px; width: 100%; height: calc(100% - 20px); object-fit: contain; }
+    .rkm-name { flex: none; height: 78px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--c); }
+    .rkm-name span { display: block; transform: translateY(.04em); }
+    /* cards */
+    #rkm-cards { display: flex; flex-wrap: wrap; align-content: flex-start; }
+    .rkm-card { position: relative; flex: none; padding: 5px; background: linear-gradient(135deg, #35d3ff, #1440c8 55%, #2f82fb); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); }
+    .rkm-in { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(170deg, #1440c8, #050d35 80%); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+    .rkm-in > div { flex: none; display: flex; align-items: center; justify-content: center; }
+    .rkm-in span, .rkm-ban span { display: block; transform: translateY(.04em); }
+    .rkm-head { position: relative; color: #061238; background: linear-gradient(90deg, #ffffff, #dff3ff); }
+    .rkm-in > .rkm-view { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+    .rkm-view > .rkm-map { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .rkm-view::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(5,13,53,0) 25%, rgba(5,13,53,.82) 68%, rgba(5,13,53,.94)); }
+    .rkm-text { position: absolute; left: 0; bottom: 0; width: 100%; z-index: 2; color: #fff; text-align: center; }
+    .rkm-text > div { display: flex; justify-content: center; } .rkm-text span { text-shadow: 0 2px 6px rgba(5,13,53,.9); }
+    .rkm-mode { color: #6fdcff; }
+    .rkm-foot { color: #fff; background: #061238; }
+    .rkm-foot.a { color: #061238; background: linear-gradient(90deg, #19b4f5, #45d6ff); } .rkm-foot.b { color: #061238; background: linear-gradient(90deg, #ffd84f, #f4b91e); } .rkm-foot.d { color: #061238; background: linear-gradient(90deg, #ffffff, #dff3ff); }
+    /* the map now / a finished map / a map that is not needed any more */
+    .rkm-now { background: linear-gradient(135deg, #ffffff, #35d3ff 50%, #ffffff); } .rkm-now .rkm-head { color: #fff; background: linear-gradient(90deg, #1f5cf0, #35b4ff); }
+    .rkm-done .rkm-map { filter: brightness(.42) saturate(.7); } .rkm-skip { filter: brightness(.5) saturate(.5); }
+    .rkm-won { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .rkm-wp { position: relative; flex: none; overflow: hidden; background: linear-gradient(180deg, #ffffff, #cfe5ff); border-bottom: 6px solid #35d3ff; box-sizing: border-box; }
+    .rkm-wp img.fit { left: 6%; top: 6%; width: 88%; height: 88%; object-fit: contain; }
+    .rkm-wp.b { border-color: #f4b91e; }
+    .rkm-wt { width: 100%; display: flex; justify-content: center; margin-top: 6px; color: #fff; }
+    /* bans */
+    #rkm-bans { display: flex; }
+    .rkm-ban-t { flex: none; width: 170px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(170deg, #ff3d55, #b3122b); clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px)); font-size: 54px; }
+    .rkm-ban-t span { display: block; transform: translateY(.04em); }
+    .rkm-ban { position: relative; flex: 1 1 0; min-width: 0; max-width: 290px; margin-left: 12px; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(170deg, #0d2170, #050d35); }
+    .rkm-ban .rkm-view { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+    .rkm-ban .rkm-map { filter: grayscale(1) brightness(.5); }
+    .rkm-ban svg { position: absolute; left: 50%; top: 8px; width: 78px; height: 78px; margin-left: -39px; z-index: 1; stroke: #ff3d55; stroke-width: 3.6; fill: none; stroke-linecap: square; }
+    .rkm-ban .rkm-foot { flex: none; height: 42px; display: flex; align-items: center; justify-content: center; }
+    #rk-veto-page.rk-anim > #rkm-logo, #rk-veto-page.rk-anim > #rkm-bar, #rk-veto-page.rk-anim > #rkm-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-veto-page.rk-anim > #rkm-panel, #rk-veto-page.rk-anim > #rkm-title, #rk-veto-page.rk-anim > #rkm-sub, #rk-veto-page.rk-anim > #rkm-title-br, #rk-veto-page.rk-anim > #rkm-sub-br, #rk-veto-page.rk-anim > .rkm-side { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-veto-page .rkm-new { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) backwards; }
+    #rk-veto-page.rk-anim > #rkm-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
+    /* Tournament Format (#rkf-*): the steps climb to the Rookie Cup. One version for MP, one for BR, by the Match Board mode. Typed on the
+       dashboard ('rk_format' bucket); rkfDraw builds the steps and the line under them */
+    #rk-format-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
+    #rkf-logo { left: 70px; top: 62px; width: 440px; height: 140px; }
+    #rkf-bar { left: 50px; top: 212px; width: 480px; height: 68px; }
+    #rkf-season { left: 184px; top: 292px; width: 212px; height: 42px; }
+    #rkf-panel { left: 590px; top: 50px; width: 1270px; height: 300px; }
+    #rkf-title { left: 630px; top: 82px; width: 1190px; height: 150px; }
+    #rkf-sub { left: 630px; top: 238px; width: 1190px; height: 70px; }
+    #rkf-line { left: 60px; top: 380px; width: 680px; height: 156px; }
+    #rkf-steps { left: 60px; top: 386px; width: 1800px; height: 556px; }
+    #rkf-info { left: 60px; top: 966px; width: 1340px; height: 84px; }
+    #rkf-tag { left: 1440px; top: 980px; width: 480px; height: 100px; }
+    #rk-format-page > div { font-family: 'Refrigerator Deluxe', 'Teko', 'Noto Sans', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+    #rkf-panel { background: linear-gradient(135deg, #35d3ff, #2f82fb 35%, #1440c8 70%, #35d3ff); clip-path: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px); }
+    #rkf-panel::before { content: ''; position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; background: linear-gradient(160deg, #0b1c5e, #050d35 60%, #0d2a8c); clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px); }
+    #rkf-title, #rkf-sub { display: flex; align-items: center; justify-content: center; }
+    #rkf-title { font-size: 150px; }
+    #rkf-title span, .rkf-num span { display: block; padding: 0 .04em; background: linear-gradient(180deg, #ffffff 22%, #a9ecff 46%, #35c8ff 66%, #2f86fb 86%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    #rkf-sub { font-size: 62px; color: #a9ecff; }
+    #rkf-sub span, #rkf-line span { display: block; transform: translateY(.04em); }
+    #rkf-line { font-size: 72px; color: #061238; display: flex; flex-direction: column; justify-content: center; }
+    #rkf-steps { display: flex; align-items: flex-end; }
+    .rkf-step { position: relative; flex: 1 1 0; min-width: 0; margin-left: 18px; padding: 5px; background: linear-gradient(135deg, #35d3ff, #1440c8 55%, #2f82fb); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); }
+    .rkf-step:first-child { margin-left: 0; }
+    .rkf-in { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; background: linear-gradient(170deg, #0d2170, #050d35 70%); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+    .rkf-in > div { flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff; }
+    .rkf-in span { display: block; transform: translateY(.04em); }
+    .rkf-in > .rkf-head { height: 74px; color: #061238; background: linear-gradient(90deg, #ffffff, #dff3ff); }
+    .rkf-in > .rkf-mid { flex: 1 1 0; min-height: 0; flex-direction: column; }
+    .rkf-num { width: 100%; display: flex; justify-content: center; }
+    .rkf-unit { width: 100%; display: flex; justify-content: center; margin-top: 2px; }
+    .rkf-in > .rkf-note { height: 54px; background: linear-gradient(90deg, #1f5cf0, #2f9bff); }
+    .rkf-step:last-child { background: linear-gradient(135deg, #fff3c0, #f4b91e 55%, #ffd84f); }
+    .rkf-step:last-child .rkf-in { background: linear-gradient(170deg, #ffe27a, #f4b91e 80%); }
+    .rkf-step:last-child .rkf-in > .rkf-head { background: #061238; color: #ffd84f; }
+    .rkf-step:last-child .rkf-in > .rkf-mid { color: #061238; }
+    .rkf-step:last-child .rkf-num span { background: none; color: #061238; -webkit-text-fill-color: #061238; }
+    .rkf-step:last-child .rkf-in > .rkf-note { background: #061238; color: #ffd84f; }
+    #rkf-info { display: flex; align-items: stretch; }
+    .rkf-i { position: relative; flex: 1 1 auto; display: flex; margin-left: 14px; background: linear-gradient(90deg, #0d2170, #1440c8); clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%); }
+    .rkf-i:first-child { margin-left: 0; }
+    .rkf-i > div { display: flex; align-items: center; justify-content: center; }
+    .rkf-i span { display: block; transform: translateY(.04em); }
+    .rkf-k { padding: 0 34px 0 20px; color: #061238; background: linear-gradient(90deg, #ffffff, #dff3ff); clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+    .rkf-v { flex: 1 1 auto; padding: 0 30px 0 14px; color: #fff; }
+    .rkf-v svg { flex: none; width: 1em; height: 1em; margin-right: .28em; fill: none; stroke: #35d3ff; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+    #rk-format-page.rk-anim > #rkf-logo, #rk-format-page.rk-anim > #rkf-bar, #rk-format-page.rk-anim > #rkf-season { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 150ms backwards; }
+    #rk-format-page.rk-anim > #rkf-panel, #rk-format-page.rk-anim > #rkf-title, #rk-format-page.rk-anim > #rkf-sub { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 200ms backwards; }
+    #rk-format-page.rk-anim > #rkf-line { animation: rkcLeft 600ms cubic-bezier(.2,.8,.2,1) 400ms backwards; }
+    #rk-format-page.rk-anim > #rkf-steps:not(.rkf-still) > div { animation: rkcRise 600ms cubic-bezier(.2,.8,.2,1) backwards; }
+    #rk-format-page.rk-anim > #rkf-info:not(.rkf-still) > div { animation: rkcRise 500ms cubic-bezier(.2,.8,.2,1) backwards; }
+    #rk-format-page.rk-anim > #rkf-tag { animation: rkcSide 600ms cubic-bezier(.2,.8,.2,1) 500ms backwards; }
     /* Tournament Schedule (#rkh-*). The days are typed on the dashboard ('rk_schedule' bucket); rkhDraw builds the cards */
     #rk-schedule-page > *:not(.rk-video) { position: absolute; box-sizing: border-box; }
     #rkh-logo { left: 70px; top: 62px; width: 440px; height: 140px; }
@@ -9189,6 +9664,29 @@
       <div id="rks-ticker"><div id="rks-ticker-track"></div></div>
       <img id="rks-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
     </div>
+    <div id="rk-interview-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <div id="rki-win-l"><svg><defs><linearGradient id="rki-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d3ff"/><stop offset=".35" stop-color="#2f82fb"/><stop offset=".7" stop-color="#1440c8"/><stop offset="1" stop-color="#35d3ff"/></linearGradient></defs><path/></svg></div>
+      <div id="rki-win-r"><svg><path/></svg></div>
+      <div id="rki-win-t"><svg><path/></svg></div>
+      <div id="rki-plate-l"></div>
+      <div id="rki-plate-r"></div>
+      <div id="rki-plate-t"></div>
+      <div id="rki-name-l"><span></span></div>
+      <div id="rki-name-r"><span></span></div>
+      <div id="rki-handle-l"><span></span></div>
+      <div id="rki-handle-r"><span></span></div>
+      <div id="rki-pic"></div>
+      <div id="rki-team"><span></span></div>
+      <img id="rki-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rki-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rki-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rki-headbar"></div>
+      <div id="rki-headline"><span></span></div>
+      <div id="rki-tickbar"></div>
+      <div id="rki-ticker"><div id="rki-ticker-track"></div></div>
+      <img id="rki-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
     <div id="rk-prize-page" class="rk-page">
       <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
       <img id="rkp-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
@@ -9200,6 +9698,145 @@
       <div id="rkp-mp" class="rkp-t"></div>
       <div id="rkp-br" class="rkp-t"></div>
       <img id="rkp-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-veto-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkm-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkm-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkm-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkm-panel"></div>
+      <div id="rkm-a" class="rkm-side rkm-mp"></div>
+      <div id="rkm-b" class="rkm-side rkm-mp"></div>
+      <div id="rkm-title" class="rkm-mp"><span></span></div>
+      <div id="rkm-sub" class="rkm-mp"><span></span></div>
+      <div id="rkm-title-br" class="rkm-only-br"><span></span></div>
+      <div id="rkm-sub-br" class="rkm-only-br"><span></span></div>
+      <div id="rkm-cards"></div>
+      <div id="rkm-bans" class="rkm-mp"></div>
+      <img id="rkm-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-team-h2h-page" class="rk-page rkx">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkth-logo" class="rkx-l1" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkth-bar" class="rkx-l1" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkth-season" class="rkx-l1" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkth-panel" class="rkx-panel"></div>
+      <div id="rkth-title" class="rkx-title"><span></span></div>
+      <div id="rkth-sub" class="rkx-sub"><span></span></div>
+      <div id="rkth-a" class="rkx-side"></div>
+      <div id="rkth-b" class="rkx-side b"></div>
+      <div id="rkth-rows" class="rkx-rows"></div>
+      <img id="rkth-tag" class="rkx-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-player-h2h-page" class="rk-page rkx">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkph-logo" class="rkx-l1" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkph-bar" class="rkx-l1" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkph-season" class="rkx-l1" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkph-panel" class="rkx-panel"></div>
+      <div id="rkph-title" class="rkx-title"><span></span></div>
+      <div id="rkph-sub" class="rkx-sub"><span></span></div>
+      <div id="rkph-a" class="rkx-side"></div>
+      <div id="rkph-b" class="rkx-side b"></div>
+      <div id="rkph-rows" class="rkx-rows"></div>
+      <img id="rkph-tag" class="rkx-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-champion-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkch-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkch-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkch-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkch-mode"><span></span></div>
+      <div id="rkch-stage"><span></span></div>
+      <div id="rkch-c2"></div>
+      <div id="rkch-c3"></div>
+      <div id="rkch-c1"></div>
+      <div id="rkch-headbar"></div>
+      <div id="rkch-line"><span></span></div>
+      <img id="rkch-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-overall-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rko-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rko-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rko-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rko-title"><span></span></div>
+      <div id="rko-sub"><span></span></div>
+      <div id="rko-top"></div>
+      <div id="rko-list"></div>
+      <div id="rko-page"></div>
+      <img id="rko-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-map-rank-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rky-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rky-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rky-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rky-pic"></div>
+      <div id="rky-title"><span></span></div>
+      <div id="rky-sub"><span></span></div>
+      <div id="rky-list"></div>
+      <img id="rky-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-post-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkz-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkz-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkz-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkz-top"></div>
+      <div id="rkz-sub"><span></span></div>
+      <div id="rkz-maps"></div>
+      <div id="rkz-graph"></div>
+      <img id="rkz-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-mvp-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkq-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkq-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkq-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkq-title"><span></span></div>
+      <div id="rkq-sub"><span></span></div>
+      <div id="rkq-stats"></div>
+      <div id="rkq-view"></div>
+      <div id="rkq-plate"></div>
+      <img id="rkq-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-winner-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkw-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkw-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkw-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkw-title"><span></span></div>
+      <div id="rkw-sub"><span></span></div>
+      <div id="rkw-view"></div>
+      <div id="rkw-plate"></div>
+      <div id="rkw-stats"></div>
+      <img id="rkw-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-highlights-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <div id="rkg-sub"><span></span></div>
+      <div id="rkg-title"><span></span></div>
+      <div id="rkg-window"></div>
+      <div id="rkg-strip"></div>
+      <img id="rkg-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkg-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkg-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkg-card"></div>
+      <img id="rkg-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
+    </div>
+    <div id="rk-format-page" class="rk-page">
+      <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
+      <img id="rkf-logo" src="/projects/rookie-cup/assets/Rookies/rk_logo.png" alt="">
+      <img id="rkf-bar" src="/projects/rookie-cup/assets/Rookies/rk_challenger.png" alt="">
+      <img id="rkf-season" src="/projects/rookie-cup/assets/Rookies/rk_season.png" alt="">
+      <div id="rkf-panel"></div>
+      <div id="rkf-title"><span></span></div>
+      <div id="rkf-sub"><span></span></div>
+      <div id="rkf-line"></div>
+      <div id="rkf-steps"></div>
+      <div id="rkf-info"></div>
+      <img id="rkf-tag" src="/projects/rookie-cup/assets/Rookies/rk_tag.png" alt="">
     </div>
     <div id="rk-schedule-page" class="rk-page">
       <video class="rk-video" src="/projects/rookie-cup/assets/Backgrounds/rookies_bg_loop.webm?v=2" preload="none" loop muted playsinline></video>
@@ -10310,6 +10947,19 @@ GRAND FINALS</div>
         if (msg && msg.file === 'fullscreen' && msg.selector && msg.props) applyLiveStylePatch(msg.selector, msg.props);
         if (msg && msg.file === 'rk_countdown' && msg.props) rkcTexts(msg.props);
         if (msg && msg.file === 'rk_caster') RKS.patch();
+        if (msg && msg.file === 'rk_interview') RKI.patch();
+        if (msg && msg.file === 'rk_team_h2h' && msg.props) RKTH.conf(msg.props);
+        if (msg && msg.file === 'rk_winner' && msg.props) RKW.conf(msg.props);
+        if (msg && msg.file === 'rk_mvp' && msg.props) RKQ.conf(msg.props);
+        if (msg && msg.file === 'rk_post' && msg.props) RKZ.conf(msg.props);
+        if (msg && msg.file === 'rk_map_rank' && msg.props) RKY.conf(msg.props);
+        if (msg && msg.file === 'rk_overall' && msg.props) RKO.conf(msg.props);
+        if (msg && msg.file === 'rk_champion' && msg.props) RKCH.conf(msg.props);
+        if (msg && msg.file === 'rk_player_stats') { RKZ.stats(); RKPH.refresh(); }
+        if (msg && msg.file === 'rk_player_h2h' && msg.props) RKPH.conf(msg.props);
+        if (msg && msg.file === 'rk_highlights' && msg.props) { Object.assign(rkgConf, msg.props); if (activeFeature === 'rk_highlights') rkgRefresh(); }
+        if (msg && msg.file === 'rk_veto' && msg.props) { Object.assign(rkmConf, msg.props); if (activeFeature === 'rk_veto') rkmRefresh(); }
+        if (msg && msg.file === 'rk_format' && msg.props) { Object.assign(rkfConf, msg.props); if (activeFeature === 'rk_format') rkfDraw(true); }
         if (msg && msg.file === 'rk_schedule' && msg.props) { Object.assign(rkhConf, msg.props); if (activeFeature === 'rk_schedule') rkhDraw(true); }
         if (msg && msg.file === 'rk_prize' && msg.props) { Object.assign(rkpConf, msg.props); if (activeFeature === 'rk_prize') rkpDraw(true); }
         if (msg && msg.file === 'waiting_text') wtvcLoadTitles().then(() => { if (activeFeature === 'waiting' && wtvcMs) wtvcApplyMatchState(wtvcMs); if (activeFeature === 'rk_tvc') rkvTitle(); if (activeFeature === 'rk_lobby') rklTitle(); });
@@ -10514,7 +11164,7 @@ GRAND FINALS</div>
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showTeamH2HScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
-        else if (msg.action === 'refresh') tmhRefresh();
+        else if (msg.action === 'refresh') { tmhRefresh(); RKTH.refresh(); }
       });
 
       sseSource.addEventListener('player_h2h', (e) => {
@@ -10523,7 +11173,7 @@ GRAND FINALS</div>
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showPlayerH2HScene, 100);
         } else if (msg.action === 'hide') hideActiveFeature();
-        else if (msg.action === 'refresh') hhRefresh();
+        else if (msg.action === 'refresh') { hhRefresh(); RKPH.refresh(); }
       });
 
       sseSource.addEventListener('map_placement_avg', (e) => {
@@ -10692,6 +11342,7 @@ GRAND FINALS</div>
 
       sseSource.addEventListener('bracket', (e) => {
         const msg = JSON.parse(e.data);
+        if (msg.action === 'update') { RKTH.refresh(); RKPH.refresh(); }
         if (msg.action === 'show') {
           document.getElementById('config-bar').classList.remove('debug-open');
           setTimeout(showBracketScene, 100);
@@ -15573,9 +16224,11 @@ GRAND FINALS</div>
     /* the font has no Ǝ: a mirrored E, like the kill events */
     function p2nName(name, el) {
       el.dataset.name = name; const w = document.createElement('span');
-      name.split(/([Ǝǝ])/).forEach(t => {
-        if (!/^[Ǝǝ]$/.test(t)) { w.appendChild(document.createTextNode(t)); return; }
-        const b = document.createElement('span'); b.textContent = 'E'; b.style.cssText = 'display:inline-block;transform:scaleX(-1)'; w.appendChild(b);
+      /* letters the font does not have: drawn with a turned or flipped letter it has, or with its look-alike */
+      const turned = { 'Ǝ': ['E', 'scaleX(-1)'], 'ǝ': ['E', 'scaleX(-1)'], 'Ƨ': ['S', 'scaleX(-1)'], 'Λ': ['V', 'scaleY(-1)'], 'Ʌ': ['V', 'scaleY(-1)'] }, alike = { 'М': 'M', 'м': 'm', 'Ƥ': 'P', 'ƥ': 'p', 'Ѵ': 'V', '・': '·' };
+      name.split(/([ƎǝƧΛɅ])/).forEach(t => {
+        if (!turned[t]) { w.appendChild(document.createTextNode(t.replace(/[МмƤƥѴ・]/g, c => alike[c]))); return; }
+        const b = document.createElement('span'); b.textContent = turned[t][0]; b.style.cssText = 'display:inline-block;transform:' + turned[t][1]; w.appendChild(b);
       });
       el.appendChild(w); return el;
     }
@@ -18285,6 +18938,7 @@ GRAND FINALS</div>
         if (CG_ON() && !d.mp && d.sheet && d.map) {
           const sc = await cgMapScores(d.sheet, d.map);
           if (sc) {
+            d.scored = sc;   /* the map these kills are from (Rookies Map MVP) */
             const p = d.player;
             let t = null, who = null;
             if (p) { t = sc.teams.find(x => x.name === p.team); who = t && t.players.find(x => x.name === p.name); }
@@ -20015,7 +20669,7 @@ GRAND FINALS</div>
     const rktPage = document.getElementById('rkt-page'), rktBox = document.getElementById('rkt-box'), rktBg = document.getElementById('rkt-bg');
     let rktData = null, rktFlipInt = null, rktPollInt = null, rktClockInt = null, rktAt = 0, rktSecs = 6, rktLiveChain = Promise.resolve();
     const rktGet = u => fetch(buildUrl(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); });
-    const RKT_LINK_SCENES = ['rankingtimer', 'brlineup', 'teaminterview', 'endcredit', 'topthree', 'rk_kv_loop', 'rk_countdown', 'rk_tvc', 'rk_lobby', 'rk_caster', 'rk_caster1', 'rk_prize', 'rk_schedule'];   /* scenes whose on-air state lives in this bucket */
+    const RKT_LINK_SCENES = ['rankingtimer', 'brlineup', 'teaminterview', 'endcredit', 'topthree', 'rk_kv_loop', 'rk_countdown', 'rk_tvc', 'rk_lobby', 'rk_caster', 'rk_caster1', 'rk_prize', 'rk_schedule', 'rk_format', 'rk_veto', 'rk_highlights', 'rk_team_h2h', 'rk_player_h2h', 'rk_winner', 'rk_mvp', 'rk_post', 'rk_map_rank', 'rk_overall', 'rk_interview', 'rk_champion'];   /* scenes whose on-air state lives in this bucket */
     const rktIsBr = ms => /^BR(SOLO)?$/.test((ms && ms.mode) || '');
     /* same scene the server knew when Ranking + Timer went up = nothing else was shown since */
     function rktHeld(conf, serverActive) {
@@ -20495,6 +21149,7 @@ GRAND FINALS</div>
        another squad and plays there. A squad whose players differ from the file gets the general two-row places.
     ════════════════════════════════════════════════ */
     const T3S_TAG = 'THREE FOR THE CROWN', T3S_LAST = 5, t3sPage = document.getElementById('top3-page');
+    const T3S_SLOTS = { 1: [[0, 0, .95]], 2: [[-.2, 0, .85], [.2, 0, .85]], 3: [[-.31, 0, .74], [0, 0, .76], [.31, 0, .74]], 4: [[-.31, 0, .74], [0, 0, .76], [.31, 0, .74], [.157, .255, .74]], 5: [[-.31, 0, .72], [0, 0, .74], [.31, 0, .72], [-.157, .255, .72], [.157, .255, .72]] };   /* x from the middle, y up from the floor, size */
     let t3sPlaces = { skip: [], teams: {} }, t3sKey = '', t3sPollInt = null, t3sSeq = 0;
     async function t3sFetch() {
       const [ms, ext, conf] = await Promise.all([rktGet('/match/state'), rktGet('/tally/external'), rktGet('/api/overlay-styles?file=top_three').catch(() => ({}))]);
@@ -20524,7 +21179,7 @@ GRAND FINALS</div>
       /* squad photo: every face free, see layout.json */
       const area = rktEl('t3s-team', '', 'height:' + (H - 28 - P + 18) + 'px', card), aw = W - 60, ph = t.players.map((n, i) => [n, imgs[i + 1]]).filter(x => x[1]), n = ph.length;
       const saved = t3sPlaces.teams[t.name] || [], known = saved.length === n && ph.every(x => saved.some(q => q.n === x[0]));
-      const slot = { 1: [[0, 0, .95]], 2: [[-.2, 0, .85], [.2, 0, .85]], 3: [[-.31, 0, .74], [0, 0, .76], [.31, 0, .74]], 4: [[-.31, 0, .74], [0, 0, .76], [.31, 0, .74], [.157, .255, .74]], 5: [[-.31, 0, .72], [0, 0, .74], [.31, 0, .72], [-.157, .255, .72], [.157, .255, .72]] }[Math.min(n, 5)];
+      const slot = T3S_SLOTS[Math.min(n, 5)];
       ph.slice(0, 5).forEach(([name, im], i) => {
         const u = slot[i], c = known ? saved.find(q => q.n === name) : { x: .5 + u[0] - u[2] / 2, y: u[1], s: u[2], z: 9 - i }, px = v => Math.round(v * aw) + 'px';
         img(im.src, 't3s-p', 'width:' + px(c.s) + ';height:' + px(c.s) + ';bottom:' + px(c.y) + ';left:' + px(c.x) + ';z-index:' + c.z + ';transition-delay:' + (100 + (9 - c.z) * 70) + 'ms', area).dataset.name = name;
@@ -20589,6 +21244,117 @@ GRAND FINALS</div>
        key in RKT_LINK_SCENES, then in dashboard.html OVERLAYS (rkOnly), FULLSCREEN_ACTIVE_FEATURE_MAP / _NAMES and SCENE_GROUPS,
        and "fullscreen/<name>" in projects/rookie-cup/project.json "scenes".
     ════════════════════════════════════════════════ */
+    /* Head to Head: read(ms, conf) gives { title, sub, sides: [{ name, face: [urls], team, logo: [urls] }, ..], rows: [[label, a, b, lower number is better]..] }; null = keep what is on.
+       p = id prefix, file = settings bucket. A side climbs in again only when it is someone else; bars slide to the new length */
+    function rkVersus(key, p, read) {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null;
+      const q = k => document.getElementById(p + '-' + k), up = t => String(t == null ? '' : t).toUpperCase(), put = (cls, text, box) => p2nName(up(text), rktEl(cls, '', '', box));   /* p2nName: the turned E of LƎAP, which the font does not have */
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const pics = await Promise.race([Promise.all(v.sides.flatMap(s => [rklImg(s.face), s.logo ? rklImg(s.logo) : null])), new Promise(r => setTimeout(() => r([]), 3000))]); if (my !== run || !on) return;
+        q('title').firstElementChild.textContent = up(v.title); q('sub').firstElementChild.textContent = up(v.sub); rklFit(q('title'), 0, 40); rklFit(q('sub'), 0, 20);
+        v.sides.forEach((s, i) => {
+          const box = q(i ? 'b' : 'a'), im = pics[i * 2], lg = pics[i * 2 + 1], sg = [s.name, s.team, im && im.src, lg && lg.src].join('|'); if (!all && box._s === sg) return; box._s = sg; box.textContent = ''; box.classList.remove('rkx-new'); void box.offsetWidth; box.classList.add('rkx-new');
+          const pic = rktEl('rkx-pic', '', '', box), name = put('rkx-name' + (s.team ? ' two' : ''), s.name, box), sp = name.firstElementChild, w = pic.clientWidth, h = pic.clientHeight;
+          if (im && /\/photos\//.test(im.src)) { cgHeadPlace(im, w, h, Math.round(Math.max(w, h) * 1.25)); rklCopy(im, '', pic).style.cssText = im.style.cssText; } else if (im) rklCopy(im, 'fit', pic);
+          if (lg && lg !== im) rklCopy(lg, 'logo', pic);
+          const size = (max, two) => { let z = max; sp.style.whiteSpace = two ? 'normal' : 'nowrap'; do name.style.fontSize = z + 'px'; while ((sp.scrollWidth > w - 48 || sp.offsetWidth > w - 48 || sp.offsetHeight > (s.team ? 92 : 136)) && --z > 16); return z; };   /* one line or two, whichever is bigger */
+          const most = s.team ? 92 : 96, one = size(most); if (s.team || / /.test(s.name) && size(68, true) <= one) size(most);
+          if (s.team) { const t = document.createElement('em'); t.textContent = up(s.team); name.appendChild(t); let z = 42; t.style.whiteSpace = 'nowrap'; do t.style.fontSize = z + 'px'; while (t.offsetWidth > w - 48 && --z > 14); }
+        });
+        const box = q('rows'), H = (box.clientHeight - 28) / Math.max(1, v.rows.length), same = !all && box.childElementCount === v.rows.length; if (!same) box.textContent = '';
+        const num = x => { const n = parseFloat(String(x).replace(/[#,]/g, '')); return isFinite(n) ? n : 0; }, labels = [], vals = [];
+        v.rows.forEach(([label, a, b, low], i) => {
+          let row = box.children[i]; if (!row) { row = rktEl('rkx-row', '', '', box); put('rkx-v', '', row); put('rkx-l', '', row); row.insertAdjacentHTML('beforeend', '<div class="rkx-bars"><i><b></b></i><i><b></b></i></div>'); put('rkx-v b', '', row); }
+          const [va, l, bars, vb] = row.children, n = [num(a), num(b)], top = Math.max(n[0], n[1]), least = Math.min(...n.filter(x => x > 0)), len = n.map(x => !(x > 0) ? 0 : low ? least / x : x / top), worse = k => n[k] !== n[1 - k] && len[k] < len[1 - k];
+          l.firstElementChild.textContent = up(label); labels.push(l);
+          [va, vb].forEach((e, k) => { e.firstElementChild.textContent = up(k ? b : a) || '–'; e.classList.toggle('less', worse(k)); vals.push(e); });
+          const set = () => bars.querySelectorAll('b').forEach((e, k) => { e.style.width = len[k] * 100 + '%'; e.classList.toggle('less', worse(k)); });
+          if (same) set(); else setTimeout(() => { if (my === run) set(); }, (all ? 800 : 50) + i * 120);
+        });
+        const even = (l, max, room) => { let z = max; const fits = () => l.every(e => e.firstElementChild.offsetWidth <= room); do l.forEach(e => { e.style.fontSize = z + 'px'; }); while (!fits() && --z > 14); };
+        const wide = p === 'rkth'; if (labels[0]) { even(labels, Math.min(46, Math.round(H * .34)), labels[0].clientWidth - 20); even(vals, Math.min(100, Math.round(H * (wide ? .74 : .56))), vals[0].clientWidth - (wide ? 34 : 14)); }
+      }
+      async function refresh() {
+        if (activeFeature !== key && requestedFeature !== key && !on) return;
+        const my = ++ask, m = ms || await rktGet('/match/state').catch(() => null); if (!m) return; ms = m; cgApplyModeFlags(m);
+        const v = await read(m, conf).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      return { refresh, conf: x => { Object.assign(conf, x); refresh(); }, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; ms = null; const [c] = await Promise.all([rktGet('/api/overlay-styles?file=' + key).catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          const m = await rktGet('/match/state').catch(() => null); if (m) { ms = m; cgApplyModeFlags(m); d = await read(m, conf).catch(() => null); sig = JSON.stringify(d); } if (d) await Promise.all(d.sides.flatMap(s => [rklImg(s.face), s.logo && rklImg(s.logo)]));
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 5000); },   /* the tally has no event of its own here */
+        stop: () => { on = false; run++; ask++; clearInterval(poll); ['a', 'b', 'rows'].forEach(k => { q(k).textContent = ''; q(k)._s = ''; }); } };
+    }
+    const RK_EMBLEM = '/projects/rookie-cup/assets/Rookies/rk_emblem.png';
+    /* what was typed for the two sides on the Match Board now, left and right as they stand there (they may have swapped since) */
+    function rkxOwn(ms, conf) {
+      if (conf.key !== rkmKey(ms)) return { rows: [], a: '', b: '' };
+      const flip = conf.left !== undefined && conf.left !== rkmTxt(ms.home && ms.home.name).toLowerCase(), rows = conf.rows || [];
+      return { rows: flip ? rows.map(x => x && [x[0], x[2], x[1]]) : rows, a: rkmTxt(flip ? conf.b : conf.a), b: rkmTxt(flip ? conf.a : conf.b) };
+    }
+    const rkxRows = (list, typed, data) => list.map(([l, f], i) => { const t = typed[i] || []; return [rkmTxt(t[0]) || l, rkmTxt(t[1]) || f(data[0]), rkmTxt(t[2]) || f(data[1]), false]; }).filter(x => x[0]);
+    const RKX_BRACKET = [['Matches won', x => x.won], ['Maps won', x => x.maps], ['Map win rate', x => x.played ? Math.round(x.maps / x.played * 100) + '%' : '0%'], ['Clean sweeps', x => x.sweep], ['', () => '']];
+    /* MP: every player's typed stats of this match, one entry per player and map (dashboard MVP Stats tab, 'rk_player_stats' bucket). The saved map MVP
+       counts too where no row was typed. mvp = was the MVP of that map, typed = is a typed row */
+    async function rkPlayerStats(ms) {
+      const mode = cgModeKey(ms), id = [ms.home, ms.away].map(t => rkmTxt(t && (t.name || t.teamId))).sort().join(' | '), low = x => rkmTxt(x).toLowerCase(), FIELDS = ['score', 'k', 'd', 'a', 'impact', 'plants', 'defuses', 'captures', 'time'];
+      const [b, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_player_stats'), rktGet('/api/mvp-stats').catch(() => null)]);
+      const has = o => FIELDS.some(k => rkmTxt(o[k])), rows = Object.values((b && b.settings) || {}).filter(o => o && low(o.mode) === low(mode) && low(o.match) === low(id) && has(o)).map(o => Object.assign({}, o, { typed: true, mvp: false }));
+      (m && m.mp && low(m.mode) === low(mode) && low(m.match) === low(id) && m.games || []).forEach(g => { const s = g.saved; if (!s || !s.player) return; const r = rows.find(o => o.n === g.n && low(o.team) === low(s.team) && low(o.player) === low(s.player)); if (r) r.mvp = true; else rows.push(Object.assign({}, s, { n: g.n, typed: false, mvp: true })); });
+      return rows;
+    }
+    /* MP: each team's finished and running matches in the bracket. A match is won with enough maps for the "(BO5)" in its round's label */
+    function rkthBracket(b, name) {
+      const o = { won: 0, maps: 0, played: 0, sweep: 0 }, me = rkmTxt(name).toLowerCase(); if (!me || !b) return o;
+      [['r1', 0], ['sf', 1], ['f', 2], ['third', 3]].forEach(([k, i]) => (b[k] || []).forEach(m => {
+        const s = [m.a, m.b], at = s.findIndex(x => x && rkmTxt(x.team).toLowerCase() === me); if (at < 0 || !rkmTxt(s[1 - at] && s[1 - at].team)) return;
+        const x = parseInt(s[at].score, 10) || 0, y = parseInt(s[1 - at].score, 10) || 0, need = Math.floor((parseInt((/BO\s*(\d)/i.exec((b.labels || [])[i]) || [])[1], 10) || 3) / 2) + 1;
+        o.maps += x; o.played += x + y; if (x >= need && x > y) { o.won++; if (!y) o.sweep++; }
+      }));
+      return o;
+    }
+    const RKTH = rkVersus('rk_team_h2h', 'rkth', async (ms, conf) => {
+      const mode = cgModeKey(ms), title = rkmTxt(conf.title) || 'HEAD TO HEAD', stage = wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms)), one = x => String(Math.round(x * 10) / 10), face = n => n ? [rklLogoUrl(n), RK_EMBLEM] : [RK_EMBLEM];
+      if (mode === 'MP1V1' || mode === 'BRSOLO') return null;   /* players: Player Head to Head */
+      if (mode === 'BR') {
+        const s = await rktGet('/api/team-h2h'), t = [s.a, s.b], g = (f, k) => t.map(x => x ? f(x) : '').concat(k);
+        return { title, sub: stage, sides: t.map(x => ({ name: x ? x.name : 'TBA', face: face(x && x.name) })),
+          rows: [['Kills per map', ...g(x => one(x.perMap))], ['Average placement', ...g(x => x.maps ? '#' + one(x.avgPlace) : '', true)], ['Map wins', ...g(x => x.wins)], ['Top 3 finishes', ...g(x => x.top3)]].map(r => [r[0], r[1], r[2], r[3] === true]) };
+      }
+      const sides = [ms.home, ms.away].map(t => rkmTxt(t && (t.name || t.teamId))), b = ((await rktGet('/api/bracket?mode=5v5').catch(() => null)) || {}).resolved, s = sides.map(n => rkthBracket(b, n));
+      const rows = rkxRows(RKX_BRACKET, rkxOwn(ms, conf).rows, s);
+      return { title, sub: [stage, 'BEST OF ' + (parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3)].filter(Boolean).join(' · '), sides: sides.map(n => ({ name: n || 'TBA', face: face(n) })), rows };
+    });
+    const RKPH = rkVersus('rk_player_h2h', 'rkph', async (ms, conf) => {
+      const mode = cgModeKey(ms), title = rkmTxt(conf.title) || 'PLAYER FACE-OFF', stage = wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms)), one = x => String(Math.round(x * 10) / 10), best = 'BEST OF ' + (parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3);
+      if (mode === 'MP1V1' || mode === 'BRSOLO') {
+        const all = ((await rktGet('/api/champion-options?mode=' + mode).catch(() => null)) || {}).entries || [], face = n => { const e = all.find(x => wtvcSoloKey(x.name) === wtvcSoloKey(n)), p = e && e.photos && e.photos[0] && e.photos[0].url; return [p, RK_EMBLEM].filter(Boolean); };
+        if (mode === 'MP1V1') {
+          const sides = [ms.home, ms.away].map(t => rkmTxt(t && (t.name || t.teamId))), b = ((await rktGet('/api/bracket?mode=MP1V1').catch(() => null)) || {}).resolved;
+          return { title, sub: [stage, best].filter(Boolean).join(' · '), sides: sides.map(n => ({ name: n || 'TBA', face: face(n) })), rows: rkxRows(RKX_BRACKET, rkxOwn(ms, conf).rows, sides.map(n => rkthBracket(b, n))) };
+        }
+        const s = await rktGet('/api/player-h2h'), t = [s.a, s.b], g = f => t.map(x => x ? f(x) : '');
+        return { title, sub: stage, sides: t.map(x => ({ name: x ? x.name : 'TBA', face: face(x && x.name) })),
+          rows: [['Kills per map', ...g(x => one(x.perMap)), false], ['Most kills in a map', ...g(x => x.best), false], ['Average placement', ...g(x => x.maps ? '#' + one(x.avgPlace) : ''), true], ['Map wins', ...g(x => x.wins), false]] };
+      }
+      const side = (n, t) => ({ name: n || 'TBA', team: n ? t : '', face: n ? [rklPhotoUrl(t, n), RK_EMBLEM] : [RK_EMBLEM], logo: n && t ? [rklLogoUrl(t)] : null });
+      if (mode === 'BR') {
+        const s = await rktGet('/api/player-h2h'), t = [s.a, s.b], g = f => t.map(x => x ? f(x) : '');
+        return { title, sub: stage, sides: t.map(x => side(x && x.name, x && x.team)),
+          rows: [['Total kills', ...g(x => x.kills)], ['Kills per map', ...g(x => one(x.perMap))], ['Most kills in a map', ...g(x => x.best)], ['Share of team kills', ...g(x => Math.round(x.share) + '%')]] };
+      }
+      /* 5v5: the picked player of each team; nobody picked = its latest map MVP, else the first of the line-up. Numbers: the player stats and map MVPs of the MVP Stats tab */
+      const teams = [ms.home, ms.away], own = rkxOwn(ms, conf), low = x => rkmTxt(x).toLowerCase(), games = (await rkPlayerStats(ms).catch(() => [])).sort((a, b) => a.n - b.n);
+      const who = teams.map((t, i) => own[i ? 'b' : 'a'] || ((games.filter(x => x.mvp && low(x.team) === low(t && t.name)).pop() || {}).player) || rkmTxt(((t && t.lineup || [])[0] || {}).ign));
+      const data = who.map((n, i) => { const l = games.filter(x => low(x.player) === low(n) && low(x.team) === low(teams[i] && teams[i].name)), sum = k => l.reduce((a, x) => a + (parseFloat(String(x[k]).replace(/,/g, '')) || 0), 0), has = k => l.some(x => rkmTxt(x[k])); return { n: l.length, mvps: l.filter(x => x.mvp).length, sum, has }; });
+      const rows = [['Kills per map', x => x.has('k') ? one(x.sum('k') / x.n) : ''], ['K/D', x => x.has('k') && x.sum('d') ? (x.sum('k') / x.sum('d')).toFixed(2) : ''], ['Impact', x => x.has('impact') ? Math.round(x.sum('impact') / x.n) : ''], ['Map MVPs', x => x.mvps], ['', () => '']];
+      return { title, sub: [stage, best].filter(Boolean).join(' · '), sides: who.map((n, i) => side(n, rkmTxt(teams[i] && teams[i].name))), rows: rkxRows(rows, own.rows, data) };
+    });
+    function showRkPlayerH2hScene() { return RK_SCENES.rk_player_h2h.show(); }   /* dashboard Edit tab */
+    function showRkTeamH2hScene() { return RK_SCENES.rk_team_h2h.show(); }   /* dashboard Edit tab */
     const RK_SCENES = {
       rk_kv_loop: rkScene('rk_kv_loop', 'rk-kv-page'),
       rk_countdown: rkScene('rk_countdown', 'rk-countdown-page', { load: rkcLoad, start: rkcStart, stop: rkcStop, match: rkcMatch }),
@@ -20597,6 +21363,18 @@ GRAND FINALS</div>
       rk_caster1: rkScene('rk_caster1', 'rk-caster1-page', { load: () => RKS.load(), start: () => RKS.start(), stop: () => RKS.stop(), match: () => RKS.match() }),
       rk_prize: rkScene('rk_prize', 'rk-prize-page', { load: () => rkpLoad(), start: () => rkpDraw() }),
       rk_schedule: rkScene('rk_schedule', 'rk-schedule-page', { load: () => rkhLoad(), start: () => rkhStart(), stop: () => clearInterval(rkhInt) }),
+      rk_format: rkScene('rk_format', 'rk-format-page', { load: () => rkfLoad(), start: () => rkfDraw(), match: ms => rkfMatch(ms) }),
+      rk_veto: rkScene('rk_veto', 'rk-veto-page', { load: () => rkmLoad(), start: () => rkmStart(), stop: () => rkmStop(), match: ms => { rkmMs = ms; rkmRefresh(); } }),
+      rk_team_h2h: rkScene('rk_team_h2h', 'rk-team-h2h-page', RKTH),
+      rk_player_h2h: rkScene('rk_player_h2h', 'rk-player-h2h-page', RKPH),
+      rk_interview: rkScene('rk_interview', 'rk-interview-page', { load: () => RKI.load(), start: () => RKI.start(), stop: () => RKI.stop(), match: () => RKI.match() }),
+      rk_champion: rkScene('rk_champion', 'rk-champion-page', { load: () => RKCH.load(), start: () => RKCH.start(), stop: () => RKCH.stop(), match: ms => RKCH.match(ms) }),
+      rk_overall: rkScene('rk_overall', 'rk-overall-page', { load: () => RKO.load(), start: () => RKO.start(), stop: () => RKO.stop(), match: ms => RKO.match(ms) }),
+      rk_map_rank: rkScene('rk_map_rank', 'rk-map-rank-page', { load: () => RKY.load(), start: () => RKY.start(), stop: () => RKY.stop(), match: ms => RKY.match(ms) }),
+      rk_post: rkScene('rk_post', 'rk-post-page', { load: () => RKZ.load(), start: () => RKZ.start(), stop: () => RKZ.stop(), match: ms => RKZ.match(ms) }),
+      rk_mvp: rkScene('rk_mvp', 'rk-mvp-page', { load: () => RKQ.load(), start: () => RKQ.start(), stop: () => RKQ.stop(), match: ms => RKQ.match(ms) }),
+      rk_winner: rkScene('rk_winner', 'rk-winner-page', { load: () => RKW.load(), start: () => RKW.start(), stop: () => RKW.stop(), match: ms => RKW.match(ms) }),
+      rk_highlights: rkScene('rk_highlights', 'rk-highlights-page', { load: () => rkgLoad(), start: () => rkgStart(), stop: () => rkgStop(), match: ms => { rkgMs = ms; rkgRefresh(); } }),
       rk_lobby: rkScene('rk_lobby', 'rk-lobby-page', { load: rklLoad, start: rklStart, stop: rklStop, match: rklMatch }),
     };
     /* a page with its own looping video. Optional: load() gets the data, start() runs just before the page fades in,
@@ -20681,8 +21459,8 @@ GRAND FINALS</div>
     }
     function rkcStop() { clearInterval(rkcInt); }
     /* the see-through window follows #rkv-window, also while it is moved in the Edit tab. 3px under the 7px frame, same cut corners */
-    function rkvHole() {
-      const e = document.getElementById('rkv-window'), l = e.offsetLeft + 4, t = e.offsetTop + 4, r = e.offsetLeft + e.offsetWidth - 4, b = e.offsetTop + e.offsetHeight - 4, c = 42;
+    function rkvHole(id) {
+      const e = document.getElementById(id || 'rkv-window'), l = e.offsetLeft + 4, t = e.offsetTop + 4, r = e.offsetLeft + e.offsetWidth - 4, b = e.offsetTop + e.offsetHeight - 4, c = 42;
       if (!e.offsetWidth) return;
       const p = [[0, 0], [1920, 0], [1920, 1080], [0, 1080], [0, 0], [l + c, t], [r, t], [r, b - c], [r - c, b], [l, b], [l, t + c], [l + c, t], [0, 0]].map(q => q[0] + 'px ' + q[1] + 'px').join(', ');
       const v = 'polygon(evenodd, ' + p + ')';
@@ -20847,6 +21625,617 @@ GRAND FINALS</div>
       const [d] = await Promise.all([rktGet('/api/overlay-styles?file=rk_schedule').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]);
       if (d) rkhConf = Object.assign({}, d.settings);
     }
+    /* Map Veto. rkmConf = what was typed: title (MP), titleBr, and the veto of ONE pair of sides: key (rkmKey, the same in dashboard.html),
+       picks = who picked map 1, 2, 3.. (a name, 'decider' or ''), bans = [[map, mode, name]..]. Another pair on the Match Board = no picks, no bans */
+    let rkmConf = {}, rkmMs = null, rkmD = null, rkmSig = '', rkmOn = false, rkmRun = 0, rkmAsk = 0;   /* rkmAsk = newest read, rkmRun = newest drawing: a read that finds nothing new must not stop a drawing */
+    const rkmTxt = s => String(s == null ? '' : s).trim(), rkmKey = ms => [ms.home, ms.away].map(t => rkmTxt(t && t.name).toLowerCase()).sort().join('|');
+    const rkmMapUrl = n => { const s = n.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); return s ? '/projects/community-gladiators/assets/Maps/' + (s === 'nuketown' ? 'nuketown_russia' : s) + '.png' : ''; };
+    /* everything the scene shows, as plain data */
+    async function rkmRead(ms) {
+      const mode = cgModeKey(ms), br = mode === 'BR' || mode === 'BRSOLO', solo = mode === 'MP1V1' || mode === 'BRSOLO', d = { br, solo, cards: [], bans: [], sides: [] }, photos = {};
+      if (solo) (((await rktGet('/api/champion-options?mode=' + mode).catch(() => null)) || {}).entries || []).forEach(e => { if (e.photos && e.photos[0]) photos[wtvcSoloKey(e.name)] = e.photos[0].url; });
+      const face = n => solo ? [photos[wtvcSoloKey(n)], '/projects/rookie-cup/assets/Rookies/rk_emblem.png'].filter(Boolean) : [rklLogoUrl(n), '/projects/rookie-cup/assets/Rookies/rk_emblem.png'];
+      if (br) {
+        const rows = brMapRows(ms), at = Math.max(1, parseInt(ms.match, 10) || 1) - 1;
+        d.title = rkmTxt(rkmConf.titleBr) || 'MAP ROTATION'; d.sub = (solo ? 'BATTLE ROYALE SOLO' : 'BATTLE ROYALE') + (rows.length ? ' · ' + rows.length + (rows.length === 1 ? ' MAP' : ' MAPS') : '');
+        d.cards = rows.slice(0, 12).map((m, i) => { const n = rkmTxt(m.mapName), g = rkmTxt(m.groupMatch), w = rkmTxt(m.winner);
+          return { head: 'MAP ' + (rkmTxt(m.label) || i + 1) + (g ? ' · GROUP ' + g : ''), map: n, mode: '', pic: n && WTVC_MAP_ASSET[n] ? '/maps/Map%20Rotation/' + WTVC_MAP_ASSET[n] + '_rotation.png' : '', won: w, face: w ? face(w) : null, side: 'a', now: !w && i === at, foot: rkmTxt(m.time), fc: '' }; });
+        return d;
+      }
+      const sides = [ms.home, ms.away].map(t => rkmTxt(t && (t.name || t.teamId))), low = s => rkmTxt(s).toLowerCase(), who = n => !low(n) ? '' : low(n) === low(sides[0]) ? 'a' : low(n) === low(sides[1]) ? 'b' : '';
+      const n = Math.min(7, parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3), need = Math.floor(n / 2) + 1, own = rkmConf.key === rkmKey(ms), picks = own && rkmConf.picks || [], bans = own && rkmConf.bans || [];
+      d.title = rkmTxt(rkmConf.title) || 'MAP VETO'; d.sub = 'BEST OF ' + n; d.sides = sides.map(s => ({ name: s || 'TBA', face: s ? face(s) : ['/projects/rookie-cup/assets/Rookies/rk_emblem.png'] }));
+      const list = []; let a = 0, b = 0;
+      for (let i = 0; i < n; i++) { const g = (ms.games || [])[i] || {}, over = a >= need || b >= need, w = over ? '' : g.winner === 'home' ? 'a' : g.winner === 'away' ? 'b' : ''; if (w === 'a') a++; if (w === 'b') b++; list.push({ g, w, over }); }
+      let at = (parseInt(ms.game, 10) || 1) - 1; if (!list[at] || list[at].w || list[at].over) at = list.findIndex(x => !x.w && !x.over);
+      d.cards = list.map((x, i) => { const p = rkmTxt(picks[i]), s = who(p), map = rkmTxt(x.g.map);
+        return { head: 'MAP ' + (i + 1), map, mode: rkmTxt(x.g.mode), pic: rkmMapUrl(map), won: x.w ? sides[x.w === 'a' ? 0 : 1] : '', face: x.w ? d.sides[x.w === 'a' ? 0 : 1].face : null, side: x.w, now: i === at && a + b > 0, skip: x.over, foot: low(p) === 'decider' ? 'DECIDER MAP' : s ? 'PICKED BY ' + sides[s === 'a' ? 0 : 1] : '', fc: low(p) === 'decider' ? 'd' : s }; });
+      d.bans = bans.filter(x => rkmTxt(x && x[0])).slice(0, 8).map(x => { const s = who(x[2]); return { map: rkmTxt(x[0]), mode: rkmTxt(x[1]), pic: rkmMapUrl(rkmTxt(x[0])), by: s ? sides[s === 'a' ? 0 : 1] : '', fc: s }; });
+      return d;
+    }
+    /* draws rkmD. A card whose map, pick or winner is new climbs in (all of them on the first draw), the others stay still */
+    async function rkmDraw(all) {
+      const d = rkmD, my = ++rkmRun; if (!d) return;
+      const pics = await Promise.race([Promise.all([Promise.all(d.cards.map(c => c.pic ? rklImg([c.pic]) : null)), Promise.all(d.cards.map(c => c.face ? rklImg(c.face) : null)), Promise.all(d.sides.map(s => rklImg(s.face))), Promise.all(d.bans.map(b => b.pic ? rklImg([b.pic]) : null))]), new Promise(r => setTimeout(() => r([[], [], [], []]), 3000))]);
+      if (my !== rkmRun || !rkmOn) return;
+      const q = id => document.getElementById('rkm-' + id), up = t => String(t || '').toUpperCase(), page = q('cards').parentElement; page.classList.toggle('rkm-br', d.br);
+      const put = (cls, text, css, box) => p2nName(up(text), rktEl(cls, '', css, box));
+      const pic = (im, cls, box) => { if (!im) return; const e = document.createElement('img'); e.alt = ''; e.className = cls; e.src = im.src; box.appendChild(e); };
+      const isPhoto = im => !!im && /\/photos\//.test(im.src), person = (im, box, w, h) => { if (isPhoto(im)) { cgHeadPlace(im, w, h, Math.round(Math.max(w, h) * 1.25)); rklCopy(im, '', box).style.cssText = im.style.cssText; } else pic(im, 'fit', box); };
+      const was = k => { const e = q(k), o = {}; [...e.children].forEach(x => { if (x._s) o[x._s] = 1; }); return o; }, oldC = was('cards'), oldB = was('bans');
+      const title = q(d.br ? 'title-br' : 'title'), sub = q(d.br ? 'sub-br' : 'sub'); title.firstElementChild.textContent = up(d.title); sub.firstElementChild.textContent = up(d.sub); rklFit(title, 0, 40); rklFit(sub, 0, 20);
+      /* biggest size up to max that fits the width; a long name may take two lines */
+      const fit = (e, max, min, room, two) => { const s = e.firstElementChild; let z = max; s.style.whiteSpace = 'nowrap'; e.style.fontSize = z + 'px'; while (s.offsetWidth > room && z > min) e.style.fontSize = (--z) + 'px';
+        if (two && z < max * .8 && / /.test(s.textContent)) { const one = z; z = max; s.style.whiteSpace = 'normal'; e.style.fontSize = z + 'px'; while ((s.offsetHeight > two || s.scrollWidth > room || s.offsetWidth > room) && z > one) e.style.fontSize = (--z) + 'px'; if (z <= one) { s.style.whiteSpace = 'nowrap'; e.style.fontSize = one + 'px'; } } return z; };
+      const even = (l, max, min, room) => { const z = Math.min(...l.map(e => fit(e, max, min, room))); l.forEach(e => { e.style.fontSize = z + 'px'; }); };
+      if (!d.br) d.sides.forEach((s, i) => { const box = q(i ? 'b' : 'a'); box.textContent = ''; const p = rktEl('rkm-pic', '', '', box); person(pics[2][i], p, box.clientWidth, box.clientHeight - 78); fit(put('rkm-name', s.name, '', box), 46, 16, box.clientWidth - 28, 70); });
+      const box = q('cards'), n = d.cards.length, per = n > 6 ? Math.ceil(n / 2) : Math.max(n, 1), lines = n > 6 ? 2 : 1, gap = 18, bans = d.bans.length, H = Math.floor((box.clientHeight - (bans ? 108 : 0) - gap * (lines - 1)) / lines);
+      const W = Math.min(Math.floor((box.clientWidth - gap * (per - 1)) / per), Math.round(H * 1.6)), all2 = { head: [], map: [], mode: [], foot: [] }, headH = lines > 1 ? 50 : Math.min(74, Math.round(W * .2)), footH = d.cards.some(c => c.foot) ? (lines > 1 ? 42 : 62) : 0;
+      box.textContent = ''; box.style.justifyContent = 'center'; let late = 0;
+      d.cards.forEach((c, i) => {
+        const sig = JSON.stringify([i, d.br, c.map, c.mode, c.won, c.foot]), fresh = all || !oldC[sig];
+        const card = rktEl('rkm-card' + (c.won ? ' rkm-done' : c.now ? ' rkm-now' : c.skip ? ' rkm-skip' : '') + (fresh ? ' rkm-new' : ''), '', 'width:' + W + 'px;height:' + H + 'px;' + (i % per ? 'margin-left:' + gap + 'px;' : '') + (i >= per ? 'margin-top:' + gap + 'px;' : '') + (fresh ? 'animation-delay:' + ((all ? 350 : 0) + late++ * (n > 6 ? 90 : 220)) + 'ms' : ''), box), into = rktEl('rkm-in', '', '', card); card._s = sig;
+        all2.head.push(put('rkm-head', c.head + (c.now ? ' · NOW' : ''), 'height:' + headH + 'px', into));
+        const view = rktEl('rkm-view', '', '', into); pic(pics[0][i], 'rkm-map', view);
+        const text = rktEl('rkm-text', '', 'padding-bottom:' + (lines > 1 ? 8 : 16) + 'px', view); if (c.mode) all2.mode.push(put('rkm-mode', c.mode, '', text)); all2.map.push(put('rkm-mapn', c.map || (c.skip ? 'NOT NEEDED' : 'TBA'), '', text));
+        if (footH) { const f = put('rkm-foot ' + c.fc, c.foot, 'height:' + footH + 'px', into); if (c.foot) all2.foot.push(f); }
+      });
+      const big = lines > 1 ? 40 : W > 500 ? 84 : 62, inW = W - 10;
+      even(all2.head, Math.round(headH * .72), 14, inW - 60); if (all2.map.length) even(all2.map, big, 16, inW - 24); if (all2.mode.length) even(all2.mode, Math.round(big * .62), 14, inW - 24);
+      all2.foot.forEach(e => fit(e, Math.round(footH * .62), 13, inW - 24, footH - 4));
+      d.cards.forEach((c, i) => {   /* who won it: in the free room over the map name */
+        if (!c.won) return; const view = box.children[i].querySelector('.rkm-view'), h = view.clientHeight - view.querySelector('.rkm-text').offsetHeight, tz = lines > 1 ? 22 : 38, size = Math.max(40, Math.min(h - tz - (lines > 1 ? 14 : 34), inW * .6, 230));
+        const w = rktEl('rkm-won', '', 'height:' + h + 'px', view), p = rktEl('rkm-wp ' + c.side, '', 'width:' + size + 'px;height:' + size + 'px', w); person(pics[1][i], p, size, size - 6); fit(put('rkm-wt', c.won + ' WON', '', w), tz, 12, inW - 20);
+      });
+      const bb = q('bans'); bb.textContent = '';
+      if (bans) { put('rkm-ban-t' + (all ? ' rkm-new' : ''), 'BANS', all ? 'animation-delay:900ms' : '', bb); let k = 0;
+        d.bans.forEach((b, i) => {
+          const sig = JSON.stringify(b), fresh = all || !oldB[sig], e = rktEl('rkm-ban' + (fresh ? ' rkm-new' : ''), '', fresh ? 'animation-delay:' + ((all ? 1000 : 0) + k++ * 110) + 'ms' : '', bb), v = rktEl('rkm-view', '', '', e); e._s = sig; pic(pics[3][i], 'rkm-map', v);
+          v.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg>'); const t = rktEl('rkm-text', '', 'padding-bottom:6px', v); if (b.mode) put('rkm-mode', b.mode, '', t); put('rkm-mapn', b.map, '', t); put('rkm-foot ' + b.fc, b.by, '', e);
+        });
+        const room = bb.querySelector('.rkm-ban').clientWidth - 16, set = (c, max) => { const l = [...bb.querySelectorAll(c)]; if (l.length) even(l, max, 11, room); }; set('.rkm-mode', 22); set('.rkm-mapn', 36); [...bb.querySelectorAll('.rkm-foot')].forEach(e => fit(e, 26, 11, room, 40)); }
+    }
+    async function rkmRefresh() {
+      const my = ++rkmAsk, ms = rkmMs || await rktGet('/match/state').catch(() => null); if (!ms) return; rkmMs = ms;
+      const d = await rkmRead(ms).catch(() => null), sig = JSON.stringify(d); if (!d || my !== rkmAsk || sig === rkmSig) return;
+      const first = !rkmD || rkmD.br !== d.br || JSON.stringify(rkmD.sides) !== JSON.stringify(d.sides); rkmD = d; rkmSig = sig; if (rkmOn) await rkmDraw(first);
+    }
+    async function rkmLoad() {
+      rkmD = null; rkmSig = ''; rkmMs = null;
+      const [c] = await Promise.all([rktGet('/api/overlay-styles?file=rk_veto').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) rkmConf = Object.assign({}, c.settings);
+      await rkmRefresh(); const d = rkmD; if (d) await Promise.all(d.cards.concat(d.sides, d.bans).flatMap(x => [x.pic && rklImg([x.pic]), x.face && rklImg(x.face)]));
+    }
+    function rkmStart() { rkmOn = true; rkmDraw(true); }
+    function rkmStop() { rkmOn = false; rkmRun++; rkmAsk++; ['cards', 'bans', 'a', 'b'].forEach(k => { document.getElementById('rkm-' + k).textContent = ''; }); }
+    function showRkVetoScene() { return RK_SCENES.rk_veto.show(); }   /* dashboard Edit tab */
+    /* Map Highlights. rkgConf = what was typed: title, and map = show this map (1, 2..) instead of the last finished one, only while key = rkgKey
+       (the same in dashboard.html), so another match or day is automatic again */
+    let rkgConf = {}, rkgMs = null, rkgD = null, rkgSig = '', rkgOn = false, rkgRun = 0, rkgAsk = 0, rkgInt = null, rkgTick = 0;
+    const rkgKey = ms => /^BR/.test(cgModeKey(ms)) ? [cgModeKey(ms), ms.stage, ms.day].map(rkmTxt).join('|').toLowerCase() : rkmKey(ms);
+    /* the finished map to show, for Map Highlights and Map Winners. i = its index; MP: side = 'home' / 'away' that won it, score = maps won after it, need = maps to win */
+    async function rkgRead(ms, rkgConf) {
+      const mode = cgModeKey(ms), br = /^BR/.test(mode), solo = mode === 'MP1V1' || mode === 'BRSOLO', own = rkgConf.key === rkgKey(ms) ? parseInt(rkgConf.map, 10) || 0 : 0;
+      const d = { title: rkmTxt(rkgConf.title) || 'MAP HIGHLIGHTS', sub: '', no: '', map: '', mode: '', pic: '', won: '', face: null };
+      let i = 0;
+      if (br) {
+        const rows = brMapRows(ms), won = k => rkmTxt(rows[k] && rows[k].winner);
+        i = own ? own - 1 : Math.min(Math.max(1, parseInt(ms.match, 10) || 1), rows.length || 1) - 1; d.won = won(i);
+        if (!own) for (let k = i; k >= 0 && !d.won; k--) if (won(k)) { i = k; d.won = won(k); }
+        if (!d.won && !own) {   /* no winner on the Match Board yet: 1st place of the last map in the tally */
+          const cm = await rktGet('/api/current-map-standings').catch(() => null), sc = cm && cm.sheet && cm.map ? await cgMapScores(cm.sheet, cm.map) : null, t = sc && sc.teams.find(x => x.place === 1);
+          if (t) { i = sc.map - 1; d.won = t.name; }
+        }
+        const m = rows[i] || {}, g = rkmTxt(m.groupMatch); d.map = rkmTxt(m.mapName); d.no = 'MAP ' + (rkmTxt(m.label) || i + 1); d.mode = g ? 'GROUP ' + g : '';
+        d.pic = WTVC_MAP_ASSET[d.map] ? '/maps/Map%20Rotation/' + WTVC_MAP_ASSET[d.map] + '_rotation.png' : ''; d.sub = (solo ? 'BATTLE ROYALE SOLO' : 'BATTLE ROYALE') + (ms.day ? ' · DAY ' + ms.day : '');
+      } else {
+        const sides = [ms.home, ms.away].map(t => rkmTxt(t && (t.name || t.teamId)) || 'TBA'), n = Math.min(7, parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3), games = (ms.games || []).slice(0, n), win = g => g && g.winner === 'home' ? sides[0] : g && g.winner === 'away' ? sides[1] : '';
+        i = own ? own - 1 : games.map(g => !!win(g)).lastIndexOf(true); if (i < 0) i = Math.min(Math.max(1, parseInt(ms.game, 10) || 1), n) - 1;
+        const g = games[i] || {}; d.won = win(g); d.side = d.won ? g.winner : ''; d.need = Math.floor(n / 2) + 1; d.score = ['home', 'away'].map(k => games.slice(0, i + 1).filter(x => x && x.winner === k).length); d.map = rkmTxt(g.map); d.mode = rkmTxt(g.mode); d.no = 'MAP ' + (i + 1); d.pic = rkmMapUrl(d.map); d.sub = sides.join(' VS ');
+      }
+      const emblem = '/projects/rookie-cup/assets/Rookies/rk_emblem.png';
+      if (d.won && solo) {
+        const e = (((await rktGet('/api/champion-options?mode=' + mode).catch(() => null)) || {}).entries || []).find(x => wtvcSoloKey(x.name) === wtvcSoloKey(d.won)), p = e && e.photos && e.photos[0] && e.photos[0].url;
+        d.face = [p, emblem].filter(Boolean);
+      } else d.face = d.won ? [rklLogoUrl(d.won), emblem] : [emblem];
+      d.i = i; d.solo = solo; d.br = br;
+      return d;
+    }
+    async function rkgDraw(all) {
+      const d = rkgD, my = ++rkgRun; if (!d) return;
+      const [pic, face] = await Promise.race([Promise.all([d.pic ? rklImg([d.pic]) : null, rklImg(d.face)]), new Promise(r => setTimeout(() => r([]), 3000))]);
+      if (my !== rkgRun || !rkgOn) return;
+      const q = id => document.getElementById('rkg-' + id), up = t => String(t || '').toUpperCase(), put = (cls, text, box) => p2nName(up(text), rktEl(cls, '', '', box));
+      const fresh = (e, sig) => { if (!all && e._s === sig) return false; e._s = sig; e.classList.remove('rkg-new'); void e.offsetWidth; e.classList.add('rkg-new'); e.textContent = ''; return true; };
+      q('title').firstElementChild.textContent = up(d.title); q('sub').firstElementChild.textContent = up(d.sub); rklFit(q('title'), 0, 40); rklFit(q('sub'), 0, 18);
+      const st = q('strip'), card = q('card');
+      if (fresh(st, JSON.stringify([d.no, d.map, d.mode]))) {
+        if (pic) { const im = document.createElement('img'); im.alt = ''; im.src = pic.src; st.appendChild(im); }
+        const l = [put('rkg-no', d.no, st), put('rkg-map', d.map || 'TBA', st)]; if (d.mode) l.push(put('rkg-mode', d.mode, st));
+        const w = l.reduce((a, e) => a + e.offsetWidth, 0); if (w > st.clientWidth) l.forEach(e => { e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * (st.clientWidth - 110) / w) + 'px'; });
+      }
+      if (fresh(card, JSON.stringify([d.won, d.no, face && face.src]))) {
+        const into = rktEl('rkg-in', '', '', card); put('rkg-head', 'MAP WINNER', into);
+        const box = rktEl('rkg-pic', '', '', into), name = put('rkg-name', d.won || 'TBA', into), s = name.firstElementChild, w = box.clientWidth, h = box.clientHeight;
+        if (face && /\/photos\//.test(face.src)) { cgHeadPlace(face, w, h, Math.round(Math.max(w, h) * 1.25)); rklCopy(face, '', box).style.cssText = face.style.cssText; }
+        else if (face) rklCopy(face, 'fit', box);
+        const size = (max, two) => { let z = max; s.style.whiteSpace = two ? 'normal' : 'nowrap'; do name.style.fontSize = z + 'px'; while ((s.scrollWidth > w - 40 || s.offsetWidth > w - 40 || s.offsetHeight > 150) && --z > 16); return z; };   /* one line or two, whichever is bigger */
+        const one = size(92); if (/ /.test(s.textContent) && size(75, true) <= one) size(92);
+      }
+    }
+    async function rkgRefresh() {
+      const my = ++rkgAsk, ms = rkgMs || await rktGet('/match/state').catch(() => null); if (!ms) return; rkgMs = ms; cgApplyModeFlags(ms);
+      const d = await rkgRead(ms, rkgConf).catch(() => null), sig = JSON.stringify(d); if (!d || my !== rkgAsk || sig === rkgSig) return;
+      rkgD = d; rkgSig = sig; if (rkgOn) await rkgDraw(false);
+    }
+    async function rkgLoad() {
+      rkgD = null; rkgSig = ''; rkgMs = null;
+      const [c] = await Promise.all([rktGet('/api/overlay-styles?file=rk_highlights').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) rkgConf = Object.assign({}, c.settings);
+      await rkgRefresh(); const d = rkgD; if (d) await Promise.all([d.pic && rklImg([d.pic]), rklImg(d.face)]);
+    }
+    function rkgStart() {
+      rkgOn = true; document.body.classList.add('rk-cut'); rkvHole('rkg-window'); rkgDraw(true); clearInterval(rkgInt); rkgTick = 0;
+      rkgInt = setInterval(() => { rkvHole('rkg-window'); if (++rkgTick % 4 === 0) rkgRefresh(); }, 1000);   /* the tally has no event of its own here */
+    }
+    function rkgStop() { rkgOn = false; rkgRun++; rkgAsk++; clearInterval(rkgInt); document.body.classList.remove('rk-cut'); ['strip', 'card'].forEach(k => { const e = document.getElementById('rkg-' + k); e.textContent = ''; e._s = ''; }); }
+    /* Map Winners */
+    const RKW = (() => {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null;
+      const q = id => document.getElementById('rkw-' + id), up = t => String(t == null ? '' : t).toUpperCase(), put = (cls, text, box) => p2nName(up(text), rktEl(cls, '', '', box));
+      async function read(ms) {
+        const x = await rkgRead(ms, conf), v = { solo: x.solo, title: rkmTxt(conf.title) || 'MAP WINNER', sub: [x.no, x.map, x.mode].filter(Boolean).join(' · '), pic: x.pic, won: x.won, logo: x.won && !x.solo ? [rklLogoUrl(x.won)] : null, photos: [], stats: [] };
+        if (!x.won) return v;
+        const pics = n => ['VICTORY', 'FRONT'].map(k => '/photos/' + k + '/' + photoPart(x.won) + '/' + photoPart(n) + '.png');
+        if (x.solo) v.photos = [x.face.slice(0, -1)].filter(l => l.length);
+        if (x.br) {
+          const cm = await rktGet('/api/current-map-standings').catch(() => null), sc = cm && cm.sheet ? await cgMapScores(cm.sheet, x.i + 1) : null, t = sc && sc.map === x.i + 1 && sc.teams.find(k => k.name.toLowerCase() === x.won.toLowerCase());
+          if (t) v.stats = [['KILLS', t.kills], ['PLACEMENT POINTS', t.ps], ['TOTAL POINTS', t.kills + t.ps]];
+          if (!x.solo) {
+            let names = t ? t.players.map(p => p.name) : [];
+            if (!names.length) names = ((((await rktGet('/api/tally-roster').catch(() => null)) || {}).teams || []).find(k => rkmTxt(k.name).toLowerCase() === x.won.toLowerCase()) || { players: [] }).players.map(p => p.name);
+            v.photos = names.slice(0, 5).map(pics);
+          }
+        } else {
+          const me = x.side === 'home' ? 0 : 1, a = x.score[me], b = x.score[1 - me], other = rkmTxt((me ? ms.home : ms.away || {}).name);
+          v.stats = [[a >= x.need ? 'WINS THE SERIES' : a > b ? 'LEADS THE SERIES' : a < b ? 'NOW TRAILS' : 'SERIES TIED', a + ' – ' + b], ...(other ? [['AGAINST', other]] : [])];
+          if (!x.solo) {
+            let names = ((ms[x.side] || {}).lineup || []).map(p => rkmTxt(p && p.ign)).filter(Boolean);
+            if (names.length < 5) { const e = (((await rktGet('/api/champion-options?mode=5v5').catch(() => null)) || {}).entries || []).find(k => rkmTxt(k.name).toLowerCase() === x.won.toLowerCase()); names = names.concat((e && e.photos || []).map(p => p.name).filter(n => !names.includes(n))); }
+            v.photos = names.slice(0, 5).map(pics);
+          }
+        }
+        return v;
+      }
+      const load = v => Promise.all([v.pic ? rklImg([v.pic]) : null, v.logo ? rklImg(v.logo) : null, Promise.all(v.photos.map(rklImg))]);
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const [pic, logo, ph] = await Promise.race([load(v), new Promise(r => setTimeout(() => r([null, null, []]), 3500))]); if (my !== run || !on) return;
+        const people = ph.filter(Boolean), fresh = (k, s) => { const e = q(k); if (!all && e._s === s) return null; e._s = s; e.textContent = ''; e.classList.remove('rkw-go'); void e.offsetWidth; e.classList.add('rkw-go'); return e; };
+        document.getElementById('rk-winner-page').classList.toggle('rkw-solo', v.solo); document.getElementById('rk-winner-page').classList.toggle('rkw-bare', !v.stats.length);
+        q('title').firstElementChild.textContent = up(v.title); q('sub').firstElementChild.textContent = up(v.sub); rklFit(q('title'), 0, 50); q('sub').style.fontSize = ''; rklFit(q('sub'), 0, 20);
+        const fit = (e, max, room) => { let z = max; const s = e.firstElementChild; do e.style.fontSize = z + 'px'; while (s.offsetWidth > room && --z > 14); };
+        const view = fresh('view', JSON.stringify([v.solo, v.won, v.pic, people.map(p => p.src), logo && logo.src]));
+        if (view) {
+          const box = rktEl('rkw-in', '', '', view), W = box.clientWidth, H = box.clientHeight, n = people.length; if (pic) rklCopy(pic, 'rkw-map', box); rktEl('rkw-shade' + (n ? '' : ' light'), '', '', box);
+          if (!n) rklCopy(logo || await rklImg([RK_EMBLEM]), 'rkw-big rkw-new', box);
+          if (my !== run || !on) return;
+          const size = v.solo ? 900 : n === 1 ? 640 : 560, step = Math.min(330, (W - 60) / Math.max(1, n)), mid = (n - 1) / 2;
+          people.forEach((im, i) => { const k = Math.abs(i - mid); cgHeadPlace(im, step, H, size); const e = rklCopy(im, 'rkw-p rkw-new', box); e.style.cssText = im.style.cssText; e.style.left = Math.round(W / 2 + (i - mid) * step - step / 2 + parseFloat(im.style.left)) + 'px'; e.style.zIndex = String(8 - Math.ceil(k)); e.style.animationDelay = Math.round(500 + k * 110) + 'ms'; });   /* the middle one in front, comes in first */
+        }
+        const plate = fresh('plate', JSON.stringify([v.solo, v.won, logo && logo.src, !people.length]));
+        if (plate) { if (logo && people.length) { const l = rktEl('rkw-lg', '', '', plate), im = document.createElement('img'); im.alt = ''; im.src = logo.src; l.appendChild(im); } const e = put('rkw-name', v.won || 'TBA', plate); fit(e, v.solo ? 190 : 150, e.clientWidth - 80); }
+        const st = fresh('stats', JSON.stringify([v.solo, v.stats]));
+        if (st) v.stats.map(([l, t]) => { const e = put('rkw-s', l, st), b = document.createElement('b'); b.textContent = up(t); e.appendChild(b); return [e, b]; }).forEach(([e, b]) => { let z = v.solo ? 140 : 52; const lab = e.firstElementChild;
+          if (v.solo) { b.style.fontSize = z + 'px'; while (b.offsetWidth > e.clientWidth - 40 && --z > 20) b.style.fontSize = z + 'px'; z = 50; do lab.style.fontSize = z + 'px'; while (lab.offsetWidth > e.clientWidth - 30 && --z > 16); }
+          else do { e.style.fontSize = z * .8 + 'px'; b.style.fontSize = z + 'px'; } while (lab.offsetWidth + b.offsetWidth + 20 > e.clientWidth - 56 && --z > 16); });
+      }
+      async function refresh() {
+        if (!on) return; const my = ++ask, m = ms; if (!m) return; cgApplyModeFlags(m);
+        const v = await read(m).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      return { conf: x => { Object.assign(conf, x); refresh(); }, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; const [c, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_winner').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          if (m) { ms = m; cgApplyModeFlags(m); d = await read(m).catch(() => null); sig = JSON.stringify(d); if (d) await load(d); }
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 4000); },   /* the tally has no event of its own here */
+        stop: () => { on = false; run++; ask++; clearInterval(poll); ['view', 'plate', 'stats'].forEach(k => { q(k).textContent = ''; q(k)._s = ''; }); } };
+    })();
+    /* Map MVP */
+    const RKQ = (() => {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null;
+      const page = () => document.getElementById('rk-mvp-page'), q = id => document.getElementById('rkq-' + id), up = t => String(t == null ? '' : t).toUpperCase(), put = (cls, text, box) => p2nName(up(text), rktEl(cls, '', '', box));
+      async function read(ms) {
+        const mode = cgModeKey(ms), br = /^BR/.test(mode), solo = mode === 'MP1V1' || mode === 'BRSOLO', x = await mmvpFetchData(), p = x.player, st = x.stats, sc = x.scored;
+        if (!x.mp !== br) return null;   /* the game mode is being switched: keep what is on */
+        const v = { title: rkmTxt(conf.title) || 'MAP MVP', sub: '', pic: '', name: p ? p.name : '', team: p && !solo ? p.team : '', logo: p && !solo ? [p.team, p.logoKey].filter(Boolean).map(k => rklLogoUrl(k)) : null, photo: null, stats: [] };
+        if (br) {
+          const n = sc ? sc.map : x.map, tally = n ? await rktGet('/tally/external').catch(() => null) : null, sheet = tally && (tally.sheets || []).find(s => s.name === x.sheet), map = rkmTxt((((sheet && sheet.mapNames) || []).find(m => m.map === n) || {}).name);
+          v.sub = [n ? 'MAP ' + n : '', map].filter(Boolean).join(' · ') || (solo ? 'BATTLE ROYALE SOLO' : 'BATTLE ROYALE'); v.pic = WTVC_MAP_ASSET[map] ? '/maps/Map%20Rotation/' + WTVC_MAP_ASSET[map] + '_rotation.png' : '';
+          const t = p && sc && sc.teams.find(k => k.name === p.team);
+          if (p) v.stats = [['KILLS', p.kills], ...(solo ? [] : [['OF TEAM KILLS', p.kp + '%', p.kp]]), ...(t && t.place ? [['PLACEMENT', '#' + t.place]] : []), ...(t && solo ? [['POINTS', p.kills + t.ps]] : [])];
+        } else {
+          v.sub = st ? ['MAP ' + st.game, st.map, st.gameMode].filter(Boolean).join(' · ') : [wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms)), 'BEST OF ' + (parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3)].filter(Boolean).join(' · ');
+          if (st && st.map) v.pic = rkmMapUrl(st.map); if (st) v.stats = st.rows.map(k => [k.label, k.value]);
+        }
+        if (p && solo) { const e = (((await rktGet('/api/champion-options?mode=' + mode).catch(() => null)) || {}).entries || []).find(k => wtvcSoloKey(k.name) === wtvcSoloKey(p.name)), u = e && e.photos && e.photos[0] && e.photos[0].url; v.photo = u ? [u] : null; }
+        else if (p) v.photo = [rklPhotoUrl(p.team, p.name)];
+        return v;
+      }
+      const load = v => Promise.all([v.pic, v.logo, v.photo].map(u => u ? rklImg([].concat(u)) : null));
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const [pic, logo, ph] = await Promise.race([load(v), new Promise(r => setTimeout(() => r([]), 3500))]), face = ph || logo || await rklImg([RK_EMBLEM]); if (my !== run || !on) return;
+        const fresh = (k, s) => { const e = q(k); if (!all && e._s === s) return null; e._s = s; e.textContent = ''; e.classList.remove('rkw-go'); void e.offsetWidth; e.classList.add('rkw-go'); return e; };
+        const fit = (e, z, w, h) => { do e.style.fontSize = z + 'px'; while ((e.offsetWidth > w || h && e.offsetHeight > h) && --z > 14); };
+        page().classList.toggle('rkq-bare', !v.stats.length);
+        q('title').firstElementChild.textContent = up(v.title); q('sub').firstElementChild.textContent = up(v.sub); q('title').style.fontSize = q('sub').style.fontSize = ''; rklFit(q('title'), 0, 50); rklFit(q('sub'), 0, 20);
+        const view = fresh('view', JSON.stringify([v.name, v.pic, face && face.src]));
+        if (view) {
+          const box = rktEl('rkw-in', '', '', view), W = box.clientWidth, H = box.clientHeight; if (pic) rklCopy(pic, 'rkw-map', box); rktEl('rkw-shade' + (ph ? '' : ' light'), '', '', box);
+          if (ph) { cgHeadPlace(ph, W, H, 960); const e = rklCopy(ph, 'rkw-p rkw-new', box); e.style.cssText = ph.style.cssText; e.style.animationDelay = '500ms'; } else if (face) rklCopy(face, 'rkw-big rkw-new', box);
+        }
+        const plate = fresh('plate', JSON.stringify([v.name, v.team, logo && logo.src, !ph]));
+        if (plate) {
+          if (logo && ph) { const l = rktEl('rkw-lg', '', '', plate), im = document.createElement('img'); im.alt = ''; im.src = logo.src; l.appendChild(im); }
+          const e = put('rkw-name', v.name || 'TBA', plate), w = e.clientWidth - 80; fit(e.firstElementChild, v.team ? 108 : 150, w); if (v.team) { put('', v.team, e).style.cssText = ''; const t = e.lastElementChild.firstElementChild; fit(t, 42, w); }
+        }
+        const st = fresh('stats', JSON.stringify(v.stats));
+        if (st && v.stats.length) {
+          const n = v.stats.length, first = n > 3 ? Math.ceil(n / 2) : n, tiles = [];
+          [v.stats.slice(0, first), v.stats.slice(first)].filter(l => l.length).forEach(l => { const row = rktEl('rkq-row', '', '', st); l.forEach(([name, val, bar]) => { const e = put('rkq-s', name, row), b = document.createElement('b'); b.textContent = up(val); e.appendChild(b); if (bar !== undefined) rktBar(e, bar); tiles.push([e, e.firstElementChild, b]); }); });
+          /* same size in every tile: from the height, then smaller until the widest fits */
+          const H = tiles[0][0].clientHeight, same = (k, z, room) => { const go = () => tiles.forEach(t => { t[k].style.fontSize = z + 'px'; }); go(); while (z > 16 && tiles.some(t => t[k].offsetWidth > t[0].clientWidth - room)) { z--; go(); } };
+          same(1, Math.min(46, Math.round(H * .3)), 24); same(2, Math.min(130, Math.round(H * .56)), 24);
+        }
+      }
+      const rktBar = (e, pct) => { const i = document.createElement('i'); i.style.setProperty('--w', Math.max(0, Math.min(100, pct)) + '%'); e.appendChild(i); };
+      async function refresh() {
+        if (!on) return; const my = ++ask, m = ms; if (!m) return; cgApplyModeFlags(m);
+        const v = await read(m).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      return { conf: x => { Object.assign(conf, x); refresh(); }, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; const [c, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_mvp').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          if (m) { ms = m; cgApplyModeFlags(m); d = await read(m).catch(() => null); sig = JSON.stringify(d); if (d) await load(d); }
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 4000); },   /* a pick, MVP stats and the tally have no event of their own */
+        stop: () => { on = false; run++; ask++; clearInterval(poll); ['view', 'plate', 'stats'].forEach(k => { q(k).textContent = ''; q(k)._s = ''; }); } };
+    })();
+    /* Post Match */
+    const RKZ = (() => {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null;
+      const q = id => document.getElementById('rkz-' + id), up = t => String(t == null ? '' : t).toUpperCase(), put = (cls, text, box) => p2nName(up(text), rktEl(cls, '', '', box));
+      const soloFace = async mode => { const l = ((await rktGet('/api/champion-options?mode=' + mode).catch(() => null)) || {}).entries || []; return n => { const e = l.find(x => wtvcSoloKey(x.name) === wtvcSoloKey(n)), p = e && e.photos && e.photos[0] && e.photos[0].url; return [p, RK_EMBLEM].filter(Boolean); }; };
+      async function read(ms) {
+        const mode = cgModeKey(ms), br = /^BR/.test(mode), solo = mode === 'MP1V1' || mode === 'BRSOLO', title = rkmTxt(conf.title) || 'POST MATCH', stage = wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms)), face = solo ? await soloFace(mode) : n => [rklLogoUrl(n), RK_EMBLEM];
+        if (br) {
+          const x = await rktGet('/api/live-sheet-overall-standings'), sc = x.sheet ? await cgMapScores(x.sheet, 99) : null;
+          return { br, solo, title, sub: [stage, sc ? 'AFTER MAP ' + sc.map : ''].filter(Boolean).join(' · '), rows: (x.teams || []).filter(t => t.totalScore > 0).slice(0, 5).map(t => ({ rank: t.rank, name: t.name, face: face(t.name), k: +t.killPoints || 0, p: +t.placementPoints || 0, t: +t.totalScore || 0 })) };
+        }
+        const n = Math.min(7, parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3), need = Math.floor(n / 2) + 1, sides = [ms.home, ms.away].map(t => rkmTxt(t && (t.name || t.teamId)) || 'TBA');
+        const maps = Array.from({ length: n }, (x, i) => { const g = (ms.games || [])[i] || {}; return { map: rkmTxt(g.map), mode: rkmTxt(g.mode), pic: rkmTxt(g.map) ? rkmMapUrl(rkmTxt(g.map)) : '', won: g.winner === 'home' ? 0 : g.winner === 'away' ? 1 : -1 }; }), score = [0, 1].map(k => maps.filter(g => g.won === k).length);
+        const pl = await players(ms, sides, solo, maps, face);
+        return { br, solo, pl, title, sub: [title, stage, 'BEST OF ' + n].filter(Boolean).join(' · '), sides, faces: sides.map(s => s === 'TBA' ? [RK_EMBLEM] : face(s)), score, over: score.some(s => s >= need), maps };
+      }
+      /* the players for the chosen maps (conf.map: '' = the whole series, 'off' = none), or null when no stats were typed */
+      async function players(ms, sides, solo, maps, face) {
+        const own = conf.key === rkgKey(ms) ? rkmTxt(conf.map) : ''; if (own === 'off') return null;
+        const at = parseInt(own, 10) || 0, low = x => rkmTxt(x).toLowerCase(), num = x => parseFloat(String(x == null ? '' : x).replace(/,/g, '')) || 0, all = (await rkPlayerStats(ms)).filter(o => at ? o.n === at : o.n <= maps.length);
+        if (!all.some(o => o.typed)) return null;
+        const has = k => all.some(o => rkmTxt(o[k])), sum = (l, k) => l.reduce((a, o) => a + num(o[k]), 0), any = (l, k) => l.some(o => rkmTxt(o[k])), plain = k => l => any(l, k) ? sum(l, k).toLocaleString('en-US') : '–';
+        const avg = l => { const x = l.filter(o => rkmTxt(o.impact)); return x.length ? String(Math.round(sum(x, 'impact') / x.length)) : '–'; }, kd = l => any(l, 'k') && any(l, 'd') ? (sum(l, 'k') / Math.max(1, sum(l, 'd'))).toFixed(2) : '–', obj = at ? ['plants', 'defuses', 'captures', 'time'].filter(has) : [];
+        const cols = [has('k') && ['Kills', 66, plain('k')], has('d') && ['Deaths', 78, plain('d'), true], has('a') && ['Assists', 82, plain('a')], has('k') && has('d') && (solo || !obj.length) && ['K/D', 84, kd], ...obj.map(k => [k, 92, k === 'time' ? l => rkmTxt(l[0][k]) || '–' : plain(k)]), has('score') && ['Score', 112, plain('score')], has('impact') && [at ? 'Impact' : 'Avg impact', at ? 84 : 110, avg]].filter(Boolean);
+        const list = sides.map(s => { const names = new Map(); all.filter(o => low(o.team) === low(s)).forEach(o => { const k = solo ? '' : low(o.player); if (!names.has(k)) names.set(k, []); names.get(k).push(o); });
+          return [...names.values()].map(l => ({ name: l[0].player, k: sum(l, 'k'), sc: sum(l, 'score'), mvp: l.filter(o => o.mvp).length, face: solo ? null : [rklPhotoUrl(s, l[0].player), RK_EMBLEM], vals: cols.map(c => c[2](l)) })).sort((a, b) => b.k - a.k || b.sc - a.sc).slice(0, 6); });
+        return { at, title: 'Player stats · ' + (at ? ['Map ' + at, maps[at - 1] && maps[at - 1].map, maps[at - 1] && maps[at - 1].mode].filter(Boolean).join(' · ') : 'Whole series'), cols: cols.map(c => [c[0], c[1], !!c[3]]), list };
+      }
+      const load = v => Promise.all([Promise.all((v.br ? v.rows.map(t => t.face) : v.faces).map(f => rklImg(f))), v.br ? [] : Promise.all(v.maps.map(g => g.pic ? rklImg([g.pic]) : null)), v.pl && !v.solo ? Promise.all(v.pl.list.map(l => Promise.all(l.map(p => rklImg(p.face))))) : []]);
+      const pic = (im, solo, box) => { const e = rktEl('rkz-pic', '', '', box); if (!im) return e; if (solo && !/rk_emblem/.test(im.src)) { const w = e.clientWidth, h = e.clientHeight, c = rklCopy(im, '', e);   /* placed on a big square first: cgHeadPlace keeps fixed margins */
+        cgHeadPlace(im, 1000, 1000, 1900); const g = parseFloat(im.style.width) ? w / 1000 : 0; c.style.cssText = im.style.cssText; if (g) ['left', 'top', 'width', 'height'].forEach(k => { const x = parseFloat(im.style[k]); if (!isNaN(x)) c.style[k] = x * g + (k === 'top' ? 4 : 0) + 'px'; }); } else rklCopy(im, 'fit', e); return e; };
+      const fit = (e, z, pad) => { const s = e.firstElementChild, c = getComputedStyle(e), w = e.clientWidth - Math.max(pad, parseFloat(c.paddingLeft) + parseFloat(c.paddingRight)), h = e.clientHeight - 6; do e.style.fontSize = z + 'px'; while ((s.offsetWidth > w || s.scrollWidth > w || s.offsetHeight > h) && --z > 13); return z; };
+      const same = (list, z, pad) => { const m = Math.min(...list.map(e => fit(e, z, pad))); list.forEach(e => { e.style.fontSize = m + 'px'; }); };
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const [faces, pics, ppl] = await Promise.race([load(v), new Promise(r => setTimeout(() => r([[], [], []]), 3500))]); if (my !== run || !on) return;
+        const fresh = (k, s) => { const e = q(k); s = JSON.stringify(s); if (!all && e._s === s) return null; e._s = s; e.textContent = ''; e.classList.remove('rkz-go'); void e.offsetWidth; e.classList.add('rkz-go'); return e; };
+        document.getElementById('rk-post-page').classList.toggle('rkz-br', v.br); document.getElementById('rk-post-page').classList.toggle('rkz-pl', !!v.pl);
+        const sub = q('sub'); sub.firstElementChild.textContent = up(v.sub); sub.style.fontSize = ''; rklFit(sub, 0, 20);
+        const top = fresh('top', v.br ? v.title : [v.sides, v.score, v.over, faces.map(f => f && f.src)]);
+        if (top && v.br) fit(put('rkz-title', v.title, top), 200, 10);
+        else if (top) {
+          const lost = k => v.over && v.score[k] < v.score[1 - k] ? ' rkz-lost' : '', side = k => put('rkz-name ' + (k ? 'rkz-b' : 'rkz-a') + lost(k), v.sides[k], top);
+          pic(faces[0], v.solo, top); const a = side(0), s = rktEl('rkz-score', '', '', top), b = side(1); pic(faces[1], v.solo, top);
+          [0, 1].forEach(k => { const e = document.createElement('span'); e.textContent = v.score[k]; if (lost(k)) e.className = 'less'; s.appendChild(e); if (!k) { const i = document.createElement('i'); i.textContent = '–'; s.appendChild(i); } });
+          same([a, b], 92, 0);
+        }
+        const graph = fresh('graph', v.br ? [v.rows, faces.map(f => f && f.src)] : v.pl ? v.pl : v.maps.map(g => [g.mode, g.won])), H = (cls, text, box) => { const e = put(cls, text, box); return e; };
+        if (v.br) {
+          if (!graph) return;
+          const head = rktEl('rkz-head', '', '', graph), rows = rktEl('rkz-rows', '', '', graph); H('rkz-key rkz-k', 'Kill points', head); H('rkz-key rkz-p', 'Placement points', head);
+          if (!v.rows.length) { head.textContent = ''; H('', 'No scores yet', head); return; }
+          const names = [], max = Math.max(...v.rows.map(t => t.t), 1);
+          v.rows.forEach((t, i) => {
+            const e = rktEl('rkz-row', '', '', rows); e.style.setProperty('--i', i); H('rkz-rank', t.rank, e); pic(faces[i], v.solo, e); names.push(put('rkz-name', t.name, e));
+            const plot = rktEl('rkz-plot', '', '', e), bar = rktEl('', '', '', plot); H('rkz-tot', t.t, e); const W = plot.clientWidth - 4;
+            [['rkz-k', t.k], ['rkz-p', t.p]].forEach(([c, n]) => { if (n <= 0) return; const b = document.createElement('b'), w = Math.round(W * n / max); b.className = c; b.style.width = w + 'px'; if (w > 54) b.appendChild(Object.assign(document.createElement('span'), { textContent: n })); bar.appendChild(b); });
+          });
+          for (let i = v.rows.length; i < 5; i++) rktEl('rkz-row', '', 'visibility:hidden', rows);
+          same(names, 54, 0); return;
+        }
+        const maps = fresh('maps', [v.pl ? 'low' + v.pl.at : '', v.maps, v.over, v.sides, faces.map(f => f && f.src)]);
+        if (maps) {
+          const nm = [], mm = [], wn = [];
+          v.maps.forEach((g, i) => {
+            const e = rktEl('rkz-map' + (v.pl && v.pl.at && v.pl.at !== i + 1 ? ' dim' : ''), '', '', maps); e.style.setProperty('--i', i); if (pics[i]) rklCopy(pics[i], '', e);
+            H('rkz-no', 'Map ' + (i + 1), e); nm.push(put('rkz-mn', g.map || 'TBA', e)); mm.push(put('rkz-mm', g.mode, e));
+            if (g.won < 0) { H('rkz-win off', v.over ? 'Not played' : 'To play', e); return; }
+            const w = rktEl('rkz-win ' + (g.won ? 'rkz-b' : 'rkz-a'), '', '', e); pic(faces[g.won], v.solo, w); wn.push(put('rkz-name', v.sides[g.won], w));
+          });
+          same(nm, v.pl ? 40 : 56, 20); if (!v.pl) same(mm, 36, 16); if (wn.length) same(wn, v.pl ? 32 : 44, 0);
+        }
+        if (graph && v.pl) {
+          const P = v.pl, head = rktEl('rkz-head', '', '', graph), num = x => parseFloat(String(x).replace(/,/g, '').replace(/^(\d+):(\d+)$/, (a, m, s) => +m * 60 + +s)) || 0; H('', P.title, head);
+          if (v.solo) {   /* 1v1: a row per stat, bars from the middle */
+            const box = rktEl('rkz-duo', '', '', graph), two = P.list.map(l => l[0]);
+            P.cols.forEach(([label, w, less], i) => {
+              const val = two.map(p => p ? p.vals[i] : '–'), n = val.map(num), max = Math.max(n[0], n[1], 0), e = rktEl('rkz-du', '', '', box), worse = k => n[0] !== n[1] && val[0] !== '–' && val[1] !== '–' && (less ? n[k] > n[1 - k] : n[k] < n[1 - k]) ? ' less' : ''; e.style.setProperty('--i', i);
+              const bar = k => { const b = rktEl('b ' + (k ? 'r2' : 'r'), '', '', e), f = document.createElement('i'); f.className = (k ? 'rkz-b' : 'rkz-a') + worse(k); f.style.width = (max ? n[k] / max * 100 : 0) + '%'; b.appendChild(f); };
+              H('v' + worse(0), val[0], e); bar(0); H('l', label, e); bar(1); H('v' + worse(1), val[1], e);
+            });
+            return;
+          }
+          const box = rktEl('rkz-two', '', '', graph), names = [], grid = '66px minmax(0, 1fr) ' + P.cols.map(c => c[1] + 'px').join(' '), rows = Math.max(...P.list.map(l => l.length)), top = Math.max(1, ...P.list.flat().map(p => p.k));
+          P.list.forEach((l, s) => {
+            const tb = rktEl('rkz-tb', '', '', box), h = rktEl('rkz-tr h', '', '', tb); h.style.gridTemplateColumns = grid; rktEl('', '', '', h); rktEl('', '', '', h); P.cols.forEach(c => H('', c[0], h));
+            for (let i = 0; i < rows; i++) {
+              const p = l[i], e = rktEl('rkz-tr', '', p ? '' : 'visibility:hidden', tb); e.style.gridTemplateColumns = grid; e.style.setProperty('--i', i); if (!p) continue;
+              pic(ppl[s] && ppl[s][i], true, e); const w = put('rkz-who', p.name, e); if (p.mvp) { const m = document.createElement('em'); m.textContent = p.mvp > 1 ? p.mvp + '× MVP' : 'MVP'; w.appendChild(m); }
+              const k = document.createElement('i'); k.className = s ? 'rkz-b' : 'rkz-a'; k.style.width = p.k / top * 100 + '%'; w.appendChild(k); names.push(w); p.vals.forEach((x, c) => H('rkz-c' + c, x, e));
+            }
+          });
+          let z = 40; const over = w => { const s = w.firstElementChild, m = w.querySelector('em'); return s.offsetWidth + (m ? m.offsetWidth + 10 : 0) > w.clientWidth - 24; }; do names.forEach(w => { w.firstElementChild.style.fontSize = z + 'px'; }); while (names.some(over) && --z > 14);
+          [...graph.querySelectorAll('.rkz-tr.h > div')].forEach(e => { const s = e.firstElementChild; if (!s) return; let y = 24; while (s.offsetWidth > e.clientWidth - 2 && y > 12) e.style.fontSize = --y + 'px'; });
+          return;
+        }
+        if (graph) {
+          H('', 'Maps won by game mode', rktEl('rkz-head', '', '', graph)); const box = rktEl('rkz-modes', '', '', graph), labels = [];
+          [...new Set(v.maps.map(g => g.mode).filter(Boolean))].forEach((m, i) => {
+            const e = rktEl('rkz-mode', '', '', box), l = v.maps.filter(g => g.mode === m), n = [0, 1].map(k => l.filter(g => g.won === k).length), left = l.length - n[0] - n[1]; e.style.setProperty('--i', i); labels.push(put('rkz-ml', m, e));
+            const t = rktEl('rkz-track', '', '', e), part = (cls, c) => { if (!c) return; const s = put(cls, cls ? c : '', t); s.style.flexGrow = c; }; part('rkz-a', n[0]); part('', left); part('rkz-b', n[1]);
+          });
+          if (labels.length) { let z = 42; while (z > 16 && labels.some(e => e.firstElementChild.offsetWidth > e.clientWidth)) { z--; labels.forEach(e => { e.style.fontSize = z + 'px'; }); } }
+        }
+      }
+      async function refresh() {
+        if (!on) return; const my = ++ask, m = ms; if (!m) return; cgApplyModeFlags(m);
+        const v = await read(m).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      return { conf: x => { Object.assign(conf, x); refresh(); }, stats: () => refresh(), pic, soloFace, put, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; const [c, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_post').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          if (m) { ms = m; cgApplyModeFlags(m); d = await read(m).catch(() => null); sig = JSON.stringify(d); if (d) await load(d); }
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 5000); },   /* the tally has no event of its own here */
+        stop: () => { on = false; run++; ask++; clearInterval(poll); ['top', 'maps', 'graph'].forEach(k => { q(k).textContent = ''; q(k)._s = ''; }); } };
+    })();
+    /* Map Ranking */
+    const RKY = (() => {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null;
+      const q = id => document.getElementById('rky-' + id), put = RKZ.put;
+      async function read(ms) {
+        const mode = cgModeKey(ms), solo = mode === 'BRSOLO'; if (!/^BR/.test(mode)) return null;
+        const own = conf.key === rkgKey(ms) ? parseInt(conf.map, 10) || 0 : 0, cur = await rktGet('/api/current-map-standings'), sc = cur.sheet ? await cgMapScores(cur.sheet, own || cur.map || 99) : null, n = sc ? sc.map : own || cur.map;
+        const tally = n ? await rktGet('/tally/external') : null, sheet = tally && (tally.sheets || []).find(s => s.name === cur.sheet), map = rkmTxt((((sheet && sheet.mapNames) || []).find(m => m.map === n) || {}).name), face = solo ? await RKZ.soloFace(mode) : t => [rklLogoUrl(t), RK_EMBLEM];
+        const lobby = (cur.teams || []).map(t => t.name), rows = (sc ? sc.teams : []).filter(t => !lobby.length || n !== cur.map || lobby.includes(t.name)).map(t => ({ name: t.name, kills: t.kills, ps: t.ps, pts: t.kills + t.ps }));
+        rows.sort((a, b) => b.pts - a.pts || b.kills - a.kills || a.name.localeCompare(b.name));   /* the same order as /api/current-map-standings */
+        return { n, title: rkmTxt(conf.title) || 'MAP RANKING', sub: [n ? 'MAP ' + n : '', map, wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms))].filter(Boolean).join(' · '), pic: WTVC_MAP_ASSET[map] ? '/maps/Map%20Rotation/' + WTVC_MAP_ASSET[map] + '_rotation.png' : '', solo, rows: rows.map(t => Object.assign(t, { face: face(t.name) })) };
+      }
+      const load = v => Promise.all([v.pic ? rklImg([v.pic]) : null, Promise.all(v.rows.map(t => rklImg(t.face)))]);
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const [pic, faces] = await Promise.race([load(v), new Promise(r => setTimeout(() => r([null, []]), 3500))]); if (my !== run || !on) return;
+        q('title').firstElementChild.textContent = v.title.toUpperCase(); q('sub').firstElementChild.textContent = v.sub.toUpperCase(); q('title').style.fontSize = q('sub').style.fontSize = ''; rklFit(q('title'), 0, 50); rklFit(q('sub'), 0, 20);
+        const p = q('pic'); if (p._s !== v.pic || all) { p._s = v.pic; p.textContent = ''; const box = rktEl('', '', '', p); if (pic) rklCopy(pic, '', box); }
+        const list = q('list'), fresh = all || list._n !== v.n; list._n = v.n; list.textContent = ''; list.classList.toggle('rky-go', fresh);   /* a changed score is put in without the entrance */
+        if (!v.rows.length) return;
+        const per = Math.max(8, Math.ceil(v.rows.length / 2)), names = [], H = Math.floor((list.clientHeight - 34 - per * 4) / per), z = Math.min(46, Math.round(H * .78));
+        list.style.setProperty('--h', H + 'px'); list.style.setProperty('--z', z + 'px');
+        [0, 1].forEach(c => {
+          const col = rktEl('rky-col', '', '', list), h = rktEl('rky-row h', '', '', col); ['#', '', v.solo ? 'Player' : 'Squad', 'KP', 'PS', 'TP'].forEach((t, i) => put(i === 2 ? 'rky-n' : '', t, h));
+          for (let i = c * per; i < (c + 1) * per; i++) {
+            const t = v.rows[i], e = rktEl('rky-row' + (i ? '' : ' first'), '', t ? '' : 'visibility:hidden', col); if (!t) continue; e.style.setProperty('--i', i - c * per + c * 3);
+            put('rky-rk', i + 1, e); RKZ.pic(faces[i], v.solo, e); names.push(put('rky-n', t.name, e)); put('', t.kills, e); put('', t.ps, e); put('rky-pt', t.pts, e);
+          }
+        });
+        let s = z; const w = names[0].clientWidth - 28; while (s > 18 && names.some(e => e.firstElementChild.offsetWidth > w)) { s--; names.forEach(e => { e.style.fontSize = s + 'px'; }); }
+      }
+      async function refresh() {
+        if (!on) return; const my = ++ask, m = ms; if (!m) return; cgApplyModeFlags(m);
+        const v = await read(m).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      return { conf: x => { Object.assign(conf, x); refresh(); }, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; const [c, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_map_rank').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          if (m) { ms = m; cgApplyModeFlags(m); d = await read(m).catch(() => null); sig = JSON.stringify(d); if (d) await load(d); }
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 4000); },   /* the tally has no event of its own here */
+        stop: () => { on = false; run++; ask++; clearInterval(poll); q('pic').textContent = q('list').textContent = ''; } };
+    })();
+    /* Overall Rankings */
+    const RKO = (() => {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null, turn = null, page = 0, faces = [];
+      const q = id => document.getElementById('rko-' + id), put = RKZ.put, secs = () => Math.min(60, Math.max(4, parseInt(conf.secs, 10) || 10)), MAX = 8;
+      async function read(ms) {
+        const mode = cgModeKey(ms), solo = mode === 'BRSOLO'; if (!/^BR/.test(mode)) return null;
+        const x = await rktGet('/api/live-sheet-overall-standings'), sc = x.sheet ? await cgMapScores(x.sheet, 99) : null, face = solo ? await RKZ.soloFace(mode) : t => [rklLogoUrl(t), RK_EMBLEM], num = v => Math.round((+v || 0) * 100) / 100;
+        const teams = (x.teams || []).filter(t => t && rkmTxt(t.name)), any = teams.some(t => +t.totalScore > 0);
+        return { solo, title: rkmTxt(conf.title) || 'OVERALL RANKINGS', sub: [wtvcOwnTitle(ms) || wtvcStageLabel(cgStageText(ms)), sc ? 'AFTER MAP ' + sc.map : ''].filter(Boolean).join(' · '),
+          rows: teams.map(t => ({ rank: any ? t.rank : '–', name: t.name, w: num(t.wins), k: num(t.killPoints), p: num(t.placementPoints), t: num(t.totalScore), face: face(t.name) })) };
+      }
+      const load = v => Promise.all(v.rows.map(t => rklImg(t.face)));
+      const pages = () => { const n = Math.max(0, d.rows.length - 3), c = Math.ceil(n / MAX); return { n, c, per: c ? Math.ceil(n / c) : 0 }; };
+      function drawTop(go) {
+        const box = q('top'); box.textContent = ''; box.classList.toggle('rko-go', go);
+        d.rows.slice(0, 3).forEach((t, i) => {
+          const c = rktEl('rko-card r' + (i + 1), '', '', box); c.style.setProperty('--i', i); put('rko-no' + (t.rank === '–' ? ' none' : ''), t.rank, c); RKZ.pic(faces[i], d.solo, c);
+          const b = rktEl('rko-in', '', '', c), nm = put('rko-nm', t.name, b), st = rktEl('rko-st', '', '', b);
+          [['WINS', t.w], ['KP', t.k], ['PS', t.p], ['TP', t.t]].forEach(([l, v]) => { const e = rktEl(l === 'TP' ? 'tp' : '', '', '', st), s = document.createElement('small'), x = document.createElement('span'); s.textContent = l; x.textContent = v; e.append(s, x); });
+          let z = i ? 78 : 112; nm.style.fontSize = z + 'px'; while (z > 24 && nm.firstElementChild.offsetWidth > nm.clientWidth - 40) nm.style.fontSize = --z + 'px';
+        });
+      }
+      function drawList(go, wait) {
+        const box = q('list'), P = pages(); box.textContent = ''; box.classList.toggle('rko-go', go); box.style.setProperty('--w', wait + 'ms'); if (!P.c) return; page %= P.c;
+        const H = Math.min(84, Math.floor((box.clientHeight - 36 - P.per * 5) / P.per)), h = rktEl('rko-row h', '', '', box), names = []; box.style.setProperty('--h', H + 'px');
+        ['#', '', d.solo ? 'Player' : 'Squad', 'Wins', 'KP', 'PS', 'TP'].forEach((t, i) => put(i === 2 ? 'rko-n' : '', t, h));
+        for (let i = 0; i < P.per; i++) {
+          const at = 3 + page * P.per + i, t = d.rows[at], e = rktEl('rko-row', '', t ? '' : 'visibility:hidden', box); if (!t) continue; e.style.setProperty('--i', i);
+          put('rko-rk', t.rank, e); RKZ.pic(faces[at], d.solo, e); names.push(put('rko-n', t.name, e)); put('', t.w, e); put('', t.k, e); put('', t.p, e); put('rko-tp', t.t, e);
+        }
+        let s = 46; do names.forEach(e => { e.style.fontSize = s + 'px'; }); while (names.some(e => e.firstElementChild.offsetWidth > e.clientWidth - 28) && --s > 18);
+      }
+      function startTurn() {   /* the bar of this page fills while it is up; then the next one */
+        clearTimeout(turn); const box = q('page'), P = pages(); box.textContent = ''; if (P.c < 2) return;
+        for (let i = 0; i < P.c; i++) { const e = rktEl(i < page ? 'done' : '', '', '', box); if (i === page) { const f = document.createElement('i'); f.style.animation = 'rkoFill ' + secs() + 's linear both'; e.appendChild(f); } }
+        const s = document.createElement('span'); s.textContent = 'PAGE ' + (page + 1) + '/' + P.c; box.appendChild(s);
+        turn = setTimeout(() => { if (!on || !d) return; page = (page + 1) % pages().c; drawList(true, 0); startTurn(); }, secs() * 1000);
+      }
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const im = await Promise.race([load(v), new Promise(r => setTimeout(() => r([]), 3500))]); if (my !== run || !on) return; faces = im;
+        q('title').firstElementChild.textContent = v.title.toUpperCase(); q('sub').firstElementChild.textContent = v.sub.toUpperCase(); q('title').style.fontSize = q('sub').style.fontSize = ''; rklFit(q('title'), 0, 50); rklFit(q('sub'), 0, 20);
+        const c = pages().c; drawTop(all); drawList(all, all ? 600 : 0);   /* changed scores are put in on the page that is up */
+        if (all || q('page').querySelectorAll('div').length !== (c > 1 ? c : 0)) startTurn();
+      }
+      async function refresh() {
+        if (!on) return; const my = ++ask, m = ms; if (!m) return; cgApplyModeFlags(m);
+        const v = await read(m).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      return { conf: x => { const was = secs(); Object.assign(conf, x); refresh(); if (on && d && secs() !== was) startTurn(); }, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; page = 0; const [c, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_overall').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          if (m) { ms = m; cgApplyModeFlags(m); d = await read(m).catch(() => null); sig = JSON.stringify(d); if (d) await load(d); }
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 4000); },
+        stop: () => { on = false; run++; ask++; clearInterval(poll); clearTimeout(turn); q('top').textContent = q('list').textContent = q('page').textContent = ''; } };
+    })();
+    /* Champion Banner, BR Squad: the first three of the overall standings by themselves, or the squads picked in the dashboard for this
+       stage and day ('rk_champion' bucket: key, p1, p2, p3, title, line). Nobody has points yet = TBA, never a wrong champion.
+       Who stands where in the squad photo: assets/TopThree/layout.json, see Top 3 Squads */
+    const RKCH = (() => {
+      let conf = {}, ms = null, d = null, sig = '', on = false, run = 0, ask = 0, poll = null;
+      const q = id => document.getElementById('rkch-' + id), put = RKZ.put, num = v => Math.round((+v || 0) * 100) / 100;
+      async function read(ms) {
+        if (cgModeKey(ms) !== 'BR') return null;
+        const x = await rktGet('/api/live-sheet-overall-standings'), low = s => rkmTxt(s).toLowerCase();
+        if (!Object.keys(t3sPlaces.teams).length) t3sPlaces = await rktGet('/projects/community-gladiators/assets/TopThree/layout.json').catch(() => t3sPlaces);
+        const all = (x.teams || []).filter(t => t && rkmTxt(t.name)), any = all.some(t => +t.totalScore > 0), own = conf.key === rkgKey(ms) ? [conf.p1, conf.p2, conf.p3].map(low) : ['', '', ''];
+        const rest = any ? all.filter(t => !own.includes(low(t.name))) : [];
+        const teams = own.map(o => (o && all.find(t => low(t.name) === o)) || rest.shift() || null).map(t => t ? { name: t.name, w: num(t.wins), k: num(t.killPoints), p: num(t.placementPoints), t: num(t.totalScore),
+          players: (t.players || []).filter(p => rkmTxt(p.name) && !t3sPlaces.skip.includes(t.name + '|' + p.name)).map((p, i) => [p.name, +p.kills || 0, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(p => p[0]) } : { name: 'TBA', players: [] });
+        const stage = rkmTxt(cgStageText(ms)).replace(/\s*[-–]?\s*(group\s+)?br(\s+squads?)?\s*$/i, '');
+        return { title: rkmTxt(conf.title) || 'CHAMPION', stage: wtvcOwnTitle(ms) || stage || 'BR SQUAD', line: rkmTxt(conf.line) || (teams[0].name === 'TBA' ? 'WHO WILL BE THE CHAMPION?' : 'CONGRATULATIONS ' + teams[0].name + '!'), teams };
+      }
+      const load = v => Promise.all(v.teams.map(t => Promise.all([rklImg(t.name === 'TBA' ? [RK_EMBLEM] : [rklLogoUrl(t.name), RK_EMBLEM]), ...t.players.map(n => rklImg([rklPhotoUrl(t.name, n)]))])));
+      /* the visible part of a square cut-out: [left, top, right, bottom], 0 to 1 */
+      const BOX = {}, seen = im => {
+        if (BOX[im.src]) return BOX[im.src]; const N = 100, c = document.createElement('canvas'); c.width = c.height = N; let b = [0, 0, 1, 1];
+        try { const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, N, N); const p = g.getImageData(0, 0, N, N).data, o = [N, N, 0, 0]; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (p[(y * N + x) * 4 + 3] > 60) { o[0] = Math.min(o[0], x); o[1] = Math.min(o[1], y); o[2] = Math.max(o[2], x + 1); o[3] = Math.max(o[3], y + 1); } if (o[2] > o[0]) b = o.map(v => v / N); } catch (e) {}
+        return BOX[im.src] = b;
+      };
+      function photos(t, im, box, big) {
+        const ph = t.players.map((n, i) => [n, im[i + 1]]).filter(x => x[1]).slice(0, 5), n = ph.length, W = box.clientWidth, H = box.clientHeight;
+        if (!n) { if (im[0]) rklCopy(im[0], 'lg', box); return; }
+        const saved = t3sPlaces.teams[t.name] || [], known = saved.length === n && ph.every(x => saved.some(s => s.n === x[0]));
+        const at = ph.map(([name, pic], i) => { const u = T3S_SLOTS[n][i], c = known ? saved.find(s => s.n === name) : { x: .5 + u[0] - u[2] / 2, y: u[1], s: u[2], z: 9 - i }; return Object.assign({ name, pic, b: seen(pic) }, c); });
+        /* as big as the card allows, measured on what is visible in the pictures, and in the middle */
+        const x0 = Math.min(...at.map(c => c.x + c.b[0] * c.s)), x1 = Math.max(...at.map(c => c.x + c.b[2] * c.s)), top = Math.max(...at.map(c => c.y + (1 - c.b[1]) * c.s)), k = Math.min((W - (big ? 24 : 12)) / (x1 - x0), (H - 16) / top), px = v => Math.round(v) + 'px';
+        at.forEach(c => { const e = rklCopy(c.pic, '', box); e.style.cssText = 'left:' + px(W / 2 + (c.x - (x0 + x1) / 2) * k) + ';bottom:' + px(c.y * k) + ';width:' + px(c.s * k) + ';height:' + px(c.s * k) + ';z-index:' + c.z + ';--i:' + (9 - c.z); e.dataset.name = c.name; });
+      }
+      const fit = (e, z, min, pad) => { e.style.fontSize = z + 'px'; while (z > min && e.firstElementChild.offsetWidth > e.clientWidth - pad) e.style.fontSize = --z + 'px'; };
+      async function draw(all) {
+        const my = ++run, v = d; if (!v) return;
+        const im = await Promise.race([load(v), new Promise(r => setTimeout(() => r([[], [], []]), 4000))]); if (my !== run || !on) return;
+        [['mode', 'BR SQUAD'], ['stage', v.stage], ['line', v.line]].forEach(([k, t]) => { const b = q(k); b.textContent = ''; b.style.fontSize = ''; p2nName(t.toUpperCase(), b); });
+        [['mode', 40], ['stage', 40], ['line', 10]].forEach(([k, pad]) => { const b = q(k); fit(b, parseFloat(getComputedStyle(b).fontSize), 20, pad); });
+        v.teams.forEach((t, i) => {
+          const c = q('c' + (i + 1)), key = JSON.stringify([t, i ? '' : v.title, im[i].map(x => x && x.src)]); if (!all && c.dataset.key === key) return;   /* only the card that changed */
+          const same = !all && c.dataset.name === t.name; c.dataset.key = key; c.dataset.name = t.name; c.textContent = '';
+          const o = rktEl('rkch-card r' + (i + 1) + (same ? '' : ' rkch-go'), '', '', c), b = rktEl('rkch-in', '', '', o); o.style.setProperty('--w', (all ? [900, 550, 250][i] : 0) + 'ms');   /* 3rd, 2nd, champion */
+          const hd = put('rkch-hd', i ? (i === 1 ? '2ND' : '3RD') + ' PLACE' : v.title, b), ph = rktEl('rkch-ph', '', '', b), nm = rktEl('rkch-nm', '', '', b), st = rktEl('rkch-st', '', '', b);
+          RKZ.pic(im[i][0], false, nm); const tx = put('rkch-t', t.name, nm);
+          [['WINS', t.w], ['KP', t.k], ['PS', t.p], ['TP', t.t]].forEach(([l, n]) => { const e = rktEl(l === 'TP' ? 'tp' : '', '', '', st), s = document.createElement('small'), x = document.createElement('span'); s.textContent = l; x.textContent = n == null ? '–' : n; e.append(s, x); });
+          photos(t, im[i], ph, !i); fit(hd, i ? 64 : 158, 30, 30); fit(tx, i ? 66 : 100, 20, 28);
+        });
+      }
+      async function refresh() {
+        if (!on || !ms) return; const my = ++ask, m = ms; cgApplyModeFlags(m);
+        const v = await read(m).catch(() => null), s = JSON.stringify(v); if (!v || my !== ask || s === sig) return; d = v; sig = s; if (on) await draw(false);
+      }
+      const clear = () => [1, 2, 3].forEach(i => { const c = q('c' + i); c.textContent = ''; c.dataset.key = c.dataset.name = ''; });
+      return { conf: x => { Object.assign(conf, x); refresh(); }, match: m => { ms = m; refresh(); },
+        load: async () => {
+          d = null; sig = ''; const [c, m] = await Promise.all([rktGet('/api/overlay-styles?file=rk_champion').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]); if (c) conf = Object.assign({}, c.settings);
+          if (m) { ms = m; cgApplyModeFlags(m); d = await read(m).catch(() => null); sig = JSON.stringify(d); if (d) await load(d); }
+        },
+        start: () => { on = true; draw(true); clearInterval(poll); poll = setInterval(refresh, 4000); },
+        stop: () => { on = false; run++; ask++; clearInterval(poll); clear(); } };
+    })();
+    function showRkChampionScene() { return RK_SCENES.rk_champion.show(); }   /* dashboard Edit tab */
+    function showRkOverallScene() { return RK_SCENES.rk_overall.show(); }   /* dashboard Edit tab */
+    function showRkMapRankScene() { return RK_SCENES.rk_map_rank.show(); }   /* dashboard Edit tab */
+    function showRkPostScene() { return RK_SCENES.rk_post.show(); }   /* dashboard Edit tab */
+    function showRkMvpScene() { return RK_SCENES.rk_mvp.show(); }   /* dashboard Edit tab */
+    function showRkWinnerScene() { return RK_SCENES.rk_winner.show(); }   /* dashboard Edit tab */
+    function showRkHighlightsScene() { return RK_SCENES.rk_highlights.show(); }   /* dashboard Edit tab */
+    /* Tournament Format. rkfConf = what was typed: title, line1, line2, and for each version ('mp' / 'br') mpSub, mpSteps [[label, number, unit, note]..],
+       mpInfo [[label, text]..]. Nothing typed = RKF_START (the same list is in dashboard.html, buildRkFormatControl) */
+    const RKF_START = { mp: { steps: [['Round 1', '256', 'Teams', ''], ['Round 2', '128', 'Teams', ''], ['Round 3', '64', 'Teams', ''], ['Round 4', '32', 'Teams', ''], ['Rookie Cup', '16', 'Teams qualify', '']],
+        info: [['Map 1', 'Hardpoint'], ['Map 2', 'Search & Destroy'], ['Map 3 if needed', 'Control']], sub: 'Multiplayer · Single elimination · Best of 3' },
+      br: { steps: [['Open qualifier', '256', 'Squads', ''], ['Round 1', '13', 'Lobbies', 'Top 6 per lobby advance'], ['Round 2', '4', 'Lobbies', 'Top 5 per lobby advance'], ['Rookie Cup', '20', 'Squads qualify', '']],
+        info: [['Every lobby', '3 maps'], ['After round 1', '78 squads left'], ['After round 2', '20 squads qualify']], sub: 'Battle Royale · 2 lobby rounds' } };
+    const RKF_ICONS = [[/hard/i, 'M12 2.5 20.5 7.3v9.4L12 21.5 3.5 16.7V7.3ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z'], [/search|s&d/i, 'M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM15.8 15.8 21 21M10.5 7.6v5.8M7.6 10.5h5.8'], [/control/i, 'M5 21.5V3M5 4h14l-3.6 4.6L19 13.2H5'], [/death/i, 'M12 3v5M12 16v5M3 12h5M16 12h5M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z']];
+    let rkfConf = {}, rkfMode = 'mp';
+    function rkfDraw(still) {   /* still = changed while on air: no entrance again */
+      const q = id => document.getElementById('rkf-' + id), up = t => String(t == null ? '' : t).trim().toUpperCase(), m = rkfMode, def = RKF_START[m], list = (k, n) => (Array.isArray(rkfConf[m + k]) ? rkfConf[m + k] : def[k.toLowerCase()]).slice(0, n);
+      const put = (cls, text, css, box) => { const e = rktEl(cls, '', css, box), s = document.createElement('span'); s.textContent = text; e.appendChild(s); return e; };
+      q('title').firstElementChild.textContent = up(rkfConf.title) || 'TOURNAMENT FORMAT'; q('sub').firstElementChild.textContent = up(rkfConf[m + 'Sub']) || up(def.sub);
+      rklFit(q('title'), 0, 40); rklFit(q('sub'), 0, 20);
+      const steps = list('Steps', 6), box = q('steps'), n = steps.length, H = box.clientHeight, low = .54, lines = { num: [], unit: [] };
+      box.innerHTML = ''; box.classList.toggle('rkf-still', !!still);
+      steps.forEach((s, i) => {
+        const h = Math.round(H * (n < 2 ? 1 : low + (1 - low) * i / (n - 1))), into = rktEl('rkf-in', '', '', rktEl('rkf-step', '', 'height:' + h + 'px;animation-delay:' + (350 + i * 140) + 'ms', box));
+        const keep = (k, e) => { (lines[k] = lines[k] || []).push(e); return e; };
+        keep('head', put('rkf-head', up(s[0]), '', into)); const mid = rktEl('rkf-mid', '', '', into);
+        keep('num', put('rkf-num', up(s[1]), '', mid)); keep('unit', put('rkf-unit', up(s[2]), '', mid)); if (up(s[3])) keep('note', put('rkf-note', up(s[3]), '', into));
+      });
+      const size = { head: 54, unit: 52, note: 40 };   /* the same line has one size on every step; the numbers grow with the steps */
+      Object.keys(size).filter(k => lines[k]).forEach(k => {
+        const z = Math.floor(Math.min(...lines[k].map(e => { e.style.fontSize = size[k] + 'px'; return Math.min(size[k], size[k] * (e.clientWidth - 28) / Math.max(1, e.firstElementChild.offsetWidth)); })));
+        lines[k].forEach(e => { e.style.fontSize = z + 'px'; });
+      });
+      lines.num.forEach((e, i) => {
+        const room = e.parentElement.clientHeight - lines.unit[i].offsetHeight - 34, z = Math.min(room, 250, 108 + room * .42); e.style.fontSize = z + 'px';
+        e.style.fontSize = Math.floor(Math.min(z, z * (e.clientWidth - 36) / Math.max(1, e.firstElementChild.offsetWidth))) + 'px';
+      });
+      /* the two lines over the low steps: only as wide and as high as the room there */
+      const two = q('line'), say = [rkfConf.line1 == null ? 'Start at the bottom.' : rkfConf.line1, rkfConf.line2 == null ? 'Earn every step.' : rkfConf.line2].map(up).filter(Boolean);
+      two.innerHTML = ''; two.style.removeProperty('font-size'); let fs = parseFloat(getComputedStyle(two).fontSize); say.forEach(t => { const s = document.createElement('span'); s.textContent = t; s.style.alignSelf = 'flex-start'; two.appendChild(s); });
+      two.style.setProperty('font-size', fs + 'px', 'important'); while (fs > 20 && [...two.children].some(s => s.offsetWidth > two.clientWidth)) two.style.setProperty('font-size', --fs + 'px', 'important');
+      const info = q('info'); info.innerHTML = ''; info.classList.toggle('rkf-still', !!still);
+      list('Info', 4).filter(x => up(x[0]) || up(x[1])).forEach((x, i) => {
+        const b = rktEl('rkf-i', '', 'animation-delay:' + (500 + n * 140 + i * 90) + 'ms', info), ic = (RKF_ICONS.find(k => k[0].test(x[1] || '')) || [])[1];
+        if (up(x[0])) put('rkf-k', up(x[0]), '', b); const v = put('rkf-v', up(x[1]), '', b); if (ic) v.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24"><path d="' + ic + '"/></svg>');
+      });
+      let z = 48; const fit = () => { info.querySelectorAll('.rkf-k').forEach(e => { e.style.fontSize = Math.round(z * .72) + 'px'; }); info.querySelectorAll('.rkf-v').forEach(e => { e.style.fontSize = z + 'px'; }); };
+      fit(); while (z > 16 && info.scrollWidth > info.clientWidth) { z--; fit(); }
+    }
+    const rkfSide = ms => /^BR/i.test((ms && ms.mode) || '') ? 'br' : 'mp';
+    function rkfMatch(ms) { const m = rkfSide(ms); if (m !== rkfMode) { rkfMode = m; rkfDraw(); } }   /* another game mode while on air: the other version climbs in */
+    async function rkfLoad() {
+      const [d, ms] = await Promise.all([rktGet('/api/overlay-styles?file=rk_format').catch(() => null), rktGet('/match/state').catch(() => null), document.fonts.load('900 84px "Refrigerator Deluxe"').catch(() => {})]);
+      if (d) rkfConf = Object.assign({}, d.settings); if (ms) rkfMode = rkfSide(ms);
+    }
+    function showRkFormatScene() { return RK_SCENES.rk_format.show(); }   /* dashboard Edit tab */
     function showRkScheduleScene() { return RK_SCENES.rk_schedule.show(); }   /* dashboard Edit tab */
     /* ── Prizepool ── settings: cur (sign), total ('' = the sum), mp / br = [[place, amount], ...], foot (show the last line), mpFoot / brFoot.
        An amount nobody typed is TBA, and so is the sum while one is missing: a wrong total never goes on air. */
@@ -20897,7 +22286,7 @@ GRAND FINALS</div>
     }
     function showRkPrizeScene() { return RK_SCENES.rk_prize.show(); }   /* dashboard Edit tab */
     /* one caster page: id prefix, scene key, endings of the name / @ boxes, the windows, and who is shown (Match Board caster places) */
-    function rkCaster(p, key, ends, wins, who) {
+    function rkCaster(p, key, ends, wins, who, more) {   /* more = the extra boxes of Team Interview: load(d), draw(extra, box) */
       let D = null, poll = null, last = '', run = 0;
       const $ = k => document.getElementById(p + '-' + k), hole = () => rkHole(wins), real = n => { n = String(n || '').trim(); return /^none$/i.test(n) ? '' : n; };
       function apply() {
@@ -20906,7 +22295,7 @@ GRAND FINALS</div>
         const people = who(c, d).map(n => n ? [n.toUpperCase(), String(d.handles[n.toLowerCase()] || '@' + n.replace(/\s+/g, '')).toUpperCase()] : ['', '']);
         const up = t => String(t || '').replace(/\s+/g, ' ').trim().toUpperCase(), tick = up(d.dc.ph_ticker);
         const texts = { mode: { BR: 'BATTLE ROYALE', MP: 'MULTIPLAYER' }[d.dc.ch_mode] || cgModeLabel(d.ms), headline: up(d.dc.ph_headline), day: d.ms.day ? 'DAY ' + d.ms.day : '', stage: up(wtvcOwnTitle(d.ms) || wtvcStageLabel(cgStageText(d.ms))) };
-        const k = JSON.stringify([people, texts]);
+        const k = JSON.stringify([people, texts, d.extra]);
         if (k !== last) {
           last = k;
           people.forEach((q, i) => { $('name' + ends[i]).firstElementChild.textContent = q[0]; $('handle' + ends[i]).firstElementChild.textContent = q[1]; });
@@ -20915,6 +22304,7 @@ GRAND FINALS</div>
             const z = Math.min(...b.map(e => parseFloat(getComputedStyle(e).fontSize))); b.forEach(e => e.style.setProperty('font-size', z + 'px', 'important'));
           });
           Object.keys(texts).forEach(t => { const b = $(t); if (!b) return; b.firstElementChild.textContent = texts[t]; b.style.visibility = texts[t] ? '' : 'hidden'; rklFit(b, 0, 16); });
+          if (more && d.extra) more.draw(d.extra, $);
         }
         if (tick !== chTickerText || !chTickerAnim) { chTickerText = tick; chStartTicker(p + '-ticker-track'); }
       }
@@ -20922,6 +22312,7 @@ GRAND FINALS</div>
         const me = ++run, [d, conf] = await Promise.all([chLoad(), rktGet('/api/overlay-styles?file=rk_caster').catch(() => null)]);
         if (me !== run || !d.ok) return;   /* no answer: keep what is on air */
         d.conf = conf ? conf.settings || {} : (D && D.conf) || {};
+        if (more) { d.extra = await more.load(d).catch(() => D && D.extra); if (me !== run) return; }
         D = d; if (document.body.classList.contains('rk-cut') && activeFeature === key) apply();
       }
       return {
@@ -20937,6 +22328,21 @@ GRAND FINALS</div>
     const RKD = rkCaster('rkd', 'rk_caster', ['-l', '-r'], [['rkd-win-l', true, false], ['rkd-win-r', false, true]], c => [c[0], c[1]]);
     /* one caster: the one picked in the scene list; not picked (or empty on the Match Board): Caster Center, then the first name */
     const RKS = rkCaster('rks', 'rk_caster1', [''], [['rks-win', true, true]], (c, d) => [c[d.conf.slot - 1] || c[2] || c.find(Boolean)]);
+    /* Team Interview: hosts = Match Board casters 1 and 2; the team is picked in the dashboard for this match ('rk_interview' bucket: key, team),
+       not picked = the winner of the last finished map */
+    const RKI = rkCaster('rki', 'rk_interview', ['-l', '-r'], [['rki-win-l', true, false], ['rki-win-r', false, false], ['rki-win-t', false, true]], c => [c[0], c[1]], {
+      async load(d) {
+        const ms = d.ms, conf = ((await rktGet('/api/overlay-styles?file=rk_interview')) || {}).settings || {}, mode = cgModeKey(ms), solo = mode === 'MP1V1' || mode === 'BRSOLO'; cgApplyModeFlags(ms);
+        const team = (conf.key === rkgKey(ms) && rkmTxt(conf.team)) || rkmTxt((await rkgRead(ms, {})).won), img = solo || !team ? null : await rklImg([rklLogoUrl(team)]).catch(() => null);
+        return { team, pic: (img && img.src) || '' };
+      },
+      draw(x, $) {
+        const box = $('pic'), t = $('team'), s = t.firstElementChild; box.textContent = ''; if (x.pic) { const i = new Image(); i.src = x.pic; i.alt = ''; box.appendChild(i); }
+        t.style.marginLeft = x.pic ? '' : -(t.offsetLeft - $('plate-t').offsetLeft - ($('plate-t').offsetLeft + $('plate-t').offsetWidth - t.offsetLeft - t.offsetWidth)) / 2 + 'px';   /* no logo: in the middle of the bar */
+        s.textContent = ''; p2nName(x.team.toUpperCase(), s); rklFit(t, 0, 24);
+      },
+    });
+    function showRkInterviewScene() { return RK_SCENES.rk_interview.show(); }   /* dashboard Edit tab */
     function showRkCaster1Scene() { return RK_SCENES.rk_caster1.show(); }   /* dashboard Edit tab */
     function showRkCasterScene() { return RK_SCENES.rk_caster.show(); }   /* dashboard Edit tab */
     /* ── Waiting Lobby ── Sides: 5v5 = the starters of the Match Board's Blue and Red team, one pair after the other; MP 1v1 = its two

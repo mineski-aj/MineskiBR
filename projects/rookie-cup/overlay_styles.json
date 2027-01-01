@@ -680,8 +680,8 @@
     "live": {
       "on": true,
       "was": null,
-      "at": 1798737667183,
-      "scene": "rk_tvc"
+      "at": 1798810771794,
+      "scene": "rk_post"
     },
     "interview": {
       "team": "LEAP UNBOUND"
@@ -703,7 +703,212 @@
   },
   "rk_prize": {
     "settings": {
-      "foot": false
+      "foot": true,
+      "mp": [
+        [
+          "Champion",
+          ""
+        ],
+        [
+          "2nd",
+          ""
+        ],
+        [
+          "3rd",
+          ""
+        ]
+      ],
+      "br": [
+        [
+          "Champion",
+          ""
+        ],
+        [
+          "2nd",
+          ""
+        ],
+        [
+          "3rd",
+          ""
+        ]
+      ]
+    }
+  },
+  "rk_veto": {
+    "settings": {
+      "key": "absolute zero|astro syndicate esports",
+      "picks": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bans": []
+    }
+  },
+  "rk_player_stats": {
+    "settings": {
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|Astro Syndicate Esports|ASTRO Tokyo": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "Astro Syndicate Esports",
+        "player": "ASTRO Tokyo",
+        "score": "12",
+        "k": "1",
+        "d": "2",
+        "a": "3",
+        "time": "",
+        "impact": "5",
+        "plants": "2",
+        "defuses": "4",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|Astro Syndicate Esports|Seav.VZ": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "Astro Syndicate Esports",
+        "player": "Seav.VZ",
+        "score": "12",
+        "k": "12",
+        "d": "12",
+        "a": "12",
+        "time": "",
+        "impact": "",
+        "plants": "12",
+        "defuses": "12",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|Astro Syndicate Esports|Sanji": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "Astro Syndicate Esports",
+        "player": "Sanji",
+        "score": "12",
+        "k": "12",
+        "d": "12",
+        "a": "12",
+        "time": "",
+        "impact": "12",
+        "plants": "12",
+        "defuses": "1",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|Astro Syndicate Esports|Bxdman": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "Astro Syndicate Esports",
+        "player": "Bxdman",
+        "score": "12",
+        "k": "12",
+        "d": "12",
+        "a": "12",
+        "time": "",
+        "impact": "1",
+        "plants": "12",
+        "defuses": "12",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|Astro Syndicate Esports|itamioshire": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "Astro Syndicate Esports",
+        "player": "itamioshire",
+        "score": "12",
+        "k": "12",
+        "d": "1",
+        "a": "2",
+        "time": "",
+        "impact": "5",
+        "plants": "2",
+        "defuses": "3",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|ABSOLUTE ZERO|AZ.Ryù": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "ABSOLUTE ZERO",
+        "player": "AZ.Ryù",
+        "score": "111",
+        "k": "1",
+        "d": "5",
+        "a": "2",
+        "time": "",
+        "impact": "6",
+        "plants": "51",
+        "defuses": "1",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|ABSOLUTE ZERO|AZ.Yen": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "ABSOLUTE ZERO",
+        "player": "AZ.Yen",
+        "score": "2",
+        "k": "5",
+        "d": "3",
+        "a": "2",
+        "time": "",
+        "impact": "1",
+        "plants": "1",
+        "defuses": "2",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|ABSOLUTE ZERO|AZ.Dodge": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "ABSOLUTE ZERO",
+        "player": "AZ.Dodge",
+        "score": "6",
+        "k": "6",
+        "d": "7",
+        "a": "7",
+        "time": "",
+        "impact": "3",
+        "plants": "3",
+        "defuses": "12",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|ABSOLUTE ZERO|AZ.Yosh": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "ABSOLUTE ZERO",
+        "player": "AZ.Yosh",
+        "score": "11",
+        "k": "1",
+        "d": "2",
+        "a": "23",
+        "time": "",
+        "impact": "1",
+        "plants": "1",
+        "defuses": "6",
+        "captures": ""
+      },
+      "5v5|ABSOLUTE ZERO | Astro Syndicate Esports#5|ABSOLUTE ZERO|AZ.Prince": {
+        "mode": "5v5",
+        "match": "ABSOLUTE ZERO | Astro Syndicate Esports",
+        "n": 5,
+        "team": "ABSOLUTE ZERO",
+        "player": "AZ.Prince",
+        "score": "23",
+        "k": "2",
+        "d": "3",
+        "a": "2",
+        "time": "",
+        "impact": "2",
+        "plants": "11",
+        "defuses": "4",
+        "captures": ""
+      }
     }
   }
 }

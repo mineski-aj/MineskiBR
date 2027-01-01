@@ -2105,6 +2105,18 @@
     rk_caster1:     'rk_caster1',
     rk_prize:       'rk_prize',
     rk_schedule:    'rk_schedule',
+    rk_format:      'rk_format',
+    rk_veto:        'rk_veto',
+    rk_highlights:  'rk_highlights',
+    rk_team_h2h:    'rk_team_h2h',
+    rk_player_h2h:  'rk_player_h2h',
+    rk_winner:      'rk_winner',
+    rk_mvp:         'rk_mvp',
+    rk_post:        'rk_post',
+    rk_map_rank:    'rk_map_rank',
+    rk_overall:     'rk_overall',
+    rk_interview:   'rk_interview',
+    rk_champion:    'rk_champion',
     waiting_timer:  'timer',
     today_schedule: 'schedule',
     tomorrow_schedule: 'tomorrow',
@@ -2171,7 +2183,7 @@
      way round, mirroring the fullscreen OVERLAYS entry's feature names. */
   var FULLSCREEN_ACTIVE_FEATURE_NAMES = {
     items: 'Postgame Items',
-    waiting: 'Waiting Screen TVC', rankingtimer: 'Ranking + Timer', brlineup: 'BR Squad Team Line-Up', teaminterview: 'Team Interview', endcredit: 'End Credit', topthree: 'Top 3 Squads', rk_kv_loop: 'KV Loop', rk_countdown: 'Waiting Big Countdown', rk_tvc: 'Waiting TVC + Timer', rk_lobby: 'Waiting Lobby', rk_caster: 'Caster Scene (Duo)', rk_caster1: 'Caster Backup (Single)', rk_prize: 'Prizepool', rk_schedule: 'Tournament Schedule', timer: 'Waiting Timer',
+    waiting: 'Waiting Screen TVC', rankingtimer: 'Ranking + Timer', brlineup: 'BR Squad Team Line-Up', teaminterview: 'Team Interview', endcredit: 'End Credit', topthree: 'Top 3 Squads', rk_kv_loop: 'KV Loop', rk_countdown: 'Waiting Big Countdown', rk_tvc: 'Waiting TVC + Timer', rk_lobby: 'Waiting Lobby', rk_caster: 'Caster Scene (Duo)', rk_caster1: 'Caster Backup (Single)', rk_prize: 'Prizepool', rk_schedule: 'Tournament Schedule', rk_format: 'Tournament Format', rk_veto: 'Map Veto', rk_highlights: 'Map Highlights', rk_team_h2h: 'Team Head to Head', rk_player_h2h: 'Player Head to Head', rk_winner: 'Map Winners', rk_mvp: 'Map MVP', rk_post: 'Post Match', rk_map_rank: 'Map Ranking', rk_overall: 'Overall Rankings', rk_interview: 'Team Interview', rk_champion: 'Champion Banner (Top 3)', timer: 'Waiting Timer',
     schedule: "Today's Schedule", tomorrow: "Tomorrow's Schedule",
     hexagon: 'Team Hexagon', highlights: 'MVP Highlights',
     mvp: 'MVP Scene', credits: 'Credit Reel', finalteam: 'Final Team',
@@ -2418,6 +2430,226 @@
       });
     }
     rkPrizeFill = fill; draw(); load();
+    return wrap;
+  }
+  /* Tournament Format: the version of the game mode that is on now. Saved in the 'rk_format' bucket as soon as a box is left, on air at once.
+     START is the same list as RKF_START in Fullscreen.html */
+  var rkFormatFill = null, rkFormatMode = null;
+  function buildRkFormatControl() {
+    var wrap = el('div', 'rk-format'), conf = {}, busy = 0, START = { mp: { steps: [['Round 1', '256', 'Teams', ''], ['Round 2', '128', 'Teams', ''], ['Round 3', '64', 'Teams', ''], ['Round 4', '32', 'Teams', ''], ['Rookie Cup', '16', 'Teams qualify', '']],
+        info: [['Map 1', 'Hardpoint'], ['Map 2', 'Search & Destroy'], ['Map 3 if needed', 'Control']], sub: 'Multiplayer · Single elimination · Best of 3' },
+      br: { steps: [['Open qualifier', '256', 'Squads', ''], ['Round 1', '13', 'Lobbies', 'Top 6 per lobby advance'], ['Round 2', '4', 'Lobbies', 'Top 5 per lobby advance'], ['Rookie Cup', '20', 'Squads qualify', '']],
+        info: [['Every lobby', '3 maps'], ['After round 1', '78 squads left'], ['After round 2', '20 squads qualify']], sub: 'Battle Royale · 2 lobby rounds' } };
+    function side() { return /^BR/.test(currentMode || '') ? 'br' : 'mp'; }
+    function save(props) { return rkSave('rk_format', conf, props, draw, function (d) { busy += d; if (!busy) load(); }); }
+    function load() { fetch('/api/overlay-styles?file=rk_format', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { fill((d || {}).settings || {}); }).catch(function () {}); }
+    function fill(p) { if (busy || JSON.stringify(Object.assign({}, conf, p)) === JSON.stringify(conf)) return; Object.assign(conf, p); if (!wrap.contains(document.activeElement)) draw(); }   /* changed on another PC; never while typing here */
+    function box(value, hint, label, done, max) {
+      var i = document.createElement('input'); i.className = 'edit-ctrl-input'; i.value = value || ''; i.placeholder = hint; i.maxLength = max; i.setAttribute('aria-label', label);
+      i.addEventListener('change', function () { i.value = i.value.trim(); done(i.value); }); return i;
+    }
+    function btn(text, label, fn) { var b = el('button', 'btn btn-copy', text); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; }
+    function draw() {
+      var m = side(), one = function (k, v) { var p = {}; p[k] = v; return save(p); }; rkFormatMode = m; wrap.innerHTML = '';
+      var top = el('div', 'flds'); wrap.appendChild(top);
+      top.appendChild(fld('Title', box(conf.title, 'Tournament Format', 'Format title', function (v) { one('title', v); }, 40)));
+      top.appendChild(fld('Line under the title', box(conf[m + 'Sub'], START[m].sub, 'Line under the format title', function (v) { one(m + 'Sub', v); }, 60)));
+      top.appendChild(fld('Words above the steps', box(conf.line1 == null ? 'Start at the bottom.' : conf.line1, 'Empty', 'First line above the steps', function (v) { one('line1', v); }, 30)));
+      top.appendChild(fld('Second line', box(conf.line2 == null ? 'Earn every step.' : conf.line2, 'Empty', 'Second line above the steps', function (v) { one('line2', v); }, 30)));
+      function table(k, title, heads, max, least, blank, hints, lens) {
+        var rows = (Array.isArray(conf[m + k]) ? conf[m + k] : START[m][k.toLowerCase()]).map(function (r) { return r.slice(); }), list = el('div', 'tbl fmt-' + k.toLowerCase()), keep = function () { return one(m + k, rows); };
+        wrap.appendChild(list); list.appendChild(el('h3', 'tbl-t', title));
+        heads.concat(['']).forEach(function (h) { list.appendChild(el('span', 'tbl-h', h)); });
+        rows.forEach(function (r, i) {
+          heads.forEach(function (h, c) { list.appendChild(box(r[c], hints[c], title + ' ' + (i + 1) + ' ' + h, function (v) { r[c] = v; keep(); }, lens[c])); });
+          var x = btn('×', 'Remove ' + title + ' ' + (i + 1), function () { rows.splice(i, 1); keep(); draw(); }); x.disabled = rows.length <= least; list.appendChild(x);
+        });
+        var add = btn(k === 'Steps' ? '+ Add a step' : '+ Add a box', 'Add to ' + title, function () { if (k === 'Steps') rows.splice(rows.length - 1, 0, blank.slice()); else rows.push(blank.slice()); keep(); draw(); }); add.disabled = rows.length >= max; add.classList.add('tbl-add'); list.appendChild(add);
+      }
+      table('Steps', m === 'br' ? 'Battle Royale steps' : 'Multiplayer steps', ['Step', 'Number', 'What', 'Small line'], 6, 2, ['Round', '', '', ''], ['Round 1', '256', 'Teams', 'Empty'], [20, 8, 18, 32]);
+      table('Info', 'Bottom line', ['Label', 'Text'], 4, 0, ['', ''], ['Map 1', 'Hardpoint'], [20, 30]);
+      var foot = el('div', 'flds'), back = btn('Back to the Garena brief numbers', 'Reset this version', function () {
+        gfxConfirm('Put back the first numbers and text of the ' + (m === 'br' ? 'Battle Royale' : 'Multiplayer') + ' version?', { tag: 'Tournament Format', ok: 'Put back' }).then(function (ok) { if (!ok) return; var p = {}; p[m + 'Sub'] = ''; p[m + 'Steps'] = START[m].steps; p[m + 'Info'] = START[m].info; save(p); draw(); });
+      });
+      foot.appendChild(back); foot.appendChild(el('span', 'fld-name', 'This is the ' + (m === 'br' ? 'Battle Royale' : 'Multiplayer') + ' version. The other one shows here when you switch the game mode.')); foot.classList.add('fmt-foot'); wrap.appendChild(foot);
+    }
+    rkFormatFill = fill; wrap._redraw = draw; draw(); load();
+    return wrap;
+  }
+  /* Map Veto: who picked each map, and the banned maps, for the two sides on the Match Board now. Saved in the 'rk_veto' bucket at once.
+     The maps themselves, modes, winners and times come from the Match Board. key = these two sides: another pair starts empty (rkmKey in Fullscreen.html) */
+  var rkVetoFill = null, rkVetoMatch = null;
+  var RK_MP_MAPS = ['Arsenal', 'Cage', 'Coastal', 'Combine', 'Crash', 'Crossfire', 'Crossroads Strike', 'Firing Range', 'Hacienda', 'Hackney Yard', 'Hijacked', 'Killhouse', 'Meltdown', 'Nuketown', 'Nuketown Russia', 'Raid', 'Rust', 'Shipment', 'Slums', 'Standoff', 'Summit', 'Takeoff', 'Terminal', 'Tunisia'];
+  function buildRkVetoControl() {
+    var wrap = el('div', 'rk-veto'), conf = {}, busy = 0, ms = null, sig = '', late = false;
+    function save(props) { return rkSave('rk_veto', conf, props, draw, function (d) { busy += d; if (!busy) load(); }); }
+    function load() { fetch('/api/overlay-styles?file=rk_veto', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { fill((d || {}).settings || {}); }).catch(function () {}); }
+    function paint() { if (wrap.contains(document.activeElement)) late = true; else draw(); }   /* never under the fingers */
+    function fill(p) { if (busy || JSON.stringify(Object.assign({}, conf, p)) === JSON.stringify(conf)) return; Object.assign(conf, p); paint(); }
+    function match(m) {
+      if (!m || !m.home) return; ms = m; var s = JSON.stringify([m.mode, m.series, m.home.name, m.away && m.away.name, (m.games || []).map(function (g) { return [g.mode, g.map]; })]); if (s === sig) return; sig = s; paint();
+    }
+    wrap.addEventListener('focusout', function () { setTimeout(function () { if (late && !wrap.contains(document.activeElement)) { late = false; draw(); } }, 0); });
+    function pick(list, value, label, done) {
+      var s = document.createElement('select'); s.className = 'edit-ctrl-input'; s.setAttribute('aria-label', label); list.forEach(function (o) { s.add(new Option(o[1], o[0])); });
+      if (value && !list.some(function (o) { return o[0] === value; })) s.add(new Option(value, value)); s.value = value || ''; s.addEventListener('change', function () { done(s.value); }); return s;
+    }
+    function title(k, hint) { var i = document.createElement('input'); i.className = 'edit-ctrl-input'; i.maxLength = 30; i.value = conf[k] || ''; i.placeholder = hint; i.addEventListener('change', function () { var p = {}; p[k] = i.value = i.value.trim(); save(p); }); return fld('Title', i); }
+    function draw() {
+      wrap.textContent = ''; if (!ms) return; late = false;
+      var br = /^BR/i.test(ms.mode || ''), top = el('div', 'flds'), go = el('button', 'lnk', 'Change them on the Match Board'); wrap.appendChild(top); go.type = 'button';
+      go.addEventListener('click', function () { document.querySelector('.tab-btn[data-page="matchboard"]').click(); });
+      top.appendChild(br ? title('titleBr', 'Map Rotation') : title('title', 'Map Veto'));
+      var from = el('div', 'fld'); from.appendChild(el('span', 'fld-name', br ? 'Maps, times and winners' : 'Maps, modes and winners')); from.appendChild(go); top.appendChild(from); if (br) return;
+      var txt = function (s) { return String(s == null ? '' : s).trim(); }, names = [txt(ms.home.name), txt(ms.away && ms.away.name)], key = names.map(function (n) { return n.toLowerCase(); }).sort().join('|'), mine = conf.key === key;
+      var picks = (mine && conf.picks || []).slice(), bans = (mine && conf.bans || []).map(function (b) { return b.slice(); }), n = Math.min(7, parseInt(String(ms.series || 'BO3').replace(/\D/g, ''), 10) || 3);
+      var keep = function () { return save({ key: key, picks: picks, bans: bans }); }, who = names.filter(Boolean).map(function (x) { return [x, x]; });
+      var a = el('div', 'tbl veto-picks'); wrap.appendChild(a); a.appendChild(el('h3', 'tbl-t', 'Who picked each map'));
+      for (var i = 0; i < n; i++) (function (i) {
+        var g = (ms.games || [])[i] || {}; picks[i] = picks[i] || '';
+        a.appendChild(el('span', 'tbl-n', 'Map ' + (i + 1))); a.appendChild(el('span', 'veto-map', [txt(g.map) || 'No map yet', txt(g.mode)].filter(Boolean).join(' · ')));
+        a.appendChild(pick([['', 'Not shown']].concat(who, [['decider', 'Decider map']]), picks[i], 'Map ' + (i + 1) + ' picked by', function (v) { picks[i] = v; keep(); }));
+      })(i);
+      var b = el('div', 'tbl veto-bans'); wrap.appendChild(b); b.appendChild(el('h3', 'tbl-t', 'Banned maps'));
+      if (bans.length) ['Map', 'Mode', 'Banned by', ''].forEach(function (h) { b.appendChild(el('span', 'tbl-h', h)); });
+      bans.forEach(function (x, i) {
+        var l = 'Ban ' + (i + 1) + ' ', set = function (k) { return function (v) { x[k] = v; keep(); }; };
+        b.appendChild(pick([['', 'Choose…']].concat(RK_MP_MAPS.map(function (m) { return [m, m]; })), x[0], l + 'map', set(0)));
+        b.appendChild(pick([['', 'No mode'], ['Hardpoint', 'Hardpoint'], ['Search & Destroy', 'Search & Destroy'], ['Control', 'Control'], ['Team Death Match', 'Team Death Match']], x[1], l + 'mode', set(1)));
+        b.appendChild(pick([['', 'Not shown']].concat(who), x[2], l + 'by', set(2)));
+        var del = el('button', 'btn btn-copy', '×'); del.type = 'button'; del.setAttribute('aria-label', 'Remove ban ' + (i + 1)); del.addEventListener('click', function () { bans.splice(i, 1); keep(); draw(); }); b.appendChild(del);
+      });
+      var add = el('button', 'btn btn-copy tbl-add', '+ Add a ban'); add.type = 'button'; add.disabled = bans.length >= 8;
+      add.addEventListener('click', function () { var l = bans[bans.length - 1]; bans.push(['', l ? l[1] : 'Hardpoint', l && who.length > 1 ? (l[2] === names[0] ? names[1] : names[0]) : names[0]]); keep(); draw(); }); b.appendChild(add);
+      if (bans.length || picks.some(Boolean)) { var c = el('button', 'btn btn-copy tbl-add', 'Clear all picks and bans'); c.type = 'button'; c.addEventListener('click', function () { gfxConfirm('Clear all picks and bans of this match?', { tag: 'Map Veto', ok: 'Clear' }).then(function (ok) { if (ok) { picks = []; bans = []; keep(); draw(); } }); }); b.appendChild(c); }
+    }
+    rkVetoFill = fill; rkVetoMatch = match; load(); fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(match).catch(function () {});
+    return wrap;
+  }
+  /* Team / Player Head to Head. BR: the Team / Player H2H pickers (shared with the L3). MP: the two sides on the Match Board (5v5 players: one picked from
+     each team); an empty number comes from the bracket (5v5 players: the MVP Stats tab). Saved in 'rk_team_h2h' / 'rk_player_h2h' at once; key = these two
+     sides, left = who was on the left then: another pair starts empty, swapped sides take their numbers along (rkxOwn in Fullscreen.html) */
+  var rkH2hFill = {}, rkH2hMatch = {};
+  function buildRkTeamH2hControl(pickers, player) {
+    var file = player ? 'rk_player_h2h' : 'rk_team_h2h', word = player ? 'Player Head to Head' : 'Team Head to Head', people = null;
+    var wrap = el('div', 'rk-veto'), body = el('div'), hold = el('div'), conf = {}, busy = 0, ms = null, sig = '', late = false, txt = function (s) { return String(s == null ? '' : s).trim(); };
+    wrap.appendChild(body); wrap.appendChild(hold); hold.appendChild(pickers); hold.style.cssText = 'max-width:520px;margin-top:14px';
+    function save(props) { return rkSave(file, conf, props, draw, function (d) { busy += d; if (!busy) load(); }); }
+    function load() { fetch('/api/overlay-styles?file=' + file, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { fill((d || {}).settings || {}); }).catch(function () {}); }
+    function paint() { if (body.contains(document.activeElement)) late = true; else draw(); }
+    function fill(p) { if (busy || JSON.stringify(Object.assign({}, conf, p)) === JSON.stringify(conf)) return; Object.assign(conf, p); paint(); }
+    function match(m) { if (!m || !m.home) return; ms = m; var s = JSON.stringify([m.mode, m.home.name, m.away && m.away.name, player && [m.home.lineup, (m.away || {}).lineup]]); if (s === sig) return; sig = s; paint(); }
+    body.addEventListener('focusout', function () { setTimeout(function () { if (late && !body.contains(document.activeElement)) draw(); }, 0); });
+    function box(value, hint, label, max, done) { var i = document.createElement('input'); i.className = 'edit-ctrl-input'; i.maxLength = max; i.value = value || ''; i.placeholder = hint; i.setAttribute('aria-label', label); i.addEventListener('change', function () { done(i.value = i.value.trim()); }); return i; }
+    function draw() {
+      body.textContent = ''; if (!ms) return; late = false; var br = /^BR/i.test(ms.mode || ''), top = el('div', 'flds'); body.appendChild(top); hold.style.display = br ? '' : 'none';
+      top.appendChild(fld('Title', box(conf.title, player ? 'Player Face-off' : 'Head to Head', word + ' title', 30, function (v) { save({ title: v }); }))); if (br) return;
+      var names = [txt(ms.home.name), txt(ms.away && ms.away.name)], key = names.map(function (n) { return n.toLowerCase(); }).sort().join('|'), mine = conf.key === key, go = el('button', 'lnk', 'Change them on the Match Board'), f = el('div', 'fld'), squad = player && !/^MP1V1$/i.test(ms.mode || ''), left = names[0].toLowerCase(), flip = mine && conf.left !== undefined && conf.left !== left,
+        duo = mine ? [conf[flip ? 'b' : 'a'] || '', conf[flip ? 'a' : 'b'] || ''] : ['', ''];
+      go.type = 'button'; go.addEventListener('click', function () { document.querySelector('.tab-btn[data-page="matchboard"]').click(); }); f.appendChild(el('span', 'fld-name', player && !squad ? 'Players' : 'Teams')); f.appendChild(go); top.appendChild(f);
+      var rows = [0, 1, 2, 3, 4].map(function (i) { return (mine && conf.rows && conf.rows[i] || ['', '', '']).slice(); }).map(function (x) { return flip ? [x[0], x[2], x[1]] : x; }), t = el('div', 'tbl h2h-rows'), keep = function () { save({ key: key, left: left, rows: rows, a: duo[0], b: duo[1] }); };
+      if (squad) {
+        if (!people) { people = {}; fetch('/api/champion-options?mode=5v5', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { (d.entries || []).forEach(function (e) { people[txt(e.name).toLowerCase()] = (e.photos || []).map(function (p) { return p.name; }); }); paint(); }).catch(function () {}); }
+        [ms.home, ms.away || {}].forEach(function (side, i) {
+          var s = document.createElement('select'), list = (side.lineup || []).map(function (p) { return txt(p && p.ign); }).concat(people[names[i].toLowerCase()] || [], [duo[i]]).filter(function (n, k, l) { return n && l.indexOf(n) === k; });
+          s.className = 'edit-ctrl-input'; s.setAttribute('aria-label', 'Player of ' + names[i]); s.add(new Option('Automatic', '')); list.forEach(function (n) { s.add(new Option(n, n)); }); s.value = duo[i];
+          s.addEventListener('change', function () { duo[i] = s.value; rows.forEach(function (x) { x[i + 1] = ''; }); keep(); draw(); }); top.appendChild(fld((names[i] || (i ? 'Right' : 'Left')) + ' player', s));
+        });
+      }
+      body.appendChild(t); t.appendChild(el('h3', 'tbl-t', 'Stats (leave empty = from the ' + (squad ? 'MVP Stats tab' : 'bracket') + ')'));
+      ['Stat', duo[0] || names[0] || 'Left', duo[1] || names[1] || 'Right'].forEach(function (h) { t.appendChild(el('span', 'tbl-h', h)); });
+      rows.forEach(function (r, i) { [(squad ? ['Kills per map', 'K/D', 'Impact', 'Map MVPs', 'One more stat'] : ['Matches won', 'Maps won', 'Map win rate', 'Clean sweeps', 'One more stat'])[i], i < 4 ? 'Auto' : '', i < 4 ? 'Auto' : ''].forEach(function (h, c) { t.appendChild(box(r[c], h, 'Stat ' + (i + 1) + (c ? ' ' + names[c - 1] : ' name'), c ? 7 : 22, function (v) { r[c] = v; keep(); })); }); });
+      if (rows.some(function (r) { return r.some(Boolean); })) { var c = el('button', 'btn btn-copy tbl-add', 'Clear all typed stats'); c.type = 'button'; c.addEventListener('click', function () { gfxConfirm('Clear the typed stats of this match?', { tag: word, ok: 'Clear' }).then(function (ok) { if (ok) { rows = []; keep(); draw(); } }); }); t.appendChild(c); }
+    }
+    rkH2hFill[file] = fill; rkH2hMatch[file] = match; load(); fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(match).catch(function () {});
+    return wrap;
+  }
+  /* Map Highlights and Map Winners: title, and which map (only = 'mvp' / 'post' / 'rank' / 'over', Map MVP / Post Match / Map Ranking / Overall Rankings: title and where the rest comes from). Automatic = the last finished one. Saved in the scene's bucket (file) at once.
+     key = this match (MP) or this mode, stage and day (BR): another one is automatic again (rkgKey in Fullscreen.html) */
+  /* Champion Banner (BR Squad): 1st, 2nd and 3rd by themselves from the standings, or picked here for this stage and day. Saved in the 'rk_champion' bucket */
+  function buildRkChampionControl() {
+    var file = 'rk_champion', wrap = el('div', 'flds'), conf = {}, busy = 0, ms = null, sig = '', names = [], late = false, txt = function (s) { return String(s == null ? '' : s).trim(); };
+    function save(props) { return rkSave(file, conf, props, draw, function (d) { busy += d; if (!busy) load(); }); }
+    function load() { fetch('/api/overlay-styles?file=' + file, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { fill((d || {}).settings || {}); }).catch(function () {}); }
+    function paint() { if (wrap.contains(document.activeElement)) late = true; else draw(); }
+    function fill(p) { if (busy || JSON.stringify(Object.assign({}, conf, p)) === JSON.stringify(conf)) return; Object.assign(conf, p); paint(); }
+    function key(m) { return [String(m.mode).toUpperCase(), m.stage, m.day].map(txt).join('|').toLowerCase(); }
+    function match(m) {
+      if (!m || !m.home || String(m.mode).toUpperCase() !== 'BR') return; ms = m; var s = key(m); if (s === sig) return; sig = s;
+      fetch('/api/live-sheet-overall-standings', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (s !== sig) return; names = (d.teams || []).map(function (t) { return txt(t.name); }).filter(Boolean).sort(); paint(); }).catch(function () { if (s === sig) { sig = ''; names = []; paint(); } });
+    }
+    wrap.addEventListener('focusout', function () { setTimeout(function () { if (late && !wrap.contains(document.activeElement)) draw(); }, 0); });
+    function input(k, label, hint, max) { var t = document.createElement('input'); t.className = 'edit-ctrl-input'; t.maxLength = max; t.value = conf[k] || ''; t.placeholder = hint; t.setAttribute('aria-label', label); t.addEventListener('change', function () { var p = {}; p[k] = t.value = t.value.trim(); save(p); }); wrap.appendChild(fld(label, t)); }
+    function draw() {
+      wrap.textContent = ''; if (!ms) return; late = false; var k = key(ms), mine = conf.key === k;
+      ['Champion', '2nd place', '3rd place'].forEach(function (label, i) {
+        var s = document.createElement('select'), id = 'p' + (i + 1), now = mine ? conf[id] || '' : ''; s.className = 'edit-ctrl-input'; s.setAttribute('aria-label', label);
+        s.add(new Option('Automatic (standings)', '')); names.concat(now && names.indexOf(now) < 0 ? [now] : []).forEach(function (n) { s.add(new Option(n, n)); }); s.value = now;
+        s.addEventListener('change', function () {
+          var p = { key: k }, own = conf.key === k; ['p1', 'p2', 'p3'].forEach(function (x) { var v = own ? conf[x] || '' : ''; p[x] = x === id ? s.value : s.value && v === s.value ? '' : v; });   /* a squad has one place only */
+          save(p); s.blur(); draw();
+        });
+        wrap.appendChild(fld(label, s));
+      });
+      input('title', 'Big word', 'CHAMPION', 20); input('line', 'Bottom text', 'Automatic: Congratulations + squad', 60);
+    }
+    rkH2hFill[file] = fill; rkH2hMatch[file] = match; load(); fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(match).catch(function () {});
+    return wrap;
+  }
+  /* Team Interview: who is interviewed (only for this match; not picked = the last map winner). Saved in the 'rk_interview' bucket */
+  function buildRkInterviewControl() {
+    var file = 'rk_interview', wrap = el('div', 'flds'), conf = {}, busy = 0, ms = null, sig = '', names = [], run = 0, late = false, txt = function (s) { return String(s == null ? '' : s).trim(); };
+    function save(props) { return rkSave(file, conf, props, draw, function (d) { busy += d; if (!busy) load(); }); }
+    function load() { fetch('/api/overlay-styles?file=' + file, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { fill((d || {}).settings || {}); }).catch(function () {}); }
+    function paint() { if (wrap.contains(document.activeElement)) late = true; else draw(); }
+    function fill(p) { if (busy || JSON.stringify(Object.assign({}, conf, p)) === JSON.stringify(conf)) return; Object.assign(conf, p); paint(); }
+    function key(m) { return /^BR/i.test(m.mode || '') ? [String(m.mode).toUpperCase(), m.stage, m.day].map(txt).join('|').toLowerCase() : sides(m).map(function (n) { return n.toLowerCase(); }).sort().join('|'); }
+    function sides(m) { return [txt(m.home && m.home.name), txt(m.away && m.away.name)]; }
+    function match(m) {
+      if (!m || !m.home) return; var s = JSON.stringify([m.mode, key(m)]); ms = m; if (s === sig) return; sig = s; var me = ++run;
+      if (!/^BR/i.test(m.mode || '')) { names = sides(m).filter(Boolean); paint(); return; }
+      fetch('/api/live-sheet-overall-standings', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (me !== run) return; names = (d.teams || []).map(function (t) { return txt(t.name); }).filter(Boolean).sort(); paint(); }).catch(function () { if (me === run) { sig = ''; names = []; paint(); } });
+    }
+    wrap.addEventListener('focusout', function () { setTimeout(function () { if (late && !wrap.contains(document.activeElement)) draw(); }, 0); });
+    function draw() {
+      wrap.textContent = ''; if (!ms) return; late = false; var solo = /^(MP1V1|BRSOLO)$/i.test(ms.mode || ''), k = key(ms), s = document.createElement('select'), go = el('button', 'lnk', 'Change it in Text & Players'), w = el('div', 'fld');
+      s.className = 'edit-ctrl-input'; s.setAttribute('aria-label', 'Who is interviewed');
+      var now = conf.key === k ? conf.team || '' : ''; s.add(new Option('Automatic (last map winner)', '')); names.concat(now && names.indexOf(now) < 0 ? [now] : []).forEach(function (n) { s.add(new Option(n, n)); }); s.value = now;
+      s.addEventListener('change', function () { save({ key: k, team: s.value }); });
+      go.type = 'button'; go.addEventListener('click', function () { document.querySelector('.tab-btn[data-page="dynamic"]').click(); });
+      wrap.appendChild(fld(solo ? 'Player interviewed' : 'Team interviewed', s)); w.appendChild(el('span', 'fld-name', 'Headline and moving text')); w.appendChild(go); wrap.appendChild(w);
+    }
+    rkH2hFill[file] = fill; rkH2hMatch[file] = match; load(); fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(match).catch(function () {});
+    return wrap;
+  }
+  function buildRkHighlightsControl(file, hint, only) {
+    var wrap = el('div', 'flds'), conf = {}, busy = 0, ms = null, sig = '', late = false, txt = function (s) { return String(s == null ? '' : s).trim(); };
+    function save(props) { return rkSave(file, conf, props, draw, function (d) { busy += d; if (!busy) load(); }); }
+    function load() { fetch('/api/overlay-styles?file=' + file, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { fill((d || {}).settings || {}); }).catch(function () {}); }
+    function paint() { if (wrap.contains(document.activeElement)) late = true; else draw(); }
+    function fill(p) { if (busy || JSON.stringify(Object.assign({}, conf, p)) === JSON.stringify(conf)) return; Object.assign(conf, p); paint(); }
+    function info(m) {
+      var br = /^BR/i.test(m.mode || ''), names = [txt(m.home && m.home.name), txt(m.away && m.away.name)];
+      return { key: br ? [String(m.mode).toUpperCase(), m.stage, m.day].map(txt).join('|').toLowerCase() : names.map(function (n) { return n.toLowerCase(); }).sort().join('|'),
+        maps: br ? (m.todayMaps || []).slice(0, m.todayMapsCount || 0).map(function (x) { return [txt(x.mapName), txt(x.winner)]; })
+          : (m.games || []).slice(0, Math.min(7, parseInt(String(m.series || 'BO3').replace(/\D/g, ''), 10) || 3)).map(function (g) { return [txt(g.map), g.winner === 'home' ? names[0] : g.winner === 'away' ? names[1] : '']; }) };
+    }
+    function match(m) { if (!m || !m.home) return; ms = m; var s = JSON.stringify(info(m)); if (s === sig) return; sig = s; paint(); }
+    wrap.addEventListener('focusout', function () { setTimeout(function () { if (late && !wrap.contains(document.activeElement)) draw(); }, 0); });
+    function draw() {
+      wrap.textContent = ''; if (!ms) return; late = false; var d = info(ms), t = document.createElement('input'), s = document.createElement('select'), go = el('button', 'lnk', 'Change it on the Match Board');
+      t.className = s.className = 'edit-ctrl-input'; t.maxLength = 30; t.value = conf.title || ''; t.placeholder = hint; t.setAttribute('aria-label', hint + ' title'); t.addEventListener('change', function () { save({ title: t.value = t.value.trim() }); });
+      var mp = only === 'post' && !/^BR/i.test(ms.mode || ''); s.add(new Option(mp ? 'Whole series' : only === 'rank' ? 'Automatic (the live map)' : 'Automatic (last finished map)', '')); if (mp) s.add(new Option('No player stats (maps graph)', 'off'));
+      d.maps.forEach(function (x, i) { s.add(new Option('Map ' + (i + 1) + ' · ' + (x[0] || 'No map yet') + (x[1] ? ' · ' + x[1] + ' won' : ''), String(i + 1))); });
+      s.value = conf.key === d.key && conf.map && (mp && conf.map === 'off' || conf.map <= d.maps.length) ? String(conf.map) : ''; if (only !== 'over') s.addEventListener('change', function () { save({ key: d.key, map: s.value }); });
+      wrap.appendChild(fld('Title', t)); if (!only || only === 'rank') wrap.appendChild(fld('Map to show', s));
+      if (only === 'over') { s.textContent = ''; [5, 8, 10, 12, 15, 20, 30].forEach(function (n) { s.add(new Option(n + ' seconds', String(n))); }); s.value = String(conf.secs || 10); wrap.appendChild(fld('Time per page', s)); s.addEventListener('change', function () { save({ secs: +s.value }); }); }
+      if (mp) { var type = el('button', 'lnk', 'Type them in MVP Stats'), pw = el('div', 'fld'); type.type = 'button'; type.addEventListener('click', function () { document.querySelector('.tab-btn[data-page="mvpstats"]').click(); }); wrap.appendChild(fld('Player stats to show', s)); pw.appendChild(el('span', 'fld-name', 'Player stats')); pw.appendChild(type); wrap.appendChild(pw); } go.type = 'button'; var page = 'matchboard';
+      var br = /^BR/i.test(ms.mode || ''); if (only === 'mvp') { page = br ? 'dynamic' : 'mvpstats'; go.textContent = br ? 'Pick the player in Text & Players' : 'Pick the player in MVP Stats'; }
+      go.addEventListener('click', function () { document.querySelector('.tab-btn[data-page="' + page + '"]').click(); });
+      var w = el('div', 'fld'); w.appendChild(el('span', 'fld-name', !only ? 'Winner, map and mode' : only === 'rank' || only === 'over' ? 'KP, PS and TP' : only === 'post' ? (br ? 'Top 5 and points' : 'Teams, maps and winners') : br ? 'Player (nobody picked = the top killer)' : 'Player and stats')); w.appendChild(only === 'rank' || only === 'over' || only === 'post' && br ? el('span', 'fld-name', 'By itself from the tally') : go); wrap.appendChild(w);
+    }
+    rkH2hFill[file] = fill; rkH2hMatch[file] = match; load(); fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(match).catch(function () {});
     return wrap;
   }
   function buildCasterDuoNames() {
@@ -2691,7 +2923,7 @@
      authoritative /overlay/fullscreen-scene snapshot whenever any
      scene-changing event fires. */
   var rkTextFills = [];   /* both scenes' text boxes show what was saved in either, or on another PC */
-  dashboardSSE.addEventListener('stylepatch', function (e) { try { var p = JSON.parse(e.data); if (p.file === 'rk_caster' && p.props && 'slot' in p.props) { rkCasterSlot = +p.props.slot || 0; fillRkCasterSelects(); } if (p.file === 'rk_schedule' && p.props && rkScheduleFill) rkScheduleFill(p.props); if (p.file === 'rk_prize' && p.props && rkPrizeFill) rkPrizeFill(p.props); if (p.file === 'rk_countdown') rkTextFills.forEach(function (f) { f(p.props || {}); }); } catch (err) {} });
+  dashboardSSE.addEventListener('stylepatch', function (e) { try { var p = JSON.parse(e.data); if (p.file === 'rk_caster' && p.props && 'slot' in p.props) { rkCasterSlot = +p.props.slot || 0; fillRkCasterSelects(); } if (p.file === 'rk_schedule' && p.props && rkScheduleFill) rkScheduleFill(p.props); if (p.file === 'rk_veto' && p.props && rkVetoFill) rkVetoFill(p.props); if (p.props && rkH2hFill[p.file]) rkH2hFill[p.file](p.props); if (p.file === 'rk_format' && p.props && rkFormatFill) rkFormatFill(p.props); if (p.file === 'rk_prize' && p.props && rkPrizeFill) rkPrizeFill(p.props); if (p.file === 'rk_countdown') rkTextFills.forEach(function (f) { f(p.props || {}); }); } catch (err) {} });
   dashboardSSE.addEventListener('stylepatch', function (e) { try { if (JSON.parse(e.data).file === 'ranking_timer') loadFullscreenScene(); } catch (err) {} });
   dashboardSSE.addEventListener('show', function (e) {
     var slot = ''; try { slot = String(JSON.parse(e.data).slot); } catch (err) {}
@@ -2759,7 +2991,7 @@
   seedRelay('tally', '/tally/state');
 
   dashboardSSE.addEventListener('match', function (e) {
-    try { relayCache.match = JSON.parse(e.data); relaySend('match', relayCache.match, true); if (relayCache.match && relayCache.match.mode) applyMatchToTabs(relayCache.match); } catch (err) {}
+    try { relayCache.match = JSON.parse(e.data); relaySend('match', relayCache.match, true); if (rkVetoMatch) rkVetoMatch(relayCache.match); Object.keys(rkH2hMatch).forEach(function (k) { rkH2hMatch[k](relayCache.match); }); if (relayCache.match && relayCache.match.mode) applyMatchToTabs(relayCache.match); } catch (err) {}
   });
   dashboardSSE.addEventListener('tallylive', function (e) {
     try { var d = JSON.parse(e.data); if (d.type === 'source') applyTallySource(d.source); } catch (err) {}
@@ -2817,6 +3049,18 @@
         { name: 'Caster Backup (Single)', show: '/overlay/rk_caster1', hide: '/overlay/rk_caster1_hide', cgOnly: true, rkOnly: true, rkCasterOne: true },
         { name: 'Prizepool', show: '/overlay/rk_prize', hide: '/overlay/rk_prize_hide', cgOnly: true, rkOnly: true, rkPrize: true },
         { name: 'Rookies Tournament Schedule', label: 'Tournament Schedule', show: '/overlay/rk_schedule', hide: '/overlay/rk_schedule_hide', cgOnly: true, rkOnly: true, rkSchedule: true },
+        { name: 'Rookies Tournament Format', label: 'Tournament Format', show: '/overlay/rk_format', hide: '/overlay/rk_format_hide', cgOnly: true, rkOnly: true, rkFormat: true },
+        { name: 'Map Veto', show: '/overlay/rk_veto', hide: '/overlay/rk_veto_hide', cgOnly: true, rkOnly: true, rkVeto: true },
+        { name: 'Rookies Map Highlights', label: 'Map Highlights', show: '/overlay/rk_highlights', hide: '/overlay/rk_highlights_hide', cgOnly: true, rkOnly: true, rkHighlights: true },
+        { name: 'Rookies Team Head to Head', label: 'Team Head to Head', show: '/overlay/rk_team_h2h', hide: '/overlay/rk_team_h2h_hide', modes: ['5v5', 'BR'], cgOnly: true, rkOnly: true, rkTeamH2h: true },
+        { name: 'Rookies Player Head to Head', label: 'Player Head to Head', show: '/overlay/rk_player_h2h', hide: '/overlay/rk_player_h2h_hide', cgOnly: true, rkOnly: true, rkPlayerH2h: true },
+        { name: 'Rookies Map Winners', label: 'Map Winners', show: '/overlay/rk_winner', hide: '/overlay/rk_winner_hide', cgOnly: true, rkOnly: true, rkWinner: true },
+        { name: 'Rookies Map MVP', label: 'Map MVP', show: '/overlay/rk_mvp', hide: '/overlay/rk_mvp_hide', cgOnly: true, rkOnly: true, rkMvp: true },
+        { name: 'Rookies Post Match', label: 'Post Match', show: '/overlay/rk_post', hide: '/overlay/rk_post_hide', cgOnly: true, rkOnly: true, rkPost: true },
+        { name: 'Rookies Map Ranking', label: 'Map Ranking', show: '/overlay/rk_map_rank', hide: '/overlay/rk_map_rank_hide', cgOnly: true, rkOnly: true, rkMapRank: true, modes: ['BR', 'BRSOLO'] },
+        { name: 'Rookies Overall Rankings', label: 'Overall Rankings', show: '/overlay/rk_overall', hide: '/overlay/rk_overall_hide', cgOnly: true, rkOnly: true, rkOverall: true, modes: ['BR', 'BRSOLO'] },
+        { name: 'Rookies Team Interview', label: 'Team Interview', show: '/overlay/rk_interview', hide: '/overlay/rk_interview_hide', cgOnly: true, rkOnly: true, rkInterview: true },
+        { name: 'Rookies Champion Banner', label: 'Champion Banner (Top 3)', show: '/overlay/rk_champion', hide: '/overlay/rk_champion_hide', cgOnly: true, rkOnly: true, rkChampion: true, modes: ['BR'] },
         { name: 'Postgame Items', show: '/overlay/post_items/show',    hide: '/overlay/post_items/hide'    },
         { name: 'Waiting Screen TVC', show: '/overlay/waiting_tvc/show', hide: '/overlay/waiting_tvc/hide', wtvcPageSpeed: true },
         /* BR / BR Solo only. One-word links (server's generic /overlay/:slot), see rkt* in Fullscreen.html */
@@ -4438,6 +4682,18 @@
       if (feat.rkCasterOne) fr.appendChild(buildRkCasterSelect());
       if (feat.rkPrize) fr.appendChild(buildRkPrizeControl());
       if (feat.rkSchedule) fr.appendChild(buildRkScheduleControl());
+      if (feat.rkFormat) fr.appendChild(buildRkFormatControl());
+      if (feat.rkVeto) fr.appendChild(buildRkVetoControl());
+      if (feat.rkHighlights) fr.appendChild(buildRkHighlightsControl('rk_highlights', 'Map Highlights'));
+      if (feat.rkWinner) fr.appendChild(buildRkHighlightsControl('rk_winner', 'Map Winner'));
+      if (feat.rkMvp) fr.appendChild(buildRkHighlightsControl('rk_mvp', 'Map MVP', 'mvp'));
+      if (feat.rkPost) fr.appendChild(buildRkHighlightsControl('rk_post', 'Post Match', 'post'));
+      if (feat.rkMapRank) fr.appendChild(buildRkHighlightsControl('rk_map_rank', 'Map Ranking', 'rank'));
+      if (feat.rkOverall) fr.appendChild(buildRkHighlightsControl('rk_overall', 'Overall Rankings', 'over'));
+      if (feat.rkChampion) fr.appendChild(buildRkChampionControl());
+      if (feat.rkInterview) { fr.appendChild(buildRkInterviewControl()); fr.appendChild(buildCasterDuoNames()); }
+      if (feat.rkTeamH2h) fr.appendChild(buildRkTeamH2hControl(buildTeamH2HSelect()));
+      if (feat.rkPlayerH2h) fr.appendChild(buildRkTeamH2hControl(buildH2HSelect(), true));
       if (feat.dayToggle) fr.appendChild(buildMapRotationDayToggle());
       if (feat.elimsMapSelect) fr.appendChild(buildElimsMapSelect(feat.elimsMapSelect === true ? 'elims_map' : feat.elimsMapSelect));
       return fr;
@@ -4657,7 +4913,7 @@
      new one can never get lost. Which groups are open is remembered on this PC only. */
   var SCENE_GROUPS = {
     fullscreen: [
-      ['Rookies Challenger', ['rk_kv_loop', 'rk_countdown', 'rk_tvc', 'rk_lobby', 'rk_caster', 'rk_caster1', 'rk_prize', 'rk_schedule']],
+      ['Rookies Challenger', ['rk_kv_loop', 'rk_countdown', 'rk_tvc', 'rk_lobby', 'rk_caster', 'rk_caster1', 'rk_prize', 'rk_schedule', 'rk_format', 'rk_veto', 'rk_highlights', 'rk_team_h2h', 'rk_player_h2h', 'rk_winner', 'rk_mvp', 'rk_post', 'rk_map_rank', 'rk_overall', 'rk_interview', 'rk_champion']],
       ['Waiting & Schedule', ['waiting_tvc', 'waiting_timer', 'ranking_timer', 'tournament_schedule', 'today_schedule', 'tomorrow_schedule']],
       ['Casters & Interview', ['caster_headliner', 'caster_center', 'team_interview', 'replay']],
       ['Format, Maps & Rules', ['tournament_format', 'map_rotation', 'map_split', 'points_system', 'zone_rush', 'zone_bounty', 'endgame_protocol', 'zowned_points', 'danger_zone', 'prize_pool']],
@@ -4856,6 +5112,7 @@
     if (changed && document.querySelector('.setup-page.active')) paintSetup();
     if (changed && announce !== false) showModeToast(mode);
     paintModes();
+    if (rkFormatMode !== null && rkFormatMode !== (/^BR/.test(mode) ? 'br' : 'mp')) document.querySelectorAll('.rk-format').forEach(function (w) { w._redraw(); });
     /* the head to head lists belong to the mode: load them again (from the server's own event only, once it has switched) */
     if (listMode !== null && announce !== false && listMode !== mode) document.querySelectorAll('.playerh2h-picker, .teamh2h-picker').forEach(function (w) { if (w._rebuild) w._rebuild(); });
     if (listMode === null || announce !== false) listMode = mode;
@@ -8825,6 +9082,159 @@
     { group: 'Battle Royale table', id: '#rkp-br', name: 'Battle Royale table' },
     { group: 'Garena / CODM tag', id: '#rkp-tag', name: 'Garena / CODM tag' },
   ];
+  var RKM_DEFAULTS = {
+    '#rkm-logo': { left: 70, top: 62, width: 440, height: 140 },
+    '#rkm-bar': { left: 50, top: 212, width: 480, height: 68 },
+    '#rkm-season': { left: 184, top: 292, width: 212, height: 42 },
+    '#rkm-panel': { left: 590, top: 50, width: 1270, height: 300 },
+    '#rkm-a': { left: 606, top: 66, width: 320, height: 268 },
+    '#rkm-b': { left: 1524, top: 66, width: 320, height: 268 },
+    '#rkm-title': { left: 944, top: 88, width: 562, height: 150, fontSize: 150 },
+    '#rkm-sub': { left: 944, top: 238, width: 562, height: 70, fontSize: 62 },
+    '#rkm-title-br': { left: 630, top: 82, width: 1190, height: 150, fontSize: 150 },
+    '#rkm-sub-br': { left: 630, top: 238, width: 1190, height: 70, fontSize: 62 },
+    '#rkm-cards': { left: 60, top: 386, width: 1800, height: 556 },
+    '#rkm-bans': { left: 60, top: 852, width: 1340, height: 204 },
+    '#rkm-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKM_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['panel', 'Title box'], ['a', 'Left side (MP)'], ['b', 'Right side (MP)'], ['title', 'Title (MP)'], ['sub', 'Best of (MP)'], ['title-br', 'Title (BR)'], ['sub-br', 'Line under the title (BR)'], ['cards', 'Map cards'], ['bans', 'Banned maps (MP)'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkm-' + x[0], name: x[1] }; });
+  /* Head to Head scenes: the same boxes, p = id prefix */
+  function rkxDefaults(p) {
+    var d = { logo: [70, 62, 440, 140], bar: [50, 212, 480, 68], season: [184, 292, 212, 42], panel: [590, 50, 1270, 300], title: [630, 82, 1190, 150, 150], sub: [630, 238, 1190, 70, 62], a: [60, 386, 470, 564], rows: [550, 386, 820, 564], b: [1390, 386, 470, 564], tag: [1440, 980, 480, 100] }, o = {};
+    Object.keys(d).forEach(function (k) { var v = d[k]; o['#' + p + '-' + k] = { left: v[0], top: v[1], width: v[2], height: v[3] }; if (v[4]) o['#' + p + '-' + k].fontSize = v[4]; }); return o;
+  }
+  function rkphDefaults() { var o = rkxDefaults('rkph'), d = { panel: [590, 50, 1270, 290], title: [630, 78, 1190, 150], sub: [630, 232, 1190, 70], a: [60, 364, 600, 596], rows: [680, 364, 560, 596], b: [1260, 364, 600, 596] }; Object.keys(d).forEach(function (k) { var v = d[k]; Object.assign(o['#rkph-' + k], { left: v[0], top: v[1], width: v[2], height: v[3] }); }); return o; }
+  function rkxElements(p) { return [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['panel', 'Title box'], ['title', 'Title'], ['sub', 'Line under the title'], ['a', 'Left side'], ['rows', 'Stats'], ['b', 'Right side'], ['tag', 'Garena / CODM tag']].map(function (x) { return { group: x[1], id: '#' + p + '-' + x[0], name: x[1] }; }); }
+  var RKCH_DEFAULTS = {
+    '#rkch-logo': { left: 70, top: 46, width: 420, height: 134 },
+    '#rkch-bar': { left: 58, top: 188, width: 444, height: 63 },
+    '#rkch-season': { left: 179, top: 256, width: 202, height: 40 },
+    '#rkch-c1': { left: 590, top: 24, width: 740, height: 936 },
+    '#rkch-c2': { left: 60, top: 326, width: 510, height: 634 },
+    '#rkch-c3': { left: 1350, top: 326, width: 510, height: 634 },
+    '#rkch-mode': { left: 1350, top: 46, width: 510, height: 150, fontSize: 134 },
+    '#rkch-stage': { left: 1350, top: 204, width: 510, height: 92, fontSize: 70 },
+    '#rkch-headbar': { left: 0, top: 980, width: 1920, height: 100 },
+    '#rkch-line': { left: 50, top: 984, width: 1370, height: 96, fontSize: 84 },
+    '#rkch-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKCH_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['c1', 'Champion card'], ['c2', '2nd place card'], ['c3', '3rd place card'], ['mode', 'Game mode (BR SQUAD)'], ['stage', 'Stage bar'], ['headbar', 'Bottom bar'], ['line', 'Bottom text'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkch-' + x[0], name: x[1] }; });
+  var RKI_DEFAULTS = {
+    '#rki-win-l': { left: 52, top: 200, width: 450, height: 500 },
+    '#rki-win-r': { left: 520, top: 200, width: 450, height: 500 },
+    '#rki-win-t': { left: 988, top: 200, width: 880, height: 500 },
+    '#rki-plate-l': { left: 52, top: 700, width: 450, height: 128 },
+    '#rki-plate-r': { left: 520, top: 700, width: 450, height: 128 },
+    '#rki-plate-t': { left: 988, top: 700, width: 880, height: 128 },
+    '#rki-name-l': { left: 66, top: 710, width: 422, height: 68, fontSize: 64 },
+    '#rki-name-r': { left: 534, top: 710, width: 422, height: 68, fontSize: 64 },
+    '#rki-handle-l': { left: 66, top: 778, width: 422, height: 36, fontSize: 32 },
+    '#rki-handle-r': { left: 534, top: 778, width: 422, height: 36, fontSize: 32 },
+    '#rki-pic': { left: 996, top: 716, width: 108, height: 108 },
+    '#rki-team': { left: 1120, top: 712, width: 712, height: 114, fontSize: 104 },
+    '#rki-logo': { left: 570, top: 36, width: 350, height: 111 },
+    '#rki-bar': { left: 950, top: 38, width: 400, height: 57 },
+    '#rki-season': { left: 1050, top: 104, width: 200, height: 40 },
+    '#rki-headbar': { left: 0, top: 868, width: 1920, height: 136 },
+    '#rki-headline': { left: 84, top: 882, width: 1776, height: 112, fontSize: 104 },
+    '#rki-tickbar': { left: 0, top: 1004, width: 1920, height: 76 },
+    '#rki-ticker': { left: 0, top: 1004, width: 1550, height: 76 },
+    '#rki-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKI_ELEMENTS = [['win-l', 'Left host window (see-through)'], ['win-r', 'Right host window (see-through)'], ['win-t', 'Team window (see-through)'], ['plate-l', 'Left host name bar'], ['plate-r', 'Right host name bar'], ['plate-t', 'Team name bar'], ['name-l', 'Left host name'], ['name-r', 'Right host name'], ['handle-l', 'Left host @'], ['handle-r', 'Right host @'], ['pic', 'Team logo'], ['team', 'Team name'], ['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['headbar', 'Headline bar'], ['headline', 'Headline text'], ['tickbar', 'Moving text bar'], ['ticker', 'Moving text'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rki-' + x[0], name: x[1] }; });
+  var RKO_DEFAULTS = {
+    '#rko-logo': { left: 70, top: 56, width: 420, height: 134 },
+    '#rko-bar': { left: 58, top: 198, width: 444, height: 63 },
+    '#rko-season': { left: 179, top: 264, width: 202, height: 40 },
+    '#rko-title': { left: 560, top: 40, width: 1300, height: 176, fontSize: 168 },
+    '#rko-sub': { left: 560, top: 222, width: 1300, height: 88, fontSize: 60 },
+    '#rko-top': { left: 60, top: 330, width: 830, height: 634 },
+    '#rko-list': { left: 910, top: 330, width: 950, height: 582 },
+    '#rko-page': { left: 910, top: 924, width: 950, height: 40 },
+    '#rko-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKO_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['title', 'Title'], ['sub', 'Stage line'], ['top', 'Top 3'], ['list', 'Ranking'], ['page', 'Page bar'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rko-' + x[0], name: x[1] }; });
+  var RKY_DEFAULTS = {
+    '#rky-logo': { left: 70, top: 56, width: 420, height: 134 },
+    '#rky-bar': { left: 58, top: 198, width: 444, height: 63 },
+    '#rky-season': { left: 179, top: 264, width: 202, height: 40 },
+    '#rky-pic': { left: 560, top: 40, width: 1300, height: 270 },
+    '#rky-title': { left: 600, top: 52, width: 1220, height: 160, fontSize: 168 },
+    '#rky-sub': { left: 600, top: 216, width: 1220, height: 78, fontSize: 62 },
+    '#rky-list': { left: 60, top: 330, width: 1800, height: 634 },
+    '#rky-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKY_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['pic', 'Map picture'], ['title', 'Title'], ['sub', 'Map line'], ['list', 'Ranking'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rky-' + x[0], name: x[1] }; });
+  var RKZ_DEFAULTS = {
+    '#rkz-logo': { left: 70, top: 56, width: 420, height: 134 },
+    '#rkz-bar': { left: 58, top: 198, width: 444, height: 63 },
+    '#rkz-season': { left: 179, top: 264, width: 202, height: 40 },
+    '#rkz-top': { left: 560, top: 40, width: 1300, height: 190 },
+    '#rkz-sub': { left: 560, top: 236, width: 1300, height: 74, fontSize: 54 },
+    '#rkz-maps': { left: 60, top: 334, width: 1800, height: 370 },
+    '#rkz-graph': { left: 60, top: 720, width: 1800, height: 244 },
+    '#rkz-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKZ_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['top', 'Score (MP) / title (BR)'], ['sub', 'Stage line'], ['maps', 'Maps (MP)'], ['graph', 'Graph'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkz-' + x[0], name: x[1] }; });
+  var RKQ_DEFAULTS = {
+    '#rkq-logo': { left: 70, top: 56, width: 420, height: 134 },
+    '#rkq-bar': { left: 58, top: 198, width: 444, height: 63 },
+    '#rkq-season': { left: 179, top: 264, width: 202, height: 40 },
+    '#rkq-title': { left: 60, top: 316, width: 920, height: 164, fontSize: 168 },
+    '#rkq-sub': { left: 60, top: 486, width: 920, height: 64, fontSize: 46 },
+    '#rkq-stats': { left: 60, top: 562, width: 920, height: 226 },
+    '#rkq-view': { left: 1000, top: 50, width: 860, height: 752 },
+    '#rkq-plate': { left: 60, top: 800, width: 1800, height: 164 },
+    '#rkq-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKQ_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['title', 'Title'], ['sub', 'Map line'], ['stats', 'Stats'], ['view', 'Player'], ['plate', 'Player name'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkq-' + x[0], name: x[1] }; });
+  var RKW_DEFAULTS = {
+    '#rkw-logo': { left: 70, top: 56, width: 420, height: 134 },
+    '#rkw-bar': { left: 58, top: 198, width: 444, height: 63 },
+    '#rkw-season': { left: 179, top: 270, width: 202, height: 40 },
+    '#rkw-title': { left: 560, top: 40, width: 1300, height: 190, fontSize: 200 },
+    '#rkw-sub': { left: 560, top: 236, width: 1300, height: 74, fontSize: 54 },
+    '#rkw-view': { left: 60, top: 334, width: 1800, height: 480 },
+    '#rkw-plate': { left: 60, top: 790, width: 1800, height: 164 },
+    '#rkw-stats': { left: 60, top: 974, width: 1340, height: 84 },
+    '#rkw-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKW_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['title', 'Title'], ['sub', 'Map line'], ['view', 'Players'], ['plate', 'Winner name'], ['stats', 'Stats line'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkw-' + x[0], name: x[1] }; });
+  var RKG_DEFAULTS = {
+    '#rkg-sub': { left: 500, top: 30, width: 1380, height: 40, fontSize: 40 },
+    '#rkg-title': { left: 500, top: 70, width: 1380, height: 106, fontSize: 106 },
+    '#rkg-window': { left: 500, top: 180, width: 1380, height: 777 },
+    '#rkg-strip': { left: 500, top: 972, width: 920, height: 84 },
+    '#rkg-logo': { left: 40, top: 36, width: 420, height: 134 },
+    '#rkg-bar': { left: 28, top: 180, width: 444, height: 63 },
+    '#rkg-season': { left: 149, top: 252, width: 202, height: 40 },
+    '#rkg-card': { left: 40, top: 312, width: 420, height: 744 },
+    '#rkg-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKG_ELEMENTS = [['sub', 'Line above the title'], ['title', 'Title'], ['window', 'See-through window'], ['strip', 'Map bar'], ['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['card', 'Map winner'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkg-' + x[0], name: x[1] }; });
+  var RKF_DEFAULTS = {
+    '#rkf-logo': { left: 70, top: 62, width: 440, height: 140 },
+    '#rkf-bar': { left: 50, top: 212, width: 480, height: 68 },
+    '#rkf-season': { left: 184, top: 292, width: 212, height: 42 },
+    '#rkf-panel': { left: 590, top: 50, width: 1270, height: 300 },
+    '#rkf-title': { left: 630, top: 82, width: 1190, height: 150, fontSize: 150 },
+    '#rkf-sub': { left: 630, top: 238, width: 1190, height: 70, fontSize: 62 },
+    '#rkf-line': { left: 60, top: 380, width: 680, height: 156, fontSize: 72 },
+    '#rkf-steps': { left: 60, top: 386, width: 1800, height: 556 },
+    '#rkf-info': { left: 60, top: 966, width: 1340, height: 84 },
+    '#rkf-tag': { left: 1440, top: 980, width: 480, height: 100 },
+  };
+  var RKF_ELEMENTS = [['logo', 'Rookies logo'], ['bar', 'CHALLENGER bar'], ['season', 'SEASON 1'], ['panel', 'Title box'], ['title', 'Title'], ['sub', 'Line under the title'], ['line', 'Words above the steps'], ['steps', 'Steps'], ['info', 'Bottom line'], ['tag', 'Garena / CODM tag']]
+    .map(function (x) { return { group: x[1], id: '#rkf-' + x[0], name: x[1] }; });
   var RKH_DEFAULTS = {
     '#rkh-logo': { left: 70, top: 62, width: 440, height: 140 },
     '#rkh-bar': { left: 50, top: 212, width: 480, height: 68 },
@@ -8979,6 +9389,114 @@
       elements:    RKP_ELEMENTS,
       defaults:    RKP_DEFAULTS,
       showFn:      'showRkPrizeScene',
+    },
+    fullscreen_rk_veto: {
+      label:       'Map Veto (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_veto',
+      elements:    RKM_ELEMENTS,
+      defaults:    RKM_DEFAULTS,
+      showFn:      'showRkVetoScene',
+    },
+    fullscreen_rk_team_h2h: {
+      label:       'Team Head to Head (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_team_h2h',
+      elements:    rkxElements('rkth'),
+      defaults:    rkxDefaults('rkth'),
+      showFn:      'showRkTeamH2hScene',
+    },
+    fullscreen_rk_player_h2h: {
+      label:       'Player Head to Head (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_player_h2h',
+      elements:    rkxElements('rkph'),
+      defaults:    rkphDefaults(),
+      showFn:      'showRkPlayerH2hScene',
+    },
+    fullscreen_rk_champion: {
+      label:       'Champion Banner (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_champion',
+      elements:    RKCH_ELEMENTS,
+      defaults:    RKCH_DEFAULTS,
+      showFn:      'showRkChampionScene',
+    },
+    fullscreen_rk_interview: {
+      label:       'Team Interview (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_interview',
+      elements:    RKI_ELEMENTS,
+      defaults:    RKI_DEFAULTS,
+      showFn:      'showRkInterviewScene',
+    },
+    fullscreen_rk_overall: {
+      label:       'Overall Rankings (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_overall',
+      elements:    RKO_ELEMENTS,
+      defaults:    RKO_DEFAULTS,
+      showFn:      'showRkOverallScene',
+    },
+    fullscreen_rk_map_rank: {
+      label:       'Map Ranking (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_map_rank',
+      elements:    RKY_ELEMENTS,
+      defaults:    RKY_DEFAULTS,
+      showFn:      'showRkMapRankScene',
+    },
+    fullscreen_rk_post: {
+      label:       'Post Match (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_post',
+      elements:    RKZ_ELEMENTS,
+      defaults:    RKZ_DEFAULTS,
+      showFn:      'showRkPostScene',
+    },
+    fullscreen_rk_mvp: {
+      label:       'Map MVP (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_mvp',
+      elements:    RKQ_ELEMENTS,
+      defaults:    RKQ_DEFAULTS,
+      showFn:      'showRkMvpScene',
+    },
+    fullscreen_rk_winner: {
+      label:       'Map Winners (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_winner',
+      elements:    RKW_ELEMENTS,
+      defaults:    RKW_DEFAULTS,
+      showFn:      'showRkWinnerScene',
+    },
+    fullscreen_rk_highlights: {
+      label:       'Map Highlights (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_highlights',
+      elements:    RKG_ELEMENTS,
+      defaults:    RKG_DEFAULTS,
+      showFn:      'showRkHighlightsScene',
+    },
+    fullscreen_rk_format: {
+      label:       'Tournament Format (Rookies) · Fullscreen',
+      file:        'Fullscreen.html',
+      styleFile:   'fullscreen',
+      defaultsKey: 'sb_edit_defaults_fullscreen_rk_format',
+      elements:    RKF_ELEMENTS,
+      defaults:    RKF_DEFAULTS,
+      showFn:      'showRkFormatScene',
     },
     fullscreen_rk_schedule: {
       label:       'Tournament Schedule (Rookies) · Fullscreen',
